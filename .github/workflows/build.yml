@@ -1,0 +1,100 @@
+name: Build APK
+
+on:
+  push:
+    branches:
+      - ci-build
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Gradle Build (arm64-v8a)
+    runs-on: ubuntu-latest
+    env:
+      CCACHE_COMPILERCHECK: "%compiler% -dumpmachine; %compiler% -dumpversion"
+      CCACHE_HARDLINK: "true"
+      CCACHE_NOHASHDIR: "true"
+      CCACHE_MAXSIZE: "10G"
+      CCACHE_SLOPPINESS: "include_file_ctime,include_file_mtime,time_macros"
+      CCACHE_BASEDIR: "${{ github.workspace }}"
+      NATIVE_TARGET: "arm64-v8a"
+      KEYSTORE_PASS: "nagramx-ci-build"
+      ALIAS_NAME: "nagramx"
+      ALIAS_PASS: "nagramx-ci-build"
+      TELEGRAM_APP_ID: "4"
+      TELEGRAM_APP_HASH: "014b35b6184100b085b0d0572f9b5103"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          submodules: recursive
+      - name: Apply native patches
+        working-directory: TMessagesProj/jni
+        run: ./patches/tgcalls.sh
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+      - name: Set up Ccache
+        uses: hendrikmuhs/ccache-action@v1.2.23
+        with:
+          key: build-arm64-v8a
+          append-timestamp: false
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4.0.1
+        with:
+          cmdline-tools-version: 14742923
+          packages: ''
+      - name: Accept licenses
+        run: yes | sdkmanager --licenses
+      - name: Install SDK 37 & NDK
+        run: |
+          sdkmanager "platform-tools"
+          sdkmanager "platforms;android-37.0"
+          sdkmanager "build-tools;37.0.0"
+          sdkmanager "ndk;27.2.12479018"
+      - name: Install Native Build Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends --yes nasm
+      - name: Configure Android SDK Path
+        run: |
+          echo "sdk.dir=${ANDROID_HOME}" >> local.properties
+      - name: Modify Gradle JVM Args
+        run: |
+          MEMORY_KB=$(awk '/MemTotal/ {print $2}' /proc/meminfo)
+          MEMORY_GB=$((MEMORY_KB / 1024 / 1024))
+          echo "Detected memory size: ${MEMORY_GB}GB"
+          if [ $MEMORY_GB -ge 12 ]; then
+            sed -i '/^org\.gradle\.jvmargs=/d' gradle.properties
+            echo "" >> gradle.properties
+            echo "org.gradle.jvmargs=-Xmx8G -XX:MaxMetaspaceSize=2G -XX:+UseParallelGC -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8" >> gradle.properties
+          fi
+      - name: Generate signing keystore
+        run: |
+          keytool -genkeypair -v \
+            -keystore TMessagesProj/release.keystore \
+            -storetype PKCS12 \
+            -alias "$ALIAS_NAME" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "$KEYSTORE_PASS" \
+            -keypass "$ALIAS_PASS" \
+            -dname "CN=Singram, OU=Dev, O=Singram, L=Jakarta, C=ID"
+      - name: Build
+        env:
+          COMMIT_ID: ${{ github.sha }}
+          BUILD_TIMESTAMP: ${{ github.run_id }}
+        run: ./gradlew TMessagesProj:assembleStaging --build-cache --parallel
+      - name: Upload APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: NagramX-arm64-v8a
+          path: TMessagesProj/build/outputs/apk/staging/*-arm64-v8a.apk
+          retention-days: 5

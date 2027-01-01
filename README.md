@@ -1,97 +1,142 @@
-# Niagram
+# Singram
 
-[![Crowdin](https://badges.crowdin.net/NagramX/localized.svg)](https://crowdin.com/project/NagramX)
-[![GitHub Release](https://img.shields.io/github/v/release/HSSkyBoy/Niagram?include_prereleases&style=flat-square)](https://github.com/HSSkyBoy/Niagram/releases)
-[![Telegram Channel](https://img.shields.io/badge/Telegram-Channel-blue?logo=telegram&style=flat-square)](https://t.me/NiagramX_Channel)
-[![MinSDK](https://img.shields.io/badge/Android-7.0%2B%20(API%2024%2B)-green?logo=android&style=flat-square)](https://developer.android.com/about/versions/nougat)
+A personal Telegram client for Android, built by mixing [NagramX](https://github.com/risin42/NagramX) and [Niagram](https://github.com/HSSkyBoy/Niagram) on top of Telegram Android.
 
-An enhanced, high-performance Telegram client variant based on [Nagram](https://github.com/NextAlone/Nagram), [Nekogram](https://github.com/Nekogram/Nekogram), and [NagramX](https://github.com/risin42/NagramX), refined with modern UI enhancements, expanded customization, and aggressive performance optimizations.
-
----
-
-## ✨ Features & Highlights
-
-- **Neo-Settings & Deep Customization**: Refined settings suite with comprehensive UI, chat behavior, and visual controls.
-- **Custom Font Engine**: Dynamic system font matching, custom TTF/OTF font importing, and seamless font application across the entire interface.
-- **Enhanced Media Controls**: Global default video playback quality settings, custom streaming parameters, and optimized media rendering.
-- **Privacy & Spy Mode**: Granular message database management, read-status controls, and enhanced privacy options.
-- **Adaptive Layout**: Polished tablet and foldable screen adaptability with dual-pane and landscape-aware scaling.
-- **Modern Android Architecture**: 16KB memory page size support (Android 15+ ready), APK Signature Scheme v2 + v3, and native ABI optimization.
+- **Telegram version:** 13.5.0 (7494)
+- **MTProto layer:** 239
+- **Package name:** `com.singram.messenger`
+- **Repository:** [FatihArridho/Singram](https://github.com/FatihArridho/Singram)
 
 ---
 
-## 📱 Compatibility
+## 🇬🇧 English
 
-- **Minimum Version**: Android 7.0 (API Level 24)
-- **Target Version**: Android 17 (API Level 37)
-- **Supported Architectures**: `arm64-v8a`, `armeabi-v7a`, `x86_64`
-- **Signing Scheme**: APK Signature Scheme v2 + v3
+### About
 
----
+Singram is my personal Telegram client. It takes the merged code of NagramX and Niagram (a NagramX continuation that tracks the latest Telegram Android releases) and keeps the extra customization that those forks provide, together with the latest Telegram features and the latest MTProto layer.
 
-## 📥 Download
+It is not an official Telegram app. Use it at your own risk.
 
-Official releases and beta builds can be obtained from:
+### Features
 
-- **Beta Builds**: [Telegram Channel (@NiagramX)](https://t.me/NiagramX)
-- **Stable Releases**: [GitHub Releases](https://github.com/HSSkyBoy/Niagram/releases)
+- **Modern settings & deep customization** – UI, chat behavior and visual controls.
+- **Custom font engine** – system font matching, TTF/OTF import, applied across the whole interface.
+- **Enhanced media controls** – default video quality, streaming parameters, optimized rendering.
+- **Privacy options** – granular message database management, read-status controls and more.
+- **Adaptive layout** – tablet and foldable support, dual-pane and landscape scaling.
+- **Modern Android support** – 16 KB memory page size (Android 15+), APK Signature Scheme v2 + v3.
 
-### Verify APK Signature
+### Compatibility
 
-Official release packages are signed with the official certificate:
+- **Minimum:** Android 7.0 (API 24)
+- **Target:** Android 17 (API 37)
+- **Architectures:** `arm64-v8a` (built by CI), `armeabi-v7a` and `x86_64` (supported by the source)
 
-- **Package Name**: `top.nkbe.niagram`
-- **SHA-256 Fingerprint**:  
-  `D6:A6:0D:55:15:ED:1F:5A:3B:29:A7:9C:47:ED:94:26:07:2F:F2:11:EA:40:97:0B:98:51:81:58:01:5A:1C:C6`
+### Download
 
----
+There are no official store releases. The APK is produced by GitHub Actions:
 
-## 🛠️ Building from Source
+- Open the [Actions](https://github.com/FatihArridho/Singram/actions) tab.
+- Pick the latest successful **Build APK** run.
+- Download the `NagramX-arm64-v8a` artifact (rename pending) and install it on your phone.
 
-### Prerequisites
+Every APK is signed with a locally generated development key, so it is not published anywhere else.
 
-- Android Studio Ladybug / Meerkat or newer
-- JDK 21
-- Android SDK (API 36, Build-Tools 36.0.0+)
-- NDK (27.2.12479018)
-- CMake 3.31+
+### Building from source
 
-### Clone & Compile
+Prerequisites: JDK 21, Android SDK (API 37, Build-Tools 37.0.0), NDK 27.2.12479018, CMake 3.31+, NASM.
 
 ```bash
-# Clone repository with all submodules
-git clone --recursive --shallow-submodules https://github.com/HSSkyBoy/Niagram.git Niagram
-cd Niagram
+git clone --recursive https://github.com/FatihArridho/Singram.git
+cd Singram
 
-# If submodules were not initialized during clone
-git submodule update --init --recursive --depth=1
+# Optional: your own Telegram API credentials
+cat > local.properties <<EOF
+sdk.dir=/path/to/android-sdk
+TELEGRAM_APP_ID=<your_app_id>
+TELEGRAM_APP_HASH=<your_app_hash>
+EOF
+
+./gradlew TMessagesProj:assembleStaging
 ```
 
-Create `local.properties` in the project root:
-
-```properties
-TELEGRAM_APP_ID=<your_telegram_app_id>
-TELEGRAM_APP_HASH=<your_telegram_app_hash>
-```
+The CI workflow in `.github/workflows/build.yml` does exactly this on every push to the `ci-build` branch.
 
 ---
 
-## 🔒 Privacy & Diagnostics
+## 🇮🇩 Bahasa Indonesia
 
-Official builds may collect anonymous diagnostic and usage statistics (via Firebase Crashlytics & Analytics) to help identify stability issues and optimize application performance. You can disable diagnostic reporting at any time in app settings.
+### Tentang
+
+Singram adalah client Telegram pribadi saya untuk Android. Kodenya hasil gabungan **NagramX** dan **Niagram** (kelanjutan NagramX yang mengikuti rilis Telegram Android terbaru), tetap membawa kustomisasi dari fork-fork tersebut, ditambah fitur Telegram terbaru dan MTProto layer terbaru.
+
+Ini bukan aplikasi Telegram resmi, dan bukan build resmi dari NagramX, Niagram, atau Telegram. Pakai dengan risiko sendiri.
+
+### Fitur
+
+- **Pengaturan modern & kustomisasi mendalam** – UI, perilaku chat, dan tampilan.
+- **Mesin font khusus** – pencocokan font sistem, impor TTF/OTF, diterapkan ke seluruh antarmuka.
+- **Kontrol media lebih lengkap** – kualitas video default, parameter streaming, rendering yang dioptimalkan.
+- **Opsi privasi** – manajemen database pesan, kontrol status baca, dan lainnya.
+- **Tata letak adaptif** – dukungan tablet dan layar lipat, mode dua panel, penyesuaian landscape.
+- **Dukungan Android modern** – ukuran halaman memori 16 KB (Android 15+), APK Signature Scheme v2 + v3.
+
+### Kompatibilitas
+
+- **Minimal:** Android 7.0 (API 24)
+- **Target:** Android 17 (API 37)
+- **Arsitektur:** `arm64-v8a` (dibangun CI), `armeabi-v7a` dan `x86_64` (didukung source)
+
+### Download
+
+Belum ada rilis resmi di store. APK dibuat lewat GitHub Actions:
+
+- Buka tab [Actions](https://github.com/FatihArridho/Singram/actions).
+- Pilih run **Build APK** terakhir yang berhasil.
+- Unduh artifact `NagramX-arm64-v8a`, lalu install di HP.
+
+Setiap APK ditandatangani dengan key development yang dibuat lokal, jadi tidak ada di tempat lain.
+
+### Build dari source
+
+Prasyarat: JDK 21, Android SDK (API 37, Build-Tools 37.0.0), NDK 27.2.12479018, CMake 3.31+, NASM.
+
+```bash
+git clone --recursive https://github.com/FatihArridho/Singram.git
+cd Singram
+
+# Opsional: API ID/hash Telegram milikmu
+cat > local.properties <<EOF
+sdk.dir=/path/to/android-sdk
+TELEGRAM_APP_ID=<app_id_kamu>
+TELEGRAM_APP_HASH=<app_hash_kamu>
+EOF
+
+./gradlew TMessagesProj:assembleStaging
+```
+
+Workflow CI di `.github/workflows/build.yml` melakukan hal yang sama setiap kali ada push ke branch `ci-build`.
 
 ---
 
-## 💖 Acknowledgments & Credits
+## 💖 Credits / Kredit
 
-Special thanks to upstream projects, contributors, and the Telegram open-source community:
+Singram stands on the work of many upstream projects and contributors. Terima kasih untuk semua proyek dan kontributor upstream:
 
+- [Telegram Android](https://github.com/TelegramMessenger/Telegram-Android) – the official open-source Android client
+- [NagramX](https://github.com/risin42/NagramX)
+- [Niagram](https://github.com/HSSkyBoy/Niagram)
+- [Nagram](https://github.com/NextAlone/Nagram)
+- [Nekogram](https://github.com/Nekogram/Nekogram)
 - [AyuGram](https://github.com/AyuGram/AyuGram4A)
 - [Cherrygram](https://github.com/arsLan4k1390/Cherrygram)
-- [Dr4iv3rNope](https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram)
+- [Dr4iv3rNope / NotSoAndroidAyuGram](https://github.com/Dr4iv3rNope/NotSoAndroidAyuGram)
 - [exteraGram](https://github.com/exteraSquad/exteraGram)
-- [Nagram](https://github.com/NextAlone/Nagram)
-- [NagramX](https://github.com/risin42/NagramX)
 - [NagramXTurbo](https://github.com/temporaryna/NagramXTurbo)
-- [Nekogram](https://github.com/Nekogram/Nekogram)
 - [OctoGram](https://github.com/OctoGramApp/OctoGram)
+
+---
+
+## 🔒 Privacy / Privasi
+
+The app includes the same libraries as its upstream projects (Firebase Crashlytics & Analytics). Diagnostic reporting can be disabled in the app settings. Aplikasi memakai library yang sama dengan proyek upstream (Firebase Crashlytics & Analytics); pelaporan diagnostik bisa dimatikan di pengaturan aplikasi.

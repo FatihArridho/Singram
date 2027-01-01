@@ -19,12 +19,79 @@ It is not an official Telegram app. Use it at your own risk.
 
 ### Features
 
-- **Modern settings & deep customization** – UI, chat behavior and visual controls.
-- **Custom font engine** – system font matching, TTF/OTF import, applied across the whole interface.
-- **Enhanced media controls** – default video quality, streaming parameters, optimized rendering.
-- **Privacy options** – granular message database management, read-status controls and more.
-- **Adaptive layout** – tablet and foldable support, dual-pane and landscape scaling.
-- **Modern Android support** – 16 KB memory page size (Android 15+), APK Signature Scheme v2 + v3.
+The app keeps the NagramX and Niagram feature sets on top of the latest Telegram Android code.
+
+**Core**
+- Telegram Android 13.5.0 (7494) with MTProto layer 239
+- Local Telegram Premium (premium features without a subscription)
+- No sponsored messages or ads in chats
+- 16 KB memory page size support (Android 15+), APK Signature Scheme v2 + v3
+
+**Neo-Settings**
+- Searchable settings hub: General, Appearance, Chats, Ghost Mode, Spy Mode, Translator, Passcode, Experimental, About
+- Export / import all settings, reset to defaults, restart the app
+
+**Appearance & UI**
+- Bottom bar: position (left / center / right), tab selection, icon style, blur, button width, layout reset
+- Liquid Glass and blur: refraction strength and angle, glass opacity, frosted menus, rim highlight (Android 12+, true refraction on 13+)
+- Font engine: import TTF/OTF for regular, bold, italic and monospace, input text size, system font, disable bold, weight fallback
+- Emoji: system emoji or custom imported emoji sets
+- Chat header capsule: layout, compact mode, centered title, hidden background, topic icon, avatar badge, position
+- Splash screen toggle, tablet mode, name/date formats, Solar Hijri calendar
+
+**Chats & messages**
+- Custom input bar, sticker size, double-tap actions, attach menu and chat menu items
+- Default video quality (original / 1080p / 720p / 480p), auto-pause video, media preview
+- Reply, save, direct share, select range, forward without caption or quote
+- Local single checkmark, iOS sounds, hide sending status
+- Link preview through a third-party proxy, strip tracking parameters, disable previews by default
+- Message details, copy text from protected chats, admin actions and permissions menus
+- Join date in member menu, online status in groups, reaction speed flags, remove zalgo text
+- Confirm before calling, sending voice or video messages
+- Custom media download folder
+
+**Ghost Mode**
+- Don't read messages, don't read stories, don't send online, don't send typing
+- Send without sound, read on interaction, shortcuts, status indicator, go offline automatically
+- Long-press an option to exclude it from ghost-mode toggling
+
+**Spy Mode**
+- Local database that keeps deleted messages
+- Filters, database export, clear database
+- Save media by chat type: private chats, groups, public / private channels
+
+**Translator**
+- Providers: Google, Yandex, LingoCloud, Bing, Microsoft, DeepL, Telegram API, TranSmart, DeepLX, Volcengine
+- AI translator: Gemini or any OpenAI-compatible endpoint, custom prompt, temperature, model list
+- Target language, do-not-translate list, auto-translate channels, whole-chat translation, translate button
+
+**Privacy & security**
+- Per-account passcode, panic code, hidden account
+- Message previews while locked, session management
+- Read-receipt and typing controls, hide phone number, ignore blocked users
+- Local "verified" badge, hide forwarded-from for blocked users
+
+**Media, storage & performance**
+- Download boost presets (balanced / extreme / unlimited), parallel downloads, upload boost, enhanced file loader
+- Custom storage path, archive and executable file handling, group call audio bitrate
+- Hardware / software video rendering preference
+
+**Network & proxy**
+- DNS: system, Telegram, Cloudflare, Google, Tencent, AliDNS, custom DoH
+- Proxy: HTTP/HTTPS, SOCKS5, web proxy (WS), IPv6 toggle, proxy rotation, follow Telegram proxy
+- Datacenter status and ping diagnostics
+
+**Experimental**
+- Disable sensitive content filtering
+- Allow screenshots everywhere (bypass FLAG_SECURE), save protected and self-destructing media
+- Unlimited pinned chats and favorite stickers
+- Extra chat and media tweaks
+
+**Notifications**
+- In-app, Google FCM, UnifiedPush or microG push services
+
+**Updates**
+- Built-in update checker with a selectable update channel
 
 ### Compatibility
 
@@ -74,12 +141,79 @@ Ini bukan aplikasi Telegram resmi, dan bukan build resmi dari NagramX, Niagram, 
 
 ### Fitur
 
-- **Pengaturan modern & kustomisasi mendalam** – UI, perilaku chat, dan tampilan.
-- **Mesin font khusus** – pencocokan font sistem, impor TTF/OTF, diterapkan ke seluruh antarmuka.
-- **Kontrol media lebih lengkap** – kualitas video default, parameter streaming, rendering yang dioptimalkan.
-- **Opsi privasi** – manajemen database pesan, kontrol status baca, dan lainnya.
-- **Tata letak adaptif** – dukungan tablet dan layar lipat, mode dua panel, penyesuaian landscape.
-- **Dukungan Android modern** – ukuran halaman memori 16 KB (Android 15+), APK Signature Scheme v2 + v3.
+Aplikasi tetap membawa fitur NagramX dan Niagram di atas kode Telegram Android terbaru.
+
+**Inti**
+- Telegram Android 13.5.0 (7494) dengan MTProto layer 239
+- Telegram Premium lokal (fitur premium tanpa langganan)
+- Tanpa pesan sponsor atau iklan di chat
+- Dukungan halaman memori 16 KB (Android 15+), APK Signature Scheme v2 + v3
+
+**Neo-Settings**
+- Pusat pengaturan dengan pencarian: General, Appearance, Chats, Ghost Mode, Spy Mode, Translator, Passcode, Experimental, About
+- Export / import semua pengaturan, reset ke default, restart aplikasi
+
+**Tampilan & UI**
+- Bottom bar: posisi (kiri / tengah / kanan), pilihan tab, gaya ikon, blur, lebar tombol, reset layout
+- Liquid Glass dan blur: kekuatan dan sudut refraksi, opacity kaca, menu frosted, rim highlight (Android 12+, refraksi penuh di 13+)
+- Mesin font: impor TTF/OTF untuk regular, bold, italic, monospace, ukuran teks input, font sistem, matikan bold, fallback berat font
+- Emoji: emoji sistem atau set emoji kustom yang diimpor
+- Kapsul header chat: layout, mode ringkas, judul di tengah, sembunyikan latar, ikon topik, badge avatar, posisi
+- Toggle splash screen, mode tablet, format nama/tanggal, kalender Hijriah Solar
+
+**Chat & pesan**
+- Input bar kustom, ukuran sticker, aksi double-tap, item menu lampiran dan menu chat
+- Kualitas video default (asli / 1080p / 720p / 480p), auto-pause video, preview media
+- Reply, simpan, direct share, pilih rentang, forward tanpa caption atau quote
+- Centang satu secara lokal, suara iOS, sembunyikan status pengiriman
+- Preview link lewat proxy pihak ketiga, hapus parameter tracking, matikan preview secara default
+- Detail pesan, salin teks dari chat yang dibatasi, menu aksi admin dan izin
+- Tanggal join di menu member, status online di grup, penanda kecepatan reaksi, hapus teks zalgo
+- Konfirmasi sebelum menelepon, kirim voice atau video message
+- Folder unduhan media kustom
+
+**Ghost Mode**
+- Tidak membaca pesan, tidak membaca story, tidak mengirim online, tidak mengirim typing
+- Kirim tanpa suara, baca saat berinteraksi, shortcut, indikator status, otomatis offline
+- Tekan lama sebuah opsi untuk mengecualikannya saat Ghost Mode di-toggle
+
+**Spy Mode**
+- Database lokal untuk menyimpan pesan yang sudah dihapus
+- Filter, export database, hapus database
+- Simpan media per jenis chat: chat pribadi, grup, channel publik / privat
+
+**Translator**
+- Penyedia: Google, Yandex, LingoCloud, Bing, Microsoft, DeepL, Telegram API, TranSmart, DeepLX, Volcengine
+- AI translator: Gemini atau endpoint OpenAI-compatible apa pun, prompt kustom, temperature, daftar model
+- Bahasa target, daftar bahasa yang tidak diterjemahkan, auto-translate channel, terjemahkan seluruh chat, tombol terjemahkan
+
+**Privasi & keamanan**
+- Passcode per akun, panic code, sembunyikan akun
+- Preview pesan saat terkunci, manajemen sesi
+- Kontrol status baca dan typing, sembunyikan nomor HP, abaikan user yang diblokir
+- Badge "verified" lokal, sembunyikan forwarded-from untuk user yang diblokir
+
+**Media, penyimpanan & performa**
+- Preset download boost (balanced / extreme / unlimited), unduhan paralel, upload boost, enhanced file loader
+- Path penyimpanan kustom, penanganan file arsip dan executable, bitrate audio panggilan grup
+- Preferensi rendering video hardware / software
+
+**Jaringan & proxy**
+- DNS: sistem, Telegram, Cloudflare, Google, Tencent, AliDNS, DoH kustom
+- Proxy: HTTP/HTTPS, SOCKS5, web proxy (WS), toggle IPv6, rotasi proxy, ikuti proxy Telegram
+- Status datacenter dan diagnostik ping
+
+**Experimental**
+- Matikan filter konten sensitif
+- Izinkan screenshot di mana saja (bypass FLAG_SECURE), simpan media terproteksi dan sekali-lihat
+- Pin chat dan sticker favorit tanpa batas
+- Berbagai tweak chat dan media tambahan
+
+**Notifikasi**
+- Push in-app, Google FCM, UnifiedPush, atau microG
+
+**Update**
+- Pemeriksa update bawaan dengan pilihan channel update
 
 ### Kompatibilitas
 

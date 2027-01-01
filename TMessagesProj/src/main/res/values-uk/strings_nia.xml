@@ -9,7 +9,7 @@
     <string name="SendReactions">Надсилати реакції</string>
     <string name="ShowReactions">Показати реакції</string>
     <string name="CustomTitle">Свій заголовок</string>
-    <string name="CustomTitleHint">Залиште порожнім, щоб використовувати Niagram</string>
+    <string name="CustomTitleHint">Залиште порожнім, щоб використовувати Singram</string>
     <string name="CopyPhoto">Копіювати фото</string>
     <string name="PhotoCopied">Фото скопійовано до буфера обміну</string>
     <string name="ToTheBeginning">На початок</string>
@@ -108,7 +108,7 @@
     <string name="ForwardTextCopyNotice">Буде надіслано як копію від вас, без мітки пересилання</string>
     <string name="ForwardTextEmptyNotice">Текст повідомлення не може бути порожнім</string>
 
-    <string name="XChannel">Канал Niagram</string>
+    <string name="XChannel">Канал Singram</string>
     <string name="EnableSaveDeletedMessages">Зберігати видалені повідомлення</string>
     <string name="DeletedMessage">видалено</string>
     <string name="EnableSaveEditsHistory">Зберегти історію змін</string>
@@ -434,8 +434,8 @@
     <string name="BackAnimationSpring">Пружна</string>
     <string name="BackAnimationPredictive">Прогнозована</string>
     <string name="AddToFilter">Додати до фільтра</string>
-    <string name="UnifiedPushNeverReceivedNotifications">З моменту запуску Niagram сповіщень через UnifiedPush не надходило.</string>
-    <string name="UnifiedPushLastReceivedNotification">Останнє сповіщення через UnifiedPush надійшло %1$d сек. тому.\n\nВи отримали %2$d сповіщень з моменту запуску Niagram.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">З моменту запуску Singram сповіщень через UnifiedPush не надходило.</string>
+    <string name="UnifiedPushLastReceivedNotification">Останнє сповіщення через UnifiedPush надійшло %1$d сек. тому.\n\nВи отримали %2$d сповіщень з моменту запуску Singram.</string>
     <string name="UnifiedPushCurrentEndpoint">Поточна кінцева точка UnifiedPush: %1$s</string>
     <string name="PlayOnce">Відтворити один раз</string>
     <string name="StorageSettings">Сховище</string>
@@ -497,7 +497,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Верифікувати себе</string>
     <string name="VerifySelfDetail">Локально відображати ексклюзивний значок верифікації для поточного акаунта</string>
-    <string name="NiagramVerifiedOfficial">Представник Niagram</string>
+    <string name="NiagramVerifiedOfficial">Представник Singram</string>
     <string name="NagramVerifiedDev">Розробник Nagram</string>
 
     <!-- Input Text Animations -->
@@ -579,7 +579,7 @@
     <string name="CallTo">Зателефонувати до **%1$s**?</string>
     <string name="DisableNumberRounding">Не округлювати числа</string>
     <string name="Categories">Категорії</string>
-    <string name="OfficialChannel">Канал збірок Niagram</string>
+    <string name="OfficialChannel">Канал збірок Singram</string>
     <string name="About">Про додаток</string>
     <string name="SourceCode">Вихідний код</string>
     <string name="ResetStickerSize">Скинути розмір наліпки</string>
@@ -891,7 +891,7 @@
     <string name="PushServiceTypeUnified">UnifiedPush</string>
     <string name="PushServiceTypeMicroG">microG</string>
     <string name="Pangu">Pangu (пробіли між CJK та латиницею)</string>
-    <string name="NiagramX">Niagram</string>
+    <string name="NiagramX">Singram</string>
     <string name="LlmApiUrlHint">https://api.openai.com/v1</string>
     <string name="LlmApiUrlDefault">https://generativelanguage.googleapis.com/v1beta/openai</string>
     <string name="LlmModelNameDefault">gemini-flash-latest</string>

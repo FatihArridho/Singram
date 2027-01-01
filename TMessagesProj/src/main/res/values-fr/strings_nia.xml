@@ -9,7 +9,7 @@
     <string name="SendReactions">Envoyer des réactions</string>
     <string name="ShowReactions">Afficher les réactions</string>
     <string name="CustomTitle">Titre personnalisé</string>
-    <string name="CustomTitleHint">Laisser vide pour utiliser Niagram</string>
+    <string name="CustomTitleHint">Laisser vide pour utiliser Singram</string>
     <string name="CopyPhoto">Copier la photo</string>
     <string name="PhotoCopied">Photo copiée dans le presse-papiers</string>
     <string name="ToTheBeginning">Aller au début</string>
@@ -33,7 +33,7 @@
     <string name="ForwardTextPlaceholder">Texte du message</string>
     <string name="ForwardTextCopyNotice">Sera envoyé comme une copie de votre part, sans étiquette de transfert</string>
     <string name="ForwardTextEmptyNotice">Le texte du message ne peut pas être vide</string>
-    <string name="XChannel">Canal Niagram</string>
+    <string name="XChannel">Canal Singram</string>
     <string name="EnableSaveDeletedMessages">Conserver les messages supprimés</string>
     <string name="SpyMode">Mode espion</string>
     <string name="SaveDeletedMessagesInPrivate">Discussions privées</string>
@@ -229,7 +229,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Se certifier</string>
     <string name="VerifySelfDetail">Affiche localement un badge de certification exclusif pour votre compte actuel</string>
-    <string name="NiagramVerifiedOfficial">Officiel Niagram</string>
+    <string name="NiagramVerifiedOfficial">Officiel Singram</string>
     <string name="NagramVerifiedDev">Développeur Nagram</string>
 
     <!-- Input Text Animations -->
@@ -318,7 +318,7 @@
     <string name="CallTo">Appeler **%1$s** ?</string>
     <string name="DisableNumberRounding">Désactiver l\'arrondi des nombres</string>
     <string name="Categories">Catégories</string>
-    <string name="OfficialChannel">Canal des versions Niagram</string>
+    <string name="OfficialChannel">Canal des versions Singram</string>
     <string name="About">À propos</string>
     <string name="SourceCode">Code source</string>
     <string name="ResetStickerSize">Réinitialiser la taille des stickers</string>
@@ -762,8 +762,8 @@
     <string name="BackAnimationSpring">À ressort</string>
     <string name="BackAnimationPredictive">Prédictive</string>
     <string name="AddToFilter">Ajouter au filtre</string>
-    <string name="UnifiedPushNeverReceivedNotifications">Aucune notification n\'a été reçue via UnifiedPush depuis le démarrage de Niagram.</string>
-    <string name="UnifiedPushLastReceivedNotification">La dernière notification reçue via UnifiedPush date d\'il y a %1$d secondes.\n\n%2$d notifications reçues depuis le démarrage de Niagram.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">Aucune notification n\'a été reçue via UnifiedPush depuis le démarrage de Singram.</string>
+    <string name="UnifiedPushLastReceivedNotification">La dernière notification reçue via UnifiedPush date d\'il y a %1$d secondes.\n\n%2$d notifications reçues depuis le démarrage de Singram.</string>
     <string name="UnifiedPushCurrentEndpoint">Le point de terminaison UnifiedPush actuel est : %1$s</string>
     <string name="PlayOnce">Lire une seule fois</string>
     <string name="StorageSettings">Stockage</string>

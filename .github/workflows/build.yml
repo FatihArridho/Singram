@@ -24,8 +24,10 @@ jobs:
       KEYSTORE_PASS: "nagramx-ci-build"
       ALIAS_NAME: "nagramx"
       ALIAS_PASS: "nagramx-ci-build"
-      TELEGRAM_APP_ID: "4"
-      TELEGRAM_APP_HASH: "014b35b6184100b085b0d0572f9b5103"
+      # Public Telegram Desktop test credentials (same defaults found in the
+      # Singram desktop source). Replace with your own from my.telegram.org.
+      TELEGRAM_APP_ID: "17349"
+      TELEGRAM_APP_HASH: "344583e45741c457fe1862106095a5eb"
     steps:
       - name: Checkout
         uses: actions/checkout@v7

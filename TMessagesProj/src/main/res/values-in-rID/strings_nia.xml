@@ -9,7 +9,7 @@
     <string name="SendReactions">Kirim Reaksi</string>
     <string name="ShowReactions">Tampilkan Reaksi</string>
     <string name="CustomTitle">Judul Khusus</string>
-    <string name="CustomTitleHint">Biarkan kosong untuk menggunakan Niagram</string>
+    <string name="CustomTitleHint">Biarkan kosong untuk menggunakan Singram</string>
     <string name="CopyPhoto">Salin Foto</string>
     <string name="PhotoCopied">Foto disalin ke papan klip</string>
     <string name="ToTheBeginning">Ke Awal</string>
@@ -129,7 +129,7 @@
     <string name="ForwardTextCopyNotice">Akan dikirim sebagai salinan dari Anda, tanpa label diteruskan</string>
     <string name="ForwardTextEmptyNotice">Teks pesan tidak boleh kosong</string>
 
-    <string name="XChannel">Saluran Niagram</string>
+    <string name="XChannel">Saluran Singram</string>
     <string name="EnableSaveDeletedMessages">Simpan Pesan yang Dihapus</string>
     <string name="SpyMode">Mode Mata-mata</string>
     <string name="SaveDeletedMessagesInPrivate">Obrolan Pribadi</string>
@@ -472,8 +472,8 @@
     <string name="BackAnimationSpring">Pegas</string>
     <string name="BackAnimationPredictive">Prediktif</string>
     <string name="AddToFilter">Tambah ke Penyaring</string>
-    <string name="UnifiedPushNeverReceivedNotifications">Belum ada pemberitahuan yang diterima melalui UnifiedPush sejak Niagram dimulai.</string>
-    <string name="UnifiedPushLastReceivedNotification">Pemberitahuan terakhir melalui UnifiedPush diterima %1$d detik yang lalu.\n\n%2$d pemberitahuan diterima sejak Niagram dimulai.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">Belum ada pemberitahuan yang diterima melalui UnifiedPush sejak Singram dimulai.</string>
+    <string name="UnifiedPushLastReceivedNotification">Pemberitahuan terakhir melalui UnifiedPush diterima %1$d detik yang lalu.\n\n%2$d pemberitahuan diterima sejak Singram dimulai.</string>
     <string name="UnifiedPushCurrentEndpoint">Titik akhir UnifiedPush saat ini adalah: %1$s</string>
     <string name="PlayOnce">Putar sekali</string>
     <string name="StorageSettings">Penyimpanan</string>
@@ -573,7 +573,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Verifikasi Saya</string>
     <string name="VerifySelfDetail">Tampilkan lencana terverifikasi di akun Anda saat ini (hanya lokal)</string>
-    <string name="NiagramVerifiedOfficial">Resmi Niagram</string>
+    <string name="NiagramVerifiedOfficial">Resmi Singram</string>
     <string name="NagramVerifiedDev">Pengembang Nagram</string>
 
     <!-- Input Text Animations -->
@@ -656,7 +656,7 @@
     <string name="CallTo">Telepon **%1$s**?</string>
     <string name="DisableNumberRounding">Nonaktifkan Pembulatan Angka</string>
     <string name="Categories">Kategori</string>
-    <string name="OfficialChannel">Saluran Build Niagram</string>
+    <string name="OfficialChannel">Saluran Build Singram</string>
     <string name="About">Tentang</string>
     <string name="SourceCode">Kode Sumber</string>
     <string name="ResetStickerSize">Atur ulang ukuran stiker</string>

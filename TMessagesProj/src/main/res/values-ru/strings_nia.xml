@@ -9,7 +9,7 @@
     <string name="SendReactions">Отправить реакцию</string>
     <string name="ShowReactions">Показать реакции</string>
     <string name="CustomTitle">Пользовательский заголовок</string>
-    <string name="CustomTitleHint">Оставьте поле пустым, чтобы использовать «Niagram»</string>
+    <string name="CustomTitleHint">Оставьте поле пустым, чтобы использовать «Singram»</string>
     <string name="CopyPhoto">Копировать фото</string>
     <string name="PhotoCopied">Фото скопировано в буфер обмена</string>
     <string name="ToTheBeginning">К началу</string>
@@ -117,7 +117,7 @@
     <string name="ForwardTextCopyNotice">Отправится копией — от вашего имени, без пометки «Переслано от»</string>
     <string name="ForwardTextEmptyNotice">Текст сообщения не может быть пустым</string>
 
-    <string name="XChannel">Канал Niagram</string>
+    <string name="XChannel">Канал Singram</string>
     <string name="EnableSaveDeletedMessages">Сохранять удалённые сообщения</string>
     <string name="DeletedMessage">удалено</string>
     <string name="EnableSaveEditsHistory">Сохранять историю изменений</string>
@@ -448,8 +448,8 @@
     <string name="BackAnimationSpring">Пружинная</string>
     <string name="BackAnimationPredictive">Предиктивная</string>
     <string name="AddToFilter">Добавить в фильтр</string>
-    <string name="UnifiedPushNeverReceivedNotifications">С момента запуска Niagram вы не получали уведомлений с помощью UnifiedPush.</string>
-    <string name="UnifiedPushLastReceivedNotification">Последнее уведомление, полученное с помощью UnifiedPush, было %1$d секунд назад.\n\nС момента запуска Niagram вы получили %2$d уведомлений.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">С момента запуска Singram вы не получали уведомлений с помощью UnifiedPush.</string>
+    <string name="UnifiedPushLastReceivedNotification">Последнее уведомление, полученное с помощью UnifiedPush, было %1$d секунд назад.\n\nС момента запуска Singram вы получили %2$d уведомлений.</string>
     <string name="UnifiedPushCurrentEndpoint">Текущая конечная точка UnifiedPush: %1$s</string>
     <string name="PlayOnce">Воспроизвести один раз</string>
     <string name="StorageSettings">Хранилище</string>
@@ -511,7 +511,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Верифицировать себя</string>
     <string name="VerifySelfDetail">Локально отображать эксклюзивный значок верификации для текущего аккаунта</string>
-    <string name="NiagramVerifiedOfficial">Представитель Niagram</string>
+    <string name="NiagramVerifiedOfficial">Представитель Singram</string>
     <string name="NagramVerifiedDev">Разработчик Nagram</string>
 
     <!-- Input Text Animations -->
@@ -593,7 +593,7 @@
     <string name="CallTo">Позвонить **%1$s**?</string>
     <string name="DisableNumberRounding">Не округлять числа</string>
     <string name="Categories">Настройки</string>
-    <string name="OfficialChannel">Канал сборок Niagram</string>
+    <string name="OfficialChannel">Канал сборок Singram</string>
     <string name="About">О проекте</string>
     <string name="SourceCode">Исходный код</string>
     <string name="ResetStickerSize">Размер стикеров по умолчанию</string>
@@ -923,7 +923,7 @@
     <string name="PushServiceTypeUnified">UnifiedPush</string>
     <string name="PushServiceTypeMicroG">microG</string>
     <string name="Pangu">Pangu (пробелы между CJK и латиницей)</string>
-    <string name="NiagramX">Niagram</string>
+    <string name="NiagramX">Singram</string>
     <string name="LlmApiUrlHint">https://api.openai.com/v1</string>
     <string name="LlmApiUrlDefault">https://generativelanguage.googleapis.com/v1beta/openai</string>
     <string name="LlmModelNameDefault">gemini-flash-latest</string>

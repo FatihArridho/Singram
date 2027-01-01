@@ -536,7 +536,7 @@ object SilentApkInstaller {
             val title = try {
                 LocaleController.getString(R.string.UpdateInstalledTitle)
             } catch (e: Exception) {
-                "Niagram Updated"
+                "Singram Updated"
             }
             val notification = NotificationCompat.Builder(
                 context,

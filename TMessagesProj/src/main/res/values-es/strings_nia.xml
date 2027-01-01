@@ -9,7 +9,7 @@
     <string name="SendReactions">Enviar reacciones</string>
     <string name="ShowReactions">Mostrar reacciones</string>
     <string name="CustomTitle">Título personalizado</string>
-    <string name="CustomTitleHint">Dejar en blanco para usar Niagram</string>
+    <string name="CustomTitleHint">Dejar en blanco para usar Singram</string>
     <string name="CopyPhoto">Copiar foto</string>
     <string name="PhotoCopied">Foto copiada al portapapeles</string>
     <string name="ToTheBeginning">Saltar al inicio</string>
@@ -129,7 +129,7 @@
     <string name="ForwardTextCopyNotice">Se enviará como una copia tuya, sin etiqueta de reenvío</string>
     <string name="ForwardTextEmptyNotice">El texto del mensaje no puede estar vacío</string>
 
-    <string name="XChannel">Canal de Niagram</string>
+    <string name="XChannel">Canal de Singram</string>
     <string name="EnableSaveDeletedMessages">Guardar mensajes eliminados</string>
     <string name="SpyMode">Modo espía</string>
     <string name="SaveDeletedMessagesInPrivate">Chats privados</string>
@@ -472,8 +472,8 @@
     <string name="BackAnimationSpring">Elástica</string>
     <string name="BackAnimationPredictive">Predictiva</string>
     <string name="AddToFilter">Añadir al filtro</string>
-    <string name="UnifiedPushNeverReceivedNotifications">No se ha recibido ninguna notificación por UnifiedPush desde que se inició Niagram.</string>
-    <string name="UnifiedPushLastReceivedNotification">La última notificación por UnifiedPush llegó hace %1$d segundos.\n\nSe han recibido %2$d notificaciones desde que se inició Niagram.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">No se ha recibido ninguna notificación por UnifiedPush desde que se inició Singram.</string>
+    <string name="UnifiedPushLastReceivedNotification">La última notificación por UnifiedPush llegó hace %1$d segundos.\n\nSe han recibido %2$d notificaciones desde que se inició Singram.</string>
     <string name="UnifiedPushCurrentEndpoint">El endpoint UnifiedPush actual es: %1$s</string>
     <string name="PlayOnce">Reproducir una vez</string>
     <string name="StorageSettings">Almacenamiento</string>
@@ -573,7 +573,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Verificarme</string>
     <string name="VerifySelfDetail">Muestra una insignia de verificación en tu cuenta actual (solo en local)</string>
-    <string name="NiagramVerifiedOfficial">Oficial de Niagram</string>
+    <string name="NiagramVerifiedOfficial">Oficial de Singram</string>
     <string name="NagramVerifiedDev">Desarrollador de Nagram</string>
 
     <!-- Input Text Animations -->
@@ -656,7 +656,7 @@
     <string name="CallTo">¿Llamar a **%1$s**?</string>
     <string name="DisableNumberRounding">Desactivar redondeo numérico</string>
     <string name="Categories">Categorías</string>
-    <string name="OfficialChannel">Canal de versiones de Niagram</string>
+    <string name="OfficialChannel">Canal de versiones de Singram</string>
     <string name="About">Acerca de</string>
     <string name="SourceCode">Código fuente</string>
     <string name="ResetStickerSize">Restablecer tamaño del sticker</string>

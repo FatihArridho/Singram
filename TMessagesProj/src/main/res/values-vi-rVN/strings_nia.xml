@@ -9,7 +9,7 @@
     <string name="SendReactions">Gửi Phản ứng</string>
     <string name="ShowReactions">Hiện phản ứng</string>
     <string name="CustomTitle">Tiêu đề tùy chỉnh</string>
-    <string name="CustomTitleHint">Để trống để sử dụng Niagram</string>
+    <string name="CustomTitleHint">Để trống để sử dụng Singram</string>
     <string name="CopyPhoto">Sao chép Ảnh</string>
     <string name="PhotoCopied">Ảnh đã được sao chép vào bộ nhớ tạm</string>
     <string name="ToTheBeginning">Về đầu</string>
@@ -129,7 +129,7 @@
     <string name="ForwardTextCopyNotice">Sẽ được gửi dưới dạng bản sao từ bạn, không có nhãn chuyển tiếp</string>
     <string name="ForwardTextEmptyNotice">Văn bản tin nhắn không được để trống</string>
 
-    <string name="XChannel">Kênh Niagram</string>
+    <string name="XChannel">Kênh Singram</string>
     <string name="EnableSaveDeletedMessages">Lưu tin nhắn đã xóa</string>
     <string name="SpyMode">Chế độ gián điệp</string>
     <string name="SaveDeletedMessagesInPrivate">Trò chuyện riêng</string>
@@ -472,8 +472,8 @@
     <string name="BackAnimationSpring">Đàn hồi</string>
     <string name="BackAnimationPredictive">Dự đoán</string>
     <string name="AddToFilter">Thêm vào bộ lọc</string>
-    <string name="UnifiedPushNeverReceivedNotifications">Chưa nhận được thông báo nào qua UnifiedPush kể từ khi Niagram khởi động.</string>
-    <string name="UnifiedPushLastReceivedNotification">Thông báo gần nhất nhận được qua UnifiedPush là từ %1$d giây trước.\n\nBạn đã nhận được %2$d thông báo kể từ khi Niagram khởi động.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">Chưa nhận được thông báo nào qua UnifiedPush kể từ khi Singram khởi động.</string>
+    <string name="UnifiedPushLastReceivedNotification">Thông báo gần nhất nhận được qua UnifiedPush là từ %1$d giây trước.\n\nBạn đã nhận được %2$d thông báo kể từ khi Singram khởi động.</string>
     <string name="UnifiedPushCurrentEndpoint">Điểm cuối UnifiedPush hiện tại là: %1$s</string>
     <string name="PlayOnce">Phát một lần</string>
     <string name="StorageSettings">Bộ nhớ</string>
@@ -574,7 +574,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Tự xác minh</string>
     <string name="VerifySelfDetail">Hiển thị huy hiệu xác minh trên tài khoản hiện tại của bạn (chỉ cục bộ)</string>
-    <string name="NiagramVerifiedOfficial">Niagram chính thức</string>
+    <string name="NiagramVerifiedOfficial">Singram chính thức</string>
     <string name="NagramVerifiedDev">Nhà phát triển Nagram</string>
 
     <!-- Input Text Animations -->
@@ -657,7 +657,7 @@
     <string name="CallTo">Gọi cho **%1$s**?</string>
     <string name="DisableNumberRounding">Vô hiệu hoá làm tròn số</string>
     <string name="Categories">Danh mục</string>
-    <string name="OfficialChannel">Kênh bản dựng Niagram</string>
+    <string name="OfficialChannel">Kênh bản dựng Singram</string>
     <string name="About">Thông tin</string>
     <string name="SourceCode">Mã nguồn</string>
     <string name="ResetStickerSize">Đặt lại kích thước nhãn dán</string>

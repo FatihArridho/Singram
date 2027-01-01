@@ -414,7 +414,7 @@ public class EmojiHelper extends BaseRemoteHelper implements NotificationCenter.
                 OkHttpClient client = HttpClient.INSTANCE.getInstance();
                 Request request = new Request.Builder()
                         .url(EMOJI_INDEX_URL)
-                        .header("User-Agent", "Niagram")
+                        .header("User-Agent", "Singram")
                         .build();
 
                 try (Response response = client.newCall(request).execute()) {
@@ -1011,7 +1011,7 @@ public class EmojiHelper extends BaseRemoteHelper implements NotificationCenter.
                 OkHttpClient client = HttpClient.INSTANCE.getInstance();
                 Request request = new Request.Builder()
                         .url(pack.getDownloadUrl())
-                        .header("User-Agent", "Niagram")
+                        .header("User-Agent", "Singram")
                         .build();
 
                 try (Response response = client.newCall(request).execute()) {

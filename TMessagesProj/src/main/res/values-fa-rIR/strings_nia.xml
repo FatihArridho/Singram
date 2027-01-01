@@ -9,7 +9,7 @@
     <string name="SendReactions">ارسال واکنش‌ها</string>
     <string name="ShowReactions">نمایش واکنش‌ها</string>
     <string name="CustomTitle">عنوان سفارشی</string>
-    <string name="CustomTitleHint">خالی بگذارید تا از Niagram استفاده شود</string>
+    <string name="CustomTitleHint">خالی بگذارید تا از Singram استفاده شود</string>
     <string name="CopyPhoto">کپی‌ کردن عکس</string>
     <string name="PhotoCopied">عکس در کلیپ‌بورد کپی شد</string>
     <string name="ToTheBeginning">رفتن به ابتدا</string>
@@ -129,7 +129,7 @@
     <string name="ForwardTextCopyNotice">به صورت یک کپی از طرف شما و بدون برچسب فوروارد ارسال خواهد شد</string>
     <string name="ForwardTextEmptyNotice">متن پیام نمی‌تواند خالی باشد</string>
 
-    <string name="XChannel">کانال Niagram</string>
+    <string name="XChannel">کانال Singram</string>
     <string name="EnableSaveDeletedMessages">ذخیره پیام‌های حذف‌شده</string>
     <string name="SpyMode">حالت جاسوسی</string>
     <string name="SaveDeletedMessagesInPrivate">گفتگوهای خصوصی</string>
@@ -472,8 +472,8 @@
     <string name="BackAnimationSpring">فنری</string>
     <string name="BackAnimationPredictive">پیش‌بینی کننده</string>
     <string name="AddToFilter">اضافه کردن به فیلتر</string>
-    <string name="UnifiedPushNeverReceivedNotifications">از زمان اجرای Niagram تاکنون هیچ اعلانی از طریق UnifiedPush دریافت نشده است.</string>
-    <string name="UnifiedPushLastReceivedNotification">آخرین اعلان از طریق UnifiedPush، %1$d ثانیه پیش دریافت شد.\n\nاز زمان اجرای Niagram، %2$d اعلان دریافت شده است.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">از زمان اجرای Singram تاکنون هیچ اعلانی از طریق UnifiedPush دریافت نشده است.</string>
+    <string name="UnifiedPushLastReceivedNotification">آخرین اعلان از طریق UnifiedPush، %1$d ثانیه پیش دریافت شد.\n\nاز زمان اجرای Singram، %2$d اعلان دریافت شده است.</string>
     <string name="UnifiedPushCurrentEndpoint">نقطه پایانی فعلی UnifiedPush عبارت است از: %1$s</string>
     <string name="PlayOnce">یک بار پخش</string>
     <string name="StorageSettings">فضای ذخیره‌‌سازی</string>
@@ -573,7 +573,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">تأیید خودم</string>
     <string name="VerifySelfDetail">نمایش نشان تأیید روی حساب فعلی شما (فقط محلی)</string>
-    <string name="NiagramVerifiedOfficial">رسمی Niagram</string>
+    <string name="NiagramVerifiedOfficial">رسمی Singram</string>
     <string name="NagramVerifiedDev">توسعه‌دهنده Nagram</string>
 
     <!-- Input Text Animations -->
@@ -656,7 +656,7 @@
     <string name="CallTo">با **%1$s** تماس گرفته شود؟</string>
     <string name="DisableNumberRounding">غیرفعال کردن گرد کردن اعداد</string>
     <string name="Categories">دسته‌بندی‌ها</string>
-    <string name="OfficialChannel">کانال بیلدهای Niagram</string>
+    <string name="OfficialChannel">کانال بیلدهای Singram</string>
     <string name="About">درباره</string>
     <string name="SourceCode">کد منبع</string>
     <string name="ResetStickerSize">بازنشانی اندازه استیکر</string>

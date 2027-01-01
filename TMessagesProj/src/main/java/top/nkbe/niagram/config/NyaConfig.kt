@@ -246,7 +246,7 @@ object NyaConfig {
         addConfig(
             "CustomTitle",
             ConfigItem.configTypeString,
-            "Niagram"
+            "Singram"
         )
     val dateOfForwardedMsg =
         addConfig(
@@ -786,7 +786,7 @@ object NyaConfig {
     @JvmField val showIdAndDc = addConfig("ShowIdAndDc", ConfigItem.configTypeBool, true)
 
     @JvmField val cachePath = addConfig("cache_path", ConfigItem.configTypeString, "")
-    @JvmField val customSavePath = addConfig("customSavePath", ConfigItem.configTypeString, "Niagram")
+    @JvmField val customSavePath = addConfig("customSavePath", ConfigItem.configTypeString, "Singram")
 
     @JvmField val translationProvider = addConfig("translationProvider", ConfigItem.configTypeInt, 1)
     @JvmField val translateToLang = addConfig("TransToLang", ConfigItem.configTypeString, "")

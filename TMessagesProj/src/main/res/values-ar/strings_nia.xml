@@ -9,7 +9,7 @@
     <string name="SendReactions">إرسال التفاعلات</string>
     <string name="ShowReactions">إظهار التفاعلات</string>
     <string name="CustomTitle">عنوان مخصص</string>
-    <string name="CustomTitleHint">اتركه فارغًا لاستخدام Niagram</string>
+    <string name="CustomTitleHint">اتركه فارغًا لاستخدام Singram</string>
     <string name="CopyPhoto">نسخ الصورة</string>
     <string name="PhotoCopied">تم نسخ الصورة إلى الحافظة</string>
     <string name="ToTheBeginning">الانتقال إلى البداية</string>
@@ -129,7 +129,7 @@
     <string name="ForwardTextPlaceholder">نص الرسالة</string>
     <string name="ForwardTextCopyNotice">ستُرسل كنسخة منك، دون إشارة إعادة التوجيه</string>
     <string name="ForwardTextEmptyNotice">لا يمكن أن يكون نص الرسالة فارغًا</string>
-    <string name="XChannel">قناة Niagram</string>
+    <string name="XChannel">قناة Singram</string>
     <string name="EnableSaveDeletedMessages">حفظ الرسائل المحذوفة</string>
     <string name="SpyMode">وضع التجسس</string>
     <string name="SaveDeletedMessagesInPrivate">الدردشات الخاصة</string>
@@ -472,8 +472,8 @@
     <string name="BackAnimationSpring">نابضية</string>
     <string name="BackAnimationPredictive">تنبُّئية</string>
     <string name="AddToFilter">إضافة إلى المرشّح</string>
-    <string name="UnifiedPushNeverReceivedNotifications">لم تُستلم أي إشعارات عبر UnifiedPush منذ تشغيل Niagram.</string>
-    <string name="UnifiedPushLastReceivedNotification">وصل آخر إشعار عبر UnifiedPush قبل %1$d ثانية.\n\nعدد الإشعارات المستلمة منذ تشغيل Niagram: %2$d.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">لم تُستلم أي إشعارات عبر UnifiedPush منذ تشغيل Singram.</string>
+    <string name="UnifiedPushLastReceivedNotification">وصل آخر إشعار عبر UnifiedPush قبل %1$d ثانية.\n\nعدد الإشعارات المستلمة منذ تشغيل Singram: %2$d.</string>
     <string name="UnifiedPushCurrentEndpoint">نقطة نهاية UnifiedPush الحالية هي: %1$s</string>
     <string name="PlayOnce">التشغيل مرة واحدة</string>
     <string name="StorageSettings">التخزين</string>
@@ -579,7 +579,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">توثيق حسابي</string>
     <string name="VerifySelfDetail">يعرض شارة توثيق على حسابك الحالي (محليًا فقط)</string>
-    <string name="NiagramVerifiedOfficial">Niagram الرسمي</string>
+    <string name="NiagramVerifiedOfficial">Singram الرسمي</string>
     <string name="NagramVerifiedDev">مطوّر Nagram</string>
 
     <!-- Input Text Animations -->
@@ -674,7 +674,7 @@
     <string name="CallTo">الاتصال بـ **%1$s**؟</string>
     <string name="DisableNumberRounding">تعطيل تقريب الأرقام</string>
     <string name="Categories">الفئات</string>
-    <string name="OfficialChannel">قناة إصدارات Niagram</string>
+    <string name="OfficialChannel">قناة إصدارات Singram</string>
     <string name="About">حول</string>
     <string name="SourceCode">الشيفرة المصدرية</string>
     <string name="ResetStickerSize">إعادة تعيين حجم الملصقات</string>

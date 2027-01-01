@@ -9,7 +9,7 @@
     <string name="SendReactions">Reacties sturen</string>
     <string name="ShowReactions">Reacties tonen</string>
     <string name="CustomTitle">Aangepaste titel</string>
-    <string name="CustomTitleHint">Leeg laten om Niagram te gebruiken</string>
+    <string name="CustomTitleHint">Leeg laten om Singram te gebruiken</string>
     <string name="CopyPhoto">Foto kopiëren</string>
     <string name="PhotoCopied">Foto gekopieerd naar klembord</string>
     <string name="ToTheBeginning">Naar het begin</string>
@@ -129,7 +129,7 @@
     <string name="ForwardTextPlaceholder">Berichttekst</string>
     <string name="ForwardTextCopyNotice">Wordt als kopie van jou verstuurd, zonder doorstuurlabel</string>
     <string name="ForwardTextEmptyNotice">Berichttekst mag niet leeg zijn</string>
-    <string name="XChannel">Niagram-kanaal</string>
+    <string name="XChannel">Singram-kanaal</string>
     <string name="EnableSaveDeletedMessages">Verwijderde berichten bewaren</string>
     <string name="SpyMode">Spionmodus</string>
     <string name="SaveDeletedMessagesInPrivate">Privéchats</string>
@@ -472,8 +472,8 @@
     <string name="BackAnimationSpring">Verend</string>
     <string name="BackAnimationPredictive">Voorspellend</string>
     <string name="AddToFilter">Aan filter toevoegen</string>
-    <string name="UnifiedPushNeverReceivedNotifications">Sinds de start van Niagram zijn er geen meldingen via UnifiedPush ontvangen.</string>
-    <string name="UnifiedPushLastReceivedNotification">De laatste melding via UnifiedPush kwam %1$d seconden geleden binnen.\n\nSinds de start van Niagram zijn er %2$d meldingen ontvangen.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">Sinds de start van Singram zijn er geen meldingen via UnifiedPush ontvangen.</string>
+    <string name="UnifiedPushLastReceivedNotification">De laatste melding via UnifiedPush kwam %1$d seconden geleden binnen.\n\nSinds de start van Singram zijn er %2$d meldingen ontvangen.</string>
     <string name="UnifiedPushCurrentEndpoint">Het huidige UnifiedPush-endpoint is: %1$s</string>
     <string name="PlayOnce">Eén keer afspelen</string>
     <string name="StorageSettings">Opslag</string>
@@ -579,7 +579,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Mezelf verifiëren</string>
     <string name="VerifySelfDetail">Toont een verificatiebadge op je huidige account (alleen lokaal)</string>
-    <string name="NiagramVerifiedOfficial">Niagram Officieel</string>
+    <string name="NiagramVerifiedOfficial">Singram Officieel</string>
     <string name="NagramVerifiedDev">Nagram-ontwikkelaar</string>
 
     <!-- Input Text Animations -->
@@ -674,7 +674,7 @@
     <string name="CallTo">**%1$s** bellen?</string>
     <string name="DisableNumberRounding">Afronden van getallen uitschakelen</string>
     <string name="Categories">Categorieën</string>
-    <string name="OfficialChannel">Niagram-buildkanaal</string>
+    <string name="OfficialChannel">Singram-buildkanaal</string>
     <string name="About">Over</string>
     <string name="SourceCode">Broncode</string>
     <string name="ResetStickerSize">Stickergrootte resetten</string>

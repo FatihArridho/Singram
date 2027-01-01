@@ -9,7 +9,7 @@
     <string name="SendReactions">Enviar reações</string>
     <string name="ShowReactions">Mostrar reações</string>
     <string name="CustomTitle">Título personalizado</string>
-    <string name="CustomTitleHint">Deixe em branco para usar o Niagram</string>
+    <string name="CustomTitleHint">Deixe em branco para usar o Singram</string>
     <string name="CopyPhoto">Copiar foto</string>
     <string name="PhotoCopied">Foto copiada para a área de transferência</string>
     <string name="ToTheBeginning">Ir para o início</string>
@@ -129,7 +129,7 @@
     <string name="ForwardTextPlaceholder">Texto da mensagem</string>
     <string name="ForwardTextCopyNotice">Será enviada como uma cópia sua, sem indicação de encaminhamento</string>
     <string name="ForwardTextEmptyNotice">O texto da mensagem não pode ficar vazio</string>
-    <string name="XChannel">Canal Niagram</string>
+    <string name="XChannel">Canal Singram</string>
     <string name="EnableSaveDeletedMessages">Salvar mensagens apagadas</string>
     <string name="SpyMode">Modo espião</string>
     <string name="SaveDeletedMessagesInPrivate">Conversas privadas</string>
@@ -472,8 +472,8 @@
     <string name="BackAnimationSpring">Elástica</string>
     <string name="BackAnimationPredictive">Preditiva</string>
     <string name="AddToFilter">Adicionar ao filtro</string>
-    <string name="UnifiedPushNeverReceivedNotifications">Nenhuma notificação foi recebida via UnifiedPush desde que o Niagram foi iniciado.</string>
-    <string name="UnifiedPushLastReceivedNotification">A última notificação via UnifiedPush chegou há %1$d segundos.\n\n%2$d notificações recebidas desde que o Niagram foi iniciado.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">Nenhuma notificação foi recebida via UnifiedPush desde que o Singram foi iniciado.</string>
+    <string name="UnifiedPushLastReceivedNotification">A última notificação via UnifiedPush chegou há %1$d segundos.\n\n%2$d notificações recebidas desde que o Singram foi iniciado.</string>
     <string name="UnifiedPushCurrentEndpoint">O endpoint atual do UnifiedPush é: %1$s</string>
     <string name="PlayOnce">Reproduzir uma vez</string>
     <string name="StorageSettings">Armazenamento</string>
@@ -572,7 +572,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Verificar própria conta</string>
     <string name="VerifySelfDetail">Exibe localmente o selo de verificação exclusivo para a sua conta atual.</string>
-    <string name="NiagramVerifiedOfficial">Oficial do NiagramX</string>
+    <string name="NiagramVerifiedOfficial">Oficial do SingramX</string>
     <string name="NagramVerifiedDev">Desenvolvedor do Nagram</string>
     <string name="DisableProxyWhenVpnEnabledDesc">Suspende automaticamente o proxy quando a VPN do sistema for detectada. Observação: trocar de rede (ex.: de Wi-Fi para dados móveis) ou reconectar a VPN pode reativar o proxy momentaneamente.</string>
 
@@ -666,7 +666,7 @@
     <string name="CallTo">Ligar para **%1$s**?</string>
     <string name="DisableNumberRounding">Desativar arredondamento de números</string>
     <string name="Categories">Categorias</string>
-    <string name="OfficialChannel">Canal de builds do Niagram</string>
+    <string name="OfficialChannel">Canal de builds do Singram</string>
     <string name="About">Sobre</string>
     <string name="SourceCode">Código-fonte</string>
     <string name="ResetStickerSize">Redefinir tamanho do sticker</string>

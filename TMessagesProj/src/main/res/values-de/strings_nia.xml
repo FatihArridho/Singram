@@ -9,7 +9,7 @@
     <string name="SendReactions">Reaktionen senden</string>
     <string name="ShowReactions">Reaktionen anzeigen</string>
     <string name="CustomTitle">Eigener Titel</string>
-    <string name="CustomTitleHint">Leer lassen, um Niagram zu verwenden</string>
+    <string name="CustomTitleHint">Leer lassen, um Singram zu verwenden</string>
     <string name="CopyPhoto">Foto kopieren</string>
     <string name="PhotoCopied">Foto in die Zwischenablage kopiert</string>
     <string name="ToTheBeginning">Zum Anfang</string>
@@ -129,7 +129,7 @@
     <string name="ForwardTextPlaceholder">Nachrichtentext</string>
     <string name="ForwardTextCopyNotice">Wird als Kopie von dir ohne Weiterleitungshinweis gesendet</string>
     <string name="ForwardTextEmptyNotice">Der Nachrichtentext darf nicht leer sein</string>
-    <string name="XChannel">Niagram-Kanal</string>
+    <string name="XChannel">Singram-Kanal</string>
     <string name="EnableSaveDeletedMessages">Gelöschte Nachrichten speichern</string>
     <string name="SpyMode">Spion-Modus</string>
     <string name="SaveDeletedMessagesInPrivate">Private Chats</string>
@@ -472,8 +472,8 @@
     <string name="BackAnimationSpring">Feder</string>
     <string name="BackAnimationPredictive">Vorausschauend</string>
     <string name="AddToFilter">Zum Filter hinzufügen</string>
-    <string name="UnifiedPushNeverReceivedNotifications">Seit dem Start von Niagram wurden keine Benachrichtigungen über UnifiedPush empfangen.</string>
-    <string name="UnifiedPushLastReceivedNotification">Die letzte Benachrichtigung über UnifiedPush kam vor %1$d Sekunden an.\n\nSeit dem Start von Niagram wurden %2$d Benachrichtigungen empfangen.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">Seit dem Start von Singram wurden keine Benachrichtigungen über UnifiedPush empfangen.</string>
+    <string name="UnifiedPushLastReceivedNotification">Die letzte Benachrichtigung über UnifiedPush kam vor %1$d Sekunden an.\n\nSeit dem Start von Singram wurden %2$d Benachrichtigungen empfangen.</string>
     <string name="UnifiedPushCurrentEndpoint">Der aktuelle UnifiedPush-Endpunkt ist: %1$s</string>
     <string name="PlayOnce">Einmal abspielen</string>
     <string name="StorageSettings">Speicher</string>
@@ -579,7 +579,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Mich selbst verifizieren</string>
     <string name="VerifySelfDetail">Zeigt ein Verifizierungs-Abzeichen für dein aktuelles Konto an (nur lokal)</string>
-    <string name="NiagramVerifiedOfficial">Niagram Offiziell</string>
+    <string name="NiagramVerifiedOfficial">Singram Offiziell</string>
     <string name="NagramVerifiedDev">Nagram-Entwickler</string>
 
     <!-- Input Text Animations -->
@@ -674,7 +674,7 @@
     <string name="CallTo">**%1$s** anrufen?</string>
     <string name="DisableNumberRounding">Zahlenrundung deaktivieren</string>
     <string name="Categories">Kategorien</string>
-    <string name="OfficialChannel">Niagram-Build-Kanal</string>
+    <string name="OfficialChannel">Singram-Build-Kanal</string>
     <string name="About">Über</string>
     <string name="SourceCode">Quellcode</string>
     <string name="ResetStickerSize">Sticker-Größe zurücksetzen</string>

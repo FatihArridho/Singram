@@ -76,7 +76,7 @@ public class ApkDownloader {
 
     private static final ConcurrentHashMap<String, AssetMeta> assetMetadata = new ConcurrentHashMap<>();
     private static final ExecutorService executor = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "Niagram-ApkDownloader");
+        Thread t = new Thread(r, "Singram-ApkDownloader");
         t.setDaemon(true);
         return t;
     });
@@ -374,7 +374,7 @@ public class ApkDownloader {
 
                 Request request = new Request.Builder()
                         .url(url)
-                        .header("User-Agent", "Niagram")
+                        .header("User-Agent", "Singram")
                         .build();
                 response = getClient().newCall(request).execute();
                 ResponseBody body = response.body();

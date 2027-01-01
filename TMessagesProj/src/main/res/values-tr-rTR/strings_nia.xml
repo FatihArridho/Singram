@@ -9,7 +9,7 @@
     <string name="SendReactions">Tepki Gönder</string>
     <string name="ShowReactions">Tepkileri Göster</string>
     <string name="CustomTitle">Özel Başlık</string>
-    <string name="CustomTitleHint">Niagram kullanmak için boş bırakın</string>
+    <string name="CustomTitleHint">Singram kullanmak için boş bırakın</string>
     <string name="CopyPhoto">Fotoğrafı Kopyala</string>
     <string name="PhotoCopied">Fotoğraf panoya kopyalandı</string>
     <string name="ToTheBeginning">Başa Dön</string>
@@ -129,7 +129,7 @@
     <string name="ForwardTextCopyNotice">İletildi etiketi olmadan, sizin tarafınızdan bir kopya olarak gönderilecektir</string>
     <string name="ForwardTextEmptyNotice">Mesaj metni boş olamaz</string>
 
-    <string name="XChannel">Niagram Kanalı</string>
+    <string name="XChannel">Singram Kanalı</string>
     <string name="EnableSaveDeletedMessages">Silinen Mesajları Kaydet</string>
     <string name="SpyMode">Casus modu</string>
     <string name="SaveDeletedMessagesInPrivate">Özel sohbetler</string>
@@ -472,8 +472,8 @@
     <string name="BackAnimationSpring">Yay</string>
     <string name="BackAnimationPredictive">Öngörücü</string>
     <string name="AddToFilter">Filtreye Ekle</string>
-    <string name="UnifiedPushNeverReceivedNotifications">Niagram başlatıldığından beri UnifiedPush üzerinden hiç bildirim alınmadı.</string>
-    <string name="UnifiedPushLastReceivedNotification">UnifiedPush ile en son alınan bildirim %1$d saniye önceydi.\n\nNiagram başlatıldığından beri %2$d bildirim aldınız.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">Singram başlatıldığından beri UnifiedPush üzerinden hiç bildirim alınmadı.</string>
+    <string name="UnifiedPushLastReceivedNotification">UnifiedPush ile en son alınan bildirim %1$d saniye önceydi.\n\nSingram başlatıldığından beri %2$d bildirim aldınız.</string>
     <string name="UnifiedPushCurrentEndpoint">Mevcut UnifiedPush uç noktası: %1$s</string>
     <string name="PlayOnce">Bir kez oynat</string>
     <string name="StorageSettings">Depolama</string>
@@ -573,7 +573,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Kendimi Doğrula</string>
     <string name="VerifySelfDetail">Mevcut hesabınızda bir onay rozeti gösterir (yalnızca yerel)</string>
-    <string name="NiagramVerifiedOfficial">Niagram Yetkilisi</string>
+    <string name="NiagramVerifiedOfficial">Singram Yetkilisi</string>
     <string name="NagramVerifiedDev">Nagram Geliştiricisi</string>
 
     <!-- Input Text Animations -->
@@ -656,7 +656,7 @@
     <string name="CallTo">**%1$s** kişisi aransın mı?</string>
     <string name="DisableNumberRounding">Sayı Yuvarlamayı Devre Dışı Bırak</string>
     <string name="Categories">Kategoriler</string>
-    <string name="OfficialChannel">Niagram Derleme Kanalı</string>
+    <string name="OfficialChannel">Singram Derleme Kanalı</string>
     <string name="About">Hakkında</string>
     <string name="SourceCode">Kaynak Kod</string>
     <string name="ResetStickerSize">Çıkartma boyutunu sıfırla</string>

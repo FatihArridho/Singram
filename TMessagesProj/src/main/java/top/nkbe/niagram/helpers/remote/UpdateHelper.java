@@ -201,7 +201,7 @@ public class UpdateHelper extends BaseRemoteHelper {
         Request request = new Request.Builder()
                 .url(url)
                 .header("Accept", "application/vnd.github.v3+json")
-                .header("User-Agent", "Niagram-Updater")
+                .header("User-Agent", "Singram-Updater")
                 .build();
         try (Response response = client.newCall(request).execute()) {
             if (!response.isSuccessful()) {

@@ -107,7 +107,7 @@ public class NiagramSplashScreenView extends FrameLayout {
         textLayout.setAlpha(0f);
 
         titleView = new TextView(context);
-        titleView.setText("Niagram");
+        titleView.setText("Singram");
         titleView.setTextSize(TypedValue.COMPLEX_UNIT_SP, 22);
         titleView.setTypeface(AndroidUtilities.bold());
         titleView.setTextColor(isDark ? 0xFFFFFFFF : 0xFF111111);

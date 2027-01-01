@@ -9,7 +9,7 @@
     <string name="SendReactions">Send Reactions</string>
     <string name="ShowReactions">Show Reactions</string>
     <string name="CustomTitle">Custom Title</string>
-    <string name="CustomTitleHint">Leave blank to use Niagram</string>
+    <string name="CustomTitleHint">Leave blank to use Singram</string>
     <string name="CopyPhoto">Copy Photo</string>
     <string name="PhotoCopied">Photo copied to clipboard</string>
     <string name="ToTheBeginning">To Beginning</string>
@@ -41,7 +41,7 @@
     <string name="CustomEditedMessage">Custom Edited Mark</string>
     <string name="NotificationIcon">Notification Icon</string>
     <string name="NotificationIconTelegram">Telegram</string>
-    <string name="NotificationIconNiagram">Niagram</string>
+    <string name="NotificationIconNiagram">Singram</string>
     <string name="NotificationIconNeko">Neko</string>
     <string name="NotificationIconColorful">Colorful</string>
     <string name="Official">Official</string>
@@ -168,8 +168,8 @@
     <string name="GlassResetDone">Glass settings reset to defaults</string>
     <string name="GlassRequiresAndroid12">Glass blur effects require Android 12 or higher.</string>
     <string name="GlassLiquidRequiresAndroid13">True optical refraction requires Android 13 or higher. Opacity, menu blur, and rim highlights still apply on Android 12.</string>
-    <string name="CollapseChatMenuNiagram">Collapse Niagram Options in Chat Menu</string>
-    <string name="CollapseChatMenuNiagramDetail">Group Niagram header menu actions into a \"Niagram\" submenu.</string>
+    <string name="CollapseChatMenuNiagram">Collapse Singram Options in Chat Menu</string>
+    <string name="CollapseChatMenuNiagramDetail">Group Niagram header menu actions into a \"Singram\" submenu.</string>
     <string name="DisableGooeyAvatarAnimation">Disable \"Gooey\" Avatar Animation</string>
     <string name="ShowSquareAvatar">Square Avatars</string>
     <string name="ClownAvatarForBlockedUsers">Clown Avatars for Blocked Users</string>
@@ -179,8 +179,8 @@
     <string name="ForwardTextPlaceholder">Message text</string>
     <string name="ForwardTextCopyNotice">Will be sent as a copy from you, without a forward label</string>
     <string name="ForwardTextEmptyNotice">Message text can\'t be empty</string>
-    <string name="NiagramX" translatable="false">Niagram</string>
-    <string name="XChannel">Niagram Channel</string>
+    <string name="NiagramX" translatable="false">Singram</string>
+    <string name="XChannel">Singram Channel</string>
     <string name="EnableSaveDeletedMessages">Save Deleted Messages</string>
     <string name="SpyMode">Spy Mode</string>
     <string name="SaveDeletedMessagesInPrivate">Private Chats</string>
@@ -432,8 +432,8 @@
     <string name="UpdateInstallInProgress">An update installation is already in progress.</string>
     <string name="UpdateInstallVerificationFailed">Update package verification failed and was removed.</string>
     <string name="UpdateInstallConfirmTitle">Confirm App Update</string>
-    <string name="UpdateInstallConfirmText">Tap to confirm installing the Niagram update.</string>
-    <string name="UpdateInstalledTitle">Niagram Updated</string>
+    <string name="UpdateInstallConfirmText">Tap to confirm installing the Singram update.</string>
+    <string name="UpdateInstalledTitle">Singram Updated</string>
     <string name="UpdateInstalledText">Updated to %1$s. Tap to open.</string>
     <string name="UpdateInstallFailed">Failed to install update: %1$s</string>
     <string name="YourVersionIsLatestNax">Your version is up to date.</string>
@@ -567,8 +567,8 @@
     <string name="BackAnimationSpring">Spring</string>
     <string name="BackAnimationPredictive">Predictive</string>
     <string name="AddToFilter">Add to Filter</string>
-    <string name="UnifiedPushNeverReceivedNotifications">No notifications have been received via UnifiedPush since Niagram started.</string>
-    <string name="UnifiedPushLastReceivedNotification">The last notification via UnifiedPush arrived %1$d seconds ago.\n\n%2$d notifications received since Niagram started.</string>
+    <string name="UnifiedPushNeverReceivedNotifications">No notifications have been received via UnifiedPush since Singram started.</string>
+    <string name="UnifiedPushLastReceivedNotification">The last notification via UnifiedPush arrived %1$d seconds ago.\n\n%2$d notifications received since Singram started.</string>
     <string name="UnifiedPushCurrentEndpoint">The current UnifiedPush endpoint is: %1$s</string>
     <string name="PlayOnce">Play Once</string>
     <string name="StorageSettings">Storage</string>
@@ -697,7 +697,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Verify Myself</string>
     <string name="VerifySelfDetail">Show a verified badge on your current account (local only)</string>
-    <string name="NiagramVerifiedOfficial">Niagram Official</string>
+    <string name="NiagramVerifiedOfficial">Singram Official</string>
     <string name="NagramVerifiedDev">Nagram Developer</string>
 
     <!-- Input Text Animations -->
@@ -794,7 +794,7 @@
     <string name="CallTo">Call to **%1$s**?</string>
     <string name="DisableNumberRounding">Disable Number Rounding</string>
     <string name="Categories">Categories</string>
-    <string name="OfficialChannel">Niagram Build Channel</string>
+    <string name="OfficialChannel">Singram Build Channel</string>
     <string name="About">About</string>
     <string name="SourceCode">Source Code</string>
     <string name="ResetStickerSize">Reset sticker size</string>
@@ -1043,7 +1043,7 @@
     <string name="ChatHeaderResetDefaults">Reset Header Settings</string>
     <string name="ChatHeaderResetConfirm">Restore all chat header capsule options to their default values?</string>
     <string name="ChatHeaderResetDone">Header settings reset to defaults</string>
-    <string name="ChatHeaderPreviewTitle">Niagram Chat</string>
+    <string name="ChatHeaderPreviewTitle">Singram Chat</string>
     <string name="ChatHeaderPreviewSubtitle">224 members</string>
     <string name="GlassMenuBlurChatBg">Blur Chat Behind Menu</string>
     <string name="GlassMenuBlurChatBgInfo">Blurs the chat behind the message action menu using the Menu Background Blur strength.</string>
@@ -1056,7 +1056,7 @@
     <string name="ChatCreationDateExact">Created %1$s</string>
     <string name="ChatCreationDateMigrated">Upgraded %1$s</string>
     <string name="ChatCreationDateEarliestVisible">Earliest visible %1$s</string>
-    <string name="PermissionLocalNetworkProxy">To connect to a local network proxy on Android 17+, please allow Niagram to access **Nearby devices** (Local network) in system settings.</string>
+    <string name="PermissionLocalNetworkProxy">To connect to a local network proxy on Android 17+, please allow Singram to access **Nearby devices** (Local network) in system settings.</string>
     <string name="UseProxyVless">VLESS</string>
     <string name="UseProxyVlessUuid">UUID</string>
     <string name="UseProxyVlessParams">Parameters (optional, e.g. type=ws&amp;security=tls&amp;path=/ws)</string>

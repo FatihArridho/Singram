@@ -26,7 +26,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Niagram"
+rootProject.name = "Singram"
 include ':TMessagesProj'
 include ':libs:tcp2ws'
 // Third-party modules, kept in TMessagesProj_Modules (media3 is an included build there, below).

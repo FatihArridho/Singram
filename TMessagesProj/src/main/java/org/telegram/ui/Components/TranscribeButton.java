@@ -55,13 +55,13 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Objects;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.helpers.TranscribeHelper;
-import top.nkbe.niagram.llm.LlmConfig;
-import top.nkbe.niagram.translate.Translator;
-import top.nkbe.niagram.translate.TranslatorKt;
-import top.nkbe.niagram.utils.AndroidUtil;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.helpers.TranscribeHelper;
+import top.nkbe.singram.llm.LlmConfig;
+import top.nkbe.singram.translate.Translator;
+import top.nkbe.singram.translate.TranslatorKt;
+import top.nkbe.singram.utils.AndroidUtil;
 
 public class TranscribeButton {
 

@@ -78,9 +78,9 @@ import org.telegram.ui.Stories.recorder.HintView2;
 
 import java.util.ArrayList;
 
-import top.nkbe.niagram.NekoXConfig;
-import top.nkbe.niagram.folder.FolderIconHelper;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.NekoXConfig;
+import top.nkbe.singram.folder.FolderIconHelper;
+import top.nkbe.singram.config.NyaConfig;
 
 @SuppressLint("ViewConstructor")
 public class FilterTabsView extends FrameLayout {

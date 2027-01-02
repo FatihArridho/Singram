@@ -40,7 +40,7 @@ import kotlin.Result;
 import kotlin.coroutines.Continuation;
 import kotlin.coroutines.CoroutineContext;
 import kotlin.coroutines.EmptyCoroutineContext;
-import top.nkbe.niagram.NekoXConfig;
+import top.nkbe.singram.NekoXConfig;
 
 public class PasskeysController {
 

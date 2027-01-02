@@ -118,8 +118,8 @@ import java.util.List;
 
 import me.vkryl.core.reference.ReferenceList;
 
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.config.NyaConfig;
 
 public class ContentPreviewViewer {
 

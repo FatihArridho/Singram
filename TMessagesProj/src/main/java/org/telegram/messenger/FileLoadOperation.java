@@ -36,8 +36,8 @@ import java.util.concurrent.CountDownLatch;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.ZipException;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.DownloadQueuePolicyHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.DownloadQueuePolicyHelper;
 
 public class FileLoadOperation {
 

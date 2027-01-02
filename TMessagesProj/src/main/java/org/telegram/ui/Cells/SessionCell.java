@@ -376,8 +376,8 @@ public class SessionCell extends FrameLayout {
             iconId = R.drawable.device_desktop_osx;
             colorKey = Theme.key_avatar_backgroundCyan;
             colorKey2 = Theme.key_avatar_background2Cyan;
-        } else if (session.app_name.contains("Niagram") || session.app_name.contains("Nigram X") || session.app_name.contains("NigramX") || session.app_name.contains("Nagram X") || session.app_name.contains("NagramX")) {
-            iconId = R.drawable.notification_niagram;
+        } else if (session.app_name.contains("Singram") || session.app_name.contains("Nigram X") || session.app_name.contains("NigramX") || session.app_name.contains("Nagram X") || session.app_name.contains("Singram")) {
+            iconId = R.drawable.notification_singram;
             colorKey = Theme.key_avatar_backgroundBlue;
             colorKey2 = Theme.key_avatar_background2Blue;
         } else if (platform.contains("android")) {

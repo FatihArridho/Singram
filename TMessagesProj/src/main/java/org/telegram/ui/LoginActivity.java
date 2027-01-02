@@ -234,14 +234,14 @@ import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicReference;
 
 import kotlin.Unit;
-import top.nkbe.niagram.BackButtonMenuRecent;
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.NekoXConfig;
-import top.nkbe.niagram.helpers.AppRestartHelper;
-import top.nkbe.niagram.helpers.PasscodeHelper;
-import top.nkbe.niagram.ui.BottomBuilder;
-import top.nkbe.niagram.ui.EditTextAutoFill;
-import top.nkbe.niagram.ui.QrView;
+import top.nkbe.singram.BackButtonMenuRecent;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.NekoXConfig;
+import top.nkbe.singram.helpers.AppRestartHelper;
+import top.nkbe.singram.helpers.PasscodeHelper;
+import top.nkbe.singram.ui.BottomBuilder;
+import top.nkbe.singram.ui.EditTextAutoFill;
+import top.nkbe.singram.ui.QrView;
 
 @SuppressLint("HardwareIds")
 public class LoginActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
@@ -3265,7 +3265,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         if (PhoneNumberUtils.compare(phone, userPhone) && ConnectionsManager.getInstance(a).isTestBackend() == testBackend) {
                             final int num = a;
                             AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                            builder.setTitle(getString(R.string.NiagramX));
+                            builder.setTitle(getString(R.string.Singram));
                             builder.setMessage(getString("AccountAlreadyLoggedIn", R.string.AccountAlreadyLoggedIn));
                             builder.setPositiveButton(getString("AccountSwitch", R.string.AccountSwitch), (dialog, which) -> {
                                 if (UserConfig.selectedAccount != num) {
@@ -4681,7 +4681,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                                         mailer.putExtra(Intent.EXTRA_TEXT, body.toString());
                                         getContext().startActivity(Intent.createChooser(mailer, "Send email..."));
                                     } catch (Exception e) {
-                                        needShowAlert(getString(R.string.NiagramX), getString("NoMailInstalled", R.string.NoMailInstalled));
+                                        needShowAlert(getString(R.string.Singram), getString("NoMailInstalled", R.string.NoMailInstalled));
                                     }
                                 })
                                 .setPositiveButton(getString(R.string.Close), null)
@@ -9268,13 +9268,13 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         bundle.putString("password", Utilities.bytesToHex(data.toByteArray()));
                         setPage(VIEW_PASSWORD, true, bundle, false);
                     } else {
-                        needShowAlert(LocaleController.getString(R.string.NiagramX), error.text);
+                        needShowAlert(LocaleController.getString(R.string.Singram), error.text);
                     }
                 }), ConnectionsManager.RequestFlagFailOnServerErrors | ConnectionsManager.RequestFlagWithoutLogin);
             } else if (errorText.startsWith("FLOOD_WAIT")) {
-                needShowAlert(LocaleController.getString(R.string.NiagramX), getString(R.string.FloodWait) + "\n" + errorText);
+                needShowAlert(LocaleController.getString(R.string.Singram), getString(R.string.FloodWait) + "\n" + errorText);
             } else {
-                needShowAlert(LocaleController.getString(R.string.NiagramX), errorText);
+                needShowAlert(LocaleController.getString(R.string.Singram), errorText);
             }
         }
 

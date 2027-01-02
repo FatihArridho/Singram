@@ -38,7 +38,7 @@ import org.telegram.messenger.R;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.Components.BulletinFactory;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 import java.util.ArrayList;
 

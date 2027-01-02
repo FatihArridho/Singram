@@ -142,8 +142,8 @@ import java.util.Map;
 import java.util.concurrent.atomic.AtomicReference;
 
 import me.vkryl.core.BitwiseUtils;
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.config.NyaConfig;
 import xyz.nextalone.nagram.helper.ForwardTextEdit;
 
 public class ShareAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {

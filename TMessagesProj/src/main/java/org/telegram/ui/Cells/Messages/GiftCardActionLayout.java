@@ -99,7 +99,7 @@ class GiftCardActionLayout extends ButtonCardActionLayout {
                 if (messageObject.wasUnread || forceWasUnread) {
                     forceWasUnread = messageObject.wasUnread = false;
 
-                    if (!top.nkbe.niagram.config.NyaConfig.disableVibration.Bool()) {
+                    if (!top.nkbe.singram.config.NyaConfig.disableVibration.Bool()) {
                         try {
                             cell.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                         } catch (Exception ignored) {}

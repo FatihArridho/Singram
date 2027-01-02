@@ -20,8 +20,8 @@ import static org.telegram.messenger.LocaleController.getString;
 import static org.telegram.ui.Stars.StarGiftSheet.replaceUnderstood;
 import static org.telegram.ui.Stars.StarsIntroActivity.formatStarsAmountShort;
 import static org.telegram.ui.bots.AffiliateProgramFragment.percents;
-import static top.nkbe.niagram.DatacenterActivity.getDCLocation;
-import static top.nkbe.niagram.DatacenterActivity.getDCName;
+import static top.nkbe.singram.DatacenterActivity.getDCLocation;
+import static top.nkbe.singram.DatacenterActivity.getDCName;
 
 import android.Manifest;
 import android.animation.Animator;
@@ -374,34 +374,34 @@ import kotlin.Unit;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.core.reference.ReferenceList;
 
-import top.nkbe.niagram.BackButtonMenuRecent;
-import top.nkbe.niagram.DatacenterActivity;
-import top.nkbe.niagram.filters.AyuFilter;
-import top.nkbe.niagram.filters.RegexChatFiltersListActivity;
-import top.nkbe.niagram.filters.RegexFiltersSettingActivity;
-import top.nkbe.niagram.filters.ShadowBanListActivity;
-import top.nkbe.niagram.helpers.ChatsHelper;
-import top.nkbe.niagram.helpers.LocalNameHelper;
-import top.nkbe.niagram.helpers.MainTabsHelper;
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.helpers.ProfileDateHelper;
-import top.nkbe.niagram.helpers.SettingsHelper;
-import top.nkbe.niagram.helpers.SettingsSearchResult;
-import top.nkbe.niagram.helpers.remote.UpdateHelper;
-import top.nkbe.niagram.llm.LlmConfig;
-import top.nkbe.niagram.menu.forum.CustomForumTabsPopupWrapper;
-import top.nkbe.niagram.menu.ghostmode.GhostModeExclusionPopupWrapper;
-import top.nkbe.niagram.menu.regexfilters.RegexFiltersExclusionPopupWrapper;
-import top.nkbe.niagram.menu.saveDeleted.SaveExclusionPopupWrapper;
-import top.nkbe.niagram.parts.DialogTransKt;
-import top.nkbe.niagram.settings.NekoSettingsActivity;
-import top.nkbe.niagram.translate.Translator;
-import top.nkbe.niagram.ui.BottomBuilder;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.utils.AndroidUtil;
-import top.nkbe.niagram.utils.FileUtil;
-import top.nkbe.niagram.utils.ShareUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.BackButtonMenuRecent;
+import top.nkbe.singram.DatacenterActivity;
+import top.nkbe.singram.filters.AyuFilter;
+import top.nkbe.singram.filters.RegexChatFiltersListActivity;
+import top.nkbe.singram.filters.RegexFiltersSettingActivity;
+import top.nkbe.singram.filters.ShadowBanListActivity;
+import top.nkbe.singram.helpers.ChatsHelper;
+import top.nkbe.singram.helpers.LocalNameHelper;
+import top.nkbe.singram.helpers.MainTabsHelper;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.helpers.ProfileDateHelper;
+import top.nkbe.singram.helpers.SettingsHelper;
+import top.nkbe.singram.helpers.SettingsSearchResult;
+import top.nkbe.singram.helpers.remote.UpdateHelper;
+import top.nkbe.singram.llm.LlmConfig;
+import top.nkbe.singram.menu.forum.CustomForumTabsPopupWrapper;
+import top.nkbe.singram.menu.ghostmode.GhostModeExclusionPopupWrapper;
+import top.nkbe.singram.menu.regexfilters.RegexFiltersExclusionPopupWrapper;
+import top.nkbe.singram.menu.saveDeleted.SaveExclusionPopupWrapper;
+import top.nkbe.singram.parts.DialogTransKt;
+import top.nkbe.singram.settings.NekoSettingsActivity;
+import top.nkbe.singram.translate.Translator;
+import top.nkbe.singram.ui.BottomBuilder;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.utils.AndroidUtil;
+import top.nkbe.singram.utils.FileUtil;
+import top.nkbe.singram.utils.ShareUtil;
+import top.nkbe.singram.config.NyaConfig;
 
 public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
     private RecyclerListView listView;
@@ -430,7 +430,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable botVerificationDrawable;
     private Drawable verifiedCheckDrawable;
     private CrossfadeDrawable verifiedCrossfadeDrawable;
-    private int niagramVerifiedType = top.nkbe.niagram.helpers.NiagramVerifiedHelper.TYPE_NONE;
+    private int singramVerifiedType = top.nkbe.singram.helpers.SingramVerifiedHelper.TYPE_NONE;
     private CrossfadeDrawable premiumCrossfadeDrawable;
     private ScamDrawable scamDrawable;
     private UndoView undoView;
@@ -3228,10 +3228,10 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 } else if (id == lock_chat) {
                     long curDialogId = getDialogId();
                     if (curDialogId != 0) {
-                        boolean isLocked = top.nkbe.niagram.helpers.ChatLockManager.isChatLocked(currentAccount, curDialogId);
-                        top.nkbe.niagram.helpers.ChatLockManager.unlockChat(getParentActivity(), curDialogId, success -> {
+                        boolean isLocked = top.nkbe.singram.helpers.ChatLockManager.isChatLocked(currentAccount, curDialogId);
+                        top.nkbe.singram.helpers.ChatLockManager.unlockChat(getParentActivity(), curDialogId, success -> {
                             if (success) {
-                                top.nkbe.niagram.helpers.ChatLockManager.setChatLocked(currentAccount, curDialogId, !isLocked);
+                                top.nkbe.singram.helpers.ChatLockManager.setChatLocked(currentAccount, curDialogId, !isLocked);
                                 BulletinFactory.of(ProfileActivity.this).createSimpleBulletin(
                                         !isLocked ? R.drawable.baseline_lock_24 : R.drawable.menu_unlock,
                                         LocaleController.getString(!isLocked ? R.string.ChatLocked : R.string.UnlockChat)
@@ -4868,7 +4868,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 }
                 AlertDialog.Builder builder1 = new AlertDialog.Builder(getParentActivity(), resourcesProvider);
                 builder1.setMessage(LocaleController.getString(R.string.AreYouSure));
-                builder1.setTitle(LocaleController.getString(R.string.NiagramX));
+                builder1.setTitle(LocaleController.getString(R.string.Singram));
                 builder1.setPositiveButton(LocaleController.getString(R.string.OK), (dialogInterface, i) -> {
                     SharedConfig.pushAuthKey = null;
                     SharedConfig.pushAuthKeyId = null;
@@ -6117,7 +6117,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         });
         ratingView.setOnClickListener(this::showStarRatingBottomSheet);
         if (userInfo != null) {
-            ratingView.set(top.nkbe.niagram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool() ? null : userInfo.stars_rating);
+            ratingView.set(top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool() ? null : userInfo.stars_rating);
         }
 
         avatarContainer2.addView(ratingView);
@@ -7896,7 +7896,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         if (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin || participant instanceof TLRPC.TL_chatParticipantAdmin) {
                             showDialog(
                                     new AlertDialog.Builder(getParentActivity(), resourcesProvider)
-                                        .setTitle(LocaleController.getString(R.string.NiagramX))
+                                        .setTitle(LocaleController.getString(R.string.Singram))
                                             .setMessage(formatString(R.string.AdminWillBeRemoved, ContactsController.formatName(user.first_name, user.last_name)))
                                             .setPositiveButton(LocaleController.getString(R.string.OK), (dialog, which) -> openRightsEdit.run(1))
                                             .setNegativeButton(LocaleController.getString(R.string.Cancel), null)
@@ -9133,7 +9133,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private void checkStarRatingVisible() {
         if (ratingView != null) {
-            ratingView.setVisibility(!top.nkbe.niagram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool() && !mediaHeaderVisible && isStarRatingVisible1);
+            ratingView.setVisibility(!top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool() && !mediaHeaderVisible && isStarRatingVisible1);
         }
     }
 
@@ -10086,7 +10086,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     avatarImage.setHasStories(needInsetForStories());
                 }
                 if (chatId != 0) {
-                    boolean gift = !top.nkbe.niagram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !getMessagesController().premiumPurchaseBlocked() && chatInfo != null && chatInfo.stargifts_available;
+                    boolean gift = !top.nkbe.singram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !getMessagesController().premiumPurchaseBlocked() && chatInfo != null && chatInfo.stargifts_available;
                     otherItem.setSubItemShown(gift_premium, gift);
                     if (actionsView != null) {
                         actionsView.set(ProfileActionsView.KEY_GIFT, gift);
@@ -10186,7 +10186,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (uid == userId) {
                 userInfo = (TLGen_UserFull) args[1];
                 if (ratingView != null) {
-                    ratingView.set(top.nkbe.niagram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool() ? null : userInfo.stars_rating);
+                    ratingView.set(top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool() ? null : userInfo.stars_rating);
                 }
                 if (storyView != null) {
                     storyView.setStories(userInfo.stories);
@@ -11707,7 +11707,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
         fetchUsersFromChannelInfo();
         if (chatId != 0) {
-            boolean gift = !top.nkbe.niagram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !getMessagesController().premiumPurchaseBlocked() && chatInfo != null && chatInfo.stargifts_available;
+            boolean gift = !top.nkbe.singram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !getMessagesController().premiumPurchaseBlocked() && chatInfo != null && chatInfo.stargifts_available;
             otherItem.setSubItemShown(gift_premium, gift);
             if (actionsView != null) {
                 actionsView.set(ProfileActionsView.KEY_GIFT, gift);
@@ -11726,7 +11726,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     ) {
         userInfo = value;
         if (ratingView != null) {
-            ratingView.set(top.nkbe.niagram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool() ? null : userInfo.stars_rating);
+            ratingView.set(top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool() ? null : userInfo.stars_rating);
         }
         if (storyView != null) {
             storyView.setStories(userInfo.stories);
@@ -12527,13 +12527,13 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         return lockIconDrawable;
     }
 
-    private boolean isNiagramCustomVerified() {
-        return niagramVerifiedType >= top.nkbe.niagram.helpers.NiagramVerifiedHelper.TYPE_NIAGRAM_OFFICIAL;
+    private boolean isSingramCustomVerified() {
+        return singramVerifiedType >= top.nkbe.singram.helpers.SingramVerifiedHelper.TYPE_NIAGRAM_OFFICIAL;
     }
 
-    // a theme change repaints the badge with the theme's colors: put the Niagram/Nagram badge colors back
-    private void reapplyNiagramVerifiedColors() {
-        if (!isNiagramCustomVerified()) {
+    // a theme change repaints the badge with the theme's colors: put the Singram/Nagram badge colors back
+    private void reapplySingramVerifiedColors() {
+        if (!isSingramCustomVerified()) {
             return;
         }
         if (verifiedDrawable != null) {
@@ -12545,17 +12545,17 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     private int getProfileVerifiedBgColor(int fallback) {
-        return top.nkbe.niagram.helpers.NiagramVerifiedHelper.getBadgeBackgroundColor(niagramVerifiedType, fallback);
+        return top.nkbe.singram.helpers.SingramVerifiedHelper.getBadgeBackgroundColor(singramVerifiedType, fallback);
     }
 
     private int getProfileVerifiedCheckColor(int fallback) {
-        return isNiagramCustomVerified() ? top.nkbe.niagram.helpers.NiagramVerifiedHelper.COLOR_CHECK_WHITE : fallback;
+        return isSingramCustomVerified() ? top.nkbe.singram.helpers.SingramVerifiedHelper.COLOR_CHECK_WHITE : fallback;
     }
 
     private String getProfileVerifiedDescription() {
-        if (niagramVerifiedType == top.nkbe.niagram.helpers.NiagramVerifiedHelper.TYPE_NIAGRAM_OFFICIAL) {
-            return LocaleController.getString(R.string.NiagramVerifiedOfficial);
-        } else if (niagramVerifiedType == top.nkbe.niagram.helpers.NiagramVerifiedHelper.TYPE_NAGRAM_DEV) {
+        if (singramVerifiedType == top.nkbe.singram.helpers.SingramVerifiedHelper.TYPE_NIAGRAM_OFFICIAL) {
+            return LocaleController.getString(R.string.SingramVerifiedOfficial);
+        } else if (singramVerifiedType == top.nkbe.singram.helpers.SingramVerifiedHelper.TYPE_NAGRAM_DEV) {
             return LocaleController.getString(R.string.NagramVerifiedDev);
         }
         return LocaleController.getString(R.string.AccDescrVerified);
@@ -12565,7 +12565,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (verifiedCrossfadeDrawable == null) {
             verifiedDrawable = Theme.profile_verifiedDrawable.getConstantState().newDrawable().mutate();
             verifiedCheckDrawable = Theme.profile_verifiedCheckDrawable.getConstantState().newDrawable().mutate();
-            if (peerColor != null || isNiagramCustomVerified()) {
+            if (peerColor != null || isSingramCustomVerified()) {
                 int color = peerColor != null ? Theme.adaptHSV(peerColor.hasColor6(Theme.isCurrentThemeDark()) ? peerColor.getColor5() : peerColor.getColor3(), +.1f, Theme.isCurrentThemeDark() ? -.1f : -.08f) : getThemedColor(Theme.key_profile_verifiedBackground);
                 color = getProfileVerifiedBgColor(color);
                 verifiedDrawable.setColorFilter(AndroidUtilities.getOffsetColor(color, getThemedColor(Theme.key_player_actionBarTitle), mediaHeaderAnimationProgress, 1.0f), PorterDuff.Mode.MULTIPLY);
@@ -12908,8 +12908,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (user.scam || user.fake) {
                     nameTextView.setRightDrawable2(getScamDrawable(user.scam ? 0 : 1));
                     nameTextViewRightDrawable2ContentDescription = LocaleController.getString(R.string.ScamMessage);
-                } else if (top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(user)) {
-                    niagramVerifiedType = top.nkbe.niagram.helpers.NiagramVerifiedHelper.getUserVerifiedType(user);
+                } else if (top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(user)) {
+                    singramVerifiedType = top.nkbe.singram.helpers.SingramVerifiedHelper.getUserVerifiedType(user);
                     nameTextView.setRightDrawable2(getVerifiedCrossfadeDrawable());
                     nameTextViewRightDrawable2ContentDescription = getProfileVerifiedDescription();
                 } else {
@@ -13174,8 +13174,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (chat.scam || chat.fake) {
                     nameTextView.setRightDrawable2(getScamDrawable(chat.scam ? 0 : 1));
                     nameTextViewRightDrawableContentDescription = LocaleController.getString(R.string.ScamMessage);
-                } else if (top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(chat)) {
-                    niagramVerifiedType = top.nkbe.niagram.helpers.NiagramVerifiedHelper.getChatVerifiedType(chat);
+                } else if (top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(chat)) {
+                    singramVerifiedType = top.nkbe.singram.helpers.SingramVerifiedHelper.getChatVerifiedType(chat);
                     nameTextView.setRightDrawable2(getVerifiedCrossfadeDrawable());
                     nameTextViewRightDrawableContentDescription = getProfileVerifiedDescription();
                 } else {
@@ -13560,7 +13560,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     otherItem.addSubItem(delete_contact, R.drawable.msg_delete, LocaleController.getString(R.string.DeleteContact));
                 }
                 if (!UserObject.isDeleted(user) && !isBot && currentEncryptedChat == null && !userBlocked && userId != 333000 && userId != 777000 && userId != 42777) {
-                    if (!top.nkbe.niagram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !user.self && !user.bot && !MessagesController.isSupportUser(user) && !getMessagesController().premiumPurchaseBlocked()) {
+                    if (!top.nkbe.singram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !user.self && !user.bot && !MessagesController.isSupportUser(user) && !getMessagesController().premiumPurchaseBlocked()) {
                         StarsController.getInstance(currentAccount).loadStarGifts();
                         otherItem.addSubItem(gift_premium, R.drawable.msg_gift_premium, LocaleController.getString(R.string.ProfileSendAGift));
                         giftAction = true;
@@ -13609,7 +13609,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         editItemVisible = true;
                     }
                 } else {
-                    if (true/*ChatObject.hasAdminRights(chat) || chat.megagroup && ChatObject.canChangeChatInfo(chat)*/) { // NagramX: allow change chat name without admin rights
+                    if (true/*ChatObject.hasAdminRights(chat) || chat.megagroup && ChatObject.canChangeChatInfo(chat)*/) { // Singram: allow change chat name without admin rights
                         editItemVisible = true;
                     }
                 }
@@ -13668,7 +13668,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         shareAction = !chat.creator;
                         otherItem.addSubItem(share, R.drawable.msg_shareout, getString(R.string.BotShare));
                     }
-                    if (!top.nkbe.niagram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !getMessagesController().premiumPurchaseBlocked()) {
+                    if (!top.nkbe.singram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !getMessagesController().premiumPurchaseBlocked()) {
                         StarsController.getInstance(currentAccount).loadStarGifts();
                         otherItem.addSubItem(gift_premium, R.drawable.msg_gift_premium, LocaleController.getString(R.string.ProfileSendAGiftToChannel));
                         otherItem.setSubItemShown(gift_premium, chatInfo != null && chatInfo.stargifts_available);
@@ -13762,7 +13762,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             actionsView.set(ProfileActionsView.KEY_VOICE_CHAT, voiceChatAction);
             actionsView.set(ProfileActionsView.KEY_STREAM, streamAction);
 
-            actionsView.set(ProfileActionsView.KEY_GIFT, !top.nkbe.niagram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && giftAction);
+            actionsView.set(ProfileActionsView.KEY_GIFT, !top.nkbe.singram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && giftAction);
             callItemVisible = videoCallItemVisible = false;
             if (!discussAction) {
                 if (isTopic) {
@@ -13835,7 +13835,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
         long curDialogId = getDialogId();
         if (curDialogId != 0) {
-            boolean isLocked = top.nkbe.niagram.helpers.ChatLockManager.isChatLocked(currentAccount, curDialogId);
+            boolean isLocked = top.nkbe.singram.helpers.ChatLockManager.isChatLocked(currentAccount, curDialogId);
             menu.addSubItem(lock_chat, isLocked ? R.drawable.menu_unlock : R.drawable.baseline_lock_24, LocaleController.getString(isLocked ? R.string.UnlockChat : R.string.LockChat));
         }
         menu.addSubItem(clear_cache, R.drawable.msg_clear, getString(R.string.ClearCache));
@@ -14387,7 +14387,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     return;
                 }
 
-                File logcatFile = new File(dir, "Niagram-" + System.currentTimeMillis() + ".log");
+                File logcatFile = new File(dir, "Singram-" + System.currentTimeMillis() + ".log");
                 try {
                     ProcessBuilder pb1 = new ProcessBuilder("logcat", "-df", logcatFile.getPath());
                     pb1.inheritIO();
@@ -16893,11 +16893,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
 
         if (mediaHeaderVisible) {
-            arrayList.add(new ThemeDescription(nameTextView, 0, null, null, new Drawable[] { verifiedCheckDrawable }, this::reapplyNiagramVerifiedColors, Theme.key_player_actionBarTitle));
-            arrayList.add(new ThemeDescription(nameTextView, 0, null, null, new Drawable[] { verifiedDrawable }, this::reapplyNiagramVerifiedColors, Theme.key_windowBackgroundWhite));
+            arrayList.add(new ThemeDescription(nameTextView, 0, null, null, new Drawable[] { verifiedCheckDrawable }, this::reapplySingramVerifiedColors, Theme.key_player_actionBarTitle));
+            arrayList.add(new ThemeDescription(nameTextView, 0, null, null, new Drawable[] { verifiedDrawable }, this::reapplySingramVerifiedColors, Theme.key_windowBackgroundWhite));
         } else {
-            arrayList.add(new ThemeDescription(nameTextView, 0, null, null, new Drawable[] { verifiedCheckDrawable }, this::reapplyNiagramVerifiedColors, Theme.key_profile_verifiedCheck));
-            arrayList.add(new ThemeDescription(nameTextView, 0, null, null, new Drawable[] { verifiedDrawable }, this::reapplyNiagramVerifiedColors, Theme.key_profile_verifiedBackground));
+            arrayList.add(new ThemeDescription(nameTextView, 0, null, null, new Drawable[] { verifiedCheckDrawable }, this::reapplySingramVerifiedColors, Theme.key_profile_verifiedCheck));
+            arrayList.add(new ThemeDescription(nameTextView, 0, null, null, new Drawable[] { verifiedDrawable }, this::reapplySingramVerifiedColors, Theme.key_profile_verifiedBackground));
         }
 
         return arrayList;
@@ -17413,7 +17413,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private float lastRatingViewTranslationXOffset;
     private float getRatingViewTranslationXOffset() {
-        if (top.nkbe.niagram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool()) {
+        if (top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool()) {
             return 0;
         }
         return (ratingView != null) ? dp(22) * ratingView.getVisibilityFactor() : 0;
@@ -17421,7 +17421,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private float lastRatingViewTranslationYOffset;
     private float getRatingViewTranslationYOffset() {
-        if (top.nkbe.niagram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool()) {
+        if (top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool()) {
             return 0;
         }
         return (ratingView != null) ? dp(3) * ratingView.getVisibilityFactor() : 0;
@@ -18202,7 +18202,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (starRatingBottomSheet != null && starRatingBottomSheet.isShowing()) {
             return;
         }
-        if (top.nkbe.niagram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool()) {
+        if (top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool()) {
             return;
         }
         final Context context = getContext();
@@ -18765,7 +18765,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         long idForLink = getId(false);
         int dc = getDc();
         BottomBuilder builder = new BottomBuilder(getParentActivity());
-        final top.nkbe.niagram.ui.cells.HeaderCell titleCell;
+        final top.nkbe.singram.ui.cells.HeaderCell titleCell;
         final ProfileDateHelper.InMemoryEvidence inMemory;
         final ProfileDateHelper.Estimate initialEstimate;
         final TLGen_Chat targetChat;

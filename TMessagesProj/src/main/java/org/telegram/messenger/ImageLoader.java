@@ -41,7 +41,7 @@ import androidx.annotation.Nullable;
 import androidx.annotation.RequiresApi;
 import androidx.core.graphics.ColorUtils;
 
-import top.nkbe.niagram.ayu.AyuConstants;
+import top.nkbe.singram.ayu.AyuConstants;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -96,7 +96,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.stream.Stream;
 import java.util.zip.GZIPInputStream;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 /**
  * image filter types

@@ -37,8 +37,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.utils.FileUtil;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.utils.FileUtil;
 
 @RequiresApi(api = Build.VERSION_CODES.R)
 public class FilesMigrationService extends Service {

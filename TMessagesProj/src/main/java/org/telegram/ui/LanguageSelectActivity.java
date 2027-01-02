@@ -68,8 +68,8 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Timer;
 
-import top.nkbe.niagram.settings.NekoTranslatorSettingsActivity;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.settings.NekoTranslatorSettingsActivity;
+import top.nkbe.singram.config.NyaConfig;
 
 public class LanguageSelectActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

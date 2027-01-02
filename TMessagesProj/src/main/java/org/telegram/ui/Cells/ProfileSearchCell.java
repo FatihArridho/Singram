@@ -76,8 +76,8 @@ import org.telegram.ui.community.CommunityUtils;
 import java.util.Locale;
 import java.util.HashSet;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.MessageHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.MessageHelper;
 
 public class ProfileSearchCell extends BaseCell implements NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -450,7 +450,7 @@ public class ProfileSearchCell extends BaseCell implements NotificationCenter.No
             updateStatus(false, null, null, false);
         } else if (chat != null) {
             dialog_id = -chat.id;
-            drawCheck = top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(chat);
+            drawCheck = top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(chat);
             if (chat.monoforum) {
                 TLGen_Chat mfChat = MessagesController.getInstance(currentAccount).getChat(chat.linked_monoforum_id);
                 if (mfChat != null) {
@@ -472,7 +472,7 @@ public class ProfileSearchCell extends BaseCell implements NotificationCenter.No
             }
             nameLockTop = dp(21);
             drawSpam = isSpamMarked(user);
-            drawCheck = !drawSpam && top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(user);
+            drawCheck = !drawSpam && top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(user);
             drawPremium = !drawSpam && !savedMessages && MessagesController.getInstance(currentAccount).isPremiumUser(user);
             updateStatus(drawCheck, user, null, false);
             if (drawSpam) {
@@ -910,7 +910,7 @@ public class ProfileSearchCell extends BaseCell implements NotificationCenter.No
                 }
             }
             if (!continueUpdate && (mask & MessagesController.UPDATE_MASK_EMOJI_STATUS) != 0 && (user != null || chat != null)) {
-                updateStatus(user != null ? top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(user) : top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(chat), user, chat, true);
+                updateStatus(user != null ? top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(user) : top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(chat), user, chat, true);
             }
             if (!continueUpdate && ((mask & MessagesController.UPDATE_MASK_NAME) != 0 && user != null) || (mask & MessagesController.UPDATE_MASK_CHAT_NAME) != 0 && chat != null) {
                 String newName;

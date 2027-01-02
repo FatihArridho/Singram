@@ -372,9 +372,9 @@ public class Browser {
         if (!keepWebAuthTokens) {
             uri = withoutWebAuthTokens(uri);
         }
-        if (top.nkbe.niagram.config.NyaConfig.INSTANCE.getCleanTrackingParams().Bool()
+        if (top.nkbe.singram.config.NyaConfig.INSTANCE.getCleanTrackingParams().Bool()
                 && ("http".equalsIgnoreCase(uri.getScheme()) || "https".equalsIgnoreCase(uri.getScheme()))) {
-            uri = top.nkbe.niagram.utils.UrlCleaner.clean(uri);
+            uri = top.nkbe.singram.utils.UrlCleaner.clean(uri);
         }
         final int currentAccount = UserConfig.selectedAccount;
         boolean[] forceBrowser = new boolean[]{false};

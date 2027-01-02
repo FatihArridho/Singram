@@ -15,7 +15,7 @@ import com.google.firebase.messaging.RemoteMessage;
 
 import java.util.Map;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class GcmPushListenerService extends FirebaseMessagingService {
 

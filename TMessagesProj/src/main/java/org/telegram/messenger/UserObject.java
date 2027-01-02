@@ -16,7 +16,7 @@ import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.*;
 
-import top.nkbe.niagram.helpers.MessageHelper;
+import top.nkbe.singram.helpers.MessageHelper;
 import xyz.nextalone.nagram.helper.LocalPeerColorHelper;
 import xyz.nextalone.nagram.helper.LocalPremiumStatusHelper;
 import java.util.Locale;

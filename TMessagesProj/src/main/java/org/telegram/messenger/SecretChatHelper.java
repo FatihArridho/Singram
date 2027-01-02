@@ -36,11 +36,11 @@ import java.util.Collections;
 import java.util.Locale;
 import java.util.concurrent.ConcurrentHashMap;
 
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.ayu.AyuConstants;
-import top.nkbe.niagram.ayu.messages.AyuMessagesController;
-import top.nkbe.niagram.ayu.messages.AyuSavePreferences;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.ayu.AyuConstants;
+import top.nkbe.singram.ayu.messages.AyuMessagesController;
+import top.nkbe.singram.ayu.messages.AyuSavePreferences;
 
 public class SecretChatHelper extends BaseController {
 
@@ -2041,7 +2041,7 @@ public class SecretChatHelper extends BaseController {
                                     FileLog.e(e);
                                 }
                                 AlertDialog.Builder builder = new AlertDialog.Builder(context);
-                                builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                                builder.setTitle(LocaleController.getString(R.string.Singram));
                                 builder.setMessage(LocaleController.getString(R.string.CreateEncryptedChatError));
                                 builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
                                 builder.show().setCanceledOnTouchOutside(true);

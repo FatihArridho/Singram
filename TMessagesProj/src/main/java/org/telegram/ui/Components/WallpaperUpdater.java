@@ -39,7 +39,7 @@ import java.io.FileOutputStream;
 import java.util.ArrayList;
 
 import kotlin.Unit;
-import top.nkbe.niagram.ui.BottomBuilder;
+import top.nkbe.singram.ui.BottomBuilder;
 
 public class WallpaperUpdater {
 

@@ -277,18 +277,18 @@ import java.util.zip.ZipInputStream;
 import java.util.HashSet;
 
 import kotlin.text.StringsKt;
-import top.nkbe.niagram.helpers.MonetHelper;
-import top.nkbe.niagram.helpers.SettingsHelper;
-import top.nkbe.niagram.helpers.LocalNetworkPermissionHelper;
-import top.nkbe.niagram.helpers.remote.EmojiHelper;
-import top.nkbe.niagram.helpers.remote.UpdateCheckPolicy;
-import top.nkbe.niagram.helpers.remote.UpdateHelper;
-import top.nkbe.niagram.settings.NekoSettingsActivity;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.utils.AndroidUtil;
-import top.nkbe.niagram.utils.ProxyUtil;
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.ui.icons.IconsResources;
+import top.nkbe.singram.helpers.MonetHelper;
+import top.nkbe.singram.helpers.SettingsHelper;
+import top.nkbe.singram.helpers.LocalNetworkPermissionHelper;
+import top.nkbe.singram.helpers.remote.EmojiHelper;
+import top.nkbe.singram.helpers.remote.UpdateCheckPolicy;
+import top.nkbe.singram.helpers.remote.UpdateHelper;
+import top.nkbe.singram.settings.NekoSettingsActivity;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.utils.AndroidUtil;
+import top.nkbe.singram.utils.ProxyUtil;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.ui.icons.IconsResources;
 
 public class LaunchActivity extends BasePermissionsActivity implements INavigationLayout.INavigationLayoutDelegate, NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate {
     public final static String EXTRA_FORCE_NOT_INTERNAL_APPS = "force_not_internal_apps";
@@ -354,7 +354,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
     private Dialog proxyErrorDialog;
     private SelectAnimatedEmojiDialog.SelectAnimatedEmojiDialogWindow selectAnimatedEmojiDialog;
     private View rippleAbove;
-    private top.nkbe.niagram.ui.components.NiagramSplashScreenView splashScreenView;
+    private top.nkbe.singram.ui.components.SingramSplashScreenView splashScreenView;
     public Dialog getVisibleDialog() {
         for (int i = visibleDialogs.size() - 1; i >= 0; --i) {
             Dialog dialog = visibleDialogs.get(i);
@@ -582,7 +582,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         });
         launchUpdateChecked = savedInstanceState != null && savedInstanceState.getBoolean(STATE_LAUNCH_UPDATE_CHECKED, false);
         if (savedInstanceState == null && NyaConfig.enableSplashScreen.Bool()) {
-            splashScreenView = new top.nkbe.niagram.ui.components.NiagramSplashScreenView(this);
+            splashScreenView = new top.nkbe.singram.ui.components.SingramSplashScreenView(this);
             frameLayout.addView(splashScreenView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         }
         setupActionBarLayout();
@@ -4499,7 +4499,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.didReceiveSmsCode, code);
             } else {
                 AlertDialog.Builder builder = new AlertDialog.Builder(LaunchActivity.this);
-                builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                builder.setTitle(LocaleController.getString(R.string.Singram));
                 builder.setMessage(AndroidUtilities.replaceTags(LocaleController.formatString(R.string.OtherLoginCode, code)));
                 builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
                 showAlertDialog(builder);
@@ -5473,7 +5473,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                             BulletinFactory.of(getSafeLastFragment()).createSimpleBulletin(R.raw.linkbroken, LocaleController.getString(R.string.InviteExpired)).show();
                         } else {
                             AlertDialog.Builder builder = new AlertDialog.Builder(LaunchActivity.this);
-                            builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                            builder.setTitle(LocaleController.getString(R.string.Singram));
                             if (error.text.startsWith("FLOOD_WAIT")) {
                                 builder.setMessage(LocaleController.getString(R.string.FloodWait));
                             } else if (error.text.startsWith("INVITE_HASH_EXPIRED")) {
@@ -5541,7 +5541,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                                 }
                             } else {
                                 AlertDialog.Builder builder = new AlertDialog.Builder(LaunchActivity.this);
-                                builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                                builder.setTitle(LocaleController.getString(R.string.Singram));
                                 if (error.text.startsWith("FLOOD_WAIT")) {
                                     builder.setMessage(LocaleController.getString(R.string.FloodWait));
                                 } else if (error.text.equals("USERS_TOO_MUCH")) {
@@ -7288,7 +7288,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             }
         });
         onPasscodePause();
-        top.nkbe.niagram.helpers.ChatLockManager.lockAll();
+        top.nkbe.singram.helpers.ChatLockManager.lockAll();
         actionBarLayout.onPause();
         if (AndroidUtilities.isTablet()) {
             if (rightActionBarLayout != null) {
@@ -7870,7 +7870,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             }
 
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
-            builder.setTitle(LocaleController.getString(R.string.NiagramX));
+            builder.setTitle(LocaleController.getString(R.string.Singram));
             if (fragment != null) {
                 Map<String, Integer> colorsReplacement = new HashMap<>();
                 colorsReplacement.put("info1", fragment.getThemedColor(Theme.key_dialogTopBackground));
@@ -7938,7 +7938,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         } else if (id == NotificationCenter.wasUnableToFindCurrentLocation) {
             final HashMap<String, MessageObject> waitingForLocation = (HashMap<String, MessageObject>) args[0];
             AlertDialog.Builder builder = new AlertDialog.Builder(this);
-            builder.setTitle(LocaleController.getString(R.string.NiagramX));
+            builder.setTitle(LocaleController.getString(R.string.Singram));
             builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
             builder.setNegativeButton(LocaleController.getString(R.string.ShareYouLocationUnableManually), (dialogInterface, i) -> {
                 if (mainFragmentsStack.isEmpty()) {

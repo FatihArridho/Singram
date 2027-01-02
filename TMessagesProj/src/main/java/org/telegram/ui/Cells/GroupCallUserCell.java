@@ -221,7 +221,7 @@ public class GroupCallUserCell extends FrameLayout implements Theme.Colorable {
         public VerifiedDrawable(Context context, int verifiedType) {
             super();
             drawables[0] = context.getResources().getDrawable(R.drawable.verified_area).mutate();
-            int color = top.nkbe.niagram.helpers.NiagramVerifiedHelper.INSTANCE.getBadgeBackgroundColor(verifiedType, 0xff75B3EE);
+            int color = top.nkbe.singram.helpers.SingramVerifiedHelper.INSTANCE.getBadgeBackgroundColor(verifiedType, 0xff75B3EE);
             drawables[0].setColorFilter(new PorterDuffColorFilter(color, PorterDuff.Mode.MULTIPLY));
             drawables[1] = context.getResources().getDrawable(R.drawable.verified_check).mutate();
         }
@@ -487,8 +487,8 @@ public class GroupCallUserCell extends FrameLayout implements Theme.Colorable {
 
             nameTextView.setText(UserObject.getUserName(currentUser));
             botVerificationIcon = DialogObject.getBotVerificationIcon(currentUser);
-            if (currentUser != null && top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(currentUser)) {
-                rightDrawable.set(verifiedDrawable = (verifiedDrawable == null ? new VerifiedDrawable(getContext(), top.nkbe.niagram.helpers.NiagramVerifiedHelper.getUserVerifiedType(currentUser)) : verifiedDrawable), animated);
+            if (currentUser != null && top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(currentUser)) {
+                rightDrawable.set(verifiedDrawable = (verifiedDrawable == null ? new VerifiedDrawable(getContext(), top.nkbe.singram.helpers.SingramVerifiedHelper.getUserVerifiedType(currentUser)) : verifiedDrawable), animated);
             } else if (currentUser != null && DialogObject.getEmojiStatusDocumentId(currentUser.emoji_status) != 0) {
                 rightDrawable.set(DialogObject.getEmojiStatusDocumentId(currentUser.emoji_status), animated);
             } else if (currentUser != null && currentUser.premium) {
@@ -527,8 +527,8 @@ public class GroupCallUserCell extends FrameLayout implements Theme.Colorable {
             botVerificationIcon = DialogObject.getBotVerificationIcon(currentChat);
             if (currentChat != null) {
                 nameTextView.setText(currentChat.title);
-                if (top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(currentChat)) {
-                    rightDrawable.set(verifiedDrawable = (verifiedDrawable == null ? new VerifiedDrawable(getContext(), top.nkbe.niagram.helpers.NiagramVerifiedHelper.getChatVerifiedType(currentChat)) : verifiedDrawable), animated);
+                if (top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(currentChat)) {
+                    rightDrawable.set(verifiedDrawable = (verifiedDrawable == null ? new VerifiedDrawable(getContext(), top.nkbe.singram.helpers.SingramVerifiedHelper.getChatVerifiedType(currentChat)) : verifiedDrawable), animated);
                 } else if (currentChat != null && DialogObject.getEmojiStatusDocumentId(currentChat.emoji_status) != 0) {
                     rightDrawable.set(DialogObject.getEmojiStatusDocumentId(currentChat.emoji_status), animated);
                 } else {

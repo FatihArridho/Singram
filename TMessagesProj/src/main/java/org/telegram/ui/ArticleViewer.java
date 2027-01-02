@@ -240,8 +240,8 @@ import java.util.concurrent.atomic.AtomicReference;
 import org.telegram.ui.iv.Latex;
 import org.telegram.utils.json.SafeJson;
 
-import top.nkbe.niagram.parts.ArticleTransKt;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.parts.ArticleTransKt;
+import top.nkbe.singram.config.NyaConfig;
 
 public class ArticleViewer extends IArticleViewer implements NotificationCenter.NotificationCenterDelegate {
 

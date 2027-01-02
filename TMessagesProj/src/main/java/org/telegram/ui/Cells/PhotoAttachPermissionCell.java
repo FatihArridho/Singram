@@ -24,7 +24,7 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Components.LayoutHelper;
 
-import top.nkbe.niagram.NekoXConfig;
+import top.nkbe.singram.NekoXConfig;
 
 public class PhotoAttachPermissionCell extends FrameLayout {
 

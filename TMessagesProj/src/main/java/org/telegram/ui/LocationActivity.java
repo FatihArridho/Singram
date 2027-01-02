@@ -145,8 +145,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.location.NekoLocation;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.location.NekoLocation;
 
 public class LocationActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
     /** The size of the glass of the map's buttons; their views are larger by the glass padding on each side. */

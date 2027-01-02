@@ -1,15 +1,15 @@
 {
   "project_info": {
     "project_number": "114307471653",
-    "project_id": "niagramx",
-    "storage_bucket": "niagramx.firebasestorage.app"
+    "project_id": "singram",
+    "storage_bucket": "singram.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
         "mobilesdk_app_id": "1:114307471653:android:dc7504c01ea07209c1a2cc",
         "android_client_info": {
-          "package_name": "top.nkbe.niagram"
+          "package_name": "top.nkbe.singram"
         }
       },
       "oauth_client": [],

@@ -16,7 +16,7 @@ import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 import androidx.core.util.Consumer;
 
-import top.nkbe.niagram.ayu.utils.LastSeenHelper;
+import top.nkbe.singram.ayu.utils.LastSeenHelper;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ChatObject;
@@ -38,7 +38,7 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import java.util.ArrayList;
 import java.util.List;
 
-import top.nkbe.niagram.filters.ReactionFilter;
+import top.nkbe.singram.filters.ReactionFilter;
 
 public class ReactedHeaderView extends FrameLayout {
     private FlickerLoadingView flickerLoadingView;

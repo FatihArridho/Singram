@@ -83,7 +83,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 import xyz.nextalone.nagram.helper.ForwardTextEdit;
 
 public class MessagePreviewView extends FrameLayout {

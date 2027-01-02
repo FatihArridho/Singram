@@ -38,7 +38,7 @@ import org.telegram.utils.glass.source.GlassSourceBitmap;
 
 import java.util.ArrayList;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class SizeNotifierFrameLayout extends FrameLayout implements Theme.Colorable {
 

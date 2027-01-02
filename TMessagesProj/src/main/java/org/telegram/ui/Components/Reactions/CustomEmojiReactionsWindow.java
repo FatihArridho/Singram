@@ -77,7 +77,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class CustomEmojiReactionsWindow {
 

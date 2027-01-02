@@ -92,7 +92,7 @@ import java.util.HashSet;
 import java.util.HashMap;
 import java.util.Locale;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class ManageLinksActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

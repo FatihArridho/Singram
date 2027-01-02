@@ -39,9 +39,9 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 
-import top.nkbe.niagram.filters.AyuFilter;
-import top.nkbe.niagram.helpers.DownloadTrackingPolicyHelper;
-import top.nkbe.niagram.utils.AndroidUtil;
+import top.nkbe.singram.filters.AyuFilter;
+import top.nkbe.singram.helpers.DownloadTrackingPolicyHelper;
+import top.nkbe.singram.utils.AndroidUtil;
 
 public class DownloadController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 

@@ -1363,7 +1363,7 @@ public class ChannelCreateActivity extends BaseFragment implements NotificationC
             return;
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-        builder.setTitle(LocaleController.getString(R.string.NiagramX));
+        builder.setTitle(LocaleController.getString(R.string.Singram));
         switch (error) {
             case "USERNAME_INVALID":
                 builder.setMessage(LocaleController.getString(R.string.LinkInvalid));

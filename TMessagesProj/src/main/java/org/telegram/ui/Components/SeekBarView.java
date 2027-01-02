@@ -8,7 +8,7 @@
 
 package org.telegram.ui.Components;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 

@@ -75,13 +75,13 @@ import org.telegram.ui.RestrictedLanguagesSelectActivity;
 
 import java.util.ArrayList;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.EntitiesHelper;
-import top.nkbe.niagram.llm.LlmConfig;
-import top.nkbe.niagram.translate.Translator;
-import top.nkbe.niagram.translate.TranslatorKt;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.utils.ProxyUtil;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.EntitiesHelper;
+import top.nkbe.singram.llm.LlmConfig;
+import top.nkbe.singram.translate.Translator;
+import top.nkbe.singram.translate.TranslatorKt;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.utils.ProxyUtil;
 
 public abstract class TextSelectionHelper<Cell extends TextSelectionHelper.SelectableView> {
 

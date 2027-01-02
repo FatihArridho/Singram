@@ -35,17 +35,17 @@ public class StatusBadgeComponent {
     }
 
     public Drawable updateDrawable(TLGen_User user, TLGen_Chat chat, int colorFilter, boolean animated) {
-        if (chat != null && top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(chat)) {
+        if (chat != null && top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(chat)) {
             android.content.Context context = parentView != null ? parentView.getContext() : org.telegram.messenger.ApplicationLoader.applicationContext;
-            Drawable d = top.nkbe.niagram.helpers.NiagramVerifiedHelper.createVerifiedDrawable(context, top.nkbe.niagram.helpers.NiagramVerifiedHelper.getChatVerifiedType(chat), Theme.getColor(Theme.key_chats_verifiedBackground));
+            Drawable d = top.nkbe.singram.helpers.SingramVerifiedHelper.createVerifiedDrawable(context, top.nkbe.singram.helpers.SingramVerifiedHelper.getChatVerifiedType(chat), Theme.getColor(Theme.key_chats_verifiedBackground));
             statusDrawable.set(d, animated);
             statusDrawable.setColor(null);
         } else if (chat != null && DialogObject.getEmojiStatusDocumentId(chat.emoji_status) != 0) {
             statusDrawable.set(DialogObject.getEmojiStatusDocumentId(chat.emoji_status), animated);
             statusDrawable.setColor(colorFilter);
-        } else if (user != null && top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(user)) {
+        } else if (user != null && top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(user)) {
             android.content.Context context = parentView != null ? parentView.getContext() : org.telegram.messenger.ApplicationLoader.applicationContext;
-            Drawable d = top.nkbe.niagram.helpers.NiagramVerifiedHelper.createVerifiedDrawable(context, top.nkbe.niagram.helpers.NiagramVerifiedHelper.getUserVerifiedType(user), Theme.getColor(Theme.key_chats_verifiedBackground));
+            Drawable d = top.nkbe.singram.helpers.SingramVerifiedHelper.createVerifiedDrawable(context, top.nkbe.singram.helpers.SingramVerifiedHelper.getUserVerifiedType(user), Theme.getColor(Theme.key_chats_verifiedBackground));
             statusDrawable.set(d, animated);
             statusDrawable.setColor(null);
         } else if (user != null && DialogObject.getEmojiStatusDocumentId(user.emoji_status) != 0) {

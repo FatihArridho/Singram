@@ -229,7 +229,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Se certifier</string>
     <string name="VerifySelfDetail">Affiche localement un badge de certification exclusif pour votre compte actuel</string>
-    <string name="NiagramVerifiedOfficial">Officiel Singram</string>
+    <string name="SingramVerifiedOfficial">Officiel Singram</string>
     <string name="NagramVerifiedDev">Développeur Nagram</string>
 
     <!-- Input Text Animations -->
@@ -441,7 +441,7 @@
     <string name="More">Plus</string>
     <string name="ShowIdAndDc">Afficher l\'ID et le DC dans le profil</string>
     <string name="DialogsSettings">Discussions</string>
-    <string name="NiagramXPushService">Service push</string>
+    <string name="SingramPushService">Service push</string>
     <string name="DisableSystemAccount">Désactiver le compte système</string>
 
     <string name="DisableProxyWhenVpnEnabled">Désactiver le proxy lorsque le VPN est activé</string>

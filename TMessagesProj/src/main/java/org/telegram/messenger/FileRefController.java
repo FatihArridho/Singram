@@ -17,7 +17,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 
-import top.nkbe.niagram.helpers.remote.UpdateHelper;
+import top.nkbe.singram.helpers.remote.UpdateHelper;
 
 public class FileRefController extends BaseController {
 

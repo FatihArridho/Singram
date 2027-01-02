@@ -23,8 +23,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.translate.Translator;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.translate.Translator;
 
 /**
  * [NEWS-SETTINGS] News's settings are the server's (FeedSettings, layer 237). The device keeps only a cache of them,

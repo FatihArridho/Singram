@@ -38,7 +38,7 @@ import org.telegram.ui.ActionBar.ThemeBind;
 
 import java.util.Locale;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class ProximitySheet extends FrameLayout {
 

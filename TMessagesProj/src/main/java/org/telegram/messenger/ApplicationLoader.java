@@ -63,15 +63,15 @@ import java.io.File;
 import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
 
-import top.nkbe.niagram.utils.AndroidUtil;
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.filters.AyuFilter;
-import top.nkbe.niagram.helpers.NetworkConnectivityHelper;
-import top.nkbe.niagram.helpers.PushKeepAliveHelper;
-import top.nkbe.niagram.helpers.remote.ApkDownloader;
-import top.nkbe.niagram.helpers.remote.SilentApkInstaller;
-import top.nkbe.niagram.utils.DnsFactory;
-import top.nkbe.niagram.utils.ProxyUtil;
+import top.nkbe.singram.utils.AndroidUtil;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.filters.AyuFilter;
+import top.nkbe.singram.helpers.NetworkConnectivityHelper;
+import top.nkbe.singram.helpers.PushKeepAliveHelper;
+import top.nkbe.singram.helpers.remote.ApkDownloader;
+import top.nkbe.singram.helpers.remote.SilentApkInstaller;
+import top.nkbe.singram.utils.DnsFactory;
+import top.nkbe.singram.utils.ProxyUtil;
 import com.google.firebase.analytics.FirebaseAnalytics;
 import com.google.firebase.crashlytics.FirebaseCrashlytics;
 

@@ -572,7 +572,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Verificar própria conta</string>
     <string name="VerifySelfDetail">Exibe localmente o selo de verificação exclusivo para a sua conta atual.</string>
-    <string name="NiagramVerifiedOfficial">Oficial do SingramX</string>
+    <string name="SingramVerifiedOfficial">Oficial do SingramX</string>
     <string name="NagramVerifiedDev">Desenvolvedor do Nagram</string>
     <string name="DisableProxyWhenVpnEnabledDesc">Suspende automaticamente o proxy quando a VPN do sistema for detectada. Observação: trocar de rede (ex.: de Wi-Fi para dados móveis) ou reconectar a VPN pode reativar o proxy momentaneamente.</string>
 
@@ -789,7 +789,7 @@
     <string name="More">Mais</string>
     <string name="ShowIdAndDc">Mostrar ID e DC no perfil</string>
     <string name="DialogsSettings">Chats</string>
-    <string name="NiagramXPushService">Serviço push</string>
+    <string name="SingramPushService">Serviço push</string>
     <string name="DisableSystemAccount">Desativar conta do sistema</string>
     <string name="DisableProxyWhenVpnEnabled">Desativar proxy quando a VPN estiver ativada</string>
     <string name="SkipOpenLinkConfirm">Ignorar confirmação ao abrir links</string>

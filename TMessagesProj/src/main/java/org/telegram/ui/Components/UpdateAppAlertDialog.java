@@ -42,8 +42,8 @@ import org.telegram.ui.ActionBar.Theme;
 import java.io.File;
 import java.lang.ref.WeakReference;
 
-import top.nkbe.niagram.TextViewEffects;
-import top.nkbe.niagram.helpers.remote.ApkDownloader;
+import top.nkbe.singram.TextViewEffects;
+import top.nkbe.singram.helpers.remote.ApkDownloader;
 
 public class UpdateAppAlertDialog extends BottomSheet {
 
@@ -266,7 +266,7 @@ public class UpdateAppAlertDialog extends BottomSheet {
         textView.setTextColor(Theme.getColor(Theme.key_dialogTextBlack));
         textView.setSingleLine(true);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        textView.setText(LocaleController.getString(R.string.UpdateTelegram).replace("Telegram", LocaleController.getString(R.string.NiagramX)));
+        textView.setText(LocaleController.getString(R.string.UpdateTelegram).replace("Telegram", LocaleController.getString(R.string.Singram)));
         linearLayout.addView(textView, LayoutHelper.createLinear(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL, 23, 16, 23, 0));
 
         TextView messageTextView = new TextView(getContext());

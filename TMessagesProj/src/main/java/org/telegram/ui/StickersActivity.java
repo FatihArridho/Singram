@@ -128,12 +128,12 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 import kotlin.Unit;
-import top.nkbe.niagram.ui.BottomBuilder;
-import top.nkbe.niagram.ui.PinnedReactionsActivity;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.utils.FileUtil;
-import top.nkbe.niagram.utils.ShareUtil;
-import top.nkbe.niagram.utils.StickersUtil;
+import top.nkbe.singram.ui.BottomBuilder;
+import top.nkbe.singram.ui.PinnedReactionsActivity;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.utils.FileUtil;
+import top.nkbe.singram.utils.ShareUtil;
+import top.nkbe.singram.utils.StickersUtil;
 
 public class StickersActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

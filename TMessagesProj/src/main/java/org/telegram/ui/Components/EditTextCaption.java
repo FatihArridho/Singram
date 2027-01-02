@@ -66,10 +66,10 @@ import org.telegram.ui.LaunchActivity;
 import java.util.List;
 import java.util.Locale;
 
-import top.nkbe.niagram.helpers.ChatsHelper;
-import top.nkbe.niagram.llm.LlmConfig;
-import top.nkbe.niagram.translate.Translator;
-import top.nkbe.niagram.utils.AlertUtil;
+import top.nkbe.singram.helpers.ChatsHelper;
+import top.nkbe.singram.llm.LlmConfig;
+import top.nkbe.singram.translate.Translator;
+import top.nkbe.singram.utils.AlertUtil;
 
 public class EditTextCaption extends EditTextBoldCursor implements FloatingToolbar.StyleDelegate {
 

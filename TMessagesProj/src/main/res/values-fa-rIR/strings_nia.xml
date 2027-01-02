@@ -573,7 +573,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">تأیید خودم</string>
     <string name="VerifySelfDetail">نمایش نشان تأیید روی حساب فعلی شما (فقط محلی)</string>
-    <string name="NiagramVerifiedOfficial">رسمی Singram</string>
+    <string name="SingramVerifiedOfficial">رسمی Singram</string>
     <string name="NagramVerifiedDev">توسعه‌دهنده Nagram</string>
 
     <!-- Input Text Animations -->
@@ -779,7 +779,7 @@
     <string name="More">بیشتر</string>
     <string name="ShowIdAndDc">نمایش شناسه (ID) / دیتاسنتر (DC) در پروفایل</string>
     <string name="DialogsSettings">گفتگوها</string>
-    <string name="NiagramXPushService">سرویس اعلان</string>
+    <string name="SingramPushService">سرویس اعلان</string>
     <string name="DisableSystemAccount">غیرفعال کردن حساب سیستمی</string>
     <string name="DisableProxyWhenVpnEnabled">غیرفعال کردن پروکسی هنگام روشن بودن VPN</string>
     <string name="DisableProxyWhenVpnEnabledDesc">هنگام شناسایی VPN سیستم، پروکسی را به طور خودکار به حالت تعلیق درآورید. توجه: تغییر شبکه (مثلاً Wi-Fi به داده تلفن همراه) یا اتصال مجدد VPN ممکن است باعث فعال شدن مجدد موقت پروکسی شود.</string>

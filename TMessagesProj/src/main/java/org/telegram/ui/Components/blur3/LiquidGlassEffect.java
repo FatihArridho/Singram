@@ -11,7 +11,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.R;
 
 import java.util.Arrays;
-import top.nkbe.niagram.helpers.GlassConfigHelper;
+import top.nkbe.singram.helpers.GlassConfigHelper;
 
 @RequiresApi(api = 33)
 public class LiquidGlassEffect {

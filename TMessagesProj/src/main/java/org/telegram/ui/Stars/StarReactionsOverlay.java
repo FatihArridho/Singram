@@ -36,7 +36,7 @@ import org.telegram.ui.LaunchActivity;
 
 import java.util.ArrayList;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class StarReactionsOverlay extends View {
 

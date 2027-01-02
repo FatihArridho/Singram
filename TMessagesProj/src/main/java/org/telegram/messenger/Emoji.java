@@ -47,8 +47,8 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Objects;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.remote.EmojiHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.remote.EmojiHelper;
 
 public class Emoji {
 

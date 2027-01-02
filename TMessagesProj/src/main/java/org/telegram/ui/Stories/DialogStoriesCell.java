@@ -102,9 +102,9 @@ import java.util.Objects;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.android.animator.ReplaceAnimator;
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.TypefaceHelper;
-import top.nkbe.niagram.ui.components.AnimatedTitleView;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.TypefaceHelper;
+import top.nkbe.singram.ui.components.AnimatedTitleView;
 
 @SuppressLint("ViewConstructor")
 public class DialogStoriesCell extends FrameLayout implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {

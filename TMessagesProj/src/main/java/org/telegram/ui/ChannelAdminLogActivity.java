@@ -171,10 +171,10 @@ import java.util.HashSet;
 import me.vkryl.core.BitwiseUtils;
 
 import kotlin.Unit;
-import top.nkbe.niagram.ui.BottomBuilder;
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.utils.ProxyUtil;
+import top.nkbe.singram.ui.BottomBuilder;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.utils.ProxyUtil;
 
 public class ChannelAdminLogActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -2162,7 +2162,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
                                 return;
                             }
                             AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                            builder.setTitle(getString(R.string.NiagramX));
+                            builder.setTitle(getString(R.string.Singram));
                             builder.setMessage(getString(R.string.IncorrectTheme));
                             builder.setPositiveButton(getString(R.string.OK), null);
                             showDialog(builder.create());
@@ -2177,7 +2177,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
                                 return;
                             }
                             AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-                            builder.setTitle(getString(R.string.NiagramX));
+                            builder.setTitle(getString(R.string.Singram));
                             builder.setMessage(getString(R.string.IncorrectLocalization));
                             builder.setPositiveButton(getString(R.string.OK), null);
                             showDialog(builder.create());
@@ -2770,7 +2770,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
             return;
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());
-        builder.setTitle(getString(R.string.NiagramX));
+        builder.setTitle(getString(R.string.Singram));
         builder.setPositiveButton(getString(R.string.OK), null);
         if (message.type == MessageObject.TYPE_VIDEO) {
             builder.setMessage(getString(R.string.NoPlayerInstalled));

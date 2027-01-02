@@ -4,8 +4,8 @@ package org.telegram.messenger;
 
 import java.util.ArrayList;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.DownloadQueuePolicyHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.DownloadQueuePolicyHelper;
 
 public class FileLoaderPriorityQueue {
 

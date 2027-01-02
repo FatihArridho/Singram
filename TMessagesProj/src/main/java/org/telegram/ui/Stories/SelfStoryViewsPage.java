@@ -90,7 +90,7 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Objects;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class SelfStoryViewsPage extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate {
 

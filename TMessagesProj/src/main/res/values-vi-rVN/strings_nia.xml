@@ -574,7 +574,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Tự xác minh</string>
     <string name="VerifySelfDetail">Hiển thị huy hiệu xác minh trên tài khoản hiện tại của bạn (chỉ cục bộ)</string>
-    <string name="NiagramVerifiedOfficial">Singram chính thức</string>
+    <string name="SingramVerifiedOfficial">Singram chính thức</string>
     <string name="NagramVerifiedDev">Nhà phát triển Nagram</string>
 
     <!-- Input Text Animations -->
@@ -780,7 +780,7 @@
     <string name="More">Thêm</string>
     <string name="ShowIdAndDc">Hiển thị ID / DC trong hồ sơ</string>
     <string name="DialogsSettings">Trò chuyện</string>
-    <string name="NiagramXPushService">Dịch vụ Push</string>
+    <string name="SingramPushService">Dịch vụ Push</string>
     <string name="DisableSystemAccount">Vô hiệu hóa tài khoản hệ thống</string>
     <string name="DisableProxyWhenVpnEnabled">Tắt proxy khi bật VPN</string>
     <string name="DisableProxyWhenVpnEnabledDesc">Tự động tạm dừng proxy khi phát hiện VPN hệ thống. Lưu ý: Chuyển đổi mạng (ví dụ: từ Wi-Fi sang dữ liệu di động) hoặc VPN kết nối lại có thể khiến proxy tạm thời tiếp tục hoạt động.</string>

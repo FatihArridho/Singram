@@ -57,9 +57,9 @@ import org.telegram.messenger.utils.ViewOutlineProviderImpl;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.PopupSwipeBackLayout;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.GlassConfigHelper;
-import top.nkbe.niagram.helpers.PopupSlideSelectHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.GlassConfigHelper;
+import top.nkbe.singram.helpers.PopupSlideSelectHelper;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;

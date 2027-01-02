@@ -54,7 +54,7 @@ import org.telegram.ui.Components.StatusBadgeComponent;
 import java.util.ArrayList;
 import java.util.HashMap;
 
-import top.nkbe.niagram.filters.ReactionFilter;
+import top.nkbe.singram.filters.ReactionFilter;
 
 public class MessageSeenView extends FrameLayout implements Theme.Colorable {
 

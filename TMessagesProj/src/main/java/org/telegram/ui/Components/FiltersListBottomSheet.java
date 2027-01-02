@@ -36,7 +36,7 @@ import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.ActionBar.BaseFragment;
 import org.telegram.ui.ActionBar.BottomSheet;
 import org.telegram.ui.ActionBar.Theme;
-import top.nkbe.niagram.folder.FolderIconHelper;
+import top.nkbe.singram.folder.FolderIconHelper;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.DialogsActivity;
 

@@ -15,7 +15,7 @@ import android.content.Intent;
 import android.os.PowerManager;
 import android.os.SystemClock;
 
-import top.nkbe.niagram.helpers.PushKeepAliveHelper;
+import top.nkbe.singram.helpers.PushKeepAliveHelper;
 
 public class AppStartReceiver extends BroadcastReceiver {
 
@@ -52,7 +52,7 @@ public class AppStartReceiver extends BroadcastReceiver {
         try {
             PowerManager pm = (PowerManager) context.getSystemService(Context.POWER_SERVICE);
             if (pm != null) {
-                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "niagram:keepalive");
+                wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "singram:keepalive");
                 wakeLock.setReferenceCounted(false);
                 wakeLock.acquire(10_000L);
             }

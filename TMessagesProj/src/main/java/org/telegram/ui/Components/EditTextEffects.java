@@ -27,7 +27,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Stack;
 
-import top.nkbe.niagram.ui.components.InputTextAnimation;
+import top.nkbe.singram.ui.components.InputTextAnimation;
 
 public class EditTextEffects extends EditText {
     private InputTextAnimation inputTextAnimation;

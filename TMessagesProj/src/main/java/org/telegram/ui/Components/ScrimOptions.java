@@ -347,7 +347,7 @@ public class ScrimOptions extends Dialog {
     }
 
     public static void makeGlobalBlurBitmaps(Utilities.Callback2<Bitmap, Bitmap> bitmaps) {
-        final int blurDownscale = top.nkbe.niagram.helpers.GlassConfigHelper.getMenuBlurDownscale();
+        final int blurDownscale = top.nkbe.singram.helpers.GlassConfigHelper.getMenuBlurDownscale();
         final float downscale = blurDownscale <= 0 ? 6f : blurDownscale;
         final int amount = blurDownscale <= 0 ? 0 : blurDownscale;
         AndroidUtilities.makeGlobalBlurBitmap(bitmap -> {
@@ -375,7 +375,7 @@ public class ScrimOptions extends Dialog {
             makeGlobalBlurBitmaps(bitmaps);
             return;
         }
-        final int blurDownscale = top.nkbe.niagram.helpers.GlassConfigHelper.getMenuBlurDownscale();
+        final int blurDownscale = top.nkbe.singram.helpers.GlassConfigHelper.getMenuBlurDownscale();
         final float downscale = blurDownscale <= 0 ? 6f : blurDownscale;
         final int amount = blurDownscale <= 0 ? 0 : blurDownscale;
         AndroidUtilities.makeGlobalBlurBitmap(bitmap -> {

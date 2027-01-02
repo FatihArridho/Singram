@@ -45,7 +45,7 @@ import org.telegram.ui.Components.AudioPlayerAlert;
 import org.telegram.ui.Components.SwipeGestureSettingsView;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.ui.LaunchActivity;
-import top.nkbe.niagram.helpers.WebSocketHelper;
+import top.nkbe.singram.helpers.WebSocketHelper;
 
 import java.io.File;
 import java.io.RandomAccessFile;
@@ -65,7 +65,7 @@ import java.util.LinkedList;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.stream.Collectors;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 import java.util.List;
 import java.util.Locale;
@@ -1535,7 +1535,7 @@ public class SharedConfig {
 
         SharedPreferences preferences = MessagesController.getGlobalMainSettings();
         preferences.edit().putBoolean("proxy_enabled", enable).apply();
-        top.nkbe.niagram.utils.WebProxyManager.onProxyConfigChanged();
+        top.nkbe.singram.utils.WebProxyManager.onProxyConfigChanged();
 
         ProxyInfo finalInfo = currentProxy;
         boolean finalEnable = enable;

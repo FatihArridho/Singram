@@ -115,12 +115,12 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import kotlin.Unit;
-import top.nkbe.niagram.helpers.ChatsHelper;
-import top.nkbe.niagram.llm.LlmConfig;
-import top.nkbe.niagram.translate.Translator;
-import top.nkbe.niagram.translate.TranslatorKt;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.helpers.ChatsHelper;
+import top.nkbe.singram.llm.LlmConfig;
+import top.nkbe.singram.translate.Translator;
+import top.nkbe.singram.translate.TranslatorKt;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.config.NyaConfig;
 
 public class PhotoPickerActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

@@ -239,7 +239,7 @@ public class CodeNumberField extends EditTextBoldCursor {
     }
 
     public boolean usesSharedInputAnimation() {
-        return top.nkbe.niagram.config.NyaConfig.INSTANCE.getInputTextAnimations().Bool()
+        return top.nkbe.singram.config.NyaConfig.INSTANCE.getInputTextAnimations().Bool()
                 && (getTransformationMethod() == null
                 || getTransformationMethod() instanceof android.text.method.SingleLineTransformationMethod);
     }

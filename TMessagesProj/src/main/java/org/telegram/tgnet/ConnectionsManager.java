@@ -25,7 +25,7 @@ import androidx.media3.exoplayer.upstream.DefaultBandwidthMeter;
 // import com.google.android.play.core.integrity.IntegrityTokenRequest;
 // import com.google.android.play.core.integrity.IntegrityTokenResponse;
 
-import top.nkbe.niagram.ayu.utils.AyuGhostUtils;
+import top.nkbe.singram.ayu.utils.AyuGhostUtils;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
@@ -58,7 +58,7 @@ import org.telegram.utils.proxy.WebProxyTransport;
 import org.telegram.utils.proxy.ProxySettings;
 import org.telegram.ui.Components.VideoPlayer;
 import org.telegram.ui.LoginActivity;
-import top.nkbe.niagram.helpers.WebSocketHelper;
+import top.nkbe.singram.helpers.WebSocketHelper;
 
 import java.io.ByteArrayOutputStream;
 import java.io.File;
@@ -85,11 +85,11 @@ import javax.net.ssl.SSLException;
 import org.telegram.tlgen.*;
 import org.telegram.utils.json.SafeJson;
 
-import top.nkbe.niagram.ErrorDatabase;
-import top.nkbe.niagram.NekoXConfig;
-import top.nkbe.niagram.utils.DnsFactory;
-import top.nkbe.niagram.utils.ProxyUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.ErrorDatabase;
+import top.nkbe.singram.NekoXConfig;
+import top.nkbe.singram.utils.DnsFactory;
+import top.nkbe.singram.utils.ProxyUtil;
+import top.nkbe.singram.config.NyaConfig;
 
 @OptIn(markerClass = UnstableApi.class)
 public class ConnectionsManager extends BaseController {

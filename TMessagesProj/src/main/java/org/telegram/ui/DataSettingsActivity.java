@@ -64,7 +64,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class DataSettingsActivity extends BaseFragment {
 

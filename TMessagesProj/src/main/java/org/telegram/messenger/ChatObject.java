@@ -39,8 +39,8 @@ import java.util.List;
 
 import me.vkryl.core.BitwiseUtils;
 
-import top.nkbe.niagram.DialogConfig;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.DialogConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class ChatObject {
 

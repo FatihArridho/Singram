@@ -98,8 +98,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.PasscodeHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.PasscodeHelper;
 
 public class PasscodeActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
     public final static int TYPE_MANAGE_CODE_SETTINGS = 0,

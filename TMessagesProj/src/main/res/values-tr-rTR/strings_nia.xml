@@ -573,7 +573,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Kendimi Doğrula</string>
     <string name="VerifySelfDetail">Mevcut hesabınızda bir onay rozeti gösterir (yalnızca yerel)</string>
-    <string name="NiagramVerifiedOfficial">Singram Yetkilisi</string>
+    <string name="SingramVerifiedOfficial">Singram Yetkilisi</string>
     <string name="NagramVerifiedDev">Nagram Geliştiricisi</string>
 
     <!-- Input Text Animations -->
@@ -779,7 +779,7 @@
     <string name="More">Daha Fazla</string>
     <string name="ShowIdAndDc">Profilde ID / DC Göster</string>
     <string name="DialogsSettings">Sohbetler</string>
-    <string name="NiagramXPushService">Bildirim (Push) Servisi</string>
+    <string name="SingramPushService">Bildirim (Push) Servisi</string>
     <string name="DisableSystemAccount">Sistem Hesabını Devre Dışı Bırak</string>
     <string name="DisableProxyWhenVpnEnabled">VPN Etkinken Proxy\'yi Devre Dışı Bırak</string>
     <string name="DisableProxyWhenVpnEnabledDesc">Sistem VPN\'i algılandığında proxy\'yi otomatik olarak askıya alır. Not: Ağ değiştirme (örn. Wi-Fi\'dan hücresel veriye) veya VPN\'in yeniden bağlanması proxy\'nin geçici olarak devam etmesine neden olabilir.</string>

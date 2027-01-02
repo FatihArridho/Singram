@@ -479,7 +479,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">본인 인증 배지 켜기</string>
     <string name="VerifySelfDetail">현재 계정에 로컬 전용 인증 배지를 표시합니다</string>
-    <string name="NiagramVerifiedOfficial">Singram 공식</string>
+    <string name="SingramVerifiedOfficial">Singram 공식</string>
     <string name="NagramVerifiedDev">Nagram 개발자</string>
 
     <!-- Input Text Animations -->
@@ -683,7 +683,7 @@
     <string name="More">더보기</string>
     <string name="ShowIdAndDc">프로필에 ID / DC 표시</string>
     <string name="DialogsSettings">채팅</string>
-    <string name="NiagramXPushService">푸시 서비스</string>
+    <string name="SingramPushService">푸시 서비스</string>
     <string name="DisableSystemAccount">시스템 계정 끄기</string>
     <string name="DisableProxyWhenVpnEnabled">VPN이 켜져 있으면 프록시 끄기</string>
     <string name="DisableProxyWhenVpnEnabledDesc">시스템 VPN 감지 시 프록시를 자동으로 일시 중지합니다. 참고: 네트워크 전환(예: Wi-Fi에서 모바일 데이터로) 또는 VPN 재연결 시 일시적으로 프록시가 다시 활성화될 수 있습니다.</string>

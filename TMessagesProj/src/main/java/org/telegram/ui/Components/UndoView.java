@@ -72,8 +72,8 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.HashMap;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.AppRestartHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.AppRestartHelper;
 
 @SuppressWarnings("FieldCanBeLocal")
 @Deprecated // use Bulletin instead

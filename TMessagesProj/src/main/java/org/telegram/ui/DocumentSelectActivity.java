@@ -103,11 +103,11 @@ import java.util.StringTokenizer;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import kotlin.Unit;
-import top.nkbe.niagram.helpers.ChatsHelper;
-import top.nkbe.niagram.translate.Translator;
-import top.nkbe.niagram.translate.TranslatorKt;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.helpers.ChatsHelper;
+import top.nkbe.singram.translate.Translator;
+import top.nkbe.singram.translate.TranslatorKt;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.config.NyaConfig;
 
 public class DocumentSelectActivity extends BaseFragment {
 
@@ -1284,7 +1284,7 @@ public class DocumentSelectActivity extends BaseFragment {
         if (getParentActivity() == null) {
             return;
         }
-        new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString(R.string.NiagramX)).setMessage(error).setPositiveButton(LocaleController.getString("OK", R.string.OK), null).show();
+        new AlertDialog.Builder(getParentActivity()).setTitle(LocaleController.getString(R.string.Singram)).setMessage(error).setPositiveButton(LocaleController.getString("OK", R.string.OK), null).show();
     }
 
     @SuppressLint("NewApi")

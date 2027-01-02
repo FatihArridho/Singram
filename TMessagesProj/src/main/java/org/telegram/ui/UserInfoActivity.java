@@ -63,7 +63,7 @@ import java.util.Calendar;
 import java.util.Collections;
 import java.util.Objects;
 
-import top.nkbe.niagram.helpers.PasscodeHelper;
+import top.nkbe.singram.helpers.PasscodeHelper;
 
 public class UserInfoActivity extends UniversalFragment implements NotificationCenter.NotificationCenterDelegate {
 

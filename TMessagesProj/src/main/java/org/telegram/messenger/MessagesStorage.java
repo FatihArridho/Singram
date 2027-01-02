@@ -80,14 +80,14 @@ import java.util.function.Consumer;
 
 import me.vkryl.core.BitwiseUtils;
 
-import top.nkbe.niagram.filters.AyuFilter;
-import top.nkbe.niagram.helpers.AppRestartHelper;
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.ayu.AyuConstants;
-import top.nkbe.niagram.ayu.messages.AyuMessagesController;
-import top.nkbe.niagram.ayu.messages.AyuSavePreferences;
-import top.nkbe.niagram.ayu.proprietary.AyuMessageUtils;
+import top.nkbe.singram.filters.AyuFilter;
+import top.nkbe.singram.helpers.AppRestartHelper;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.ayu.AyuConstants;
+import top.nkbe.singram.ayu.messages.AyuMessagesController;
+import top.nkbe.singram.ayu.messages.AyuSavePreferences;
+import top.nkbe.singram.ayu.proprietary.AyuMessageUtils;
 
 public class MessagesStorage extends BaseController {
 
@@ -2435,7 +2435,7 @@ public class MessagesStorage extends BaseController {
                     cursor.dispose();
                 }
                 reset();
-                // NagramX
+                // Singram
                 if (restart) {
                     AndroidUtilities.runOnUIThread(() -> {
                         AppRestartHelper.triggerRebirth(ApplicationLoader.applicationContext, new Intent(ApplicationLoader.applicationContext, LaunchActivity.class));

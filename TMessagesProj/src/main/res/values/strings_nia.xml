@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="N_Config">Neo-Settings</string>
+    <string name="N_Config">Sin Settings</string>
     <string name="CombineMessage">Combine Messages</string>
     <string name="TextStyle">Text Style</string>
     <string name="NoiseSuppressAndVoiceEnhance">Voice Enhancements</string>
@@ -41,7 +41,7 @@
     <string name="CustomEditedMessage">Custom Edited Mark</string>
     <string name="NotificationIcon">Notification Icon</string>
     <string name="NotificationIconTelegram">Telegram</string>
-    <string name="NotificationIconNiagram">Singram</string>
+    <string name="NotificationIconSingram">Singram</string>
     <string name="NotificationIconNeko">Neko</string>
     <string name="NotificationIconColorful">Colorful</string>
     <string name="Official">Official</string>
@@ -168,8 +168,8 @@
     <string name="GlassResetDone">Glass settings reset to defaults</string>
     <string name="GlassRequiresAndroid12">Glass blur effects require Android 12 or higher.</string>
     <string name="GlassLiquidRequiresAndroid13">True optical refraction requires Android 13 or higher. Opacity, menu blur, and rim highlights still apply on Android 12.</string>
-    <string name="CollapseChatMenuNiagram">Collapse Singram Options in Chat Menu</string>
-    <string name="CollapseChatMenuNiagramDetail">Group Niagram header menu actions into a \"Singram\" submenu.</string>
+    <string name="CollapseChatMenuSingram">Collapse Singram Options in Chat Menu</string>
+    <string name="CollapseChatMenuSingramDetail">Group Singram header menu actions into a \"Singram\" submenu.</string>
     <string name="DisableGooeyAvatarAnimation">Disable \"Gooey\" Avatar Animation</string>
     <string name="ShowSquareAvatar">Square Avatars</string>
     <string name="ClownAvatarForBlockedUsers">Clown Avatars for Blocked Users</string>
@@ -179,7 +179,7 @@
     <string name="ForwardTextPlaceholder">Message text</string>
     <string name="ForwardTextCopyNotice">Will be sent as a copy from you, without a forward label</string>
     <string name="ForwardTextEmptyNotice">Message text can\'t be empty</string>
-    <string name="NiagramX" translatable="false">Singram</string>
+    <string name="Singram" translatable="false">Singram</string>
     <string name="XChannel">Singram Channel</string>
     <string name="EnableSaveDeletedMessages">Save Deleted Messages</string>
     <string name="SpyMode">Spy Mode</string>
@@ -320,7 +320,7 @@
     <string name="Other">Other</string>
     <string name="RestartApp">Restart App</string>
     <string name="ResetSettings">Reset Settings</string>
-    <string name="ResetSettingsAlert">Are you sure you want to reset all Neo-Settings?</string>
+    <string name="ResetSettingsAlert">Are you sure you want to reset all Sin Settings?</string>
     <string name="DontAutoPlayNextVoice">Don\'t Auto Play Next Voice Message</string>
     <string name="SaveToChatSubfolder">Save Attachments by Chat Name</string>
     <string name="MessageColoredBackground">Colorful Message Backgrounds</string>
@@ -697,7 +697,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Verify Myself</string>
     <string name="VerifySelfDetail">Show a verified badge on your current account (local only)</string>
-    <string name="NiagramVerifiedOfficial">Singram Official</string>
+    <string name="SingramVerifiedOfficial">Singram Official</string>
     <string name="NagramVerifiedDev">Nagram Developer</string>
 
     <!-- Input Text Animations -->
@@ -721,7 +721,7 @@
     <string name="ChatActivityNavbarTransparent">Fully Transparent Chat Navigation Bar</string>
 
     <!-- Legacy Nekogram Strings -->
-    <string name="NekoSettings">Neo-Settings</string>
+    <string name="NekoSettings">Sin Settings</string>
     <string name="IPv6">Prefer IPv6</string>
     <string name="MessageMenu">Message Menu</string>
     <string name="HidePhone">Hide Phone Number</string>
@@ -845,10 +845,10 @@
     <string name="AutoDownloadMaxPhotoSize">Maximum photo size</string>
     <string name="mapDriftingFixForGoogleMaps">Fix Google Maps Drifting in China</string>
     <string name="useOSMDroidMap">Use OSMDroid Map</string>
-    <string name="UnknownNekoSettingsOption">There is no such Neo-Settings option.</string>
+    <string name="UnknownNekoSettingsOption">There is no such Sin Settings option.</string>
     <string name="PasscodeNeeded">You have to enable passcode lock first</string>
     <string name="PasscodeNeko">Passcode</string>
-    <string name="PasscodeShowInSettings">Show in Neo-Settings</string>
+    <string name="PasscodeShowInSettings">Show in Sin Settings</string>
     <string name="PasscodeShowInSettingsAbout">Once hidden, this page can **only** be opened via this link:</string>
     <string name="PasscodeSet">Set passcode</string>
     <string name="PasscodeEdit">Change passcode</string>
@@ -891,14 +891,14 @@
     <string name="RecentChatsResetFilter">Reset filter</string>
     <string name="RecentChatsOpenChat">Open chat</string>
     <string name="CloudConfig">Cloud Settings</string>
-    <string name="CloudConfigDesc">Save your Neo-Settings to Telegram cloud.</string>
+    <string name="CloudConfigDesc">Save your Sin Settings to Telegram cloud.</string>
     <string name="CloudConfigSyncDate">Last synced: %1$s, cloud: %2$s</string>
     <string name="CloudConfigSyncDateNever">never</string>
     <string name="CloudConfigSync">Sync to cloud</string>
     <string name="CloudConfigRestore">Restore from cloud</string>
     <string name="CloudConfigSyncing">Syncing...</string>
     <string name="CloudConfigAutoSync">Auto sync</string>
-    <string name="CloudConfigAutoSyncDesc">Sync to cloud automatically after making changes to Neo-Settings.</string>
+    <string name="CloudConfigAutoSyncDesc">Sync to cloud automatically after making changes to Sin Settings.</string>
     <string name="CloudConfigSyncFailed">Failed to sync settings to cloud</string>
     <string name="CloudConfigRestoreFailed">Failed to restore settings from cloud</string>
     <string name="CopyCallback">Copy Callback Data</string>
@@ -929,7 +929,7 @@
     <string name="More">More</string>
     <string name="ShowIdAndDc">Show ID / DC in Profile</string>
     <string name="DialogsSettings">Dialogs</string>
-    <string name="NiagramXPushService">Push Service</string>
+    <string name="SingramPushService">Push Service</string>
     <string name="DisableSystemAccount">Disable System Account</string>
     <string name="DisableProxyWhenVpnEnabled">Disable Proxy When VPN is Enabled</string>
     <string name="SkipOpenLinkConfirm">Skip Open Link Confirmation</string>

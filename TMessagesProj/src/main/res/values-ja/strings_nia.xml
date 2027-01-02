@@ -487,7 +487,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">自身を認証済みにする</string>
     <string name="VerifySelfDetail">現在のアカウントにローカルで専用の認証バッジを表示します</string>
-    <string name="NiagramVerifiedOfficial">Singram 公式</string>
+    <string name="SingramVerifiedOfficial">Singram 公式</string>
     <string name="NagramVerifiedDev">Nagram 開発者</string>
 
     <!-- Input Text Animations -->
@@ -691,7 +691,7 @@
     <string name="More">もっと見る</string>
     <string name="ShowIdAndDc">プロファイルに ID / DC を表示</string>
     <string name="DialogsSettings">チャット</string>
-    <string name="NiagramXPushService">プッシュ通知サービス</string>
+    <string name="SingramPushService">プッシュ通知サービス</string>
     <string name="DisableSystemAccount">システムアカウントを無効化</string>
     <string name="DisableProxyWhenVpnEnabled">VPN が有効な場合プロキシを無効化</string>
     <string name="DisableProxyWhenVpnEnabledDesc">システム VPN を検出したときにプロキシを自動的に一時停止します。注意: ネットワークの切り替え（Wi-Fi からモバイル通信など）や VPN の再接続時に、一時的にプロキシが復帰することがあります。</string>
@@ -927,7 +927,7 @@
     <string name="PushServiceTypeUnified">UnifiedPush</string>
     <string name="PushServiceTypeMicroG">microG</string>
     <string name="Pangu">Pangu (CJKと英数字の間にスペース)</string>
-    <string name="NiagramX">Singram</string>
+    <string name="Singram">Singram</string>
     <string name="LlmApiUrlHint">https://api.openai.com/v1</string>
     <string name="LlmApiUrlDefault">https://generativelanguage.googleapis.com/v1beta/openai</string>
     <string name="LlmModelNameDefault">gemini-flash-latest</string>

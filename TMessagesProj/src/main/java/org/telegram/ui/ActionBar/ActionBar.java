@@ -86,8 +86,8 @@ import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.android.animator.ReplaceAnimator;
 import java.util.HashSet;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.ChatHeaderConfigHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.ChatHeaderConfigHelper;
 
 public class ActionBar extends FrameLayout implements FactorAnimator.Target, Theme.Colorable, MenuOverlayHost {
 
@@ -2272,7 +2272,7 @@ public class ActionBar extends FrameLayout implements FactorAnimator.Target, The
         requestLayout();
     }
 
-    // NagramX: use folder name as title
+    // Singram: use folder name as title
     public void setTitleAnimatedX(CharSequence title, Drawable rightDrawable, boolean forward, long duration) {
         if (titleTextView[0] == null || title == null) {
             setTitle(title, rightDrawable);

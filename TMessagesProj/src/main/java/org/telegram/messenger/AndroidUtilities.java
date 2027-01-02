@@ -155,7 +155,7 @@ import com.google.android.gms.tasks.Task;
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.browser.Browser;
 import org.telegram.utils.proxy.ProxySettings;
-import top.nkbe.niagram.helpers.LocalNetworkPermissionHelper;
+import top.nkbe.singram.helpers.LocalNetworkPermissionHelper;
 import org.telegram.messenger.utils.CustomHtml;
 import org.telegram.messenger.utils.DebugRecordingCanvas;
 import org.telegram.tgnet.ConnectionsManager;
@@ -252,9 +252,9 @@ import java.util.zip.GZIPOutputStream;
 
 import me.vkryl.core.BitwiseUtils;
 
-import top.nkbe.niagram.helpers.FontHelper;
-import top.nkbe.niagram.helpers.TypefaceHelper;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.helpers.FontHelper;
+import top.nkbe.singram.helpers.TypefaceHelper;
+import top.nkbe.singram.config.NyaConfig;
 
 public class AndroidUtilities {
     public final static int REPLACING_TAG_TYPE_LINK = 0;
@@ -3973,10 +3973,10 @@ public class AndroidUtilities {
 
     public static boolean addToClipboard(CharSequence plain, String html) {
         if (html == null) return addToClipboard(plain);
-        if (plain != null && top.nkbe.niagram.config.NyaConfig.INSTANCE.getCleanTrackingParams().Bool()) {
+        if (plain != null && top.nkbe.singram.config.NyaConfig.INSTANCE.getCleanTrackingParams().Bool()) {
             String s = plain.toString().trim();
             if (s.startsWith("http://") || s.startsWith("https://")) {
-                plain = top.nkbe.niagram.utils.UrlCleaner.clean(s);
+                plain = top.nkbe.singram.utils.UrlCleaner.clean(s);
                 html = plain.toString();
             }
         }
@@ -3992,10 +3992,10 @@ public class AndroidUtilities {
     }
 
     public static boolean addToClipboard(CharSequence str) {
-        if (str != null && top.nkbe.niagram.config.NyaConfig.INSTANCE.getCleanTrackingParams().Bool()) {
+        if (str != null && top.nkbe.singram.config.NyaConfig.INSTANCE.getCleanTrackingParams().Bool()) {
             String s = str.toString().trim();
             if (s.startsWith("http://") || s.startsWith("https://")) {
-                str = top.nkbe.niagram.utils.UrlCleaner.clean(s);
+                str = top.nkbe.singram.utils.UrlCleaner.clean(s);
             }
         }
         try {

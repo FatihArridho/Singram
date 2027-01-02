@@ -450,7 +450,7 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:mimeType="vnd.android.cursor.item/vnd.top.nkbe.niagram.android.profile"/>
+                <data android:mimeType="vnd.android.cursor.item/vnd.top.nkbe.singram.android.profile"/>
             </intent-filter>
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
@@ -516,8 +516,8 @@
             <intent-filter>
                 <action android:name="android.intent.action.VIEW"/>
                 <category android:name="android.intent.category.DEFAULT"/>
-                <data android:mimeType="vnd.android.cursor.item/vnd.top.nkbe.niagram.android.call"/>
-                <data android:mimeType="vnd.android.cursor.item/vnd.top.nkbe.niagram.android.call.video"/>
+                <data android:mimeType="vnd.android.cursor.item/vnd.top.nkbe.singram.android.call"/>
+                <data android:mimeType="vnd.android.cursor.item/vnd.top.nkbe.singram.android.call.video"/>
             </intent-filter>
         </activity-alias>
         <activity
@@ -625,9 +625,9 @@
             android:excludeFromRecents="true"
             android:theme="@style/Theme.TMessages.TransparentWithAlerts"/>
         <activity
-            android:name="top.nkbe.niagram.helpers.AppRestartHelper"
+            android:name="top.nkbe.singram.helpers.AppRestartHelper"
             android:theme="@android:style/Theme.Translucent.NoTitleBar"
-            android:process=":niagramx"
+            android:process=":singram"
             android:exported="false"
         />
 
@@ -926,11 +926,11 @@
 
         <meta-data
             android:name="com.google.firebase.messaging.default_notification_icon"
-            android:resource="@drawable/notification_niagram" />
+            android:resource="@drawable/notification_singram" />
 
         <provider
             android:authorities="${applicationId}.streaming"
-            android:name="top.nkbe.niagram.streaming.MediaStreamingProvider"
+            android:name="top.nkbe.singram.streaming.MediaStreamingProvider"
             android:exported="false"
             android:grantUriPermissions="true"/>
 
@@ -942,18 +942,18 @@
             android:name="google_analytics_adid_collection_enabled"
             android:value="false" />
 
-        <receiver android:name="top.nkbe.niagram.SaveToDownloadReceiver" android:exported="false">
+        <receiver android:name="top.nkbe.singram.SaveToDownloadReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="${applicationId}.CANCEL_SAVE_TO_DOWNLOAD" />
             </intent-filter>
         </receiver>
 
         <receiver
-            android:name="top.nkbe.niagram.helpers.remote.UpdateInstallStatusReceiver"
+            android:name="top.nkbe.singram.helpers.remote.UpdateInstallStatusReceiver"
             android:exported="false" />
 
         <receiver
-            android:name="top.nkbe.niagram.helpers.remote.AppReplacedReceiver"
+            android:name="top.nkbe.singram.helpers.remote.AppReplacedReceiver"
             android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />

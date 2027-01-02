@@ -104,7 +104,7 @@ import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 import org.telegram.ui.Components.chat.ChatInputViewsContainer;
 import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 import java.util.ArrayList;
 import java.util.HashMap;

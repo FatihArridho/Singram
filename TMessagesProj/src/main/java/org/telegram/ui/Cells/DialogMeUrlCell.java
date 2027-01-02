@@ -108,9 +108,9 @@ public class DialogMeUrlCell extends BaseCell {
         if (recentMeUrl instanceof TLGen_RecentMeUrl_recentMeUrlChat) {
             TLGen_Chat chat = MessagesController.getInstance(currentAccount).getChat(recentMeUrl.chat_id);
             if (chat != null) {
-                drawVerified = top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(chat);
+                drawVerified = top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(chat);
                 if (drawVerified) {
-                    verifiedType = top.nkbe.niagram.helpers.NiagramVerifiedHelper.getChatVerifiedType(chat);
+                    verifiedType = top.nkbe.singram.helpers.SingramVerifiedHelper.getChatVerifiedType(chat);
                 }
             }
 
@@ -142,9 +142,9 @@ public class DialogMeUrlCell extends BaseCell {
                         nameLeft = AndroidUtilities.dp(14);
                     }
                 }
-                drawVerified = top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(user);
+                drawVerified = top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(user);
                 if (drawVerified) {
-                    verifiedType = top.nkbe.niagram.helpers.NiagramVerifiedHelper.getUserVerifiedType(user);
+                    verifiedType = top.nkbe.singram.helpers.SingramVerifiedHelper.getUserVerifiedType(user);
                 }
             }
             nameString = UserObject.getUserName(user);
@@ -168,9 +168,9 @@ public class DialogMeUrlCell extends BaseCell {
             if (recentMeUrl.chat_invite.chat != null) {
                 avatarDrawable.setInfo(currentAccount, recentMeUrl.chat_invite.chat);
                 nameString = recentMeUrl.chat_invite.chat.title;
-                drawVerified = top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(recentMeUrl.chat_invite.chat);
+                drawVerified = top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(recentMeUrl.chat_invite.chat);
                 if (drawVerified) {
-                    verifiedType = top.nkbe.niagram.helpers.NiagramVerifiedHelper.getChatVerifiedType(recentMeUrl.chat_invite.chat);
+                    verifiedType = top.nkbe.singram.helpers.SingramVerifiedHelper.getChatVerifiedType(recentMeUrl.chat_invite.chat);
                 }
                 avatarImage.setForUserOrChat(recentMeUrl.chat_invite.chat, avatarDrawable, recentMeUrl);
             } else {
@@ -337,7 +337,7 @@ public class DialogMeUrlCell extends BaseCell {
         if (drawVerified) {
             setDrawableBounds(Theme.dialogs_verifiedDrawable, nameMuteLeft, AndroidUtilities.dp(16.5f));
             setDrawableBounds(Theme.dialogs_verifiedCheckDrawable, nameMuteLeft, AndroidUtilities.dp(16.5f));
-            int customVerifiedColor = top.nkbe.niagram.helpers.NiagramVerifiedHelper.INSTANCE.getBadgeBackgroundColor(verifiedType, 0);
+            int customVerifiedColor = top.nkbe.singram.helpers.SingramVerifiedHelper.INSTANCE.getBadgeBackgroundColor(verifiedType, 0);
             if (customVerifiedColor != 0) {
                 Theme.setDrawableColor(Theme.dialogs_verifiedDrawable, customVerifiedColor);
             }

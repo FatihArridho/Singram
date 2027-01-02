@@ -48,8 +48,8 @@ import org.telegram.ui.PremiumPreviewFragment;
 
 import java.util.ArrayList;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.ProtectedContentPolicyHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.ProtectedContentPolicyHelper;
 
 @SuppressLint("ViewConstructor")
 public class SearchDownloadsContainer extends FrameLayout implements NotificationCenter.NotificationCenterDelegate {

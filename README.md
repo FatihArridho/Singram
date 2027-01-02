@@ -27,7 +27,7 @@ The app keeps the NagramX and Niagram feature sets on top of the latest Telegram
 - No sponsored messages or ads in chats
 - 16 KB memory page size support (Android 15+), APK Signature Scheme v2 + v3
 
-**Neo-Settings**
+**Sin Settings**
 - Searchable settings hub: General, Appearance, Chats, Ghost Mode, Spy Mode, Translator, Passcode, Experimental, About
 - Export / import all settings, reset to defaults, restart the app
 
@@ -149,7 +149,7 @@ Aplikasi tetap membawa fitur NagramX dan Niagram di atas kode Telegram Android t
 - Tanpa pesan sponsor atau iklan di chat
 - Dukungan halaman memori 16 KB (Android 15+), APK Signature Scheme v2 + v3
 
-**Neo-Settings**
+**Sin Settings**
 - Pusat pengaturan dengan pencarian: General, Appearance, Chats, Ghost Mode, Spy Mode, Translator, Passcode, Experimental, About
 - Export / import semua pengaturan, reset ke default, restart aplikasi
 

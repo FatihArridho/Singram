@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.IdentityHashMap;
 
 import kotlin.Pair;
-import top.nkbe.niagram.utils.StringUtils;
+import top.nkbe.singram.utils.StringUtils;
 
 public class RichMarkdownTableSendTest {
 

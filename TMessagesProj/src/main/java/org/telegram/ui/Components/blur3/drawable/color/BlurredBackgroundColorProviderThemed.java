@@ -11,7 +11,7 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.utils.glass.GlassEngine;
 
-import top.nkbe.niagram.helpers.GlassConfigHelper;
+import top.nkbe.singram.helpers.GlassConfigHelper;
 
 public class BlurredBackgroundColorProviderThemed implements BlurredBackgroundColorProvider {
 

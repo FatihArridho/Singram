@@ -77,7 +77,7 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.QRCodeBottomSheet;
 import org.telegram.ui.Components.SectionsScrollView;
 
-import top.nkbe.niagram.helpers.LocalNetworkPermissionHelper;
+import top.nkbe.singram.helpers.LocalNetworkPermissionHelper;
 
 import java.io.UnsupportedEncodingException;
 import java.net.URLDecoder;

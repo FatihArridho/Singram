@@ -137,12 +137,12 @@ import java.util.regex.Pattern;
 
 import me.vkryl.core.BitwiseUtils;
 
-import top.nkbe.niagram.filters.ReactionFilter;
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.helpers.WidePostPolicyHelper;
-import top.nkbe.niagram.syntaxhighlight.SyntaxHighlight;
-import top.nkbe.niagram.utils.StringUtils;
+import top.nkbe.singram.filters.ReactionFilter;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.helpers.WidePostPolicyHelper;
+import top.nkbe.singram.syntaxhighlight.SyntaxHighlight;
+import top.nkbe.singram.utils.StringUtils;
 
 public class MessageObject {
     private static final int MESSAGE_ID_RESERVED_BITS_MASK = 0x70000000;

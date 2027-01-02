@@ -579,7 +579,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">توثيق حسابي</string>
     <string name="VerifySelfDetail">يعرض شارة توثيق على حسابك الحالي (محليًا فقط)</string>
-    <string name="NiagramVerifiedOfficial">Singram الرسمي</string>
+    <string name="SingramVerifiedOfficial">Singram الرسمي</string>
     <string name="NagramVerifiedDev">مطوّر Nagram</string>
 
     <!-- Input Text Animations -->
@@ -797,7 +797,7 @@
     <string name="More">المزيد</string>
     <string name="ShowIdAndDc">إظهار المعرّف / مركز البيانات في الملف الشخصي</string>
     <string name="DialogsSettings">الدردشات</string>
-    <string name="NiagramXPushService">خدمة الإشعارات الفورية</string>
+    <string name="SingramPushService">خدمة الإشعارات الفورية</string>
     <string name="DisableSystemAccount">تعطيل حساب النظام</string>
     <string name="DisableProxyWhenVpnEnabled">تعطيل الوكيل عند تفعيل VPN</string>
     <string name="SkipOpenLinkConfirm">تخطي تأكيد فتح الروابط</string>

@@ -579,7 +579,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Mich selbst verifizieren</string>
     <string name="VerifySelfDetail">Zeigt ein Verifizierungs-Abzeichen für dein aktuelles Konto an (nur lokal)</string>
-    <string name="NiagramVerifiedOfficial">Singram Offiziell</string>
+    <string name="SingramVerifiedOfficial">Singram Offiziell</string>
     <string name="NagramVerifiedDev">Nagram-Entwickler</string>
 
     <!-- Input Text Animations -->
@@ -797,7 +797,7 @@
     <string name="More">Mehr</string>
     <string name="ShowIdAndDc">ID / DC im Profil anzeigen</string>
     <string name="DialogsSettings">Chats</string>
-    <string name="NiagramXPushService">Push-Dienst</string>
+    <string name="SingramPushService">Push-Dienst</string>
     <string name="DisableSystemAccount">Systemkonto deaktivieren</string>
     <string name="DisableProxyWhenVpnEnabled">Proxy bei aktivem VPN deaktivieren</string>
     <string name="SkipOpenLinkConfirm">Bestätigung beim Öffnen von Links überspringen</string>

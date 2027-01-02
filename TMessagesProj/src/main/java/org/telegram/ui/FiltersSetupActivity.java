@@ -77,8 +77,8 @@ import org.telegram.utils.glass.BaseFragmentSimpleGlass;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.folder.FolderIconHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.folder.FolderIconHelper;
 
 public class FiltersSetupActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

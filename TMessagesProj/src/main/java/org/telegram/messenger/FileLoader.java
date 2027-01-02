@@ -31,9 +31,9 @@ import java.util.concurrent.CountDownLatch;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import top.nkbe.niagram.ayu.utils.AyuFileLocation;
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.ProtectedContentPolicyHelper;
+import top.nkbe.singram.ayu.utils.AyuFileLocation;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.ProtectedContentPolicyHelper;
 
 public class FileLoader extends BaseController {
 

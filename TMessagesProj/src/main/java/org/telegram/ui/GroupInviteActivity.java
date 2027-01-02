@@ -44,7 +44,7 @@ import org.telegram.ui.Components.RecyclerListView;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-import top.nkbe.niagram.utils.ProxyUtil;
+import top.nkbe.singram.utils.ProxyUtil;
 
 public class GroupInviteActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 

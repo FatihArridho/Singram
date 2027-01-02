@@ -128,8 +128,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.ProtectedContentPolicyHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.ProtectedContentPolicyHelper;
 
 public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate, DownloadController.FileDownloadProgressListener {
     public static final int PLAY_ONCE = 3;

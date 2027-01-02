@@ -199,10 +199,10 @@ import java.util.HashSet;
 import java.util.Objects;
 
 import kotlin.Unit;
-import top.nkbe.niagram.ui.BottomBuilder;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.utils.ProxyUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.ui.BottomBuilder;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.utils.ProxyUtil;
+import top.nkbe.singram.config.NyaConfig;
 
 @SuppressWarnings("unchecked")
 public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, DialogCell.DialogCellDelegate, RecyclerListView.SectionContentAboveTop {
@@ -1303,9 +1303,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     return object;
                 }
             }
-            if (mediaPages[0].selectedType == 0 && (closing ? (top.nkbe.niagram.config.NyaConfig.INSTANCE.getScrollToSeenPhotoOnClose().Bool() || (firstVisiblePosition >= 0 && lastVisiblePosition >= 0)) : (firstVisiblePosition >= 0 && lastVisiblePosition >= 0))) {
+            if (mediaPages[0].selectedType == 0 && (closing ? (top.nkbe.singram.config.NyaConfig.INSTANCE.getScrollToSeenPhotoOnClose().Bool() || (firstVisiblePosition >= 0 && lastVisiblePosition >= 0)) : (firstVisiblePosition >= 0 && lastVisiblePosition >= 0))) {
                 int position = photoVideoAdapter.getPositionForIndex(index);
-                if (closing && top.nkbe.niagram.config.NyaConfig.INSTANCE.getScrollToSeenPhotoOnClose().Bool() && position >= 0) {
+                if (closing && top.nkbe.singram.config.NyaConfig.INSTANCE.getScrollToSeenPhotoOnClose().Bool() && position >= 0) {
                     mediaPages[0].layoutManager.scrollToPositionWithOffset(position, 0);
                     delegate.scrollToSharedMedia();
                 } else if (position <= firstVisiblePosition) {

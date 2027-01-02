@@ -30,7 +30,7 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class AdminLogFilterAlert2 extends BottomSheetWithRecyclerListView {
 

@@ -97,7 +97,7 @@ import java.util.Collections;
 
 import me.vkryl.core.BitwiseUtils;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 class ChatMessagePoll {
 
     private final ChatMessageCell cell;

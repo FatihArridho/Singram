@@ -76,7 +76,7 @@ import org.telegram.utils.glass.GlassEngine;
 
 import java.util.ArrayList;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class LiteModeSettingsActivity extends BaseFragment {
 

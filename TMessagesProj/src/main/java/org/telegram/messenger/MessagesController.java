@@ -139,20 +139,20 @@ import java.util.stream.Collectors;
 
 import me.vkryl.core.BitwiseUtils;
 
-import top.nkbe.niagram.filters.AyuFilter;
-import top.nkbe.niagram.filters.ReactionFilter;
-import top.nkbe.niagram.helpers.ChatsHelper;
-import top.nkbe.niagram.helpers.LocalNameHelper;
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.filters.AyuFilter;
+import top.nkbe.singram.filters.ReactionFilter;
+import top.nkbe.singram.helpers.ChatsHelper;
+import top.nkbe.singram.helpers.LocalNameHelper;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.config.NyaConfig;
 import xyz.nextalone.nagram.helper.LocalPremiumStatusHelper;
 
-import top.nkbe.niagram.ayu.AyuConstants;
-import top.nkbe.niagram.ayu.messages.AyuSavePreferences;
-import top.nkbe.niagram.ayu.messages.AyuMessagesController;
-import top.nkbe.niagram.ayu.utils.AyuState;
-import top.nkbe.niagram.ayu.utils.LastSeenHelper;
+import top.nkbe.singram.ayu.AyuConstants;
+import top.nkbe.singram.ayu.messages.AyuSavePreferences;
+import top.nkbe.singram.ayu.messages.AyuMessagesController;
+import top.nkbe.singram.ayu.utils.AyuState;
+import top.nkbe.singram.ayu.utils.LastSeenHelper;
 
 public class MessagesController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 

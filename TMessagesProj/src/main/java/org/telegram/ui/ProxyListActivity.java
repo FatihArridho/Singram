@@ -77,10 +77,10 @@ import java.util.HashSet;
 import java.util.Collections;
 import java.util.List;
 
-import top.nkbe.niagram.helpers.LocalNetworkPermissionHelper;
-import top.nkbe.niagram.helpers.WebSocketHelper;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.utils.ProxyUtil;
+import top.nkbe.singram.helpers.LocalNetworkPermissionHelper;
+import top.nkbe.singram.helpers.WebSocketHelper;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.utils.ProxyUtil;
 import org.telegram.messenger.ApplicationLoader;
 
 public class ProxyListActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {

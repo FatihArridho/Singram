@@ -266,16 +266,16 @@ import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.core.BitwiseUtils;
 
-import top.nkbe.niagram.filters.ReactionFilter;
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.helpers.TimeStringHelper;
-import top.nkbe.niagram.helpers.TranscribeHelper;
-import top.nkbe.niagram.helpers.WidePostPolicyHelper;
-import top.nkbe.niagram.utils.AndroidUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.filters.ReactionFilter;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.helpers.TimeStringHelper;
+import top.nkbe.singram.helpers.TranscribeHelper;
+import top.nkbe.singram.helpers.WidePostPolicyHelper;
+import top.nkbe.singram.utils.AndroidUtil;
+import top.nkbe.singram.config.NyaConfig;
 import xyz.nextalone.nagram.helper.BookmarksHelper;
 
-import static top.nkbe.niagram.helpers.MessageHelper.showForwardDate;
+import static top.nkbe.singram.helpers.MessageHelper.showForwardDate;
 
 public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate, ImageReceiver.ImageReceiverDelegate,
         DownloadController.FileDownloadProgressListener, TextSelectionHelper.SelectableView,
@@ -12978,7 +12978,7 @@ public class ChatMessageCell extends BaseCell implements SeekBar.SeekBarDelegate
             } else if (drawInstantViewType == 20) {
                 str = getString(R.string.OpenGift);
             } else if (drawInstantViewType == 21) {
-                str = getString(R.string.AppUpdate).replace("Telegram", getString(R.string.NiagramX));
+                str = getString(R.string.AppUpdate).replace("Telegram", getString(R.string.Singram));
             } else if (drawInstantViewType == 23) {
                 str = getString(R.string.OpenStickerSet);
             } else if (drawInstantViewType == 24) {

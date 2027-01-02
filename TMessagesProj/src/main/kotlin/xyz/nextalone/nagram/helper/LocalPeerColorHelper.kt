@@ -4,7 +4,7 @@ import androidx.core.content.edit
 import com.google.gson.Gson
 import org.telegram.messenger.UserConfig
 import org.telegram.tlgen.TLGen_User
-import top.nkbe.niagram.config.NyaConfig
+import top.nkbe.singram.config.NyaConfig
 
 data class LocalQuoteColorData(
     var colorId: Int?, var emojiId: Long?, var profileColorId: Int?, var profileEmojiId: Long?

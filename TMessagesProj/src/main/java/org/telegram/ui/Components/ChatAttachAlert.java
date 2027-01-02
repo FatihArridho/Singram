@@ -194,13 +194,13 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import kotlin.Unit;
-import top.nkbe.niagram.helpers.ChatsHelper;
-import top.nkbe.niagram.llm.LlmConfig;
-import top.nkbe.niagram.translate.Translator;
-import top.nkbe.niagram.translate.TranslatorKt;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.utils.AndroidUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.helpers.ChatsHelper;
+import top.nkbe.singram.llm.LlmConfig;
+import top.nkbe.singram.translate.Translator;
+import top.nkbe.singram.translate.TranslatorKt;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.utils.AndroidUtil;
+import top.nkbe.singram.config.NyaConfig;
 
 import java.util.Objects;
 
@@ -4136,7 +4136,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
 
         BlurredBackgroundProvider colorProvider = new BlurredBackgroundProviderBuilder(resourcesProvider)
             .setBackgroundColor((r, isDark) -> {
-                final float alpha = top.nkbe.niagram.helpers.GlassConfigHelper.getGlassAlpha();
+                final float alpha = top.nkbe.singram.helpers.GlassConfigHelper.getGlassAlpha();
                 final int colorBg = Theme.getColor(isDark ? Theme.key_windowBackgroundGray : Theme.key_dialogBackgroundGray, r);
                 final int colorTarget = Theme.getColor(Theme.key_windowBackgroundWhite, r);
                 if (hasOverridenWebviewBackgroundColor) {

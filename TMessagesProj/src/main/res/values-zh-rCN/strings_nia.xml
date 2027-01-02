@@ -40,7 +40,7 @@
     <string name="CustomEditedMessage">自定义已编辑消息标记</string>
     <string name="NotificationIcon">通知图标样式</string>
     <string name="NotificationIconTelegram">Telegram</string>
-    <string name="NotificationIconNiagram">Singram</string>
+    <string name="NotificationIconSingram">Singram</string>
     <string name="NotificationIconNeko">Neko</string>
     <string name="NotificationIconColorful">缤纷</string>
     <string name="Official">官方</string>
@@ -168,8 +168,8 @@
     <string name="GlassResetDone">已恢复玻璃默认设置</string>
     <string name="GlassRequiresAndroid12">玻璃模糊效果需要 Android 12 或更高版本。</string>
     <string name="GlassLiquidRequiresAndroid13">光学折射效果需要 Android 13 或更高版本；Android 12 仍支持透明度、磨砂模糊与边缘高光调节。</string>
-    <string name="CollapseChatMenuNiagram">折叠聊天右上角 Singram 菜单</string>
-    <string name="CollapseChatMenuNiagramDetail">将聊天标题栏中的 Niagram 扩展项收纳进“Singram”子菜单。</string>
+    <string name="CollapseChatMenuSingram">折叠聊天右上角 Singram 菜单</string>
+    <string name="CollapseChatMenuSingramDetail">将聊天标题栏中的 Singram 扩展项收纳进“Singram”子菜单。</string>
     <string name="DisableGooeyAvatarAnimation">禁用头像融合动画</string>
     <string name="ShowSquareAvatar">方形头像</string>
     <string name="ClownAvatarForBlockedUsers">被屏蔽用户头像显示为小丑</string>
@@ -678,7 +678,7 @@
     <string name="DisableProxyWhenVpnEnabledDesc">检测到系统 VPN 时自动暂停代理。注意：切换网络（如 Wi-Fi 切换到移动网络）或 VPN 重连时，代理可能会短暂恢复。</string>
     <string name="VerifySelf">给自己点亮认证徽章</string>
     <string name="VerifySelfDetail">在本地为当前账号显示专属认证徽章</string>
-    <string name="NiagramVerifiedOfficial">Singram 开发者</string>
+    <string name="SingramVerifiedOfficial">Singram 开发者</string>
     <string name="NagramVerifiedDev">Nagram 开发者</string>
 
     <!-- Input Text Animations -->
@@ -905,7 +905,7 @@
     <string name="More">更多</string>
     <string name="ShowIdAndDc">在个人资料中显示 ID / DC</string>
     <string name="DialogsSettings">聊天列表</string>
-    <string name="NiagramXPushService">推送服务</string>
+    <string name="SingramPushService">推送服务</string>
     <string name="DisableSystemAccount">禁用系统账户</string>
     <string name="DisableProxyWhenVpnEnabled">启用 VPN 时禁用代理</string>
     <string name="SkipOpenLinkConfirm">跳过打开链接确认</string>

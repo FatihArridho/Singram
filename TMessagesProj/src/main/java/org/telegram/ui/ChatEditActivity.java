@@ -122,9 +122,9 @@ import java.util.List;
 import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.LocalNameHelper;
-import top.nkbe.niagram.utils.AndroidUtil;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.LocalNameHelper;
+import top.nkbe.singram.utils.AndroidUtil;
 
 public class ChatEditActivity extends BaseFragment implements ImageUpdater.ImageUpdaterDelegate, NotificationCenter.NotificationCenterDelegate {
 

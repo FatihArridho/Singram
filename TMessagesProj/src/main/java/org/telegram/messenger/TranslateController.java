@@ -53,12 +53,12 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.Set;
 
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.helpers.TranslationLanguageHelper;
-import top.nkbe.niagram.translate.Translator;
-import top.nkbe.niagram.translate.TranslatorKt;
-import top.nkbe.niagram.translate.source.LLMTranslator;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.helpers.TranslationLanguageHelper;
+import top.nkbe.singram.translate.Translator;
+import top.nkbe.singram.translate.TranslatorKt;
+import top.nkbe.singram.translate.source.LLMTranslator;
+import top.nkbe.singram.config.NyaConfig;
 
 public class TranslateController extends BaseController {
 
@@ -1391,7 +1391,7 @@ public class TranslateController extends BaseController {
             source.entities = message.messageOwner.entities;
         }
 
-        // --- NagramX Start ---
+        // --- Singram Start ---
         if (TextUtils.isEmpty(source.text) || MessageHelper.shouldSkipTranslation(source.text)) {
             finishLoadingTranslation(message.getId(), isTranscription);
             callback.run(isTranscription, message.getId(), null, language);
@@ -1431,7 +1431,7 @@ public class TranslateController extends BaseController {
             });
             return;
         }
-        // --- NagramX End ---
+        // --- Singram End ---
 
         PendingTranslation pendingTranslation;
         synchronized (this) {
@@ -1731,7 +1731,7 @@ public class TranslateController extends BaseController {
 
         long dialogId = message.getDialogId();
 
-        // --- NagramX Start ---
+        // --- Singram Start ---
         if (NyaConfig.translationProvider.Int() != Translator.providerTelegram) {
             final TLRPC.MessageMedia media = MessageObject.getMedia(message);
             if (!(media instanceof TLRPC.TL_messageMediaPoll)) {
@@ -1771,7 +1771,7 @@ public class TranslateController extends BaseController {
             });
             return;
         }
-        // --- NagramX End ---
+        // --- Singram End ---
 
         PendingPollTranslation pendingTranslation;
         synchronized (this) {
@@ -2404,7 +2404,7 @@ public class TranslateController extends BaseController {
 
         translatingStories.add(key);
 
-        // --- NagramX Start ---
+        // --- Singram Start ---
         if (NyaConfig.translationProvider.Int() != Translator.providerTelegram) {
             Translator.translate(storyItem.caption, storyItem.entities, new Translator.Companion.TranslateCallBack2() {
                 @Override
@@ -2436,7 +2436,7 @@ public class TranslateController extends BaseController {
             });
             return;
         }
-        // --- NagramX End ---
+        // --- Singram End ---
 
         final TLMethod_messages_translateText req = new TLMethod_messages_translateText();
         req.flags |= 2;
@@ -2572,7 +2572,7 @@ public class TranslateController extends BaseController {
 
         translatingPhotos.add(key);
 
-        // --- NagramX Start ---
+        // --- Singram Start ---
         if (NyaConfig.translationProvider.Int() != Translator.providerTelegram) {
             final long start = System.currentTimeMillis();
             Translator.translate(messageObject.messageOwner.message, messageObject.messageOwner.entities, new Translator.Companion.TranslateCallBack2() {
@@ -2606,7 +2606,7 @@ public class TranslateController extends BaseController {
             });
             return;
         }
-        // --- NagramX End ---
+        // --- Singram End ---
 
         final TLMethod_messages_translateText req = new TLMethod_messages_translateText();
         req.flags |= 2;

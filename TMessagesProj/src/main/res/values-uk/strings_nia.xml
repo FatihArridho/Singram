@@ -497,7 +497,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Верифікувати себе</string>
     <string name="VerifySelfDetail">Локально відображати ексклюзивний значок верифікації для поточного акаунта</string>
-    <string name="NiagramVerifiedOfficial">Представник Singram</string>
+    <string name="SingramVerifiedOfficial">Представник Singram</string>
     <string name="NagramVerifiedDev">Розробник Nagram</string>
 
     <!-- Input Text Animations -->
@@ -700,7 +700,7 @@
     <string name="More">Більше</string>
     <string name="ShowIdAndDc">Показати ID/DC в профілі</string>
     <string name="DialogsSettings">Чати</string>
-    <string name="NiagramXPushService">Служба Push-сповіщень</string>
+    <string name="SingramPushService">Служба Push-сповіщень</string>
     <string name="DisableSystemAccount">Приховати акаунт у системі</string>
     <string name="DisableProxyWhenVpnEnabled">Вимкнути проксі, коли увімкнено VPN</string>
     <string name="SkipOpenLinkConfirm">Пропустити підтвердження відкриття посилання</string>
@@ -891,7 +891,7 @@
     <string name="PushServiceTypeUnified">UnifiedPush</string>
     <string name="PushServiceTypeMicroG">microG</string>
     <string name="Pangu">Pangu (пробіли між CJK та латиницею)</string>
-    <string name="NiagramX">Singram</string>
+    <string name="Singram">Singram</string>
     <string name="LlmApiUrlHint">https://api.openai.com/v1</string>
     <string name="LlmApiUrlDefault">https://generativelanguage.googleapis.com/v1beta/openai</string>
     <string name="LlmModelNameDefault">gemini-flash-latest</string>

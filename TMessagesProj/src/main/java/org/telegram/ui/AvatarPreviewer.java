@@ -67,8 +67,8 @@ import org.telegram.ui.Components.chat.ViewPositionWatcher;
 import java.util.Objects;
 
 import kotlin.Unit;
-import top.nkbe.niagram.ui.BottomBuilder;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.ui.BottomBuilder;
+import top.nkbe.singram.config.NyaConfig;
 
 public class AvatarPreviewer {
 

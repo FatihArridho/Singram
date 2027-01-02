@@ -22,8 +22,8 @@ import java.security.interfaces.ECPublicKey;
 import java.security.spec.ECGenParameterSpec;
 import java.security.spec.PKCS8EncodedKeySpec;
 
-import top.nkbe.niagram.utils.WebPushDecryptor;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.utils.WebPushDecryptor;
+import top.nkbe.singram.config.NyaConfig;
 
 @SuppressWarnings("NullableProblems")
 public class UnifiedPushService extends PushService {
@@ -102,7 +102,7 @@ public class UnifiedPushService extends PushService {
         numOfReceivedNotifications++;
 
         PowerManager pm = (PowerManager) getSystemService(POWER_SERVICE);
-        PowerManager.WakeLock wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "niagramx:wp");
+        PowerManager.WakeLock wakeLock = pm.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "singram:wp");
         wakeLock.acquire(WAKELOCK_TIMEOUT_MS);
 
         loadWebPushKeys();

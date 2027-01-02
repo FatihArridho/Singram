@@ -210,7 +210,7 @@ import java.util.Locale;
 import java.util.Map;
 import android.graphics.Typeface;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class StarGiftSheet extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 

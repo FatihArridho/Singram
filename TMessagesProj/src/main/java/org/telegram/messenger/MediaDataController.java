@@ -113,8 +113,8 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import top.nkbe.niagram.helpers.EntitiesHelper;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.helpers.EntitiesHelper;
+import top.nkbe.singram.config.NyaConfig;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {

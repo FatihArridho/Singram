@@ -62,7 +62,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.Locale;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class ContextLinkCell extends FrameLayout implements DownloadController.FileDownloadProgressListener {
 

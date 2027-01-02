@@ -99,9 +99,9 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import kotlin.Unit;
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.location.NekoLocation;
-import top.nkbe.niagram.ui.BottomBuilder;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.location.NekoLocation;
+import top.nkbe.singram.ui.BottomBuilder;
 
 public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate {
 

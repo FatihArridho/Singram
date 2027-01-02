@@ -38,7 +38,7 @@ import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.core.content.ContextCompat;
 
-import top.nkbe.niagram.ayu.utils.LastSeenHelper;
+import top.nkbe.singram.ayu.utils.LastSeenHelper;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
@@ -78,9 +78,9 @@ import java.util.concurrent.atomic.AtomicReference;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.ChatHeaderConfigHelper;
-import top.nkbe.niagram.helpers.MessageHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.ChatHeaderConfigHelper;
+import top.nkbe.singram.helpers.MessageHelper;
 
 public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.Target, NotificationCenter.NotificationCenterDelegate, Theme.Colorable {
 
@@ -1388,17 +1388,17 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
             rightDrawableIsScamOrVerified = false;
             rightDrawable2ContentDescription = null;
         } else if (verified) {
-            int verifiedType = top.nkbe.niagram.helpers.NiagramVerifiedHelper.TYPE_NONE;
+            int verifiedType = top.nkbe.singram.helpers.SingramVerifiedHelper.TYPE_NONE;
             if (parentFragment instanceof org.telegram.ui.ChatActivity) {
                 org.telegram.ui.ChatActivity ca = (org.telegram.ui.ChatActivity) parentFragment;
                 if (ca.getCurrentUser() != null) {
-                    verifiedType = top.nkbe.niagram.helpers.NiagramVerifiedHelper.getUserVerifiedType(ca.getCurrentUser());
+                    verifiedType = top.nkbe.singram.helpers.SingramVerifiedHelper.getUserVerifiedType(ca.getCurrentUser());
                 } else if (ca.getCurrentChat() != null) {
-                    verifiedType = top.nkbe.niagram.helpers.NiagramVerifiedHelper.getChatVerifiedType(ca.getCurrentChat());
+                    verifiedType = top.nkbe.singram.helpers.SingramVerifiedHelper.getChatVerifiedType(ca.getCurrentChat());
                 }
             }
             int defaultColor = getThemedColor(Theme.key_profile_verifiedBackground);
-            int bgColor = top.nkbe.niagram.helpers.NiagramVerifiedHelper.getBadgeBackgroundColor(verifiedType, defaultColor);
+            int bgColor = top.nkbe.singram.helpers.SingramVerifiedHelper.getBadgeBackgroundColor(verifiedType, defaultColor);
             verifiedBackground = getResources().getDrawable(R.drawable.verified_area).mutate();
             ThemeBind.drawableColorFilter(this, verifiedBackground, Theme.key_profile_verifiedBackground, resourcesProvider, PorterDuff.Mode.MULTIPLY);
             verifiedCheck = getResources().getDrawable(R.drawable.verified_check).mutate();
@@ -1406,9 +1406,9 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
             Drawable verifiedDrawable = new CombinedDrawable(verifiedBackground, verifiedCheck);
             titleTextView.setRightDrawable2(verifiedDrawable);
             rightDrawableIsScamOrVerified = true;
-            if (verifiedType == top.nkbe.niagram.helpers.NiagramVerifiedHelper.TYPE_NIAGRAM_OFFICIAL) {
-                rightDrawable2ContentDescription = getString(R.string.NiagramVerifiedOfficial);
-            } else if (verifiedType == top.nkbe.niagram.helpers.NiagramVerifiedHelper.TYPE_NAGRAM_DEV) {
+            if (verifiedType == top.nkbe.singram.helpers.SingramVerifiedHelper.TYPE_NIAGRAM_OFFICIAL) {
+                rightDrawable2ContentDescription = getString(R.string.SingramVerifiedOfficial);
+            } else if (verifiedType == top.nkbe.singram.helpers.SingramVerifiedHelper.TYPE_NAGRAM_DEV) {
                 rightDrawable2ContentDescription = getString(R.string.NagramVerifiedDev);
             } else {
                 rightDrawable2ContentDescription = getString(R.string.AccDescrVerified);

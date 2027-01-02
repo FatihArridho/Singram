@@ -21,7 +21,7 @@ import org.telegram.ui.Components.MessagePreviewView;
 
 import java.util.ArrayList;
 
-import top.nkbe.niagram.helpers.EmbedFixerHelper;
+import top.nkbe.singram.helpers.EmbedFixerHelper;
 
 public class MessagePreviewParams {
 

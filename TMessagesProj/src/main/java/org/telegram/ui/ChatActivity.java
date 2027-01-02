@@ -144,20 +144,20 @@ import androidx.viewpager.widget.ViewPager;
 
 import com.google.zxing.common.detector.MathUtils;
 
-import top.nkbe.niagram.ayu.AyuConstants;
-import top.nkbe.niagram.ayu.AyuUtils;
-import top.nkbe.niagram.ayu.database.AyuData;
-import top.nkbe.niagram.ayu.messages.AyuMessagesController;
-import top.nkbe.niagram.ayu.messages.AyuSavePreferences;
-import top.nkbe.niagram.ayu.proprietary.AyuHistoryHook;
-import top.nkbe.niagram.ayu.proprietary.AyuMessageUtils;
-import top.nkbe.niagram.ayu.ui.AyuMessageHistory;
-import top.nkbe.niagram.ayu.ui.AyuViewDeleted;
-import top.nkbe.niagram.ayu.ui.DummyView;
-import top.nkbe.niagram.ayu.utils.AyuGhostPreferences;
-import top.nkbe.niagram.ayu.utils.AyuGhostUtils;
-import top.nkbe.niagram.ayu.utils.AyuState;
-import top.nkbe.niagram.ayu.utils.LastSeenHelper;
+import top.nkbe.singram.ayu.AyuConstants;
+import top.nkbe.singram.ayu.AyuUtils;
+import top.nkbe.singram.ayu.database.AyuData;
+import top.nkbe.singram.ayu.messages.AyuMessagesController;
+import top.nkbe.singram.ayu.messages.AyuSavePreferences;
+import top.nkbe.singram.ayu.proprietary.AyuHistoryHook;
+import top.nkbe.singram.ayu.proprietary.AyuMessageUtils;
+import top.nkbe.singram.ayu.ui.AyuMessageHistory;
+import top.nkbe.singram.ayu.ui.AyuViewDeleted;
+import top.nkbe.singram.ayu.ui.DummyView;
+import top.nkbe.singram.ayu.utils.AyuGhostPreferences;
+import top.nkbe.singram.ayu.utils.AyuGhostUtils;
+import top.nkbe.singram.ayu.utils.AyuState;
+import top.nkbe.singram.ayu.utils.LastSeenHelper;
 
 import org.telegram.PhoneFormat.PhoneFormat;
 import org.telegram.messenger.AccountInstance;
@@ -404,42 +404,42 @@ import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.core.BitwiseUtils;
 import me.vkryl.core.reference.ReferenceList;
 
-import top.nkbe.niagram.BackButtonMenuRecent;
-import top.nkbe.niagram.filters.AyuFilter;
-import top.nkbe.niagram.filters.ReactionFilter;
-import top.nkbe.niagram.filters.RegexFilterEditActivity;
+import top.nkbe.singram.BackButtonMenuRecent;
+import top.nkbe.singram.filters.AyuFilter;
+import top.nkbe.singram.filters.ReactionFilter;
+import top.nkbe.singram.filters.RegexFilterEditActivity;
 import org.telegram.ui.RestrictedLanguagesSelectActivity;
-import top.nkbe.niagram.helpers.ChatHeaderConfigHelper;
-import top.nkbe.niagram.helpers.ChatsHelper;
-import top.nkbe.niagram.helpers.EmbedFixerHelper;
-import top.nkbe.niagram.helpers.GlassConfigHelper;
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.helpers.ProtectedContentPolicyHelper;
-import top.nkbe.niagram.helpers.TranslationLanguageHelper;
-import top.nkbe.niagram.helpers.ReactionLatencyHelper;
-import top.nkbe.niagram.helpers.TranscribeHelper;
-import top.nkbe.niagram.helpers.remote.EmojiHelper;
-import top.nkbe.niagram.llm.LlmConfig;
-import top.nkbe.niagram.menu.copy.CopyPopupWrapper;
-import top.nkbe.niagram.menu.forward.ForwardPopupWrapper;
-import top.nkbe.niagram.menu.reply.ReplyPopupWrapper;
-import top.nkbe.niagram.menu.translate.TranslatePopupWrapper;
-import top.nkbe.niagram.parts.DialogTransKt;
-import top.nkbe.niagram.parts.MessageTransKt;
-import top.nkbe.niagram.parts.PollTransUpdatesKt;
-import top.nkbe.niagram.parts.RichMessageTransHelper;
-import top.nkbe.niagram.helpers.SettingsBackupHelper;
-import top.nkbe.niagram.translate.Translator;
+import top.nkbe.singram.helpers.ChatHeaderConfigHelper;
+import top.nkbe.singram.helpers.ChatsHelper;
+import top.nkbe.singram.helpers.EmbedFixerHelper;
+import top.nkbe.singram.helpers.GlassConfigHelper;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.helpers.ProtectedContentPolicyHelper;
+import top.nkbe.singram.helpers.TranslationLanguageHelper;
+import top.nkbe.singram.helpers.ReactionLatencyHelper;
+import top.nkbe.singram.helpers.TranscribeHelper;
+import top.nkbe.singram.helpers.remote.EmojiHelper;
+import top.nkbe.singram.llm.LlmConfig;
+import top.nkbe.singram.menu.copy.CopyPopupWrapper;
+import top.nkbe.singram.menu.forward.ForwardPopupWrapper;
+import top.nkbe.singram.menu.reply.ReplyPopupWrapper;
+import top.nkbe.singram.menu.translate.TranslatePopupWrapper;
+import top.nkbe.singram.parts.DialogTransKt;
+import top.nkbe.singram.parts.MessageTransKt;
+import top.nkbe.singram.parts.PollTransUpdatesKt;
+import top.nkbe.singram.parts.RichMessageTransHelper;
+import top.nkbe.singram.helpers.SettingsBackupHelper;
+import top.nkbe.singram.translate.Translator;
 import xyz.nextalone.nagram.helper.MotionPhotoHelper;
-import top.nkbe.niagram.translate.TranslatorKt;
-import top.nkbe.niagram.ui.BookmarksActivity;
-import top.nkbe.niagram.ui.BottomBuilder;
-import top.nkbe.niagram.ui.MessageDetailsActivity;
-import top.nkbe.niagram.ui.components.QuickActions;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.utils.AndroidUtil;
-import top.nkbe.niagram.utils.ProxyUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.translate.TranslatorKt;
+import top.nkbe.singram.ui.BookmarksActivity;
+import top.nkbe.singram.ui.BottomBuilder;
+import top.nkbe.singram.ui.MessageDetailsActivity;
+import top.nkbe.singram.ui.components.QuickActions;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.utils.AndroidUtil;
+import top.nkbe.singram.utils.ProxyUtil;
+import top.nkbe.singram.config.NyaConfig;
 import xyz.nextalone.nagram.ToggleResult;
 import xyz.nextalone.nagram.helper.BookmarksHelper;
 import xyz.nextalone.nagram.helper.DoubleTap;
@@ -1784,7 +1784,7 @@ public class ChatActivity extends BaseFragment implements
             final PhotoViewer.PlaceProviderObject place = ChatActivity.this.getPlaceForPhoto(messageObject, fileLocation, index, needPreview, false);
             if (closing) {
                 pendingScrollToSeenMessage = null;
-                if (top.nkbe.niagram.config.NyaConfig.INSTANCE.getScrollToSeenPhotoOnClose().Bool()
+                if (top.nkbe.singram.config.NyaConfig.INSTANCE.getScrollToSeenPhotoOnClose().Bool()
                         && messageObject != null
                         && !isPhotoPlaceVisibleInChatList(place)) {
                     pendingScrollToSeenMessage = messageObject;
@@ -1975,7 +1975,7 @@ public class ChatActivity extends BaseFragment implements
         }
         TLGen_User user = getMessagesController().getUser(userId);
         ReactionLatencyHelper.Info info = ReactionLatencyHelper.getInfo(currentAccount, dialog_id, userId);
-        new top.nkbe.niagram.ui.components.AutoReactionReportBottomSheet(
+        new top.nkbe.singram.ui.components.AutoReactionReportBottomSheet(
             this, currentAccount, dialog_id, currentChat, user, info, getResourceProvider(), null
         ).show();
     }
@@ -4035,7 +4035,7 @@ public class ChatActivity extends BaseFragment implements
             if (chatActivity != null && chatActivity.getDialogId() == UserObject.VERIFY) {
                 return true;
             }
-            if (top.nkbe.niagram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool()) {
+            if (top.nkbe.singram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool()) {
                 return true;
             }
             return chatActivity == null || !(
@@ -4222,7 +4222,7 @@ public class ChatActivity extends BaseFragment implements
                 if (!BlurredBackgroundProviderImpl.checkBlurEnabled(currentAccount, themeDelegate)) {
                     return 0xFFFFFFFF;
                 }
-                return ColorUtils.setAlphaComponent(0xFFFFFFFF, Math.round(top.nkbe.niagram.helpers.GlassConfigHelper.getGlassAlpha() * 255f));
+                return ColorUtils.setAlphaComponent(0xFFFFFFFF, Math.round(top.nkbe.singram.helpers.GlassConfigHelper.getGlassAlpha() * 255f));
             }
         };
         blurredBackgroundColorProviderAccentSend = new BlurredBackgroundColorProviderThemed(themeDelegate, Theme.key_chat_messagePanelSend) {
@@ -5256,20 +5256,20 @@ public class ChatActivity extends BaseFragment implements
             final boolean showViewDeleted = NyaConfig.INSTANCE.getChatMenuItemViewDeleted().Bool() && NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool();
             final boolean showClearDeleted = NyaConfig.INSTANCE.getChatMenuItemClearDeleted().Bool() && NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool();
             final boolean showAutoReaction = ReactionLatencyHelper.isEnabled() && currentChat != null && !ChatObject.isChannelAndNotMegaGroup(currentChat);
-            final boolean isChatLocked = dialog_id != 0 && top.nkbe.niagram.helpers.ChatLockManager.isChatLocked(currentAccount, dialog_id);
+            final boolean isChatLocked = dialog_id != 0 && top.nkbe.singram.helpers.ChatLockManager.isChatLocked(currentAccount, dialog_id);
             final boolean showLockChat = dialog_id != 0 && (NyaConfig.INSTANCE.getChatMenuItemLockChat().Bool() || isChatLocked);
             final boolean showDeleteOwn = !isTopic && NyaConfig.INSTANCE.getChatMenuItemDeleteOwnMessages().Bool()
                     && (ChatObject.isMegagroup(currentChat) || currentChat != null && !ChatObject.isChannel(currentChat));
 
-            if (NyaConfig.INSTANCE.getCollapseChatMenuNiagram().Bool()) {
+            if (NyaConfig.INSTANCE.getCollapseChatMenuSingram().Bool()) {
                 bookmarksItem = null;
                 hideTitleItem = null;
-                final boolean hasAnyNiagramOverflowItem = showToBeginning || showGoToMessage || showRecentMessages
+                final boolean hasAnySingramOverflowItem = showToBeginning || showGoToMessage || showRecentMessages
                         || (showBookmarks && BookmarksHelper.getBookmarkedMessageIds(currentAccount, dialog_id).length > 0)
                         || showHideTitle || showViewDeleted || showClearDeleted || showAutoReaction || showLockChat || showDeleteOwn;
-                if (hasAnyNiagramOverflowItem) {
-                    headerItem.lazilyAddSwipeBackItem(R.drawable.msg_settings_old, null, getString(R.string.NiagramX), () ->
-                        buildNiagramOverflowSubMenu(context, showToBeginning, showGoToMessage, showRecentMessages, showBookmarks, showHideTitle, showViewDeleted, showClearDeleted, showAutoReaction, showLockChat, showDeleteOwn)
+                if (hasAnySingramOverflowItem) {
+                    headerItem.lazilyAddSwipeBackItem(R.drawable.msg_settings_old, null, getString(R.string.Singram), () ->
+                        buildSingramOverflowSubMenu(context, showToBeginning, showGoToMessage, showRecentMessages, showBookmarks, showHideTitle, showViewDeleted, showClearDeleted, showAutoReaction, showLockChat, showDeleteOwn)
                     );
                 }
             } else {
@@ -8083,7 +8083,7 @@ public class ChatActivity extends BaseFragment implements
                         SharedPreferences preferences = MessagesController.getGlobalMainSettings();
                         if (!preferences.getBoolean("secretbot", false)) {
                             AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-                            builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                            builder.setTitle(LocaleController.getString(R.string.Singram));
                             builder.setMessage(LocaleController.getString(R.string.SecretChatContextBotAlert));
                             builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
                             showDialog(builder.create());
@@ -8417,7 +8417,7 @@ public class ChatActivity extends BaseFragment implements
                     return false;
                 } else {
                     AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-                    builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                    builder.setTitle(LocaleController.getString(R.string.Singram));
                     builder.setMessage(LocaleController.getString(R.string.ClearSearch));
                     builder.setPositiveButton(LocaleController.getString(R.string.ClearButton), (dialogInterface, i) -> mentionContainer.getAdapter().clearRecentHashtags());
                     builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
@@ -9506,7 +9506,7 @@ public class ChatActivity extends BaseFragment implements
                     AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
                     builder.setMessage(LocaleController.getString(R.string.AreYouSureUnblockContact));
                     builder.setPositiveButton(LocaleController.getString(R.string.OK), (dialogInterface, i) -> getMessagesController().unblockPeer(currentUser.id));
-                    builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                    builder.setTitle(LocaleController.getString(R.string.Singram));
                     builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
                     showDialog(builder.create());
                 }
@@ -16403,7 +16403,7 @@ public class ChatActivity extends BaseFragment implements
             if (currentEncryptedChat != null && messagesController.secretWebpagePreview == 2) {
                 AndroidUtilities.runOnUIThread(() -> {
                     AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-                    builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                    builder.setTitle(LocaleController.getString(R.string.Singram));
                     builder.setPositiveButton(LocaleController.getString(R.string.OK), (dialog, which) -> {
                         messagesController.secretWebpagePreview = 1;
                         MessagesController.getGlobalMainSettings().edit().putInt("secretWebpage2", getMessagesController().secretWebpagePreview).apply();
@@ -21887,7 +21887,7 @@ public class ChatActivity extends BaseFragment implements
             }
             if (grantResults != null && grantResults.length != 0 && grantResults[0] != PackageManager.PERMISSION_GRANTED) {
                 AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-                builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                builder.setTitle(LocaleController.getString(R.string.Singram));
                 builder.setMessage(LocaleController.getString(R.string.PermissionNoAudioVideoWithHint));
                 builder.setNegativeButton(LocaleController.getString(R.string.PermissionOpenSettings), (dialog, which) -> {
                     try {
@@ -22176,7 +22176,7 @@ public class ChatActivity extends BaseFragment implements
             if (selectedMessagesIds[index].indexOfKey(messageObject.getId()) >= 0) {
                 selectedMessagesIds[index].remove(messageObject.getId());
                 if (!isReport()) {
-                    boolean allowCopy = top.nkbe.niagram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
+                    boolean allowCopy = top.nkbe.singram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
                     if ((messageObject.type == MessageObject.TYPE_TEXT || messageObject.isAnimatedEmoji() || messageObject.caption != null) && (allowCopy || !(messageObject.messageOwner != null && messageObject.messageOwner.noforwards))) {
                         selectedMessagesCanCopyIds[index].remove(messageObject.getId());
                     }
@@ -22214,7 +22214,7 @@ public class ChatActivity extends BaseFragment implements
                 }
                 selectedMessagesIds[index].put(messageObject.getId(), messageObject);
                 if (!isReport()) {
-                    boolean allowCopy = top.nkbe.niagram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
+                    boolean allowCopy = top.nkbe.singram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
                     if ((messageObject.type == MessageObject.TYPE_TEXT || messageObject.isAnimatedEmoji() || messageObject.caption != null) && (allowCopy || !(messageObject.messageOwner != null && messageObject.messageOwner.noforwards))) {
                         selectedMessagesCanCopyIds[index].put(messageObject.getId(), messageObject);
                     }
@@ -22637,26 +22637,26 @@ public class ChatActivity extends BaseFragment implements
         }
         if (chatMode == MODE_SUGGESTIONS && currentChat != null) {
             if (isSubscriberSuggestions) {
-                avatarContainer.setTitle(ForumUtilities.getMonoForumTitle(currentAccount, currentChat), currentChat.scam, currentChat.fake, top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(currentChat), false, null, animated);
+                avatarContainer.setTitle(ForumUtilities.getMonoForumTitle(currentAccount, currentChat), currentChat.scam, currentChat.fake, top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(currentChat), false, null, animated);
             } else if (ChatObject.isMonoForum(currentChat)) {
                 if (threadMessageId == 0) {
                     if (currentChat.linked_monoforum_id != 0) {
                         TLGen_Chat chat = getMessagesController().getChat(currentChat.linked_monoforum_id);
                         if (chat == null) chat = currentChat;
-                        avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(chat.title)), chat.scam, chat.fake, top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(chat), false, chat.emoji_status, animated);
+                        avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(chat.title)), chat.scam, chat.fake, top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(chat), false, chat.emoji_status, animated);
                     } else {
-                        avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(currentChat.title)), currentChat.scam, currentChat.fake, top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(currentChat), false, currentChat.emoji_status, animated);
+                        avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(currentChat.title)), currentChat.scam, currentChat.fake, top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(currentChat), false, currentChat.emoji_status, animated);
                     }
                 } else if (threadMessageId > 0) {
                     final TLGen_User user = getMessagesController().getUser(threadMessageId);
-                    avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(UserObject.getUserName(user))), user.scam, user.fake, top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(user), user.premium, user.emoji_status, animated);
+                    avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(UserObject.getUserName(user))), user.scam, user.fake, top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(user), user.premium, user.emoji_status, animated);
                 } else {
                     TLGen_Chat chat = getMessagesController().getChat(-threadMessageId);
                     if (chat == null) chat = currentChat;
-                    avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(chat.title)), chat.scam, chat.fake, top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(chat), false, chat.emoji_status, animated);
+                    avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(chat.title)), chat.scam, chat.fake, top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(chat), false, chat.emoji_status, animated);
                 }
             } else {
-                avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(currentChat.title)), currentChat.scam, currentChat.fake, top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(currentChat), false, currentChat.emoji_status, animated);
+                avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(currentChat.title)), currentChat.scam, currentChat.fake, top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(currentChat), false, currentChat.emoji_status, animated);
             }
         } else if (chatMode == MODE_WELCOME_MESSAGES) {
             avatarContainer.setTitle(getString(R.string.WelcomeMessage));
@@ -22721,7 +22721,7 @@ public class ChatActivity extends BaseFragment implements
         } else if (chatMode == MODE_PINNED) {
             avatarContainer.setTitle(LocaleController.formatPluralString("PinnedMessagesCount", getPinnedMessagesCount()));
         } else if (currentChat != null) {
-            avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(currentChat.title)), currentChat.scam, currentChat.fake, top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(currentChat), false, currentChat.emoji_status, animated);
+            avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(currentChat.title)), currentChat.scam, currentChat.fake, top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(currentChat), false, currentChat.emoji_status, animated);
         } else if (currentUser != null) {
             if (currentUser.self) {
                 avatarContainer.setTitle(LocaleController.getString(R.string.SavedMessages));
@@ -22731,13 +22731,13 @@ public class ChatActivity extends BaseFragment implements
                 final boolean premium = !spam && getMessagesController().isPremiumUser(currentUser);
                 final TLRPC.EmojiStatus emojiStatus = !spam && !titleEmojiStatusHidden ? currentUser.emoji_status : null;
                 if (!TextUtils.isEmpty(currentUser.phone)) {
-                    avatarContainer.setTitle(PhoneFormat.getInstance().format("+" + currentUser.phone), currentUser.scam, currentUser.fake, spam, top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(currentUser), premium, emojiStatus, animated);
+                    avatarContainer.setTitle(PhoneFormat.getInstance().format("+" + currentUser.phone), currentUser.scam, currentUser.fake, spam, top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(currentUser), premium, emojiStatus, animated);
                 } else {
-                    avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(UserObject.getUserName(currentUser))), currentUser.scam, currentUser.fake, spam, top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(currentUser), premium, emojiStatus, animated);
+                    avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(UserObject.getUserName(currentUser))), currentUser.scam, currentUser.fake, spam, top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(currentUser), premium, emojiStatus, animated);
                 }
             } else {
                 final boolean spam = isSpamMarkedDialog();
-                avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(UserObject.getUserName(currentUser))), currentUser.scam, currentUser.fake, spam, top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(currentUser), !spam && getMessagesController().isPremiumUser(currentUser), !spam && !titleEmojiStatusHidden && !MessagesController.isSupportUser(currentUser) ? currentUser.emoji_status : null, animated);
+                avatarContainer.setTitle(AndroidUtilities.removeRTL(AndroidUtilities.removeDiacritics(UserObject.getUserName(currentUser))), currentUser.scam, currentUser.fake, spam, top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(currentUser), !spam && getMessagesController().isPremiumUser(currentUser), !spam && !titleEmojiStatusHidden && !MessagesController.isSupportUser(currentUser) ? currentUser.emoji_status : null, animated);
             }
         }
         setParentActivityTitle(avatarContainer.getTitleTextView().getText());
@@ -23092,7 +23092,7 @@ public class ChatActivity extends BaseFragment implements
         }
         if (!file.exists()) {
             AlertDialog.Builder builder = new AlertDialog.Builder(getContext(), themeDelegate);
-            builder.setTitle(getString(R.string.NiagramX));
+            builder.setTitle(getString(R.string.Singram));
             builder.setPositiveButton(getString("OK", R.string.OK), null);
             boolean alreadyDownloading = object != null && object.isVideo() && FileLoader.getInstance(object.currentAccount).isLoadingFile(object.getFileName());
             if (alreadyDownloading) {
@@ -26201,7 +26201,7 @@ public class ChatActivity extends BaseFragment implements
                     return;
                 }
                 AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-                builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                builder.setTitle(LocaleController.getString(R.string.Singram));
                 Map<String, Integer> colorsReplacement = new HashMap<>();
                 colorsReplacement.put("info1", getThemedColor(Theme.key_dialogTopBackground));
                 colorsReplacement.put("info2", getThemedColor(Theme.key_dialogTopBackground));
@@ -37435,7 +37435,7 @@ public class ChatActivity extends BaseFragment implements
                     AlertsCreator.processError(currentAccount, error, ChatActivity.this, req);
                 } else {
                     AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-                    builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                    builder.setTitle(LocaleController.getString(R.string.Singram));
                     builder.setMessage(LocaleController.getString(R.string.EditMessageError));
                     builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
                     showDialog(builder.create());
@@ -37471,7 +37471,7 @@ public class ChatActivity extends BaseFragment implements
                         return;
                     }
                     AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-                    builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                    builder.setTitle(LocaleController.getString(R.string.Singram));
                     builder.setMessage(LocaleController.getString(R.string.EditMessageError));
                     builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
                     showDialog(builder.create());
@@ -38068,7 +38068,7 @@ public class ChatActivity extends BaseFragment implements
                                 return;
                             }
                             AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-                            builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                            builder.setTitle(LocaleController.getString(R.string.Singram));
                             builder.setMessage(LocaleController.getString(R.string.IncorrectTheme));
                             builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
                             preserveDim = true;
@@ -38087,7 +38087,7 @@ public class ChatActivity extends BaseFragment implements
                                 return;
                             }
                             AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-                            builder.setTitle(LocaleController.getString(R.string.NiagramX));
+                            builder.setTitle(LocaleController.getString(R.string.Singram));
                             builder.setMessage(LocaleController.getString(R.string.IncorrectLocalization));
                             builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
                             preserveDim = true;
@@ -38110,7 +38110,7 @@ public class ChatActivity extends BaseFragment implements
                     } else if (getMessageType(selectedObject) == MESSAGE_TYPE_FONT) {
                         File finalLocFile = locFile;
                         if (!EmojiHelper.isValidEmojiPack(finalLocFile)) {
-                            top.nkbe.niagram.helpers.FontHelper.showCategorySelectDialog(getParentActivity(), finalLocFile);
+                            top.nkbe.singram.helpers.FontHelper.showCategorySelectDialog(getParentActivity(), finalLocFile);
                         } else {
                             AlertDialog progressDialog = new AlertDialog(getParentActivity(), 3);
                             Utilities.globalQueue.postRunnable(() -> {
@@ -38142,7 +38142,7 @@ public class ChatActivity extends BaseFragment implements
                                             EmojiHelper.reloadEmoji();
                                         }
                                     } else {
-                                        top.nkbe.niagram.helpers.FontHelper.showCategorySelectDialog(getParentActivity(), finalLocFile);
+                                        top.nkbe.singram.helpers.FontHelper.showCategorySelectDialog(getParentActivity(), finalLocFile);
                                     }
                                 });
                             });
@@ -39809,7 +39809,7 @@ public class ChatActivity extends BaseFragment implements
             return;
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-        builder.setTitle(LocaleController.getString(R.string.NiagramX));
+        builder.setTitle(LocaleController.getString(R.string.Singram));
         builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
         if (message.type == MessageObject.TYPE_VIDEO) {
             builder.setMessage(LocaleController.getString(R.string.NoPlayerInstalled));
@@ -40549,7 +40549,7 @@ public class ChatActivity extends BaseFragment implements
         TLGen_User user = getMessagesController().getUser(uid);
         if (ask) {
             AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), themeDelegate);
-            builder.setTitle(LocaleController.getString(R.string.NiagramX));
+            builder.setTitle(LocaleController.getString(R.string.Singram));
             String name;
             if (user != null) {
                 name = ContactsController.formatName(user.first_name, user.last_name);
@@ -41042,7 +41042,7 @@ public class ChatActivity extends BaseFragment implements
                     builder.setTitleMultipleLines(true);
                 }
                 final int finalTimestamp = timestamp;
-                boolean blockNoForwards = (isPeerNoForwards() || (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.noforwards)) && !top.nkbe.niagram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
+                boolean blockNoForwards = (isPeerNoForwards() || (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.noforwards)) && !top.nkbe.singram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
                 CharSequence[] items = blockNoForwards ? new CharSequence[]{
                         getString(R.string.Open)
                 } : new CharSequence[]{
@@ -46734,8 +46734,8 @@ public class ChatActivity extends BaseFragment implements
                 } else if (message.getDocumentName().toLowerCase().endsWith(".nekox-settings.json")) {
                     File finalLocFile = locFile;
                     SettingsBackupHelper.importSettings(getParentActivity(), finalLocFile);
-                } else if (top.nkbe.niagram.helpers.FontHelper.isFontFile(locFile) || (message.getDocumentName() != null && (message.getDocumentName().toLowerCase().endsWith(".ttf") || message.getDocumentName().toLowerCase().endsWith(".otf")))) {
-                    top.nkbe.niagram.helpers.FontHelper.showFontPreviewDialog(getParentActivity(), locFile);
+                } else if (top.nkbe.singram.helpers.FontHelper.isFontFile(locFile) || (message.getDocumentName() != null && (message.getDocumentName().toLowerCase().endsWith(".ttf") || message.getDocumentName().toLowerCase().endsWith(".otf")))) {
+                    top.nkbe.singram.helpers.FontHelper.showFontPreviewDialog(getParentActivity(), locFile);
                 } else {
                     boolean handled = false;
                     if (message.canPreviewDocument()) {
@@ -47929,7 +47929,7 @@ public class ChatActivity extends BaseFragment implements
         }
         if (action == 1 && (channelParticipant instanceof TLRPC.TL_channelParticipantAdmin || participant instanceof TLRPC.TL_chatParticipantAdmin)) {
             AlertDialog.Builder builder2 = new AlertDialog.Builder(getParentActivity());
-            builder2.setTitle(getString(R.string.NiagramX));
+            builder2.setTitle(getString(R.string.Singram));
             builder2.setMessage(formatString(R.string.AdminWillBeRemoved, ContactsController.formatName(user.first_name, user.last_name)));
             builder2.setPositiveButton(getString(R.string.OK), (dialog, which) -> {
                 if (channelParticipant != null) {
@@ -49375,10 +49375,10 @@ public class ChatActivity extends BaseFragment implements
             }
         } else if (id == nkbtn_lock_chat) {
             if (dialog_id != 0) {
-                boolean isLocked = top.nkbe.niagram.helpers.ChatLockManager.isChatLocked(currentAccount, dialog_id);
-                top.nkbe.niagram.helpers.ChatLockManager.unlockChat(getParentActivity(), dialog_id, success -> {
+                boolean isLocked = top.nkbe.singram.helpers.ChatLockManager.isChatLocked(currentAccount, dialog_id);
+                top.nkbe.singram.helpers.ChatLockManager.unlockChat(getParentActivity(), dialog_id, success -> {
                     if (success) {
-                        top.nkbe.niagram.helpers.ChatLockManager.setChatLocked(currentAccount, dialog_id, !isLocked);
+                        top.nkbe.singram.helpers.ChatLockManager.setChatLocked(currentAccount, dialog_id, !isLocked);
                         BulletinFactory.of(ChatActivity.this).createSimpleBulletin(
                                 !isLocked ? R.drawable.baseline_lock_24 : R.drawable.menu_unlock,
                                 LocaleController.getString(!isLocked ? R.string.ChatLocked : R.string.UnlockChat)
@@ -49467,7 +49467,7 @@ public class ChatActivity extends BaseFragment implements
             }
         } else if (id == shortcuts_auto_reaction) {
             if (currentChat != null && getParentActivity() != null) {
-                new top.nkbe.niagram.ui.components.AutoReactionListBottomSheet(this, currentAccount, -currentChat.id, currentChat, getResourceProvider()).show();
+                new top.nkbe.singram.ui.components.AutoReactionListBottomSheet(this, currentAccount, -currentChat.id, currentChat, getResourceProvider()).show();
             }
         } else if (id == shortcuts_administrators || id == shortcuts_permissions || id == shortcuts_members) {
             Bundle args = new Bundle();
@@ -49489,7 +49489,7 @@ public class ChatActivity extends BaseFragment implements
         }
     }
 
-    private ActionBarPopupWindow.ActionBarPopupWindowLayout buildNiagramOverflowSubMenu(
+    private ActionBarPopupWindow.ActionBarPopupWindowLayout buildSingramOverflowSubMenu(
             Context context,
             boolean showToBeginning,
             boolean showGoToMessage,
@@ -49513,19 +49513,19 @@ public class ChatActivity extends BaseFragment implements
         layout.addView(backItem, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
         layout.addView(new ActionBarPopupWindow.GapView(context, getResourceProvider()), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8));
 
-        if (showToBeginning) addNiagramOverflowSubMenuItem(layout, to_the_beginning, R.drawable.ic_upward, getString(R.string.ToTheBeginning));
-        if (showGoToMessage) addNiagramOverflowSubMenuItem(layout, to_the_message, R.drawable.msg_go_up, getString(R.string.ToTheMessage));
-        if (showRecentMessages) addNiagramOverflowSubMenuItem(layout, nkbtn_my_recent_messages, R.drawable.menu_recent, getString(R.string.MyRecentMessages));
+        if (showToBeginning) addSingramOverflowSubMenuItem(layout, to_the_beginning, R.drawable.ic_upward, getString(R.string.ToTheBeginning));
+        if (showGoToMessage) addSingramOverflowSubMenuItem(layout, to_the_message, R.drawable.msg_go_up, getString(R.string.ToTheMessage));
+        if (showRecentMessages) addSingramOverflowSubMenuItem(layout, nkbtn_my_recent_messages, R.drawable.menu_recent, getString(R.string.MyRecentMessages));
         if (showBookmarks && BookmarksHelper.getBookmarkedMessageIds(currentAccount, dialog_id).length > 0) {
-            addNiagramOverflowSubMenuItem(layout, nkbtn_bookmarks_manager, R.drawable.msg_fave, getString(R.string.BookmarksManager));
+            addSingramOverflowSubMenuItem(layout, nkbtn_bookmarks_manager, R.drawable.msg_fave, getString(R.string.BookmarksManager));
         }
-        if (showHideTitle) addNiagramOverflowSubMenuItem(layout, nkheaderbtn_hide_title, R.drawable.hide_title, getString(R.string.HideTitle));
-        if (showViewDeleted) addNiagramOverflowSubMenuItem(layout, nkbtn_viewDeleted, R.drawable.msg_view_file, getString(R.string.ViewDeleted));
-        if (showClearDeleted) addNiagramOverflowSubMenuItem(layout, nkbtn_clearDeleted, R.drawable.msg_clear, getString(R.string.ClearDeleted));
-        if (showAutoReaction) addNiagramOverflowSubMenuItem(layout, shortcuts_auto_reaction, R.drawable.msg_fave, LocaleController.getString(R.string.AutoReactionMonitor));
+        if (showHideTitle) addSingramOverflowSubMenuItem(layout, nkheaderbtn_hide_title, R.drawable.hide_title, getString(R.string.HideTitle));
+        if (showViewDeleted) addSingramOverflowSubMenuItem(layout, nkbtn_viewDeleted, R.drawable.msg_view_file, getString(R.string.ViewDeleted));
+        if (showClearDeleted) addSingramOverflowSubMenuItem(layout, nkbtn_clearDeleted, R.drawable.msg_clear, getString(R.string.ClearDeleted));
+        if (showAutoReaction) addSingramOverflowSubMenuItem(layout, shortcuts_auto_reaction, R.drawable.msg_fave, LocaleController.getString(R.string.AutoReactionMonitor));
         if (showLockChat) {
-            boolean isLocked = top.nkbe.niagram.helpers.ChatLockManager.isChatLocked(currentAccount, dialog_id);
-            ActionBarMenuSubItem lockItem = addNiagramOverflowSubMenuItem(layout, nkbtn_lock_chat, isLocked ? R.drawable.menu_unlock : R.drawable.baseline_lock_24, LocaleController.getString(isLocked ? R.string.UnlockChat : R.string.LockChat));
+            boolean isLocked = top.nkbe.singram.helpers.ChatLockManager.isChatLocked(currentAccount, dialog_id);
+            ActionBarMenuSubItem lockItem = addSingramOverflowSubMenuItem(layout, nkbtn_lock_chat, isLocked ? R.drawable.menu_unlock : R.drawable.baseline_lock_24, LocaleController.getString(isLocked ? R.string.UnlockChat : R.string.LockChat));
             lockItem.setOnClickListener(v -> {
                 if (headerItem != null) {
                     headerItem.closeSubMenu();
@@ -49537,11 +49537,11 @@ public class ChatActivity extends BaseFragment implements
                 lockItem.setTextAndIcon(LocaleController.getString(nowLocked ? R.string.UnlockChat : R.string.LockChat), nowLocked ? R.drawable.menu_unlock : R.drawable.baseline_lock_24);
             });
         }
-        if (showDeleteOwn) addNiagramOverflowSubMenuItem(layout, nkheaderbtn_zibi, R.drawable.msg_delete, LocaleController.getString(R.string.DeleteAllFromSelf));
+        if (showDeleteOwn) addSingramOverflowSubMenuItem(layout, nkheaderbtn_zibi, R.drawable.msg_delete, LocaleController.getString(R.string.DeleteAllFromSelf));
         return layout;
     }
 
-    private ActionBarMenuSubItem addNiagramOverflowSubMenuItem(ActionBarPopupWindow.ActionBarPopupWindowLayout layout, int id, int iconRes, String text) {
+    private ActionBarMenuSubItem addSingramOverflowSubMenuItem(ActionBarPopupWindow.ActionBarPopupWindowLayout layout, int id, int iconRes, String text) {
         ActionBarMenuSubItem subItem = new ActionBarMenuSubItem(layout.getContext(), false, false, getResourceProvider());
         subItem.setTextAndIcon(text, iconRes);
         subItem.setMinimumWidth(dp(196));
@@ -52080,7 +52080,7 @@ public class ChatActivity extends BaseFragment implements
                     options.add(OPTION_FORWARD);
                     icons.add(NyaConfig.INSTANCE.getShowNoQuoteForward().Bool() ? R.drawable.msg_forward : R.drawable.msg_forward_noquote);
                 }
-                // --- NagramX Start ---
+                // --- Singram Start ---
                 if (chatMode != MODE_SCHEDULED) {
                     if (chatMode != MODE_WELCOME_MESSAGES && !selectedObject.needDrawBluredPreview() && !selectedObject.isLiveLocation() && selectedObject.type != 16) {
                         if (!noforwards && NyaConfig.INSTANCE.getShowNoQuoteForward().Bool()) {
@@ -52170,7 +52170,7 @@ public class ChatActivity extends BaseFragment implements
                     options.add(OPTION_STATISTICS);
                     icons.add(R.drawable.msg_stats);
                 }
-                // --- NagramX End ---
+                // --- Singram End ---
                 if (allowUnpin) {
                     items.add(LocaleController.getString(R.string.UnpinMessage));
                     options.add(OPTION_UNPIN);

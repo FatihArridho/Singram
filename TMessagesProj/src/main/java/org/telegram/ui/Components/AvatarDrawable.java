@@ -41,8 +41,8 @@ import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.filters.AyuFilter;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.filters.AyuFilter;
 
 import java.util.ArrayList;
 

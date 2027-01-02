@@ -27,9 +27,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.translate.Translator;
-import top.nkbe.niagram.translate.TranslatorKt;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.translate.Translator;
+import top.nkbe.singram.translate.TranslatorKt;
 
 /**
  * [NEWS-TRANSLATE] For you's translation (FeedSettings.for_you_translate_to_lang; Premium, or feed_translations_mode_nopremium), on demand: only posts

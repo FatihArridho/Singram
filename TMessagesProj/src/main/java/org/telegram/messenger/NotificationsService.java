@@ -25,8 +25,8 @@ import androidx.core.app.NotificationCompat;
 
 import org.telegram.ui.LaunchActivity;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.PushKeepAliveHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.PushKeepAliveHelper;
 
 public class NotificationsService extends Service {
 
@@ -44,7 +44,7 @@ public class NotificationsService extends Service {
             if (notificationManager != null && notificationManager.getNotificationChannel(PushKeepAliveHelper.PUSH_SERVICE_CHANNEL_ID) == null) {
                 NotificationChannel channel = new NotificationChannel(
                     PushKeepAliveHelper.PUSH_SERVICE_CHANNEL_ID,
-                    LocaleController.getString(R.string.NiagramXPushService),
+                    LocaleController.getString(R.string.SingramPushService),
                     NotificationManager.IMPORTANCE_LOW
                 );
                 channel.setSound(null, null);
@@ -70,7 +70,7 @@ public class NotificationsService extends Service {
                 .setPriority(NotificationCompat.PRIORITY_LOW)
                 .setCategory(NotificationCompat.CATEGORY_SERVICE)
                 .setSmallIcon(NotificationsController.getNotificationIconResId())
-                .setContentText(LocaleController.getString(R.string.NiagramXPushService))
+                .setContentText(LocaleController.getString(R.string.SingramPushService))
                 .build();
     }
 

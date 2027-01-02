@@ -146,9 +146,9 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.concurrent.CountDownLatch;
 
-import top.nkbe.niagram.BackButtonMenuRecent;
-import top.nkbe.niagram.helpers.MainTabsHelper;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.BackButtonMenuRecent;
+import top.nkbe.singram.helpers.MainTabsHelper;
+import top.nkbe.singram.config.NyaConfig;
 
 public class TopicsFragment extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ChatActivityInterface, RightSlidingDialogContainer.BaseFragmentWithFullscreen, MainTabsActivity.TabFragmentDelegate {
 

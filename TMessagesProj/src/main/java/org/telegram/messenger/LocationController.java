@@ -38,8 +38,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.location.NekoLocation;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.location.NekoLocation;
 
 @SuppressLint("MissingPermission")
 public class LocationController extends BaseController implements NotificationCenter.NotificationCenterDelegate, ILocationServiceProvider.IAPIConnectionCallbacks, ILocationServiceProvider.IAPIOnConnectionFailedListener {

@@ -346,21 +346,21 @@ import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import kotlin.Unit;
-import top.nkbe.niagram.NekoXConfig;
-import top.nkbe.niagram.filters.AyuFilter;
-import top.nkbe.niagram.helpers.ChatsHelper;
-import top.nkbe.niagram.helpers.DownloadTrackingPolicyHelper;
-import top.nkbe.niagram.helpers.PhotoViewerMediaFilterHelper;
-import top.nkbe.niagram.helpers.ProtectedContentPolicyHelper;
-import top.nkbe.niagram.llm.LlmConfig;
-import top.nkbe.niagram.translate.Translator;
-import top.nkbe.niagram.translate.TranslatorKt;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.utils.AndroidUtil;
-import top.nkbe.niagram.utils.ProxyUtil;
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.streaming.MediaStreamingProvider;
+import top.nkbe.singram.NekoXConfig;
+import top.nkbe.singram.filters.AyuFilter;
+import top.nkbe.singram.helpers.ChatsHelper;
+import top.nkbe.singram.helpers.DownloadTrackingPolicyHelper;
+import top.nkbe.singram.helpers.PhotoViewerMediaFilterHelper;
+import top.nkbe.singram.helpers.ProtectedContentPolicyHelper;
+import top.nkbe.singram.llm.LlmConfig;
+import top.nkbe.singram.translate.Translator;
+import top.nkbe.singram.translate.TranslatorKt;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.utils.AndroidUtil;
+import top.nkbe.singram.utils.ProxyUtil;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.streaming.MediaStreamingProvider;
 import xyz.nextalone.nagram.helper.MotionPhotoHelper;
 
 import me.vkryl.android.animator.BoolAnimator;
@@ -4777,7 +4777,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
 
     private void showDownloadAlert() {
         AlertDialog.Builder builder = new AlertDialog.Builder(parentActivity, resourcesProvider);
-        builder.setTitle(getString(R.string.NiagramX));
+        builder.setTitle(getString(R.string.Singram));
         builder.setPositiveButton(getString("OK", R.string.OK), null);
         boolean alreadyDownloading = currentMessageObject != null && currentMessageObject.isVideo() && FileLoader.getInstance(currentMessageObject.currentAccount).isLoadingFile(currentFileNames[0]);
         if (alreadyDownloading) {
@@ -11232,7 +11232,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                         return;
                     }
                     AlertDialog.Builder builder = new AlertDialog.Builder(parentActivity, resourcesProvider);
-                    builder.setTitle(getString(R.string.NiagramX));
+                    builder.setTitle(getString(R.string.Singram));
                     builder.setMessage(getString(R.string.CantPlayVideo));
                     builder.setPositiveButton(getString("Open", R.string.Open), (dialog, which) -> {
                         try {
@@ -13177,7 +13177,7 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                         }
                         AlertDialog.Builder builder = new AlertDialog.Builder(parentActivity, resourcesProvider);
                         builder.setMessage(getString("DiscardChanges", R.string.DiscardChanges));
-                        builder.setTitle(getString(R.string.NiagramX));
+                        builder.setTitle(getString(R.string.Singram));
                         builder.setPositiveButton(getString("OK", R.string.OK), (dialogInterface, i) -> switchToEditMode(0));
                         builder.setNegativeButton(getString("Cancel", R.string.Cancel), null);
                         showAlertDialog(builder);
@@ -15651,8 +15651,8 @@ public class PhotoViewer implements NotificationCenter.NotificationCenterDelegat
                 setItemVisible(sendItem, false, false);
             }
             boolean isTTL = newMessageObject.messageOwner.ttl != 0 && newMessageObject.messageOwner.ttl < 60 * 60;
-            boolean blockTTL = isTTL && !top.nkbe.niagram.config.NyaConfig.INSTANCE.getSaveTTLMedia().Bool();
-            boolean blockNoForwards = noforwards && !top.nkbe.niagram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
+            boolean blockTTL = isTTL && !top.nkbe.singram.config.NyaConfig.INSTANCE.getSaveTTLMedia().Bool();
+            boolean blockNoForwards = noforwards && !top.nkbe.singram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
             if (isEmbedVideo || blockTTL || blockNoForwards) {
                 allowShare = false;
                 galleryButton.setVisibility(View.GONE);

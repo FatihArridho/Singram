@@ -103,9 +103,9 @@ import java.util.Map;
 import java.util.concurrent.CountDownLatch;
 import java.util.function.Consumer;
 
-import top.nkbe.niagram.NekoXConfig;
-import top.nkbe.niagram.filters.AyuFilter;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.NekoXConfig;
+import top.nkbe.singram.filters.AyuFilter;
+import top.nkbe.singram.config.NyaConfig;
 
 public class NotificationsController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -3472,7 +3472,7 @@ public class NotificationsController extends BaseController implements Notificat
                             }
                         });
                     }
-                    boolean iosSounds = top.nkbe.niagram.config.NyaConfig.useIosSounds.Bool();
+                    boolean iosSounds = top.nkbe.singram.config.NyaConfig.useIosSounds.Bool();
                     if (lastUseIosSounds != iosSounds) {
                         lastUseIosSounds = iosSounds;
                         soundIn = 0;
@@ -4381,7 +4381,7 @@ public class NotificationsController extends BaseController implements Notificat
                         name = LocaleController.getString(R.string.NotificationHiddenName);
                     }
                 } else {
-                    name = LocaleController.getString(R.string.NiagramX);
+                    name = LocaleController.getString(R.string.Singram);
                 }
                 replace = false;
             } else {
@@ -6282,7 +6282,7 @@ public class NotificationsController extends BaseController implements Notificat
                         }
                     });
                 }
-                boolean iosSounds = top.nkbe.niagram.config.NyaConfig.useIosSounds.Bool();
+                boolean iosSounds = top.nkbe.singram.config.NyaConfig.useIosSounds.Bool();
                 if (lastUseIosSounds != iosSounds) {
                     lastUseIosSounds = iosSounds;
                     soundIn = 0;
@@ -6644,14 +6644,14 @@ public class NotificationsController extends BaseController implements Notificat
             case 0:
                 return R.drawable.notification;
             case 1:
-                return R.drawable.notification_niagram;
+                return R.drawable.notification_singram;
             case 2:
                 return R.drawable.neko_notification;
             case 3:
                 return R.drawable.notification_colorful;
         }
 
-        return R.drawable.notification_niagram;
+        return R.drawable.notification_singram;
     }
 
     public void loadTopicsNotificationsExceptions(long dialogId, Consumer<HashSet<Integer>> consumer) {

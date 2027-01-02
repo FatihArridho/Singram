@@ -113,8 +113,8 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Collections;
 
-import top.nkbe.niagram.folder.FolderIconHelper;
-import top.nkbe.niagram.folder.IconSelectorAlert;
+import top.nkbe.singram.folder.FolderIconHelper;
+import top.nkbe.singram.folder.IconSelectorAlert;
 
 public class FilterCreateActivity extends BaseFragment {
 

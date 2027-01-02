@@ -125,8 +125,8 @@ import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.MainTabsHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.MainTabsHelper;
 
 public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFragmentDelegate, NotificationCenter.NotificationCenterDelegate, WindowAnimatedInsetsProvider.Listener {
 

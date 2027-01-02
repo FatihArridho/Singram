@@ -70,9 +70,9 @@ import java.util.Locale;
 import java.util.Objects;
 import java.util.TimeZone;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.shamsicalendar.PersianDate;
-import top.nkbe.niagram.ayu.utils.LastSeenHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.shamsicalendar.PersianDate;
+import top.nkbe.singram.ayu.utils.LastSeenHelper;
 
 public class LocaleController {
 

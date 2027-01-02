@@ -46,8 +46,8 @@ import org.telegram.ui.Components.CubicBezierInterpolator;
 
 import java.util.List;
 
-import top.nkbe.niagram.ui.icons.IconsResources;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.ui.icons.IconsResources;
+import top.nkbe.singram.config.NyaConfig;
 
 public class QuickShareSelectorDrawable extends Drawable implements Animator.AnimatorListener {
     public static class Sizes {

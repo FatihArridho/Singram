@@ -99,7 +99,7 @@ import org.telegram.ui.recyclerview.LinearSmoothScrollerCustom;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager.widget.ViewPager;
 
-import top.nkbe.niagram.ayu.utils.LastSeenHelper;
+import top.nkbe.singram.ayu.utils.LastSeenHelper;
 
 import org.telegram.messenger.AccountInstance;
 import org.telegram.messenger.AndroidUtilities;
@@ -290,14 +290,14 @@ import me.vkryl.android.animator.FactorAnimator;
 import me.vkryl.android.util.ClickHelper;
 import me.vkryl.core.BitwiseUtils;
 
-import top.nkbe.niagram.BackButtonMenuRecent;
-import top.nkbe.niagram.helpers.MainTabsHelper;
-import top.nkbe.niagram.helpers.PasscodeHelper;
-import top.nkbe.niagram.helpers.TypefaceHelper;
-import top.nkbe.niagram.helpers.remote.EmojiHelper;
-import top.nkbe.niagram.settings.GhostModeActivity;
-import top.nkbe.niagram.ui.BookmarkManagerActivity;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.BackButtonMenuRecent;
+import top.nkbe.singram.helpers.MainTabsHelper;
+import top.nkbe.singram.helpers.PasscodeHelper;
+import top.nkbe.singram.helpers.TypefaceHelper;
+import top.nkbe.singram.helpers.remote.EmojiHelper;
+import top.nkbe.singram.settings.GhostModeActivity;
+import top.nkbe.singram.ui.BookmarkManagerActivity;
+import top.nkbe.singram.config.NyaConfig;
 
 public class DialogsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, FloatingDebugProvider, FactorAnimator.Target, MainTabsActivity.TabFragmentDelegate {
     private final int ADDITIONAL_LIST_HEIGHT_DP = Build.VERSION.SDK_INT >= 31 ? 48 : 0;
@@ -4126,18 +4126,18 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 } else if (id == lock_chat) {
                     if (!selectedDialogs.isEmpty()) {
                         long singleDialogId = selectedDialogs.get(0);
-                        boolean isLocked = top.nkbe.niagram.helpers.ChatLockManager.isChatLocked(currentAccount, singleDialogId);
+                        boolean isLocked = top.nkbe.singram.helpers.ChatLockManager.isChatLocked(currentAccount, singleDialogId);
                         if (isLocked) {
-                            top.nkbe.niagram.helpers.ChatLockManager.unlockChat(getParentActivity(), singleDialogId, success -> {
+                            top.nkbe.singram.helpers.ChatLockManager.unlockChat(getParentActivity(), singleDialogId, success -> {
                                 if (success) {
-                                    top.nkbe.niagram.helpers.ChatLockManager.setChatLocked(currentAccount, singleDialogId, false);
+                                    top.nkbe.singram.helpers.ChatLockManager.setChatLocked(currentAccount, singleDialogId, false);
                                     hideActionMode(false);
                                 }
                             });
                         } else {
-                            top.nkbe.niagram.helpers.ChatLockManager.unlockChat(getParentActivity(), singleDialogId, success -> {
+                            top.nkbe.singram.helpers.ChatLockManager.unlockChat(getParentActivity(), singleDialogId, success -> {
                                 if (success) {
-                                    top.nkbe.niagram.helpers.ChatLockManager.setChatLocked(currentAccount, singleDialogId, true);
+                                    top.nkbe.singram.helpers.ChatLockManager.setChatLocked(currentAccount, singleDialogId, true);
                                     hideActionMode(false);
                                 }
                             });
@@ -7149,7 +7149,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
 
                 filterTabsView.resetTabId();
 
-                // NagramX: use folder name as title
+                // Singram: use folder name as title
                 if (dialogStoriesCell != null) {
                     dialogStoriesCell.setLogoTitle(actionBarTitleNax, true, animated && NyaConfig.INSTANCE.getFolderNameAsTitle().Bool(), false);
                 }
@@ -8355,9 +8355,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                 }
             }
         } else {
-            if (top.nkbe.niagram.helpers.ChatLockManager.isChatLocked(currentAccount, dialogId) && !top.nkbe.niagram.helpers.ChatLockManager.isChatUnlockedInSession(dialogId)) {
+            if (top.nkbe.singram.helpers.ChatLockManager.isChatLocked(currentAccount, dialogId) && !top.nkbe.singram.helpers.ChatLockManager.isChatUnlockedInSession(dialogId)) {
                 final long fDialogId = dialogId;
-                top.nkbe.niagram.helpers.ChatLockManager.unlockChat(getParentActivity(), dialogId, success -> {
+                top.nkbe.singram.helpers.ChatLockManager.unlockChat(getParentActivity(), dialogId, success -> {
                     if (success) {
                         onItemClick(view, position, adapter, x, y);
                     }
@@ -10414,7 +10414,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (lockItem != null) {
             if (count == 1) {
                 long singleDialogId = selectedDialogs.get(0);
-                boolean isLocked = top.nkbe.niagram.helpers.ChatLockManager.isChatLocked(currentAccount, singleDialogId);
+                boolean isLocked = top.nkbe.singram.helpers.ChatLockManager.isChatLocked(currentAccount, singleDialogId);
                 lockItem.setText(LocaleController.getString(isLocked ? R.string.UnlockChat : R.string.LockChat));
                 lockItem.setIcon(isLocked ? R.drawable.menu_unlock : R.drawable.baseline_lock_24);
                 lockItem.setVisibility(View.VISIBLE);
@@ -12264,8 +12264,8 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
     }
 
     public void didSelectResult(final long dialogId, long topicId, boolean useAlert, final boolean param, TopicsFragment topicsFragment) {
-        if (top.nkbe.niagram.helpers.ChatLockManager.isChatLocked(currentAccount, dialogId) && !top.nkbe.niagram.helpers.ChatLockManager.isChatUnlockedInSession(dialogId)) {
-            top.nkbe.niagram.helpers.ChatLockManager.unlockChat(getParentActivity(), dialogId, success -> {
+        if (top.nkbe.singram.helpers.ChatLockManager.isChatLocked(currentAccount, dialogId) && !top.nkbe.singram.helpers.ChatLockManager.isChatUnlockedInSession(dialogId)) {
+            top.nkbe.singram.helpers.ChatLockManager.unlockChat(getParentActivity(), dialogId, success -> {
                 if (success) {
                     didSelectResult(dialogId, topicId, useAlert, param, topicsFragment);
                 }
@@ -13370,9 +13370,9 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
                         didSelectResult(did, 0, true, false);
                     }
                 } else {
-                    if (top.nkbe.niagram.helpers.ChatLockManager.isChatLocked(currentAccount, did) && !top.nkbe.niagram.helpers.ChatLockManager.isChatUnlockedInSession(did)) {
+                    if (top.nkbe.singram.helpers.ChatLockManager.isChatLocked(currentAccount, did) && !top.nkbe.singram.helpers.ChatLockManager.isChatUnlockedInSession(did)) {
                         final long fDid = did;
-                        top.nkbe.niagram.helpers.ChatLockManager.unlockChat(getParentActivity(), did, success -> {
+                        top.nkbe.singram.helpers.ChatLockManager.unlockChat(getParentActivity(), did, success -> {
                             if (success) {
                                 didPressedOnSubDialog(fDid);
                             }

@@ -86,11 +86,11 @@ import org.telegram.utils.glass.GlassEngine;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-import top.nkbe.niagram.helpers.CloudStorageHelper;
-import top.nkbe.niagram.helpers.UserHelper;
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.utils.AndroidUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.helpers.CloudStorageHelper;
+import top.nkbe.singram.helpers.UserHelper;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.utils.AndroidUtil;
+import top.nkbe.singram.config.NyaConfig;
 
 public abstract class BaseFragment {
 

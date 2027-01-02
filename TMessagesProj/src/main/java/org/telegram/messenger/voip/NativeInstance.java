@@ -10,7 +10,7 @@ import org.webrtc.VideoSink;
 
 import java.util.concurrent.CountDownLatch;
 
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.config.NyaConfig;
 
 public class NativeInstance {
 

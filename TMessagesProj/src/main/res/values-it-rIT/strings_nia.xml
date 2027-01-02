@@ -573,7 +573,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Verificami</string>
     <string name="VerifySelfDetail">Mostra un badge di verifica sul tuo account attuale (solo in locale)</string>
-    <string name="NiagramVerifiedOfficial">Ufficiale Singram</string>
+    <string name="SingramVerifiedOfficial">Ufficiale Singram</string>
     <string name="NagramVerifiedDev">Sviluppatore Nagram</string>
 
     <!-- Input Text Animations -->
@@ -779,7 +779,7 @@
     <string name="More">Altro</string>
     <string name="ShowIdAndDc">Mostra ID / DC nel profilo</string>
     <string name="DialogsSettings">Chat</string>
-    <string name="NiagramXPushService">Servizio Push</string>
+    <string name="SingramPushService">Servizio Push</string>
     <string name="DisableSystemAccount">Disabilita account di sistema</string>
     <string name="DisableProxyWhenVpnEnabled">Disabilita il proxy quando la VPN è attiva</string>
     <string name="DisableProxyWhenVpnEnabledDesc">Sospende automaticamente il proxy quando viene rilevata una VPN di sistema. Nota: Il cambio di rete (es. da Wi-Fi a dati mobili) o la riconnessione della VPN potrebbero riattivare temporaneamente il proxy.</string>

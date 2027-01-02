@@ -5,9 +5,9 @@ import android.content.SharedPreferences;
 import org.telegram.tgnet.ConnectionsManager;
 import org.telegram.ui.Components.Paint.PersistColorPalette;
 
-import top.nkbe.niagram.helpers.CloudStorageHelper;
-import top.nkbe.niagram.helpers.UserHelper;
-import top.nkbe.niagram.helpers.MessageHelper;
+import top.nkbe.singram.helpers.CloudStorageHelper;
+import top.nkbe.singram.helpers.UserHelper;
+import top.nkbe.singram.helpers.MessageHelper;
 
 public class AccountInstance {
 

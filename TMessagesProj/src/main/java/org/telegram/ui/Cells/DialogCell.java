@@ -154,11 +154,11 @@ import java.util.Stack;
 import me.vkryl.android.animator.BoolAnimator;
 import java.util.HashSet;
 
-import top.nkbe.niagram.filters.AyuFilter;
-import top.nkbe.niagram.filters.ReactionFilter;
-import top.nkbe.niagram.helpers.MessageHelper;
-import top.nkbe.niagram.utils.AndroidUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.filters.AyuFilter;
+import top.nkbe.singram.filters.ReactionFilter;
+import top.nkbe.singram.helpers.MessageHelper;
+import top.nkbe.singram.utils.AndroidUtil;
+import top.nkbe.singram.config.NyaConfig;
 
 public class DialogCell extends BaseCell implements StoriesListPlaceProvider.AvatarOverlaysView, Theme.Colorable {
 
@@ -1576,9 +1576,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                             emojiStatus.set(DialogObject.getEmojiStatusDocumentId(chat.emoji_status), false);
                             emojiStatus.setParticles(DialogObject.isEmojiStatusCollectible(chat.emoji_status), false);
                         } else {
-                            drawVerified = !hideVerified && top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(chat);
+                            drawVerified = !hideVerified && top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(chat);
                             if (drawVerified) {
-                                verifiedType = top.nkbe.niagram.helpers.NiagramVerifiedHelper.getChatVerifiedType(chat);
+                                verifiedType = top.nkbe.singram.helpers.SingramVerifiedHelper.getChatVerifiedType(chat);
                             }
                             drawBotVerified = !hideVerified && chat.bot_verification_icon != 0;
                         }
@@ -1594,9 +1594,9 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                             drawScam = DRAW_SCAM_SPAM;
                             Theme.dialogs_spamDrawable.checkText();
                         } else {
-                            drawVerified = !hideVerified && top.nkbe.niagram.helpers.NiagramVerifiedHelper.isVerified(user);
+                            drawVerified = !hideVerified && top.nkbe.singram.helpers.SingramVerifiedHelper.isVerified(user);
                             if (drawVerified) {
-                                verifiedType = top.nkbe.niagram.helpers.NiagramVerifiedHelper.getUserVerifiedType(user);
+                                verifiedType = top.nkbe.singram.helpers.SingramVerifiedHelper.getUserVerifiedType(user);
                             }
                             drawBotVerified = !hideVerified && !UserObject.isUserSelf(user) && user.bot_verification_icon != 0;
                         }
@@ -4705,7 +4705,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
                 }
                 setDrawableBounds(Theme.dialogs_verifiedDrawable, nameMuteLeft - dp(1), y);
                 setDrawableBounds(Theme.dialogs_verifiedCheckDrawable, nameMuteLeft - dp(1), y);
-                int customVerifiedColor = top.nkbe.niagram.helpers.NiagramVerifiedHelper.INSTANCE.getBadgeBackgroundColor(verifiedType, 0);
+                int customVerifiedColor = top.nkbe.singram.helpers.SingramVerifiedHelper.INSTANCE.getBadgeBackgroundColor(verifiedType, 0);
                 if (customVerifiedColor != 0) {
                     Theme.setDrawableColor(Theme.dialogs_verifiedDrawable, customVerifiedColor);
                 }
@@ -6167,7 +6167,7 @@ public class DialogCell extends BaseCell implements StoriesListPlaceProvider.Ava
 
     public SpannableStringBuilder getMessageStringFormatted(int messageFormatType, String restrictionReason, CharSequence messageNameString, boolean applyThumbs) {
         SpannableStringBuilder stringBuilder;
-        if (top.nkbe.niagram.helpers.ChatLockManager.isChatLocked(currentAccount, currentDialogId)) {
+        if (top.nkbe.singram.helpers.ChatLockManager.isChatLocked(currentAccount, currentDialogId)) {
             applyName = false;
             return SpannableStringBuilder.valueOf("🔒 " + LocaleController.getString(R.string.ChatLockedMessage));
         }

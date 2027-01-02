@@ -51,8 +51,8 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.helpers.MessageHelper;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.helpers.MessageHelper;
 
 public class ContactsController extends BaseController {
 

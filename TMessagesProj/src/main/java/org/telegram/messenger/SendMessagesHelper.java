@@ -51,9 +51,9 @@ import androidx.annotation.UiThread;
 import androidx.collection.LongSparseArray;
 import androidx.core.view.inputmethod.InputContentInfoCompat;
 
-import top.nkbe.niagram.ayu.utils.AyuGhostPreferences;
-import top.nkbe.niagram.ayu.utils.AyuGhostUtils;
-import top.nkbe.niagram.ayu.utils.AyuState;
+import top.nkbe.singram.ayu.utils.AyuGhostPreferences;
+import top.nkbe.singram.ayu.utils.AyuGhostUtils;
+import top.nkbe.singram.ayu.utils.AyuState;
 
 import org.json.JSONObject;
 import org.telegram.messenger.audioinfo.AudioInfo;
@@ -135,9 +135,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
-import top.nkbe.niagram.helpers.EmbedFixerHelper;
-import top.nkbe.niagram.utils.StringUtils;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.helpers.EmbedFixerHelper;
+import top.nkbe.singram.utils.StringUtils;
+import top.nkbe.singram.config.NyaConfig;
 
 public class SendMessagesHelper extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 

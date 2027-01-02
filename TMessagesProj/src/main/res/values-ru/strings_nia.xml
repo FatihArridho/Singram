@@ -511,7 +511,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Верифицировать себя</string>
     <string name="VerifySelfDetail">Локально отображать эксклюзивный значок верификации для текущего аккаунта</string>
-    <string name="NiagramVerifiedOfficial">Представитель Singram</string>
+    <string name="SingramVerifiedOfficial">Представитель Singram</string>
     <string name="NagramVerifiedDev">Разработчик Nagram</string>
 
     <!-- Input Text Animations -->
@@ -716,7 +716,7 @@
     <string name="More">Ещё</string>
     <string name="ShowIdAndDc">Показывать ID и DC в профиле</string>
     <string name="DialogsSettings">Настройки чатов</string>
-    <string name="NiagramXPushService">Push-сервис</string>
+    <string name="SingramPushService">Push-сервис</string>
     <string name="DisableSystemAccount">Скрыть аккаунт в системе</string>
     <string name="DisableProxyWhenVpnEnabled">Отключить прокси при включении VPN</string>
     <string name="DisableProxyWhenVpnEnabledDesc">Автоматически приостанавливать прокси при обнаружении системного VPN. Примечание: переключение сетей (например, с Wi-Fi на мобильный интернет) или переподключение VPN может привести к кратковременному возобновлению работы прокси.</string>
@@ -923,7 +923,7 @@
     <string name="PushServiceTypeUnified">UnifiedPush</string>
     <string name="PushServiceTypeMicroG">microG</string>
     <string name="Pangu">Pangu (пробелы между CJK и латиницей)</string>
-    <string name="NiagramX">Singram</string>
+    <string name="Singram">Singram</string>
     <string name="LlmApiUrlHint">https://api.openai.com/v1</string>
     <string name="LlmApiUrlDefault">https://generativelanguage.googleapis.com/v1beta/openai</string>
     <string name="LlmModelNameDefault">gemini-flash-latest</string>

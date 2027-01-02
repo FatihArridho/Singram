@@ -17,7 +17,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import top.nkbe.niagram.ayu.utils.LastSeenHelper;
+import top.nkbe.singram.ayu.utils.LastSeenHelper;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.MessageObject;
@@ -39,7 +39,7 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 
-import top.nkbe.niagram.filters.ReactionFilter;
+import top.nkbe.singram.filters.ReactionFilter;
 
 public class ReactedUsersListView extends FrameLayout {
 

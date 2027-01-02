@@ -176,15 +176,15 @@ import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
 
-import static top.nkbe.niagram.settings.NekoChatSettingsActivity.getDeleteMenuChecks;
-import top.nkbe.niagram.helpers.PasscodeHelper;
-import top.nkbe.niagram.helpers.ScheduleTimeHelper;
-import top.nkbe.niagram.config.NyaConfig;
+import static top.nkbe.singram.settings.NekoChatSettingsActivity.getDeleteMenuChecks;
+import top.nkbe.singram.helpers.PasscodeHelper;
+import top.nkbe.singram.helpers.ScheduleTimeHelper;
+import top.nkbe.singram.config.NyaConfig;
 
-import top.nkbe.niagram.ayu.AyuConstants;
-import top.nkbe.niagram.ayu.messages.AyuMessagesController;
-import top.nkbe.niagram.ayu.messages.AyuSavePreferences;
-import top.nkbe.niagram.ayu.utils.AyuState;
+import top.nkbe.singram.ayu.AyuConstants;
+import top.nkbe.singram.ayu.messages.AyuMessagesController;
+import top.nkbe.singram.ayu.messages.AyuSavePreferences;
+import top.nkbe.singram.ayu.utils.AyuState;
 
 public class AlertsCreator {
 
@@ -744,7 +744,7 @@ public class AlertsCreator {
             return null;
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(context);
-        builder.setTitle(LocaleController.getString(R.string.NiagramX));
+        builder.setTitle(LocaleController.getString(R.string.Singram));
         builder.setMessage(text);
         builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
         /*if (updateApp) {
@@ -912,7 +912,7 @@ public class AlertsCreator {
             return null;
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(context, resourcesProvider);
-        builder.setTitle(title == null ? LocaleController.getString(R.string.NiagramX) : title);
+        builder.setTitle(title == null ? LocaleController.getString(R.string.Singram) : title);
         builder.setMessage(text);
         if (positiveButton == null) {
             builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
@@ -1815,7 +1815,7 @@ public class AlertsCreator {
     public static void showOpenUrlAlert(Context context, String url, boolean punycode, boolean tryTelegraph, boolean ask, boolean forceNotInternalForApps, long inlineReturn, Browser.Progress progress, @Nullable TLGen_WebPage webPage, Theme.ResourcesProvider resourcesProvider) {
         if (!AndroidUtilities.isContextSafe(context)) return;
         final String cleanUrl = (url != null && NyaConfig.INSTANCE.getCleanTrackingParams().Bool())
-                ? top.nkbe.niagram.utils.UrlCleaner.clean(url)
+                ? top.nkbe.singram.utils.UrlCleaner.clean(url)
                 : url;
         final String scheme = cleanUrl == null ? null : Uri.parse(cleanUrl).getScheme();
         if ((Browser.isInternalUrl(cleanUrl, null) || !ask || "mailto".equalsIgnoreCase(scheme) || NyaConfig.skipOpenLinkConfirm.Bool()) && !NyaConfig.INSTANCE.getConfirmAllLinks().Bool()) {
@@ -4521,7 +4521,7 @@ public class AlertsCreator {
         titleLayout.addView(titleView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 0, 12, 0, 0));
         titleView.setOnTouchListener((v, event) -> true);
 
-        final boolean[] notify = new boolean[] { !top.nkbe.niagram.config.NyaConfig.INSTANCE.getSilentMessageByDefault().Bool() };
+        final boolean[] notify = new boolean[] { !top.nkbe.singram.config.NyaConfig.INSTANCE.getSilentMessageByDefault().Bool() };
         ActionBarMenuItem optionsButton = null;
         if (DialogObject.isUserDialog(dialogId) && dialogId != selfUserId) {
             TLGen_User user = MessagesController.getInstance(UserConfig.selectedAccount).getUser(dialogId);
@@ -6803,7 +6803,7 @@ public class AlertsCreator {
         }
 
         AlertDialog.Builder builder = new AlertDialog.Builder(fragment.getParentActivity());
-        builder.setTitle(LocaleController.getString(R.string.NiagramX));
+        builder.setTitle(LocaleController.getString(R.string.Singram));
         builder.setMessage(LocaleController.formatString("FloodWaitTime", R.string.FloodWaitTime, timeString));
         builder.setPositiveButton(LocaleController.getString(R.string.OK), null);
         fragment.showDialog(builder.create(), true, null);
@@ -6874,7 +6874,7 @@ public class AlertsCreator {
             return;
         }
         AlertDialog.Builder builder = new AlertDialog.Builder(fragment.getParentActivity());
-        builder.setTitle(LocaleController.getString(R.string.NiagramX));
+        builder.setTitle(LocaleController.getString(R.string.Singram));
         switch (error.text) {
             case "PEER_FLOOD":
                 builder.setMessage(LocaleController.getString(R.string.NobodyLikesSpam2));

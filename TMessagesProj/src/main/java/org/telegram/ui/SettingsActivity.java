@@ -156,14 +156,14 @@ import java.util.Set;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 import java.util.HashSet;
-import top.nkbe.niagram.helpers.MainTabsHelper;
-import top.nkbe.niagram.helpers.MonetHelper;
-import top.nkbe.niagram.helpers.PasscodeHelper;
-import top.nkbe.niagram.helpers.remote.UpdateHelper;
-import top.nkbe.niagram.settings.NekoSettingsActivity;
-import top.nkbe.niagram.ui.BottomBuilder;
-import top.nkbe.niagram.utils.AndroidUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.helpers.MainTabsHelper;
+import top.nkbe.singram.helpers.MonetHelper;
+import top.nkbe.singram.helpers.PasscodeHelper;
+import top.nkbe.singram.helpers.remote.UpdateHelper;
+import top.nkbe.singram.settings.NekoSettingsActivity;
+import top.nkbe.singram.ui.BottomBuilder;
+import top.nkbe.singram.utils.AndroidUtil;
+import top.nkbe.singram.config.NyaConfig;
 import kotlin.Unit;
 
 public class SettingsActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, ImageUpdater.ImageUpdaterDelegate, MainTabsActivity.TabFragmentDelegate, FactorAnimator.Target {

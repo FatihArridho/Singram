@@ -5,7 +5,7 @@ import com.google.gson.Gson
 import org.telegram.messenger.UserConfig
 import org.telegram.tgnet.TLRPC
 import org.telegram.tlgen.TLGen_User
-import top.nkbe.niagram.config.NyaConfig
+import top.nkbe.singram.config.NyaConfig
 
 data class LocalEmojiStatusData(
     var documentId: Long?, var until: Int?

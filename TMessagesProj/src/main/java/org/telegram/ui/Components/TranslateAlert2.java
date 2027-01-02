@@ -77,7 +77,7 @@ import org.telegram.ui.ActionBar.ThemeBind;
 import org.telegram.ui.Cells.TextSelectionHelper;
 import org.telegram.utils.json.SafeJson;
 
-import top.nkbe.niagram.helpers.TypefaceHelper;
+import top.nkbe.singram.helpers.TypefaceHelper;
 
 import java.io.BufferedReader;
 import java.io.IOException;

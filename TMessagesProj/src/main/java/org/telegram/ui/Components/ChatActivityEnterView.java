@@ -8,8 +8,8 @@
 
 package org.telegram.ui.Components;
 
-import static top.nkbe.niagram.helpers.MessageHelper.canSendAsDice;
-import static top.nkbe.niagram.helpers.MessageHelper.containsMarkdown;
+import static top.nkbe.singram.helpers.MessageHelper.canSendAsDice;
+import static top.nkbe.singram.helpers.MessageHelper.containsMarkdown;
 import static org.telegram.messenger.AndroidUtilities.dp;
 import static org.telegram.messenger.AndroidUtilities.dpf2;
 import static org.telegram.messenger.AndroidUtilities.lerp;
@@ -251,17 +251,17 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 import kotlin.Unit;
-import top.nkbe.niagram.helpers.ChatsHelper;
-import top.nkbe.niagram.helpers.EmbedFixerHelper;
-import top.nkbe.niagram.helpers.LinkPreviewStateHelper;
-import top.nkbe.niagram.llm.LlmConfig;
-import top.nkbe.niagram.utils.AndroidUtil;
-import top.nkbe.niagram.utils.StringUtils;
-import top.nkbe.niagram.translate.Translator;
-import top.nkbe.niagram.translate.TranslatorKt;
-import top.nkbe.niagram.ui.BottomBuilder;
-import top.nkbe.niagram.utils.AlertUtil;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.helpers.ChatsHelper;
+import top.nkbe.singram.helpers.EmbedFixerHelper;
+import top.nkbe.singram.helpers.LinkPreviewStateHelper;
+import top.nkbe.singram.llm.LlmConfig;
+import top.nkbe.singram.utils.AndroidUtil;
+import top.nkbe.singram.utils.StringUtils;
+import top.nkbe.singram.translate.Translator;
+import top.nkbe.singram.translate.TranslatorKt;
+import top.nkbe.singram.ui.BottomBuilder;
+import top.nkbe.singram.utils.AlertUtil;
+import top.nkbe.singram.config.NyaConfig;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
@@ -23882,11 +23882,11 @@ public class ChatActivityEnterView extends FrameLayout implements
     }
     public void updateFieldTextSize() {
         if (messageEditText != null) {
-            int customSize = top.nkbe.niagram.config.NyaConfig.INSTANCE.getInputFieldTextSize().Int();
+            int customSize = top.nkbe.singram.config.NyaConfig.INSTANCE.getInputFieldTextSize().Int();
             float size = customSize > 0 ? customSize : 18;
             messageEditText.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size);
             messageEditText.setCursorSize(dp(size + 2));
-            android.graphics.Typeface regularTf = top.nkbe.niagram.helpers.TypefaceHelper.getRegularTypeface();
+            android.graphics.Typeface regularTf = top.nkbe.singram.helpers.TypefaceHelper.getRegularTypeface();
             if (regularTf != null) {
                 messageEditText.setTypeface(regularTf);
             }

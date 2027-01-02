@@ -58,9 +58,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.HashSet;
 
-import top.nkbe.niagram.config.NyaConfig;
-import top.nkbe.niagram.NekoXConfig;
-import top.nkbe.niagram.translate.Translator;
+import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.NekoXConfig;
+import top.nkbe.singram.translate.Translator;
 
 public class TranslateButton extends FrameLayout implements Theme.Colorable {
 

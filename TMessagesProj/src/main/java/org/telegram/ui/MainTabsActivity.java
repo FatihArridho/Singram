@@ -104,15 +104,15 @@ import java.util.Collections;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
-import top.nkbe.niagram.BackButtonMenuRecent;
-import top.nkbe.niagram.helpers.AppRestartHelper;
-import top.nkbe.niagram.helpers.MainTabsHelper;
-import top.nkbe.niagram.helpers.PasscodeHelper;
-import top.nkbe.niagram.settings.GhostModeActivity;
-import top.nkbe.niagram.settings.NekoSettingsActivity;
-import top.nkbe.niagram.ui.BookmarkManagerActivity;
-import top.nkbe.niagram.utils.BrowserUtils;
-import top.nkbe.niagram.config.NyaConfig;
+import top.nkbe.singram.BackButtonMenuRecent;
+import top.nkbe.singram.helpers.AppRestartHelper;
+import top.nkbe.singram.helpers.MainTabsHelper;
+import top.nkbe.singram.helpers.PasscodeHelper;
+import top.nkbe.singram.settings.GhostModeActivity;
+import top.nkbe.singram.settings.NekoSettingsActivity;
+import top.nkbe.singram.ui.BookmarkManagerActivity;
+import top.nkbe.singram.utils.BrowserUtils;
+import top.nkbe.singram.config.NyaConfig;
 
 public class MainTabsActivity extends ViewPagerActivity implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
 

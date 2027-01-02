@@ -388,21 +388,21 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
         if (rim != null) {
             return rim;
         }
-        final float rimScale = top.nkbe.niagram.helpers.GlassConfigHelper.getRimStrengthScale();
+        final float rimScale = top.nkbe.singram.helpers.GlassConfigHelper.getRimStrengthScale();
         if (rimFromColors == null || lastRimScale != rimScale) {
             lastRimScale = rimScale;
             rimFromColors = evenRim
                 ? GlassRim.evenOf(
-                    top.nkbe.niagram.helpers.GlassConfigHelper.scaleRimWidth(boundProps.strokeWidthTop, rimScale),
-                    top.nkbe.niagram.helpers.GlassConfigHelper.scaleRimColor(strokeColorTop, rimScale),
-                    top.nkbe.niagram.helpers.GlassConfigHelper.scaleRimWidth(boundProps.strokeWidthBottom, rimScale),
-                    top.nkbe.niagram.helpers.GlassConfigHelper.scaleRimColor(strokeColorBottom, rimScale),
+                    top.nkbe.singram.helpers.GlassConfigHelper.scaleRimWidth(boundProps.strokeWidthTop, rimScale),
+                    top.nkbe.singram.helpers.GlassConfigHelper.scaleRimColor(strokeColorTop, rimScale),
+                    top.nkbe.singram.helpers.GlassConfigHelper.scaleRimWidth(boundProps.strokeWidthBottom, rimScale),
+                    top.nkbe.singram.helpers.GlassConfigHelper.scaleRimColor(strokeColorBottom, rimScale),
                     outlineWidth, outlineColor)
                 : GlassRim.of(lightAngle,
-                    top.nkbe.niagram.helpers.GlassConfigHelper.scaleRimWidth(boundProps.strokeWidthTop, rimScale),
-                    top.nkbe.niagram.helpers.GlassConfigHelper.scaleRimColor(strokeColorTop, rimScale),
-                    top.nkbe.niagram.helpers.GlassConfigHelper.scaleRimWidth(boundProps.strokeWidthBottom, rimScale),
-                    top.nkbe.niagram.helpers.GlassConfigHelper.scaleRimColor(strokeColorBottom, rimScale),
+                    top.nkbe.singram.helpers.GlassConfigHelper.scaleRimWidth(boundProps.strokeWidthTop, rimScale),
+                    top.nkbe.singram.helpers.GlassConfigHelper.scaleRimColor(strokeColorTop, rimScale),
+                    top.nkbe.singram.helpers.GlassConfigHelper.scaleRimWidth(boundProps.strokeWidthBottom, rimScale),
+                    top.nkbe.singram.helpers.GlassConfigHelper.scaleRimColor(strokeColorBottom, rimScale),
                     outlineWidth, outlineColor);
         }
         return rimFromColors;
@@ -411,8 +411,8 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
     private float lastRimScale = -1f;
 
     private void drawRim(Canvas canvas, float alpha) {
-        if (!top.nkbe.niagram.config.NyaConfig.INSTANCE.getStrokeOnViews().Bool()) return;
-        if (rim == null && top.nkbe.niagram.helpers.GlassConfigHelper.getRimStrengthScale() <= 0.001f) return;
+        if (!top.nkbe.singram.config.NyaConfig.INSTANCE.getStrokeOnViews().Bool()) return;
+        if (rim == null && top.nkbe.singram.helpers.GlassConfigHelper.getRimStrengthScale() <= 0.001f) return;
         final Rect r = boundProps.boundsWithPadding;
         if (boundProps.hasArrow()) {
             rimRenderer.drawPath(canvas, boundProps.path, boundProps.shapeKey, r.left, r.top, r.right, r.bottom, getRim(), alpha);

@@ -573,7 +573,7 @@
     <!-- Verified Badge -->
     <string name="VerifySelf">Verifikasi Saya</string>
     <string name="VerifySelfDetail">Tampilkan lencana terverifikasi di akun Anda saat ini (hanya lokal)</string>
-    <string name="NiagramVerifiedOfficial">Resmi Singram</string>
+    <string name="SingramVerifiedOfficial">Resmi Singram</string>
     <string name="NagramVerifiedDev">Pengembang Nagram</string>
 
     <!-- Input Text Animations -->
@@ -779,7 +779,7 @@
     <string name="More">Selengkapnya</string>
     <string name="ShowIdAndDc">Tampilkan ID / DC di Profil</string>
     <string name="DialogsSettings">Obrolan</string>
-    <string name="NiagramXPushService">Layanan Push</string>
+    <string name="SingramPushService">Layanan Push</string>
     <string name="DisableSystemAccount">Nonaktifkan Akun Sistem</string>
     <string name="DisableProxyWhenVpnEnabled">Nonaktifkan Proksi Saat VPN Diaktifkan</string>
     <string name="DisableProxyWhenVpnEnabledDesc">Tangguhkan proksi secara otomatis saat VPN sistem terdeteksi. Catatan: Beralih jaringan (misal: Wi-Fi ke data seluler) atau menyambung ulang VPN dapat menyebabkan proksi aktif kembali untuk sementara.</string>

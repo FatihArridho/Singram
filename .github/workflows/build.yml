@@ -101,7 +101,7 @@ jobs:
           BUILD_TIMESTAMP: ${{ github.run_id }}
         run: ./gradlew TMessagesProj:assembleStaging --build-cache --parallel
       - name: Unit tests
-        run: ./gradlew TMessagesProj:testStagingUnitTest --tests "top.nkbe.singram.broadcast.*"
+        run: ./gradlew TMessagesProj:testDebugUnitTest --tests "top.nkbe.singram.broadcast.*"
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:

@@ -1,0 +1,15 @@
+name: Probe
+
+on:
+  workflow_dispatch:
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Hello
+        run: |
+          uname -a
+          free -h
+          df -h /
+          echo "runner ok"

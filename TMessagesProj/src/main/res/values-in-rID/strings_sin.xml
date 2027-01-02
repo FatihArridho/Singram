@@ -890,11 +890,14 @@
     <string name="SinBroadcastTargetsEmpty">Belum ada chat. Login ke akun dulu.</string>
     <string name="SinBroadcastSelectTargets">Pilih chat</string>
     <string name="SinBroadcastCompose">Kirim broadcast</string>
-    <string name="SinBroadcastComposeHint">Pesan</string>
+    <string name="SinBroadcastComposeHint">Pesan ({nama}, {username}, {akun} otomatis diganti)</string>
     <string name="SinBroadcastSend">Kirim</string>
     <string name="SinBroadcastSendUsage">Pakai: %1$s &lt;pesan&gt;</string>
     <string name="SinBroadcastSendConfirm">Kirim pesan ini ke %1$d chat?</string>
     <string name="SinBroadcastSent">Broadcast dijadwalkan untuk %1$d chat</string>
     <string name="SinBroadcastNoTargets">Belum ada chat broadcast yang dipilih</string>
     <string name="SinBroadcastAccount">Akun %1$d</string>
+    <string name="SinBroadcastLastResult">Broadcast terakhir</string>
+    <string name="SinBroadcastLastResultValue">%1$d terkirim · %2$d gagal</string>
+    <string name="SinBroadcastRetryFailed">Kirim ulang yang gagal</string>
 </resources>

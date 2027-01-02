@@ -52,6 +52,14 @@ public class SinBroadcast {
     private static Runnable queueDone;
     private static BroadcastEntry lastSentEntry;
 
+    public static final int MAX_TARGETS = 300;
+    private static final String KEY_FAILED = "sinBroadcast.failed";
+    private static final String KEY_FAILED_TEXT = "sinBroadcast.failedText";
+    private static final String KEY_LAST_SENT = "sinBroadcast.lastSent";
+
+    private static final ArrayList<BroadcastEntry> failedList = new ArrayList<>();
+    private static int sentCount;
+
     public static SharedPreferences prefs(int account) {
         return MessagesController.getMainSettings(account);
     }
@@ -268,28 +276,76 @@ public class SinBroadcast {
 
     public static void sendBroadcast(int account, String text, ArrayList<TLRPC.MessageEntity> presetEntities, Runnable onDone) {
         AndroidUtilities.runOnUIThread(() -> {
-            queue.clear();
+            ArrayList<BroadcastEntry> targets = new ArrayList<>();
             for (BroadcastEntry entry : getTargets(account)) {
                 if (UserConfig.isValidAccount(entry.account) && !isBlacklisted(entry.account, entry.dialogId)) {
-                    queue.add(entry);
+                    targets.add(entry);
                 }
             }
-            queueAccount = account;
-            queueText = text;
-            queueEntities = presetEntities == null ? null : new ArrayList<>(presetEntities);
-            queueDone = onDone;
-            lastSentEntry = null;
-            sendNext();
+            if (targets.isEmpty()) {
+                toast("No broadcast chats selected");
+                return;
+            }
+            if (BroadcastLogic.exceedsLimit(targets.size(), MAX_TARGETS)) {
+                toast("Too many chats (" + targets.size() + "), limit is " + MAX_TARGETS);
+                return;
+            }
+            startQueue(account, text, presetEntities, targets, onDone);
         });
+    }
+
+    private static void startQueue(int account, String text, ArrayList<TLRPC.MessageEntity> presetEntities, ArrayList<BroadcastEntry> targets, Runnable onDone) {
+        queue.clear();
+        queue.addAll(targets);
+        queueAccount = account;
+        queueText = text;
+        queueEntities = presetEntities == null ? null : new ArrayList<>(presetEntities);
+        queueDone = onDone;
+        lastSentEntry = null;
+        failedList.clear();
+        sentCount = 0;
+        sendNext();
+    }
+
+    /** Re-sends the last text to the chats that failed. */
+    public static void retryFailed(int account) {
+        ArrayList<BroadcastEntry> failed = getFailedEntries(account);
+        String text = prefs(account).getString(KEY_FAILED_TEXT, null);
+        if (failed.isEmpty() || text == null) {
+            return;
+        }
+        startQueue(account, text, null, failed, null);
+    }
+
+    public static int getLastSentCount(int account) {
+        return prefs(account).getInt(KEY_LAST_SENT, 0);
+    }
+
+    public static int getFailedCount(int account) {
+        return getFailedEntries(account).size();
+    }
+
+    public static ArrayList<BroadcastEntry> getFailedEntries(int account) {
+        return readEntries(prefs(account).getString(KEY_FAILED, null));
+    }
+
+    private static String usernameOf(int account, long dialogId) {
+        MessagesController controller = MessagesController.getInstance(account);
+        try {
+            if (dialogId > 0) {
+                TLGen_User user = controller.getUser(dialogId);
+                return user == null || user.username == null ? "" : user.username;
+            }
+            TLGen_Chat chat = controller.getChat(-dialogId);
+            return chat == null || chat.username == null ? "" : chat.username;
+        } catch (Exception e) {
+            return "";
+        }
     }
 
     private static void sendNext() {
         if (queue.isEmpty()) {
-            Runnable done = queueDone;
-            queueDone = null;
-            if (done != null) {
-                done.run();
-            }
+            finishQueue();
             return;
         }
         BroadcastEntry entry = queue.peek();
@@ -303,19 +359,26 @@ public class SinBroadcast {
             }
             sendingBroadcast = true;
             try {
-                CharSequence[] message = new CharSequence[]{queueText};
+                String text = queueText;
                 ArrayList<TLRPC.MessageEntity> entities;
                 if (queueEntities != null) {
                     entities = queueEntities;
-                } else if (isRichTextEnabled(queueAccount)) {
-                    entities = MediaDataController.getInstance(next.account).getEntities(message, true, true);
                 } else {
-                    entities = null;
+                    String name = resolveEntry(next.account, next.dialogId).title;
+                    text = BroadcastLogic.applyTemplate(queueText, name, usernameOf(next.account, next.dialogId), next.account);
+                    if (isRichTextEnabled(queueAccount)) {
+                        CharSequence[] message = new CharSequence[]{text};
+                        entities = MediaDataController.getInstance(next.account).getEntities(message, true, true);
+                        text = message[0].toString();
+                    } else {
+                        entities = null;
+                    }
                 }
                 SendMessagesHelper.SendMessageParams params =
-                        SendMessagesHelper.SendMessageParams.of(message[0].toString(), next.dialogId);
+                        SendMessagesHelper.SendMessageParams.of(text, next.dialogId);
                 params.entities = entities;
                 lastSentEntry = next;
+                sentCount++;
                 SendMessagesHelper.getInstance(next.account).sendMessage(params);
             } catch (Exception ignore) {
             } finally {
@@ -325,22 +388,35 @@ public class SinBroadcast {
         }, delay);
     }
 
+    private static void finishQueue() {
+        writeEntries(prefs(queueAccount), KEY_FAILED, failedList);
+        prefs(queueAccount).edit()
+                .putInt(KEY_LAST_SENT, Math.max(0, sentCount))
+                .putString(KEY_FAILED_TEXT, queueText)
+                .apply();
+        Runnable done = queueDone;
+        queueDone = null;
+        if (done != null) {
+            done.run();
+        }
+    }
+
     /**
      * Called by the send request error callback. A FLOOD_WAIT pauses the queue
-     * and puts the failed chat back in front so nothing is lost.
+     * and puts the failed chat back in front; other errors are collected so
+     * they can be retried from Sin Settings.
      */
     public static void onSendError(int account, long dialogId, String errorText) {
-        if (errorText == null || !errorText.startsWith("FLOOD_WAIT")) {
-            return;
-        }
-        int seconds = 0;
-        try {
-            String digits = errorText.substring(errorText.lastIndexOf('_') + 1);
-            seconds = Integer.parseInt(digits);
-        } catch (Exception ignore) {
-        }
+        int seconds = BroadcastLogic.parseFloodWaitSeconds(errorText);
         if (seconds <= 0) {
-            seconds = 30;
+            AndroidUtilities.runOnUIThread(() -> {
+                if (!queue.isEmpty() && lastSentEntry != null && lastSentEntry.sameChat(account, dialogId)) {
+                    sentCount--;
+                    failedList.add(lastSentEntry);
+                    lastSentEntry = null;
+                }
+            });
+            return;
         }
         final int waitSeconds = seconds;
         final long until = System.currentTimeMillis() + waitSeconds * 1000L;
@@ -352,6 +428,7 @@ public class SinBroadcast {
             if (lastSentEntry != null && lastSentEntry.sameChat(account, dialogId)) {
                 queue.addFirst(lastSentEntry);
                 lastSentEntry = null;
+                sentCount--;
             }
             toast("Flood wait " + waitSeconds + "s, broadcast paused");
         });

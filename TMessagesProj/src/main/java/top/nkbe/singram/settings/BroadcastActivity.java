@@ -56,6 +56,8 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
     private int targetsHeaderRow;
     private int targetsRow;
     private int composeRow;
+    private int lastResultRow;
+    private int retryFailedRow;
     private int targetsNoticeRow;
 
     @Override
@@ -106,6 +108,8 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
         targetsHeaderRow = addRow();
         targetsRow = addRow();
         composeRow = addRow();
+        lastResultRow = addRow();
+        retryFailedRow = SinBroadcast.getFailedCount(getCurrentAccount()) > 0 ? addRow() : -1;
         targetsNoticeRow = addRow();
     }
 
@@ -298,6 +302,9 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
             presentFragment(new BroadcastTargetsActivity());
         } else if (position == composeRow) {
             showComposeDialog();
+        } else if (position == retryFailedRow) {
+            SinBroadcast.retryFailed(account);
+            refreshRows();
         } else if (clearBlacklistRow != -1 && position == clearBlacklistRow) {
             AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity(), resourcesProvider);
             builder.setTitle(getString(R.string.SinBroadcastClearBlacklist));
@@ -385,6 +392,10 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
                         cell.setTextAndValue(getString(R.string.SinBroadcastTargets), String.valueOf(SinBroadcast.getTargets(account).size()), true);
                     } else if (position == composeRow) {
                         cell.setTextAndValue(getString(R.string.SinBroadcastCompose), String.valueOf(SinBroadcast.countSendableTargets(account)), true);
+                    } else if (position == lastResultRow) {
+                        cell.setTextAndValue(getString(R.string.SinBroadcastLastResult), String.format(Locale.US, getString(R.string.SinBroadcastLastResultValue), SinBroadcast.getLastSentCount(account), SinBroadcast.getFailedCount(account)), true);
+                    } else if (position == retryFailedRow) {
+                        cell.setTextAndValue(getString(R.string.SinBroadcastRetryFailed), String.valueOf(SinBroadcast.getFailedCount(account)), true);
                     } else if (clearBlacklistRow != -1 && position == clearBlacklistRow) {
                         cell.setText(getString(R.string.SinBroadcastClearBlacklist), false);
                     } else if (blacklistStartRow != -1 && position >= blacklistStartRow && position < blacklistEndRow) {

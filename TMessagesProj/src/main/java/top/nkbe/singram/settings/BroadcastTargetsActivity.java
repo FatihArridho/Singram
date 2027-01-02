@@ -3,7 +3,10 @@ package top.nkbe.singram.settings;
 import static org.telegram.messenger.LocaleController.getString;
 
 import android.content.Context;
+import android.view.Gravity;
 import android.view.View;
+import android.view.inputmethod.EditorInfo;
+import android.widget.FrameLayout;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -15,14 +18,20 @@ import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
 import org.telegram.tlgen.TLGen_Dialog;
 import org.telegram.tlgen.TLGen_User;
+import org.telegram.ui.ActionBar.ActionBar;
+import org.telegram.ui.ActionBar.ActionBarMenu;
+import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.Cells.CheckBoxCell;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
+import org.telegram.ui.Components.EditTextBoldCursor;
+import org.telegram.ui.Components.LayoutHelper;
 
 import java.util.ArrayList;
 import java.util.Locale;
 
 import top.nkbe.singram.broadcast.BroadcastEntry;
 import top.nkbe.singram.broadcast.SinBroadcast;
+import top.nkbe.singram.llm.ui.EditTextFactory;
 import top.nkbe.singram.ui.cells.HeaderCell;
 
 /**
@@ -46,6 +55,7 @@ public class BroadcastTargetsActivity extends BaseNekoSettingsActivity {
 
     private final ArrayList<Row> rows = new ArrayList<>();
     private int emptyRow = -1;
+    private String query = "";
 
     @Override
     public int getDrawable() {
@@ -67,6 +77,7 @@ public class BroadcastTargetsActivity extends BaseNekoSettingsActivity {
         super.updateRows();
         rows.clear();
         emptyRow = -1;
+        String filter = query.toLowerCase(Locale.ROOT).trim();
 
         for (int account = 0; account < UserConfig.MAX_ACCOUNT_COUNT; account++) {
             if (!UserConfig.isValidAccount(account)) {
@@ -81,7 +92,7 @@ public class BroadcastTargetsActivity extends BaseNekoSettingsActivity {
             if (dialogs == null || dialogs.isEmpty()) {
                 continue;
             }
-            rows.add(new Row(true, account, 0));
+            ArrayList<Row> matches = new ArrayList<>();
             for (TLGen_Dialog dialog : dialogs) {
                 if (dialog == null || dialog.peer == null) {
                     continue;
@@ -90,8 +101,19 @@ public class BroadcastTargetsActivity extends BaseNekoSettingsActivity {
                 if (dialogId == 0) {
                     continue;
                 }
-                rows.add(new Row(false, account, dialogId));
+                if (!filter.isEmpty()) {
+                    String title = SinBroadcast.resolveEntry(account, dialogId).title;
+                    if (title == null || !title.toLowerCase(Locale.ROOT).contains(filter)) {
+                        continue;
+                    }
+                }
+                matches.add(new Row(false, account, dialogId));
             }
+            if (matches.isEmpty()) {
+                continue;
+            }
+            rows.add(new Row(true, account, 0));
+            rows.addAll(matches);
         }
         if (rows.isEmpty()) {
             emptyRow = addRow();
@@ -100,6 +122,47 @@ public class BroadcastTargetsActivity extends BaseNekoSettingsActivity {
         for (int i = 0; i < rows.size(); i++) {
             addRow();
         }
+    }
+
+    @Override
+    public View createView(Context context) {
+        View view = super.createView(context);
+        ActionBarMenu menu = actionBar.createMenu();
+        menu.addItem(1, R.drawable.ic_ab_search);
+        actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
+            @Override
+            public void onItemClick(int id) {
+                if (id == -1) {
+                    finishFragment();
+                } else if (id == 1) {
+                    showSearchDialog();
+                }
+            }
+        });
+        return view;
+    }
+
+    private void showSearchDialog() {
+        Context context = getParentActivity();
+        if (context == null) {
+            return;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(context, resourcesProvider);
+        builder.setTitle(getString(R.string.Search));
+        EditTextBoldCursor editText = EditTextFactory.createAndSetupEditText(
+                context, resourcesProvider, query, "", EditorInfo.IME_ACTION_SEARCH, true);
+        FrameLayout container = new FrameLayout(context);
+        container.addView(editText, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT, 24, 4, 24, 0));
+        builder.setView(container);
+        builder.setNegativeButton(getString(R.string.Cancel), null);
+        builder.setPositiveButton(getString(R.string.OK), (dialog, which) -> {
+            query = editText.getText().toString().trim();
+            updateRows();
+            if (listAdapter != null) {
+                listAdapter.notifyDataSetChanged();
+            }
+        });
+        showDialog(builder.create());
     }
 
     @Override

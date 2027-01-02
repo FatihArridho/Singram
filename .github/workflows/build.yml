@@ -99,9 +99,34 @@ jobs:
           COMMIT_ID: ${{ github.sha }}
           BUILD_TIMESTAMP: ${{ github.run_id }}
         run: ./gradlew TMessagesProj:assembleStaging --build-cache --parallel
+      - name: Unit tests
+        run: ./gradlew TMessagesProj:testStagingUnitTest --tests "top.nkbe.singram.broadcast.*"
       - name: Upload APK
         uses: actions/upload-artifact@v7
         with:
           name: Singram-arm64-v8a
           path: TMessagesProj/build/outputs/apk/staging/*-arm64-v8a.apk
           retention-days: 5
+      - name: Post the update to @Singrams
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHANNEL: "@Singrams"
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$BOT_TOKEN" ]; then
+            echo "TELEGRAM_BOT_TOKEN is not set, skipping"
+            exit 0
+          fi
+          APK=$(ls TMessagesProj/build/outputs/apk/staging/*-arm64-v8a.apk | head -1)
+          VERSION=$(grep '^APP_VERSION_NAME=' gradle.properties | cut -d= -f2)
+          PREV=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/latest" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("tag_name",""))' || true)
+          CHANGES="- build pertama"
+          if [ -n "$PREV" ]; then
+            CHANGES=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/compare/$PREV...$GITHUB_SHA" | python3 -c 'import json,sys
+d=json.load(sys.stdin)
+cs=d.get("commits",[])[:20]
+print("\n".join("- "+c["commit"]["message"].split("\n")[0] for c in cs) or "- tidak ada commit baru")' || true)
+          fi
+          TEXT=$(printf 'Singram %s update\n%s' "$VERSION" "$CHANGES")
+          curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" --data-urlencode "chat_id=$CHANNEL" --data-urlencode "text=$TEXT" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("sendMessage:",d.get("ok"),d.get("description",""))'
+          curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendDocument" -F "chat_id=$CHANNEL" -F "document=@$APK" -F "caption=Singram $VERSION" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("sendDocument:",d.get("ok"),d.get("description",""))'

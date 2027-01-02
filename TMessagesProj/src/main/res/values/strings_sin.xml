@@ -1078,7 +1078,7 @@
     <string name="SinBroadcastTargetsEmpty">No chats available. Log in to an account first.</string>
     <string name="SinBroadcastSelectTargets">Select chats</string>
     <string name="SinBroadcastCompose">Send broadcast</string>
-    <string name="SinBroadcastComposeHint">Message</string>
+    <string name="SinBroadcastComposeHint">Message ({nama}, {username}, {akun} are replaced)</string>
     <string name="SinBroadcastSend">Send</string>
     <string name="SinBroadcastSendConfirm">Send this message to %1$d chats?</string>
     <string name="SinBroadcastSent">Broadcast queued for %1$d chats</string>
@@ -1091,4 +1091,7 @@
     <string name="SinBroadcastRichText">Rich text (markdown)</string>
     <string name="SinBroadcastSendUsage">Usage: %1$s &lt;message&gt;</string>
     <string name="SinBroadcastBlacklisted">blacklisted</string>
+    <string name="SinBroadcastLastResult">Last broadcast</string>
+    <string name="SinBroadcastLastResultValue">%1$d sent · %2$d failed</string>
+    <string name="SinBroadcastRetryFailed">Retry failed</string>
 </resources>

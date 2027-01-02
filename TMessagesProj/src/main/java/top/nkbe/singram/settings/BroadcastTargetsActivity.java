@@ -128,7 +128,7 @@ public class BroadcastTargetsActivity extends BaseNekoSettingsActivity {
     public View createView(Context context) {
         View view = super.createView(context);
         ActionBarMenu menu = actionBar.createMenu();
-        menu.addItem(1, R.drawable.ic_ab_search);
+        menu.addItem(1, R.drawable.ic_ab_search_solar);
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
             public void onItemClick(int id) {

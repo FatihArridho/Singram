@@ -26,10 +26,9 @@ jobs:
       KEYSTORE_PASS: "nagramx-ci-build"
       ALIAS_NAME: "nagramx"
       ALIAS_PASS: "nagramx-ci-build"
-      # Official Telegram Android API credentials (upstream BuildVars defaults).
-      # Replace with your own from my.telegram.org if you have them.
-      TELEGRAM_APP_ID: "4"
-      TELEGRAM_APP_HASH: "014b35b6184100b085b0d0572f9b5103"
+      # Your own API credentials from my.telegram.org, stored as repo secrets
+      TELEGRAM_APP_ID: ${{ secrets.TELEGRAM_APP_ID }}
+      TELEGRAM_APP_HASH: ${{ secrets.TELEGRAM_APP_HASH }}
     steps:
       - name: Checkout
         uses: actions/checkout@v7

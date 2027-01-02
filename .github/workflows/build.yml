@@ -127,4 +127,4 @@ jobs:
           fi
           TEXT=$(printf 'Singram %s update\n%s' "$VERSION" "$CHANGES")
           curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" --data-urlencode "chat_id=$CHANNEL" --data-urlencode "text=$TEXT" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("sendMessage:",d.get("ok"),d.get("description",""))'
-          curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendDocument" -F "chat_id=$CHANNEL" -F "document=@$APK" -F "caption=Singram $VERSION" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("sendDocument:",d.get("ok"),d.get("description",""))'
+          curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendDocument" --form-string "chat_id=$CHANNEL" -F "document=@$APK" --form-string "caption=Singram $VERSION" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("sendDocument:",d.get("ok"),d.get("description",""))'

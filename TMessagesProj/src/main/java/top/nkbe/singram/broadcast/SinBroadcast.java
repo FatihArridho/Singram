@@ -44,6 +44,14 @@ public class SinBroadcast {
 
     private static boolean sendingBroadcast;
 
+    private static final java.util.ArrayDeque<BroadcastEntry> queue = new java.util.ArrayDeque<>();
+    private static final android.util.SparseLongArray floodWaitUntil = new android.util.SparseLongArray();
+    private static int queueAccount;
+    private static String queueText;
+    private static ArrayList<TLRPC.MessageEntity> queueEntities;
+    private static Runnable queueDone;
+    private static BroadcastEntry lastSentEntry;
+
     public static SharedPreferences prefs(int account) {
         return MessagesController.getMainSettings(account);
     }
@@ -259,43 +267,98 @@ public class SinBroadcast {
     }
 
     public static void sendBroadcast(int account, String text, ArrayList<TLRPC.MessageEntity> presetEntities, Runnable onDone) {
-        ArrayList<BroadcastEntry> targets = getTargets(account);
-        final int delayMs = getDelayMs(account);
-        final boolean richText = isRichTextEnabled(account);
-        final ArrayList<TLRPC.MessageEntity> fixedEntities = presetEntities == null ? null : new ArrayList<>(presetEntities);
-        int queued = 0;
-        for (BroadcastEntry target : targets) {
-            if (!UserConfig.isValidAccount(target.account) || isBlacklisted(target.account, target.dialogId)) {
-                continue;
-            }
-            final BroadcastEntry entry = target;
-            final int delay = queued * delayMs;
-            queued++;
-            AndroidUtilities.runOnUIThread(() -> {
-                sendingBroadcast = true;
-                try {
-                    CharSequence[] message = new CharSequence[]{text};
-                    ArrayList<TLRPC.MessageEntity> entities;
-                    if (fixedEntities != null) {
-                        entities = fixedEntities;
-                    } else {
-                        entities = richText
-                                ? MediaDataController.getInstance(entry.account).getEntities(message, true, true)
-                                : null;
-                    }
-                    SendMessagesHelper.SendMessageParams params =
-                            SendMessagesHelper.SendMessageParams.of(message[0].toString(), entry.dialogId);
-                    params.entities = entities;
-                    SendMessagesHelper.getInstance(entry.account).sendMessage(params);
-                } catch (Exception ignore) {
-                } finally {
-                    sendingBroadcast = false;
+        AndroidUtilities.runOnUIThread(() -> {
+            queue.clear();
+            for (BroadcastEntry entry : getTargets(account)) {
+                if (UserConfig.isValidAccount(entry.account) && !isBlacklisted(entry.account, entry.dialogId)) {
+                    queue.add(entry);
                 }
-            }, delay);
+            }
+            queueAccount = account;
+            queueText = text;
+            queueEntities = presetEntities == null ? null : new ArrayList<>(presetEntities);
+            queueDone = onDone;
+            lastSentEntry = null;
+            sendNext();
+        });
+    }
+
+    private static void sendNext() {
+        if (queue.isEmpty()) {
+            Runnable done = queueDone;
+            queueDone = null;
+            if (done != null) {
+                done.run();
+            }
+            return;
         }
-        if (onDone != null) {
-            AndroidUtilities.runOnUIThread(onDone, Math.max(queued, 1) * delayMs + 500);
+        BroadcastEntry entry = queue.peek();
+        long now = System.currentTimeMillis();
+        long wait = floodWaitUntil.get(entry.account, 0) - now;
+        long delay = Math.max(getDelayMs(queueAccount), wait);
+        AndroidUtilities.runOnUIThread(() -> {
+            BroadcastEntry next = queue.poll();
+            if (next == null) {
+                return;
+            }
+            sendingBroadcast = true;
+            try {
+                CharSequence[] message = new CharSequence[]{queueText};
+                ArrayList<TLRPC.MessageEntity> entities;
+                if (queueEntities != null) {
+                    entities = queueEntities;
+                } else if (isRichTextEnabled(queueAccount)) {
+                    entities = MediaDataController.getInstance(next.account).getEntities(message, true, true);
+                } else {
+                    entities = null;
+                }
+                SendMessagesHelper.SendMessageParams params =
+                        SendMessagesHelper.SendMessageParams.of(message[0].toString(), next.dialogId);
+                params.entities = entities;
+                lastSentEntry = next;
+                SendMessagesHelper.getInstance(next.account).sendMessage(params);
+            } catch (Exception ignore) {
+            } finally {
+                sendingBroadcast = false;
+            }
+            sendNext();
+        }, delay);
+    }
+
+    /**
+     * Called by the send request error callback. A FLOOD_WAIT pauses the queue
+     * and puts the failed chat back in front so nothing is lost.
+     */
+    public static void onSendError(int account, long dialogId, String errorText) {
+        if (errorText == null || !errorText.startsWith("FLOOD_WAIT")) {
+            return;
         }
+        int seconds = 0;
+        try {
+            String digits = errorText.substring(errorText.lastIndexOf('_') + 1);
+            seconds = Integer.parseInt(digits);
+        } catch (Exception ignore) {
+        }
+        if (seconds <= 0) {
+            seconds = 30;
+        }
+        final int waitSeconds = seconds;
+        final long until = System.currentTimeMillis() + waitSeconds * 1000L;
+        floodWaitUntil.put(account, until);
+        AndroidUtilities.runOnUIThread(() -> {
+            if (queue.isEmpty()) {
+                return;
+            }
+            if (lastSentEntry != null && lastSentEntry.sameChat(account, dialogId)) {
+                queue.addFirst(lastSentEntry);
+                lastSentEntry = null;
+            }
+            toast("Flood wait " + waitSeconds + "s, broadcast paused");
+        });
+    }
+
+    public static boolean isBroadcasting() {
+        return !queue.isEmpty();
     }
 
     public static int countSendableTargets(int account) {

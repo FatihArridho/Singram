@@ -157,7 +157,7 @@ public class NekoAboutActivity extends BaseNekoSettingsActivity {
         } else if (position == xChannelRow) {
             MessagesController.getInstance(currentAccount).openByUserName("singram_channel", NekoAboutActivity.this, 1);
         } else if (position == channelRow) {
-            MessagesController.getInstance(currentAccount).openByUserName("Singram", NekoAboutActivity.this, 1);
+            MessagesController.getInstance(currentAccount).openByUserName("Singrams", NekoAboutActivity.this, 1);
         } else if (position == channelTipsRow) {
             MessagesController.getInstance(currentAccount).openByUserName("NagramTips", NekoAboutActivity.this, 1);
         } else if (position == translationRow) {

@@ -40,7 +40,7 @@ public class UpdateHelper extends BaseRemoteHelper {
     public static final int UPDATE_CHANNEL_RELEASE = UpdateCheckPolicy.UPDATE_CHANNEL_RELEASE;
     public static final int UPDATE_CHANNEL_BETA = UpdateCheckPolicy.UPDATE_CHANNEL_BETA;
 
-    public static final String TELEGRAM_BETA_CHANNEL_USERNAME = "Singram";
+    public static final String TELEGRAM_BETA_CHANNEL_USERNAME = "Singrams";
     public static final String GITHUB_RELEASE_API_URL = "https://api.github.com/repos/HSSkyBoy/Singram/releases/latest";
 
     // Matches e.g.:

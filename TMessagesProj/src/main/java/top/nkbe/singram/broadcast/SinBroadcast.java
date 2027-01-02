@@ -9,6 +9,7 @@ import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
 import org.telegram.messenger.MediaDataController;
+import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.UserObject;
@@ -195,7 +196,7 @@ public class SinBroadcast {
      * Called for every outgoing text message. Returns true when the text was a
      * command, in which case the message must not be sent.
      */
-    public static boolean handleCommand(int account, long peer, String text) {
+    public static boolean handleCommand(int account, long peer, String text, MessageObject replyTo) {
         if (sendingBroadcast || peer == 0 || TextUtils.isEmpty(text)) {
             return false;
         }
@@ -215,7 +216,17 @@ public class SinBroadcast {
         if (!sendPrefix.isEmpty() && trimmed.startsWith(sendPrefix)) {
             String payload = trimmed.substring(sendPrefix.length()).trim();
             if (payload.isEmpty()) {
-                toast("Usage: " + sendPrefix + " <message>");
+                if (replyTo != null && replyTo.messageText != null) {
+                    if (countSendableTargets(account) == 0) {
+                        toast("No broadcast chats selected");
+                        return true;
+                    }
+                    ArrayList<TLRPC.MessageEntity> entities = replyTo.messageOwner == null ? null : replyTo.messageOwner.entities;
+                    sendBroadcast(account, replyTo.messageText.toString(), entities, null);
+                    toast("Replied message broadcast queued");
+                } else {
+                    toast("Usage: " + sendPrefix + " <message>");
+                }
                 return true;
             }
             if (countSendableTargets(account) == 0) {
@@ -243,9 +254,14 @@ public class SinBroadcast {
      * Each target is sent through the account that owns that chat.
      */
     public static void sendBroadcast(int account, String text, Runnable onDone) {
+        sendBroadcast(account, text, null, onDone);
+    }
+
+    public static void sendBroadcast(int account, String text, ArrayList<TLRPC.MessageEntity> presetEntities, Runnable onDone) {
         ArrayList<BroadcastEntry> targets = getTargets(account);
         final int delayMs = getDelayMs(account);
         final boolean richText = isRichTextEnabled(account);
+        final ArrayList<TLRPC.MessageEntity> fixedEntities = presetEntities == null ? null : new ArrayList<>(presetEntities);
         int queued = 0;
         for (BroadcastEntry target : targets) {
             if (isBlacklisted(target.account, target.dialogId)) {
@@ -258,9 +274,14 @@ public class SinBroadcast {
                 sendingBroadcast = true;
                 try {
                     CharSequence[] message = new CharSequence[]{text};
-                    ArrayList<TLRPC.MessageEntity> entities = richText
-                            ? MediaDataController.getInstance(entry.account).getEntities(message, true, true)
-                            : null;
+                    ArrayList<TLRPC.MessageEntity> entities;
+                    if (fixedEntities != null) {
+                        entities = fixedEntities;
+                    } else {
+                        entities = richText
+                                ? MediaDataController.getInstance(entry.account).getEntities(message, true, true)
+                                : null;
+                    }
                     SendMessagesHelper.SendMessageParams params =
                             SendMessagesHelper.SendMessageParams.of(message[0].toString(), entry.dialogId);
                     params.entities = entities;

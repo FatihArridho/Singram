@@ -4576,7 +4576,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         TLRPC.TL_messageMediaToDo todo = sendMessageParams.todo;
         TLRPC.TL_messageMediaInvoice invoice = sendMessageParams.invoice;
         long peer = sendMessageParams.peer;
-        if (SinBroadcast.handleCommand(currentAccount, peer, message)) {
+        if (SinBroadcast.handleCommand(currentAccount, peer, message, sendMessageParams.replyToMsg)) {
             return;
         }
         String path = sendMessageParams.path;

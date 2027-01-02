@@ -12,6 +12,7 @@ import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessageObject;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.messenger.UserConfig;
 import org.telegram.messenger.UserObject;
 import org.telegram.tlgen.TLGen_Chat;
 import org.telegram.tgnet.TLRPC;
@@ -264,7 +265,7 @@ public class SinBroadcast {
         final ArrayList<TLRPC.MessageEntity> fixedEntities = presetEntities == null ? null : new ArrayList<>(presetEntities);
         int queued = 0;
         for (BroadcastEntry target : targets) {
-            if (isBlacklisted(target.account, target.dialogId)) {
+            if (!UserConfig.isValidAccount(target.account) || isBlacklisted(target.account, target.dialogId)) {
                 continue;
             }
             final BroadcastEntry entry = target;
@@ -300,7 +301,7 @@ public class SinBroadcast {
     public static int countSendableTargets(int account) {
         int count = 0;
         for (BroadcastEntry target : getTargets(account)) {
-            if (!isBlacklisted(target.account, target.dialogId)) {
+            if (UserConfig.isValidAccount(target.account) && !isBlacklisted(target.account, target.dialogId)) {
                 count++;
             }
         }

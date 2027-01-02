@@ -350,15 +350,15 @@ abstract class TelegramStringsTask : DefaultTask() {
                 effectiveFiles.addAll(sortedFiles)
             } else {
                 effectiveFiles.addAll(sortedFiles)
-                if (sortedFiles.none { it.name == "strings_nia.xml" }) {
+                if (sortedFiles.none { it.name == "strings_sin.xml" }) {
                     val canonicalRegionalTag = "$languageTag-${languageTag.uppercase(Locale.ROOT)}"
                     val fallbackRegionalFiles = localizedFilesByTag[canonicalRegionalTag]
                         ?: localizedFilesByTag.entries.singleOrNull { (tag, tagFiles) ->
-                            tag.startsWith("$languageTag-") && tagFiles.any { it.name == "strings_nia.xml" }
+                            tag.startsWith("$languageTag-") && tagFiles.any { it.name == "strings_sin.xml" }
                         }?.value
                     if (fallbackRegionalFiles != null) {
                         effectiveFiles.addAll(
-                            sortLocalizationFiles(fallbackRegionalFiles).filter { it.name == "strings_nia.xml" }
+                            sortLocalizationFiles(fallbackRegionalFiles).filter { it.name == "strings_sin.xml" }
                         )
                     }
                 }

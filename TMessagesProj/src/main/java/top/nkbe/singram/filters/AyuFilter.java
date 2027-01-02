@@ -29,7 +29,7 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.regex.Pattern;
 
 import top.nkbe.singram.helpers.MessageHelper;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class AyuFilter {
     private static final Object cacheLock = new Object();
@@ -47,7 +47,7 @@ public class AyuFilter {
         if (filterModels == null) {
             synchronized (cacheLock) {
                 if (filterModels == null) {
-                    var str = NyaConfig.INSTANCE.getRegexFiltersData().String();
+                    var str = SinConfig.INSTANCE.getRegexFiltersData().String();
                     FilterModel[] arr = new Gson().fromJson(str, FilterModel[].class);
                     if (arr != null) {
                         filterModels = new ArrayList<>(arr.length);
@@ -64,7 +64,7 @@ public class AyuFilter {
                             filter.buildPattern();
                         }
                         if (migrated) {
-                            NyaConfig.INSTANCE.getRegexFiltersData().setConfigString(new Gson().toJson(filterModels));
+                            SinConfig.INSTANCE.getRegexFiltersData().setConfigString(new Gson().toJson(filterModels));
                         }
                     } else {
                         filterModels = new ArrayList<>();
@@ -98,7 +98,7 @@ public class AyuFilter {
 
     public static void saveFilter(ArrayList<FilterModel> filterModels1) {
         var str = new Gson().toJson(filterModels1);
-        NyaConfig.INSTANCE.getRegexFiltersData().setConfigString(str);
+        SinConfig.INSTANCE.getRegexFiltersData().setConfigString(str);
         AyuFilter.rebuildCache();
     }
 
@@ -207,7 +207,7 @@ public class AyuFilter {
         }
 
         boolean isPrivateDialog = dialogId > 0;
-        if (isPrivateDialog && !NyaConfig.INSTANCE.getRegexFiltersEnableInChats().Bool()) {
+        if (isPrivateDialog && !SinConfig.INSTANCE.getRegexFiltersEnableInChats().Bool()) {
             return false;
         }
 
@@ -226,7 +226,7 @@ public class AyuFilter {
     }
 
     public static boolean isFiltered(MessageObject msg, MessageObject.GroupedMessages group) {
-        if (!NyaConfig.INSTANCE.getRegexFiltersEnabled().Bool()) {
+        if (!SinConfig.INSTANCE.getRegexFiltersEnabled().Bool()) {
             return false;
         }
 
@@ -283,7 +283,7 @@ public class AyuFilter {
         if (chatFilterEntries == null) {
             synchronized (cacheLock) {
                 if (chatFilterEntries == null) {
-                    var str = NyaConfig.INSTANCE.getRegexChatFiltersData().String();
+                    var str = SinConfig.INSTANCE.getRegexChatFiltersData().String();
                     try {
                         ChatFilterEntry[] arr = new Gson().fromJson(str, ChatFilterEntry[].class);
                         if (arr != null) {
@@ -300,7 +300,7 @@ public class AyuFilter {
                             }
                             if (migrated) {
                                 var json = new Gson().toJson(chatFilterEntries);
-                                NyaConfig.INSTANCE.getRegexChatFiltersData().setConfigString(json);
+                                SinConfig.INSTANCE.getRegexChatFiltersData().setConfigString(json);
                             }
                         } else {
                             chatFilterEntries = new ArrayList<>();
@@ -316,7 +316,7 @@ public class AyuFilter {
 
     public static void saveChatFilterEntries(ArrayList<ChatFilterEntry> entries) {
         var str = new Gson().toJson(entries);
-        NyaConfig.INSTANCE.getRegexChatFiltersData().setConfigString(str);
+        SinConfig.INSTANCE.getRegexChatFiltersData().setConfigString(str);
         AyuFilter.rebuildCache();
     }
 
@@ -394,7 +394,7 @@ public class AyuFilter {
             synchronized (cacheLock) {
                 if (excludedDialogs == null) {
                     try {
-                        String str = NyaConfig.INSTANCE.getRegexFiltersExcludedDialogs().String();
+                        String str = SinConfig.INSTANCE.getRegexFiltersExcludedDialogs().String();
                         Long[] arr = new Gson().fromJson(str, Long[].class);
                         excludedDialogs = new HashSet<>();
                         if (arr != null) {
@@ -424,7 +424,7 @@ public class AyuFilter {
         if (changed) {
             Long[] arr = set.toArray(new Long[0]);
             String str = new Gson().toJson(arr);
-            NyaConfig.INSTANCE.getRegexFiltersExcludedDialogs().setConfigString(str);
+            SinConfig.INSTANCE.getRegexFiltersExcludedDialogs().setConfigString(str);
             synchronized (cacheLock) {
                 excludedDialogs = set;
             }
@@ -433,10 +433,10 @@ public class AyuFilter {
     }
 
     public static void clearAllFilters() {
-        NyaConfig.INSTANCE.getRegexFiltersData().setConfigString("[]");
-        NyaConfig.INSTANCE.getRegexChatFiltersData().setConfigString("[]");
-        NyaConfig.INSTANCE.getRegexFiltersExcludedDialogs().setConfigString("[]");
-        NyaConfig.INSTANCE.getCustomFilteredUsersData().setConfigString("[]");
+        SinConfig.INSTANCE.getRegexFiltersData().setConfigString("[]");
+        SinConfig.INSTANCE.getRegexChatFiltersData().setConfigString("[]");
+        SinConfig.INSTANCE.getRegexFiltersExcludedDialogs().setConfigString("[]");
+        SinConfig.INSTANCE.getCustomFilteredUsersData().setConfigString("[]");
         synchronized (cacheLock) {
             customFilteredUsers = new HashSet<>();
             customFilteredUsersData = new HashMap<>();
@@ -449,7 +449,7 @@ public class AyuFilter {
             synchronized (cacheLock) {
                 if (blockedChannels == null) {
                     try {
-                        String str = NyaConfig.INSTANCE.getBlockedChannelsData().String();
+                        String str = SinConfig.INSTANCE.getBlockedChannelsData().String();
                         Long[] arr = new Gson().fromJson(str, Long[].class);
                         blockedChannels = new HashSet<>();
                         if (arr != null) {
@@ -475,18 +475,18 @@ public class AyuFilter {
         }
         Collections.sort(sorted);
         String str = new Gson().toJson(sorted.toArray(new Long[0]));
-        NyaConfig.INSTANCE.getBlockedChannelsData().setConfigString(str);
+        SinConfig.INSTANCE.getBlockedChannelsData().setConfigString(str);
         synchronized (cacheLock) {
             blockedChannels = new HashSet<>(sorted);
         }
     }
 
     public static boolean isBlockedChannel(long dialogId) {
-        return NyaConfig.ignoreBlocked.Bool() && getBlockedChannels().contains(dialogId);
+        return SinConfig.ignoreBlocked.Bool() && getBlockedChannels().contains(dialogId);
     }
 
     public static boolean isCustomFilteredPeer(long peerId) {
-        return NyaConfig.ignoreBlocked.Bool() && peerId > 0L && getCustomFilteredUsers().contains(peerId);
+        return SinConfig.ignoreBlocked.Bool() && peerId > 0L && getCustomFilteredUsers().contains(peerId);
     }
 
     public static boolean isPeerOrChannelBlocked(int account, long peerId) {
@@ -503,7 +503,7 @@ public class AyuFilter {
     }
 
     public static boolean isForwardedFromBlocked(int account, TLRPC.Message message) {
-        if (!NyaConfig.hideForwardedFromBlocked.Bool() || message == null || message.fwd_from == null) {
+        if (!SinConfig.hideForwardedFromBlocked.Bool() || message == null || message.fwd_from == null) {
             return false;
         }
         TLGen_MessageFwdHeader fwd = message.fwd_from;
@@ -524,7 +524,7 @@ public class AyuFilter {
     }
 
     public static boolean isBlockedSender(int account, long senderId) {
-        if (!NyaConfig.ignoreBlocked.Bool() || senderId == 0) {
+        if (!SinConfig.ignoreBlocked.Bool() || senderId == 0) {
             return false;
         }
         if (senderId < 0L && getBlockedChannels().contains(senderId)) {
@@ -566,7 +566,7 @@ public class AyuFilter {
         boolean ownerHidden = msg.messageOwner != null && msg.messageOwner.hide;
         boolean forwardedFromBlocked = isForwardedFromBlocked(account, msg);
         boolean replyForwardedFromBlocked = msg.replyMessageObject != null && isForwardedFromBlocked(account, msg.replyMessageObject);
-        boolean ignoreBlockedGroupCheck = NyaConfig.ignoreBlocked.Bool() && ChatObject.isMegagroup(currentChat);
+        boolean ignoreBlockedGroupCheck = SinConfig.ignoreBlocked.Bool() && ChatObject.isMegagroup(currentChat);
         boolean senderBlocked = ignoreBlockedGroupCheck && isBlockedSender(account, msg.getFromChatId());
         boolean replySenderBlocked = ignoreBlockedGroupCheck && msg.replyMessageObject != null && isBlockedSender(account, msg.replyMessageObject.getFromChatId());
         return isMessageHiddenByFlags(
@@ -669,7 +669,7 @@ public class AyuFilter {
             HashSet<Long> ids = new HashSet<>();
             HashMap<Long, CustomFilteredUser> data = new HashMap<>();
             try {
-                String str = NyaConfig.INSTANCE.getCustomFilteredUsersData().String();
+                String str = SinConfig.INSTANCE.getCustomFilteredUsersData().String();
                 CustomFilteredUser[] arr = new Gson().fromJson(str, CustomFilteredUser[].class);
                 if (arr != null) {
                     for (CustomFilteredUser item : arr) {
@@ -714,7 +714,7 @@ public class AyuFilter {
             resultMap.put(user.id, user);
         }
         String str = new Gson().toJson(out.toArray(new CustomFilteredUser[0]));
-        NyaConfig.INSTANCE.getCustomFilteredUsersData().setConfigString(str);
+        SinConfig.INSTANCE.getCustomFilteredUsersData().setConfigString(str);
         synchronized (cacheLock) {
             customFilteredUsers = new HashSet<>(resultMap.keySet());
             customFilteredUsersData = resultMap;

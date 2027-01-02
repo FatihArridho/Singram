@@ -4,7 +4,7 @@ import androidx.core.content.edit
 import com.google.gson.Gson
 import org.telegram.messenger.UserConfig
 import org.telegram.tlgen.TLGen_User
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 
 data class LocalQuoteColorData(
     var colorId: Int?, var emojiId: Long?, var profileColorId: Int?, var profileEmojiId: Long?
@@ -18,7 +18,7 @@ object LocalPeerColorHelper {
 
     @JvmStatic
     fun getColorId(user: TLGen_User): Int? {
-        if (!NyaConfig.localPremium.Bool()) return null
+        if (!SinConfig.localPremium.Bool()) return null
         if (!isLocalUser(user.id)) return null
         val data = getDataForUser(user.id) ?: return null
         return data.colorId
@@ -26,7 +26,7 @@ object LocalPeerColorHelper {
 
     @JvmStatic
     fun getEmojiId(user: TLGen_User?): Long? {
-        if (!NyaConfig.localPremium.Bool()) return null
+        if (!SinConfig.localPremium.Bool()) return null
         if (user == null || !isLocalUser(user.id)) return null
         val data = getDataForUser(user.id) ?: return null
         return data.emojiId
@@ -34,7 +34,7 @@ object LocalPeerColorHelper {
 
     @JvmStatic
     fun getProfileColorId(user: TLGen_User): Int? {
-        if (!NyaConfig.localPremium.Bool()) return null
+        if (!SinConfig.localPremium.Bool()) return null
         if (!isLocalUser(user.id)) return null
         val data = getDataForUser(user.id) ?: return null
         return data.profileColorId
@@ -42,7 +42,7 @@ object LocalPeerColorHelper {
 
     @JvmStatic
     fun getProfileEmojiId(user: TLGen_User?): Long? {
-        if (!NyaConfig.localPremium.Bool()) return null
+        if (!SinConfig.localPremium.Bool()) return null
         if (user == null || !isLocalUser(user.id)) return null
         val data = getDataForUser(user.id) ?: return null
         return data.profileEmojiId
@@ -78,13 +78,13 @@ object LocalPeerColorHelper {
             val gson = Gson()
             val userKey = KEY_PREFIX + userId
 
-            var jsonStr = NyaConfig.getPreferences().getString(userKey, null)
+            var jsonStr = SinConfig.getPreferences().getString(userKey, null)
 
             if (jsonStr.isNullOrEmpty()) {
-                val legacyJson = NyaConfig.useLocalQuoteColorData.String()
+                val legacyJson = SinConfig.useLocalQuoteColorData.String()
                 if (legacyJson.isNotEmpty()) {
                     jsonStr = legacyJson
-                    NyaConfig.getPreferences().edit { putString(userKey, jsonStr) }
+                    SinConfig.getPreferences().edit { putString(userKey, jsonStr) }
                 }
             }
 
@@ -100,7 +100,7 @@ object LocalPeerColorHelper {
 
     @JvmStatic
     fun apply(colorId: Int, emojiId: Long, profileColorId: Int, profileEmojiId: Long) {
-        if (!NyaConfig.localPremium.Bool()) return
+        if (!SinConfig.localPremium.Bool()) return
 
         val userId = getCurrentUserId()
         if (userId == 0L) return
@@ -109,6 +109,6 @@ object LocalPeerColorHelper {
         dataMap[userId] = localData
 
         val userKey = KEY_PREFIX + userId
-        NyaConfig.getPreferences().edit { putString(userKey, Gson().toJson(localData)) }
+        SinConfig.getPreferences().edit { putString(userKey, Gson().toJson(localData)) }
     }
 }

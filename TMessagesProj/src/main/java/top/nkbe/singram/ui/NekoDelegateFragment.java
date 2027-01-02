@@ -88,7 +88,7 @@ import top.nkbe.singram.translate.TranslatorKt;
 import top.nkbe.singram.ui.cells.NekoMessageCell;
 import top.nkbe.singram.utils.AlertUtil;
 import top.nkbe.singram.utils.AndroidUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public abstract class NekoDelegateFragment extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, NekoMessageCell.NekoMessageCellDelegate {
 
@@ -461,7 +461,7 @@ public abstract class NekoDelegateFragment extends BaseFragment implements Notif
                 showDialog(builder.create());
             }
             try {
-                if (!NyaConfig.disableVibration.Bool()) cell.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                if (!SinConfig.disableVibration.Bool()) cell.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
             } catch (Exception ignore) {
             }
             return true;
@@ -544,7 +544,7 @@ public abstract class NekoDelegateFragment extends BaseFragment implements Notif
 
         final Locale resolvedTargetLocale;
         if (targetLocale == null) {
-            String lang = NyaConfig.translateToLang.String();
+            String lang = SinConfig.translateToLang.String();
             resolvedTargetLocale = TranslatorKt.getCode2Locale(lang == null ? "" : lang);
         } else {
             resolvedTargetLocale = targetLocale;
@@ -594,7 +594,7 @@ public abstract class NekoDelegateFragment extends BaseFragment implements Notif
             return;
         }
 
-        int mode = NyaConfig.INSTANCE.getTranslatorMode().Int();
+        int mode = SinConfig.INSTANCE.getTranslatorMode().Int();
         ArrayList<TLRPC.MessageEntity> entities = messageObject.messageOwner.entities;
         if (entities == null) {
             entities = new ArrayList<>();

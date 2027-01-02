@@ -78,7 +78,7 @@ import top.nkbe.singram.helpers.MessageHelper;
 import top.nkbe.singram.llm.LlmConfig;
 import top.nkbe.singram.translate.Translator;
 import top.nkbe.singram.ui.cells.NekoMessageCell;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import xyz.nextalone.nagram.helper.BookmarksHelper;
 
 public class BookmarksActivity extends NekoDelegateFragment {
@@ -217,7 +217,7 @@ public class BookmarksActivity extends NekoDelegateFragment {
                     if (messageObject.messageOwner.media != null) {
                         messageObject.messageOwner.media.ttl_seconds = 0;
                     }
-                } else if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+                } else if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
                     DeletedMessageFull deleted = AyuMessagesController.getInstance().getMessage(userId, dialogId, messageId);
                     if (hasAyuDeletedContent(deleted)) {
                         var base = deleted.message;

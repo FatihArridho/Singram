@@ -30,7 +30,7 @@ import org.telegram.ui.Stories.recorder.ButtonWithCounterView;
 
 import java.util.ArrayList;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class AdminLogFilterAlert2 extends BottomSheetWithRecyclerListView {
 
@@ -421,7 +421,7 @@ public class AdminLogFilterAlert2 extends BottomSheetWithRecyclerListView {
     @Override
     protected void onPreDraw(Canvas canvas, int top, float progressToFullView) {
         super.onPreDraw(canvas, top, progressToFullView);
-        if (!NyaConfig.INSTANCE.getCenterActionBarTitle().Bool() || NyaConfig.INSTANCE.getCenterActionBarTitleType().Int() == 3) {
+        if (!SinConfig.INSTANCE.getCenterActionBarTitle().Bool() || SinConfig.INSTANCE.getCenterActionBarTitleType().Int() == 3) {
             return;
         }
         final SimpleTextView titleTextView = actionBar.getTitleTextView();

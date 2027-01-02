@@ -38,7 +38,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.location.NekoLocation;
 
 @SuppressLint("MissingPermission")
@@ -533,7 +533,7 @@ public class LocationController extends BaseController implements NotificationCe
         if (location != null && (SystemClock.elapsedRealtimeNanos() - location.getElapsedRealtimeNanos()) / 1000000000 > 60 * 5) {
             return;
         }
-        if (NyaConfig.fixDriftingForGoogleMaps() && location != null) {
+        if (SinConfig.fixDriftingForGoogleMaps() && location != null) {
             NekoLocation.transform(location);
         }
         lastKnownLocation = location;

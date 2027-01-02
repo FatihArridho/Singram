@@ -26,7 +26,7 @@ import java.util.Locale;
 
 import top.nkbe.singram.config.ConfigItem;
 import top.nkbe.singram.ui.cells.HeaderCell;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class GhostModeActivity extends BaseNekoSettingsActivity {
 
@@ -104,7 +104,7 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
     }
 
     private void updateGhostViews() {
-        var isActive = NyaConfig.isGhostModeActive();
+        var isActive = SinConfig.isGhostModeActive();
 
         listAdapter.notifyItemChanged(ghostModeToggleRow, PARTIAL);
         listAdapter.notifyItemChanged(sendReadMessagePacketsRow, !isActive);
@@ -130,44 +130,44 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
             }
         } else if (position == sendReadMessagePacketsRow) {
             if (!view.isEnabled()) return;
-            NyaConfig.sendReadMessagePackets.toggleConfigBool();
-            ((CheckBoxCell) view).setChecked(!NyaConfig.sendReadMessagePackets.Bool(), true);
+            SinConfig.sendReadMessagePackets.toggleConfigBool();
+            ((CheckBoxCell) view).setChecked(!SinConfig.sendReadMessagePackets.Bool(), true);
             AyuState.setAllowReadPacket(false, -1);
             updateGhostViews();
         } else if (position == sendReadStoriesPacketsRow) {
             if (!view.isEnabled()) return;
-            NyaConfig.sendReadStoriesPackets.toggleConfigBool();
-            ((CheckBoxCell) view).setChecked(!NyaConfig.sendReadStoriesPackets.Bool(), true);
+            SinConfig.sendReadStoriesPackets.toggleConfigBool();
+            ((CheckBoxCell) view).setChecked(!SinConfig.sendReadStoriesPackets.Bool(), true);
             updateGhostViews();
         } else if (position == sendOnlinePacketsRow) {
             if (!view.isEnabled()) return;
-            NyaConfig.sendOnlinePackets.toggleConfigBool();
-            ((CheckBoxCell) view).setChecked(!NyaConfig.sendOnlinePackets.Bool(), true);
+            SinConfig.sendOnlinePackets.toggleConfigBool();
+            ((CheckBoxCell) view).setChecked(!SinConfig.sendOnlinePackets.Bool(), true);
             updateGhostViews();
         } else if (position == sendUploadProgressRow) {
             if (!view.isEnabled()) return;
-            NyaConfig.sendUploadProgress.toggleConfigBool();
-            ((CheckBoxCell) view).setChecked(!NyaConfig.sendUploadProgress.Bool(), true);
+            SinConfig.sendUploadProgress.toggleConfigBool();
+            ((CheckBoxCell) view).setChecked(!SinConfig.sendUploadProgress.Bool(), true);
             updateGhostViews();
         } else if (position == sendOfflinePacketAfterOnlineRow) {
             if (!view.isEnabled()) return;
-            NyaConfig.sendOfflinePacketAfterOnline.toggleConfigBool();
-            ((CheckBoxCell) view).setChecked(NyaConfig.sendOfflinePacketAfterOnline.Bool(), true);
+            SinConfig.sendOfflinePacketAfterOnline.toggleConfigBool();
+            ((CheckBoxCell) view).setChecked(SinConfig.sendOfflinePacketAfterOnline.Bool(), true);
             updateGhostViews();
         } else if (position == markReadAfterSendRow) {
-            NyaConfig.markReadAfterSend.toggleConfigBool();
-            ((TextCheckCell) view).setChecked(NyaConfig.markReadAfterSend.Bool());
+            SinConfig.markReadAfterSend.toggleConfigBool();
+            ((TextCheckCell) view).setChecked(SinConfig.markReadAfterSend.Bool());
             AyuState.setAllowReadPacket(false, -1);
         } else if (position == sendWithoutSoundRow) {
-            NyaConfig.INSTANCE.getSilentMessageByDefault().toggleConfigBool();
-            ((TextCheckCell) view).setChecked(NyaConfig.INSTANCE.getSilentMessageByDefault().Bool());
+            SinConfig.INSTANCE.getSilentMessageByDefault().toggleConfigBool();
+            ((TextCheckCell) view).setChecked(SinConfig.INSTANCE.getSilentMessageByDefault().Bool());
         } else if (position == showGhostInDrawerRow) {
-            NyaConfig.showGhostInDrawer.toggleConfigBool();
-            ((TextCheckCell) view).setChecked(NyaConfig.showGhostInDrawer.Bool());
+            SinConfig.showGhostInDrawer.toggleConfigBool();
+            ((TextCheckCell) view).setChecked(SinConfig.showGhostInDrawer.Bool());
             NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.mainUserInfoChanged);
         } else if (position == showGhostModeStatusRow) {
-            NyaConfig.showGhostModeStatus.toggleConfigBool();
-            ((TextCheckCell) view).setChecked(NyaConfig.showGhostModeStatus.Bool());
+            SinConfig.showGhostModeStatus.toggleConfigBool();
+            ((TextCheckCell) view).setChecked(SinConfig.showGhostModeStatus.Bool());
             NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.mainUserInfoChanged);
         }
     }
@@ -178,20 +178,20 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
         ConfigItem lockedItem = null;
 
         if (position == sendReadMessagePacketsRow) {
-            targetItem = NyaConfig.sendReadMessagePackets;
-            lockedItem = NyaConfig.sendReadMessagePacketsLocked;
+            targetItem = SinConfig.sendReadMessagePackets;
+            lockedItem = SinConfig.sendReadMessagePacketsLocked;
         } else if (position == sendReadStoriesPacketsRow) {
-            targetItem = NyaConfig.sendReadStoriesPackets;
-            lockedItem = NyaConfig.sendReadStoriesPacketsLocked;
+            targetItem = SinConfig.sendReadStoriesPackets;
+            lockedItem = SinConfig.sendReadStoriesPacketsLocked;
         } else if (position == sendOnlinePacketsRow) {
-            targetItem = NyaConfig.sendOnlinePackets;
-            lockedItem = NyaConfig.sendOnlinePacketsLocked;
+            targetItem = SinConfig.sendOnlinePackets;
+            lockedItem = SinConfig.sendOnlinePacketsLocked;
         } else if (position == sendUploadProgressRow) {
-            targetItem = NyaConfig.sendUploadProgress;
-            lockedItem = NyaConfig.sendUploadProgressLocked;
+            targetItem = SinConfig.sendUploadProgress;
+            lockedItem = SinConfig.sendUploadProgressLocked;
         } else if (position == sendOfflinePacketAfterOnlineRow) {
-            targetItem = NyaConfig.sendOfflinePacketAfterOnline;
-            lockedItem = NyaConfig.sendOfflinePacketAfterOnlineLocked;
+            targetItem = SinConfig.sendOfflinePacketAfterOnline;
+            lockedItem = SinConfig.sendOfflinePacketAfterOnlineLocked;
         }
 
         if (lockedItem != null && targetItem != null) {
@@ -220,21 +220,21 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
 
     private int getGhostModeSelectedCount() {
         int count = 0;
-        if (!NyaConfig.sendReadMessagePackets.Bool()) count++;
-        if (!NyaConfig.sendReadStoriesPackets.Bool()) count++;
-        if (!NyaConfig.sendOnlinePackets.Bool()) count++;
-        if (!NyaConfig.sendUploadProgress.Bool()) count++;
-        if (NyaConfig.sendOfflinePacketAfterOnline.Bool()) count++;
+        if (!SinConfig.sendReadMessagePackets.Bool()) count++;
+        if (!SinConfig.sendReadStoriesPackets.Bool()) count++;
+        if (!SinConfig.sendOnlinePackets.Bool()) count++;
+        if (!SinConfig.sendUploadProgress.Bool()) count++;
+        if (SinConfig.sendOfflinePacketAfterOnline.Bool()) count++;
         return count;
     }
 
     private int getGhostModeLockedCount() {
         int count = 0;
-        if (NyaConfig.sendReadMessagePacketsLocked.Bool()) count++;
-        if (NyaConfig.sendReadStoriesPacketsLocked.Bool()) count++;
-        if (NyaConfig.sendOnlinePacketsLocked.Bool()) count++;
-        if (NyaConfig.sendUploadProgressLocked.Bool()) count++;
-        if (NyaConfig.sendOfflinePacketAfterOnlineLocked.Bool()) count++;
+        if (SinConfig.sendReadMessagePacketsLocked.Bool()) count++;
+        if (SinConfig.sendReadStoriesPacketsLocked.Bool()) count++;
+        if (SinConfig.sendOnlinePacketsLocked.Bool()) count++;
+        if (SinConfig.sendUploadProgressLocked.Bool()) count++;
+        if (SinConfig.sendOfflinePacketAfterOnlineLocked.Bool()) count++;
         return count;
     }
 
@@ -262,13 +262,13 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
                     TextCheckCell textCheckCell = (TextCheckCell) holder.itemView;
                     textCheckCell.setEnabled(true, null);
                     if (position == markReadAfterSendRow) {
-                        textCheckCell.setTextAndCheck(getString(R.string.MarkReadAfterSend), NyaConfig.markReadAfterSend.Bool(), true);
+                        textCheckCell.setTextAndCheck(getString(R.string.MarkReadAfterSend), SinConfig.markReadAfterSend.Bool(), true);
                     } else if (position == sendWithoutSoundRow) {
-                        textCheckCell.setTextAndCheck(getString(R.string.SilentMessageByDefault), NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), true);
+                        textCheckCell.setTextAndCheck(getString(R.string.SilentMessageByDefault), SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), true);
                     } else if (position == showGhostInDrawerRow) {
-                        textCheckCell.setTextAndCheck(getString(R.string.GhostModeInDrawer), NyaConfig.showGhostInDrawer.Bool(), true);
+                        textCheckCell.setTextAndCheck(getString(R.string.GhostModeInDrawer), SinConfig.showGhostInDrawer.Bool(), true);
                     } else if (position == showGhostModeStatusRow) {
-                        textCheckCell.setTextAndCheck(getString(R.string.GhostModeStatusIndicator), NyaConfig.showGhostModeStatus.Bool(), false);
+                        textCheckCell.setTextAndCheck(getString(R.string.GhostModeStatusIndicator), SinConfig.showGhostModeStatus.Bool(), false);
                     }
                     break;
                 case TYPE_HEADER:
@@ -291,11 +291,11 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
                     TextCheckCell2 checkCell = (TextCheckCell2) holder.itemView;
                     if (position == ghostModeToggleRow) {
                         int selectedCount = getGhostModeSelectedCount();
-                        boolean isActive = NyaConfig.isGhostModeActive();
+                        boolean isActive = SinConfig.isGhostModeActive();
                         checkCell.setTextAndCheck(getString(R.string.GhostMode), isActive, true, true);
                         checkCell.setCollapseArrow(String.format(Locale.US, "%d/5", selectedCount), !ghostModeMenuExpanded, () -> {
-                            NyaConfig.toggleGhostMode();
-                            boolean activeAfter = NyaConfig.isGhostModeActive();
+                            SinConfig.toggleGhostMode();
+                            boolean activeAfter = SinConfig.isGhostModeActive();
                             String msg = activeAfter
                                     ? getString(R.string.GhostModeEnabled)
                                     : getString(R.string.GhostModeDisabled);
@@ -314,28 +314,28 @@ public class GhostModeActivity extends BaseNekoSettingsActivity {
                     String title = "";
 
                     if (position == sendReadMessagePacketsRow) {
-                        item = NyaConfig.sendReadMessagePackets;
-                        lockedItem = NyaConfig.sendReadMessagePacketsLocked;
+                        item = SinConfig.sendReadMessagePackets;
+                        lockedItem = SinConfig.sendReadMessagePacketsLocked;
                         checkValue = !item.Bool();
                         title = getString(R.string.DontSendReadMessagePackets);
                     } else if (position == sendReadStoriesPacketsRow) {
-                        item = NyaConfig.sendReadStoriesPackets;
-                        lockedItem = NyaConfig.sendReadStoriesPacketsLocked;
+                        item = SinConfig.sendReadStoriesPackets;
+                        lockedItem = SinConfig.sendReadStoriesPacketsLocked;
                         checkValue = !item.Bool();
                         title = getString(R.string.DontReadStoriesPackets);
                     } else if (position == sendOnlinePacketsRow) {
-                        item = NyaConfig.sendOnlinePackets;
-                        lockedItem = NyaConfig.sendOnlinePacketsLocked;
+                        item = SinConfig.sendOnlinePackets;
+                        lockedItem = SinConfig.sendOnlinePacketsLocked;
                         checkValue = !item.Bool();
                         title = getString(R.string.DontSendOnlinePackets);
                     } else if (position == sendUploadProgressRow) {
-                        item = NyaConfig.sendUploadProgress;
-                        lockedItem = NyaConfig.sendUploadProgressLocked;
+                        item = SinConfig.sendUploadProgress;
+                        lockedItem = SinConfig.sendUploadProgressLocked;
                         checkValue = !item.Bool();
                         title = getString(R.string.DontSendUploadProgress);
                     } else if (position == sendOfflinePacketAfterOnlineRow) {
-                        item = NyaConfig.sendOfflinePacketAfterOnline;
-                        lockedItem = NyaConfig.sendOfflinePacketAfterOnlineLocked;
+                        item = SinConfig.sendOfflinePacketAfterOnline;
+                        lockedItem = SinConfig.sendOfflinePacketAfterOnlineLocked;
                         checkValue = item.Bool();
                         title = getString(R.string.SendOfflinePacketAfterOnline);
                     }

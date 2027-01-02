@@ -43,7 +43,7 @@ import org.telegram.messenger.R
 import org.telegram.messenger.SharedConfig
 import org.telegram.messenger.TelegramQRCodeWriter
 import org.telegram.messenger.browser.Browser
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 import top.nkbe.singram.helpers.WebSocketHelper
 import top.nkbe.singram.ui.BottomBuilder
 import top.nkbe.singram.utils.AlertUtil.showToast
@@ -81,27 +81,27 @@ object ProxyUtil {
     @JvmStatic
     @Synchronized
     fun checkVpnState() {
-        if (!NyaConfig.disableProxyWhenVpnEnabled.Bool()) {
-            if (NyaConfig.proxyDisabledByVpn.Bool()) {
-                NyaConfig.proxyDisabledByVpn.setConfigBool(false)
+        if (!SinConfig.disableProxyWhenVpnEnabled.Bool()) {
+            if (SinConfig.proxyDisabledByVpn.Bool()) {
+                SinConfig.proxyDisabledByVpn.setConfigBool(false)
             }
             return
         }
 
         val vpn = isVpnActive()
-        FileLog.d("ProxyUtil.checkVpnState: vpn=$vpn, proxyEnabled=${SharedConfig.isProxyEnabled()}, proxyDisabledByVpn=${NyaConfig.proxyDisabledByVpn.Bool()}")
+        FileLog.d("ProxyUtil.checkVpnState: vpn=$vpn, proxyEnabled=${SharedConfig.isProxyEnabled()}, proxyDisabledByVpn=${SinConfig.proxyDisabledByVpn.Bool()}")
 
         if (vpn) {
             if (SharedConfig.isProxyEnabled()) {
-                NyaConfig.proxyDisabledByVpn.setConfigBool(true)
+                SinConfig.proxyDisabledByVpn.setConfigBool(true)
                 WebSocketHelper.stopServer()
                 org.telegram.utils.proxy.VlessProxyTransport.stop()
                 isInternalProxyChange = true
                 SharedConfig.setProxyEnable(false)
             }
         } else {
-            if (NyaConfig.proxyDisabledByVpn.Bool()) {
-                NyaConfig.proxyDisabledByVpn.setConfigBool(false)
+            if (SinConfig.proxyDisabledByVpn.Bool()) {
+                SinConfig.proxyDisabledByVpn.setConfigBool(false)
                 if (!SharedConfig.isProxyEnabled() && SharedConfig.currentProxy != null) {
                     isInternalProxyChange = true
                     SharedConfig.setProxyEnable(true)
@@ -126,8 +126,8 @@ object ProxyUtil {
                 if (isInternalProxyChange) {
                     isInternalProxyChange = false
                 } else {
-                    if (NyaConfig.proxyDisabledByVpn.Bool()) {
-                        NyaConfig.proxyDisabledByVpn.setConfigBool(false)
+                    if (SinConfig.proxyDisabledByVpn.Bool()) {
+                        SinConfig.proxyDisabledByVpn.setConfigBool(false)
                     }
                 }
             }

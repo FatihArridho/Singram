@@ -99,7 +99,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import kotlin.Unit;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.location.NekoLocation;
 import top.nkbe.singram.ui.BottomBuilder;
 
@@ -1742,7 +1742,7 @@ public class ChatAttachAlertLocationLayout extends ChatAttachAlert.AttachAlertLa
             for (int i = providers.size() - 1; i >= 0; i--) {
                 l = lm.getLastKnownLocation(providers.get(i));
                 if (l != null) {
-                    if (NyaConfig.fixDriftingForGoogleMaps()) {
+                    if (SinConfig.fixDriftingForGoogleMaps()) {
                         NekoLocation.transform(l);
                     }
                     break;

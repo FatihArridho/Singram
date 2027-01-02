@@ -11,7 +11,7 @@ public final class NetworkConnectivityHelper {
     public static final int NETWORK_TYPE_WIFI = 1;
     public static final int NETWORK_TYPE_ROAMING = 2;
 
-    // Mirrors NyaConfig.dnsType default constant.
+    // Mirrors SinConfig.dnsType default constant.
     public static final int DNS_TYPE_DEFAULT = 0;
 
     private NetworkConnectivityHelper() {

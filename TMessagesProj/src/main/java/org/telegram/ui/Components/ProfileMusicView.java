@@ -40,7 +40,7 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.blur3.BlurredBackgroundDrawableViewFactory;
 import org.telegram.ui.Components.blur3.drawable.BlurredBackgroundDrawable;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class ProfileMusicView extends View {
 
@@ -133,7 +133,7 @@ public class ProfileMusicView extends View {
         buttonColor = color;
         this.hasColorById = hasColorById;
         radialGradient = null;
-        if (top.nkbe.singram.config.NyaConfig.INSTANCE.getDisableProfileAvatarBlur().Bool()
+        if (top.nkbe.singram.config.SinConfig.INSTANCE.getDisableProfileAvatarBlur().Bool()
                 && org.telegram.messenger.AndroidUtilities.computePerceivedBrightness(org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.key_actionBarDefault, resourcesProvider)) > .8f) {
             color = org.telegram.ui.ActionBar.Theme.multAlpha(org.telegram.ui.ActionBar.Theme.getColor(org.telegram.ui.ActionBar.Theme.getActiveTheme().isMonet() ? org.telegram.ui.ActionBar.Theme.key_chat_botKeyboardButtonBackground : org.telegram.ui.ActionBar.Theme.key_windowBackgroundWhiteBlueText, resourcesProvider), .15f * 3);
         }

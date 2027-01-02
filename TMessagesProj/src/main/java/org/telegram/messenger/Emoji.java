@@ -47,7 +47,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Objects;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.remote.EmojiHelper;
 
 public class Emoji {
@@ -98,7 +98,7 @@ public class Emoji {
     }
 
     public static boolean isSelectedCustomPack() {
-        return isSelectedEmojiPack || NyaConfig.useSystemEmoji.Bool();
+        return isSelectedEmojiPack || SinConfig.useSystemEmoji.Bool();
     }
 
     public static void reloadEmoji() {
@@ -150,7 +150,7 @@ public class Emoji {
             loadingEmoji[page][page2] = true;
             Utilities.globalQueue.postRunnable(() -> {
                 Bitmap bitmap = null;
-                if (NyaConfig.useSystemEmoji.Bool() || isSelectedEmojiPack) {
+                if (SinConfig.useSystemEmoji.Bool() || isSelectedEmojiPack) {
                     int emojiSize = 66;
                     bitmap = Bitmap.createBitmap(emojiSize, emojiSize, Bitmap.Config.ARGB_8888);
                     Canvas canvas = new Canvas(bitmap);
@@ -718,7 +718,7 @@ public class Emoji {
         if (cs == null || cs.length() == 0) {
             return cs;
         }
-        if (NyaConfig.useSystemEmoji.Bool() && !EmojiHelper.containsAppleLogo(cs)) {
+        if (SinConfig.useSystemEmoji.Bool() && !EmojiHelper.containsAppleLogo(cs)) {
             return cs;
         }
 
@@ -729,7 +729,7 @@ public class Emoji {
             s = Spannable.Factory.getInstance().newSpannable(cs.toString());
         }
         boolean replacedAppleLogo = EmojiHelper.replaceAppleLogo(s, fontMetrics);
-        if (NyaConfig.useSystemEmoji.Bool()) {
+        if (SinConfig.useSystemEmoji.Bool()) {
             return replacedAppleLogo ? s : cs;
         }
         final int currentAccount = UserConfig.selectedAccount;

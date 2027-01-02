@@ -154,7 +154,7 @@ import java.util.concurrent.CountDownLatch;
 
 import top.nkbe.singram.helpers.MonetHelper;
 import top.nkbe.singram.utils.AndroidUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class Theme {
 
@@ -8959,7 +8959,7 @@ public class Theme {
      * and not published yet ({@link ThemeAccent#fillAccentColors}).
      */
     private static int getColorFromTable(SparseIntArray currentColors, int key, boolean[] isDefault) {
-        if (NyaConfig.INSTANCE.getHideDividers().Bool() && key_divider == key) {
+        if (SinConfig.INSTANCE.getHideDividers().Bool() && key_divider == key) {
             return 0x00ffffff;
         }
         if (serviceBackground.hasGradient() && (key_chat_serviceText == key || key_chat_serviceLink == key || key_chat_serviceIcon == key

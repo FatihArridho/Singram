@@ -12,7 +12,7 @@ import top.nkbe.singram.translate.HTMLKeeper
 import top.nkbe.singram.translate.TransUtils
 import top.nkbe.singram.translate.Translator
 import top.nkbe.singram.utils.HttpClient
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 import top.nkbe.singram.helpers.RichTranslateChunkHelper
 import java.io.IOException
 
@@ -37,13 +37,13 @@ object GoogleAppTranslator : Translator {
             }
         }
 
-        if (NyaConfig.googleTranslateExp.Bool()) {
+        if (SinConfig.googleTranslateExp.Bool()) {
             return GoogleTranslator.doTranslate(
                 from, to, query, entities
             )
         }
 
-        if (!TextUtils.isEmpty(NyaConfig.googleCloudTranslateKey.String())) {
+        if (!TextUtils.isEmpty(SinConfig.googleCloudTranslateKey.String())) {
             return GoogleCloudTranslator.doTranslate(
                 from, to, query, entities
             )

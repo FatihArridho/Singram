@@ -98,7 +98,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 @SuppressWarnings("JavaReflectionMemberAccess")
 public class RecyclerListView extends RecyclerView implements IBlur3Capture {
@@ -1225,14 +1225,14 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
                     if (onItemLongClickListener != null) {
                         if (onItemLongClickListener.onItemClick(currentChildView, currentChildPosition)) {
                             try {
-                                if (!NyaConfig.disableVibration.Bool()) child.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                                if (!SinConfig.disableVibration.Bool()) child.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                             } catch (Exception ignored) {}
                             child.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_LONG_CLICKED);
                         }
                     } else {
                         if (onItemLongClickListenerExtended.onItemClick(currentChildView, currentChildPosition, event.getX() - currentChildView.getX(), event.getY() - currentChildView.getY())) {
                             try {
-                                if (!NyaConfig.disableVibration.Bool()) child.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                                if (!SinConfig.disableVibration.Bool()) child.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                             } catch (Exception ignored) {}
                             child.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_LONG_CLICKED);
                             longPressCalled = true;
@@ -1297,14 +1297,14 @@ public class RecyclerListView extends RecyclerView implements IBlur3Capture {
                         if (onItemLongClickListener != null) {
                             if (onItemLongClickListener.onItemClick(currentChildView, currentChildPosition)) {
                                 try {
-                                    if (!NyaConfig.disableVibration.Bool()) currentChildView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                                    if (!SinConfig.disableVibration.Bool()) currentChildView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                                 } catch (Exception ignored) {}
                                 currentChildView.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_LONG_CLICKED);
                             }
                         } else if (onItemLongClickListenerExtended != null) {
                             if (onItemLongClickListenerExtended.onItemClick(currentChildView, currentChildPosition, event.getX() - currentChildView.getX(), event.getY() - currentChildView.getY())) {
                                 try {
-                                    if (!NyaConfig.disableVibration.Bool()) currentChildView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                                    if (!SinConfig.disableVibration.Bool()) currentChildView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                                 } catch (Exception ignored) {}
                                 currentChildView.sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_LONG_CLICKED);
                                 longPressCalled = true;

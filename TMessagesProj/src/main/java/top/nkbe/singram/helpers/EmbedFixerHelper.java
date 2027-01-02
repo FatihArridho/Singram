@@ -18,7 +18,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public final class EmbedFixerHelper {
 
@@ -36,21 +36,21 @@ public final class EmbedFixerHelper {
     }
 
     public static boolean isEnabled() {
-        return NyaConfig.INSTANCE.getEmbedFixerEnabled().Bool() && getEnabledPlatformFlags() != 0;
+        return SinConfig.INSTANCE.getEmbedFixerEnabled().Bool() && getEnabledPlatformFlags() != 0;
     }
 
     public static int getEnabledPlatformFlags() {
         int flags = 0;
-        if (NyaConfig.INSTANCE.getEmbedFixerX().Bool()) {
+        if (SinConfig.INSTANCE.getEmbedFixerX().Bool()) {
             flags |= EmbedFixerCore.FLAG_X;
         }
-        if (NyaConfig.INSTANCE.getEmbedFixerInstagram().Bool()) {
+        if (SinConfig.INSTANCE.getEmbedFixerInstagram().Bool()) {
             flags |= EmbedFixerCore.FLAG_INSTAGRAM;
         }
-        if (NyaConfig.INSTANCE.getEmbedFixerPixiv().Bool()) {
+        if (SinConfig.INSTANCE.getEmbedFixerPixiv().Bool()) {
             flags |= EmbedFixerCore.FLAG_PIXIV;
         }
-        if (NyaConfig.INSTANCE.getEmbedFixerReddit().Bool()) {
+        if (SinConfig.INSTANCE.getEmbedFixerReddit().Bool()) {
             flags |= EmbedFixerCore.FLAG_REDDIT;
         }
         return flags;

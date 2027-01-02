@@ -372,7 +372,7 @@ public class Browser {
         if (!keepWebAuthTokens) {
             uri = withoutWebAuthTokens(uri);
         }
-        if (top.nkbe.singram.config.NyaConfig.INSTANCE.getCleanTrackingParams().Bool()
+        if (top.nkbe.singram.config.SinConfig.INSTANCE.getCleanTrackingParams().Bool()
                 && ("http".equalsIgnoreCase(uri.getScheme()) || "https".equalsIgnoreCase(uri.getScheme()))) {
             uri = top.nkbe.singram.utils.UrlCleaner.clean(uri);
         }

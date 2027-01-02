@@ -90,7 +90,7 @@ import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Objects;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class SelfStoryViewsPage extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate {
 
@@ -432,7 +432,7 @@ public class SelfStoryViewsPage extends FrameLayout implements Theme.Colorable, 
                 itemOptions.show();
 
                 try {
-                    if (!NyaConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                    if (!SinConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
                 } catch (Exception ignore) {}
 
                 return true;

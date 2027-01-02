@@ -58,7 +58,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.HashSet;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.NekoXConfig;
 import top.nkbe.singram.translate.Translator;
 
@@ -393,8 +393,8 @@ public class TranslateButton extends FrameLayout implements Theme.Colorable {
         });
         popupLayout.addView(hideButton);
 
-        boolean providerTelegram = NyaConfig.translationProvider.Int() == Translator.providerTelegram;
-        if (providerTelegram && NyaConfig.showCocoonAttribution.Bool()) {
+        boolean providerTelegram = SinConfig.translationProvider.Int() == Translator.providerTelegram;
+        if (providerTelegram && SinConfig.showCocoonAttribution.Bool()) {
             popupLayout.addView(new ActionBarPopupWindow.GapView(getContext(), resourcesProvider), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 8));
 
         final LinkSpanDrawable.LinksTextView cocoonButton = new LinkSpanDrawable.LinksTextView(getContext());

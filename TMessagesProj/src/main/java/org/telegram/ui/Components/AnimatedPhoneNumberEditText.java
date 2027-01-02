@@ -11,7 +11,7 @@ import androidx.dynamicanimation.animation.SpringForce;
 import java.util.ArrayList;
 import java.util.List;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class AnimatedPhoneNumberEditText extends HintEditText {
     private final static float SPRING_MULTIPLIER = 100f;
@@ -31,7 +31,7 @@ public class AnimatedPhoneNumberEditText extends HintEditText {
 
     @Override
     public void setHintText(String value) {
-        if (!NyaConfig.INSTANCE.getInputTextAnimations().Bool()) {
+        if (!SinConfig.INSTANCE.getInputTextAnimations().Bool()) {
             if (hintAnimationCallback != null) {
                 removeCallbacks(hintAnimationCallback);
             }

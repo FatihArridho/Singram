@@ -149,7 +149,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 
 import top.nkbe.singram.SaveToDownloadReceiver;
 import top.nkbe.singram.helpers.ChatsHelper;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import xyz.nextalone.nagram.helper.AudioEnhance;
 
 @OptIn(markerClass = UnstableApi.class)
@@ -1371,7 +1371,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
 
     public void recreateProximityWakeLock() {
 
-        if (NyaConfig.disableProximityEvents.Bool()) {
+        if (SinConfig.disableProximityEvents.Bool()) {
             proximityWakeLock = null;
             return;
         }
@@ -1791,7 +1791,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             ArrayList<Integer> markAsDeletedMessages = (ArrayList<Integer>) args[0];
             if (playingMessageObject != null) {
                 if (channelId == playingMessageObject.messageOwner.peer_id.channel_id) {
-                    if (markAsDeletedMessages.contains(playingMessageObject.getId()) && !NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+                    if (markAsDeletedMessages.contains(playingMessageObject.getId()) && !SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
                         cleanupPlayer(true, true);
                     }
                 }
@@ -1948,7 +1948,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
     }
 
     private boolean isNearToSensor(float value) {
-        return !NyaConfig.disableProximityEvents.Bool() && value < 5.0f && value != proximitySensor.getMaximumRange();
+        return !SinConfig.disableProximityEvents.Bool() && value < 5.0f && value != proximitySensor.getMaximumRange();
     }
 
     public boolean isRecordingOrListeningByProximity() {
@@ -3114,7 +3114,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         if (currentPlayList == null || currentPlayList.size() < 2) {
             return;
         }
-        if (NyaConfig.noPreloadTrackIfRepeatOne.Bool() && SharedConfig.repeatMode == 2) {
+        if (SinConfig.noPreloadTrackIfRepeatOne.Bool() && SharedConfig.repeatMode == 2) {
             return;
         }
         int nextIndex;
@@ -3845,7 +3845,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             if (exists) {
                 if (!messageObject.mediaExists && cacheFile != file) {
                     AndroidUtilities.runOnUIThread(() -> NotificationCenter.getInstance(messageObject.currentAccount).postNotificationName(NotificationCenter.fileLoaded, FileLoader.getAttachFileName(messageObject.getDocument()), cacheFile));
-                    if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && messageObject.isAyuDeleted()) {
+                    if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && messageObject.isAyuDeleted()) {
                         AndroidUtilities.runOnUIThread(() -> NotificationCenter.getInstance(messageObject.currentAccount).postNotificationName(AyuConstants.DELETED_MEDIA_LOADED_NOTIFICATION, FileLoader.getAttachFileName(messageObject.getDocument()), cacheFile));
                     }
                 }
@@ -3901,7 +3901,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                                 if (!playlist.isEmpty() && (playlist.size() > 1 || !messageObject.isVoice())) {
                                     playNextMessageWithoutOrder(true);
                                 } else {
-                                    if (NyaConfig.INSTANCE.getDontAutoPlayNextVoice().Bool()) {
+                                    if (SinConfig.INSTANCE.getDontAutoPlayNextVoice().Bool()) {
                                     MediaController.getInstance().cleanupPlayer(true, true);
                                 }
                                 cleanupPlayer(true, hasNoNextVoiceOrRoundVideoMessage(), messageObject.isVoice(), false);}
@@ -3947,7 +3947,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 if (exists) {
                     if (!messageObject.mediaExists && cacheFile != file) {
                         AndroidUtilities.runOnUIThread(() -> NotificationCenter.getInstance(messageObject.currentAccount).postNotificationName(NotificationCenter.fileLoaded, FileLoader.getAttachFileName(messageObject.getDocument()), cacheFile));
-                        if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && messageObject.isAyuDeleted()) {
+                        if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && messageObject.isAyuDeleted()) {
                             AndroidUtilities.runOnUIThread(() -> NotificationCenter.getInstance(messageObject.currentAccount).postNotificationName(AyuConstants.DELETED_MEDIA_LOADED_NOTIFICATION, FileLoader.getAttachFileName(messageObject.getDocument()), cacheFile));
                         }
                     }
@@ -4853,7 +4853,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             audioRecorderV2Controller.finishWhenReady();
         }
         try {
-            if (!NyaConfig.disableVibration.Bool()) {
+            if (!SinConfig.disableVibration.Bool()) {
                 feedbackView.performHapticFeedback(
                         HapticFeedbackConstants.KEYBOARD_TAP,
                         HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING
@@ -5022,7 +5022,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
         requestRecordAudioFocus(true);
 
         try {
-            if (!NyaConfig.disableVibration.Bool()) feedbackView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+            if (!SinConfig.disableVibration.Bool()) feedbackView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
         } catch (Exception ignore) {}
 
         if (audioRecorderV2Active && !releaseAudioRecorderV2ForNewRecording()) {
@@ -5245,8 +5245,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                         }
                     } else {
                         File dir;
-                        String folderName = NyaConfig.customSavePath.String();
-                        if (messageObjects.get(0) != null && NyaConfig.INSTANCE.getSaveToChatSubfolder().Bool()) {
+                        String folderName = SinConfig.customSavePath.String();
+                        if (messageObjects.get(0) != null && SinConfig.INSTANCE.getSaveToChatSubfolder().Bool()) {
                             String chatFolderName = ChatsHelper.getChatFolderName(messageObjects.get(0));
                             folderName = folderName + File.separator + chatFolderName;
                         }
@@ -5636,8 +5636,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                 try {
                     Uri uri;
                     boolean result = true;
-                    String folderName = NyaConfig.customSavePath.String();
-                    if (selectedObject != null && NyaConfig.INSTANCE.getSaveToChatSubfolder().Bool()) {
+                    String folderName = SinConfig.customSavePath.String();
+                    if (selectedObject != null && SinConfig.INSTANCE.getSaveToChatSubfolder().Bool()) {
                         String chatFolderName = ChatsHelper.getChatFolderName(selectedObject);
                         folderName = folderName + File.separator + chatFolderName;
                     }
@@ -6018,8 +6018,8 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
                     selectedType = 1;
                 }
             }
-            String folderName = NyaConfig.customSavePath.String();
-            if (messageObject != null && NyaConfig.INSTANCE.getSaveToChatSubfolder().Bool()) {
+            String folderName = SinConfig.customSavePath.String();
+            if (messageObject != null && SinConfig.INSTANCE.getSaveToChatSubfolder().Bool()) {
                 String chatFolderName = ChatsHelper.getChatFolderName(messageObject);
                 folderName = folderName + File.separator + chatFolderName;
             }
@@ -6752,7 +6752,7 @@ public class MediaController implements AudioManager.OnAudioFocusChangeListener,
             compressFactor = 0.6f;
             minCompressFactor = 0.7f;
         }
-        if (NyaConfig.INSTANCE.getEnhancedVideoBitrate().Bool()) {
+        if (SinConfig.INSTANCE.getEnhancedVideoBitrate().Bool()) {
             int size = Math.min(height, width);
             if (size >= 2160) {
                 maxBitrate = VIDEO_BITRATE_2160;

@@ -21,7 +21,7 @@ import org.telegram.tlgen.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class UserConfig extends BaseController {
 
@@ -596,7 +596,7 @@ public class UserConfig extends BaseController {
         if (user == null) {
             return false;
         }
-        return user.premium || NyaConfig.localPremium.Bool();
+        return user.premium || SinConfig.localPremium.Bool();
     }
 
     public Long getEmojiStatus() {

@@ -90,7 +90,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.TreeSet;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class StoriesController {
 
@@ -251,7 +251,7 @@ public class StoriesController {
     }
 
     public boolean hasStories(long dialogId) {
-        if (NyaConfig.INSTANCE.getDisableStories().Bool()) return false;
+        if (SinConfig.INSTANCE.getDisableStories().Bool()) return false;
         if (dialogId == 0) {
             return false;
         }
@@ -285,7 +285,7 @@ public class StoriesController {
     }
 
     public boolean hasStories() {
-        if (NyaConfig.INSTANCE.getDisableStories().Bool()) return false;
+        if (SinConfig.INSTANCE.getDisableStories().Bool()) return false;
         return (dialogListStories != null && dialogListStories.size() > 0) || hasSelfStories();
     }
 
@@ -1120,7 +1120,7 @@ public class StoriesController {
     }
 
     public boolean hasSelfStories() {
-        if (NyaConfig.INSTANCE.getDisableStories().Bool()) return false;
+        if (SinConfig.INSTANCE.getDisableStories().Bool()) return false;
         long clientUserId = UserConfig.getInstance(currentAccount).clientUserId;
         TLGen_PeerStories storyItem = allStoriesMap.get(clientUserId);
         if (storyItem != null && !storyItem.stories.isEmpty()) {

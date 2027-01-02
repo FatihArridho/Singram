@@ -188,7 +188,7 @@ public class ImageLocation {
             return null;
         }
         if (type == TYPE_VIDEO_BIG || type == TYPE_VIDEO_SMALL) {
-            if ((MessagesController.getInstance(currentAccount).isPremiumUser(user) || top.nkbe.singram.config.NyaConfig.INSTANCE.getPremiumItemVideoAvatar().Bool()) && user.photo.has_video) {
+            if ((MessagesController.getInstance(currentAccount).isPremiumUser(user) || top.nkbe.singram.config.SinConfig.INSTANCE.getPremiumItemVideoAvatar().Bool()) && user.photo.has_video) {
                 final TLGen_UserFull userFull = MessagesController.getInstance(currentAccount).getUserFull(user.id);
                 TLRPC.Photo photo = null;
                 if (userFull != null) {

@@ -39,7 +39,7 @@ import java.util.concurrent.atomic.AtomicInteger;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class SearchAdapterHelper {
 
@@ -584,7 +584,7 @@ public class SearchAdapterHelper {
     }
 
     public ArrayList<TLObject> getGlobalSearch() {
-        if (NyaConfig.disableGlobalSearch.Bool()) {
+        if (SinConfig.disableGlobalSearch.Bool()) {
             return new ArrayList<>();
         }
         return globalSearch;

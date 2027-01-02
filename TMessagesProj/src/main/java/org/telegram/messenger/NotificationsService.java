@@ -25,7 +25,7 @@ import androidx.core.app.NotificationCompat;
 
 import org.telegram.ui.LaunchActivity;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.PushKeepAliveHelper;
 
 public class NotificationsService extends Service {
@@ -77,8 +77,8 @@ public class NotificationsService extends Service {
     private boolean promoteForegroundIfNeeded(boolean forceForegroundExtra) {
         boolean useForeground = PushKeepAliveHelper.shouldUseForegroundService(
             Build.VERSION.SDK_INT,
-            NyaConfig.INSTANCE.getPushServiceType().Int(),
-            NyaConfig.INSTANCE.getPushServiceTypeInAppDialog().Bool(),
+            SinConfig.INSTANCE.getPushServiceType().Int(),
+            SinConfig.INSTANCE.getPushServiceTypeInAppDialog().Bool(),
             forceForegroundExtra
         );
         if (!useForeground) {
@@ -165,8 +165,8 @@ public class NotificationsService extends Service {
         }
         boolean useForeground = PushKeepAliveHelper.shouldUseForegroundService(
             Build.VERSION.SDK_INT,
-            NyaConfig.INSTANCE.getPushServiceType().Int(),
-            NyaConfig.INSTANCE.getPushServiceTypeInAppDialog().Bool(),
+            SinConfig.INSTANCE.getPushServiceType().Int(),
+            SinConfig.INSTANCE.getPushServiceTypeInAppDialog().Bool(),
             false
         );
         if (!useForeground) {

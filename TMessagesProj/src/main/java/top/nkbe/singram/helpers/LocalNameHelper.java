@@ -4,14 +4,14 @@ import android.content.SharedPreferences;
 
 import org.telegram.messenger.MessagesController;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class LocalNameHelper {
     public static final String chatNameOverridePrefix = "chatNameOverride_";
     public static final String userNameOverridePrefix = "userNameOverride_";
 
     private static SharedPreferences getPreferences() {
-        return NyaConfig.getPreferences();
+        return SinConfig.getPreferences();
     }
 
     public static String getChatNameOverride(long chatId) {

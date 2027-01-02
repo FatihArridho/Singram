@@ -39,7 +39,7 @@ import org.telegram.ui.Cells.ChatMessageCell;
 
 import java.util.ArrayList;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class ReplyMessageLine {
 
@@ -389,7 +389,7 @@ public class ReplyMessageLine {
             } else {
                 colorId = 0;
             }
-            if (!NyaConfig.INSTANCE.getPremiumItemCustomColorInReplies().Bool()) {
+            if (!SinConfig.INSTANCE.getPremiumItemCustomColorInReplies().Bool()) {
                 colorId = 0;
             }
             resolveColor(messageObject, colorId, resourcesProvider);
@@ -450,7 +450,7 @@ public class ReplyMessageLine {
             } else {
                 colorId = 0;
             }
-            if (!NyaConfig.INSTANCE.getPremiumItemCustomColorInReplies().Bool()) {
+            if (!SinConfig.INSTANCE.getPremiumItemCustomColorInReplies().Bool()) {
                 colorId = 0;
             }
             resolveColor(messageObject.replyMessageObject, colorId, resourcesProvider);
@@ -502,7 +502,7 @@ public class ReplyMessageLine {
         if ((type == TYPE_REPLY || type == TYPE_LINK || type == TYPE_CONTACT) && messageObject != null && messageObject.overrideLinkEmoji != -1) {
             emojiDocumentId = messageObject.overrideLinkEmoji;
         }
-        if (!NyaConfig.INSTANCE.getPremiumItemEmojiInReplies().Bool()) {
+        if (!SinConfig.INSTANCE.getPremiumItemEmojiInReplies().Bool()) {
             emojiDocumentId = 0;
         }
         if (emojiDocumentId != 0 && emoji == null && parentView != null) {

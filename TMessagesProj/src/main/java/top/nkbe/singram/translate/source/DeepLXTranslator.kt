@@ -8,7 +8,7 @@ import org.telegram.messenger.LocaleController.getString
 import org.telegram.messenger.R
 import org.telegram.tgnet.TLRPC
 import org.telegram.ui.Components.TranslateAlert2
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 import top.nkbe.singram.translate.HTMLKeeper
 import top.nkbe.singram.translate.Translator
 import top.nkbe.singram.utils.HttpClient
@@ -26,7 +26,7 @@ object DeepLXTranslator : Translator {
             throw UnsupportedOperationException(getString(R.string.TranslateApiUnsupported) + " " + to)
         }
 
-        val endpoint = NyaConfig.deepLxCustomApi.String().trim()
+        val endpoint = SinConfig.deepLxCustomApi.String().trim()
         if (endpoint.isEmpty()) error("Missing DeepLX API URL")
 
         val originalText = TLRPC.TL_textWithEntities().apply {

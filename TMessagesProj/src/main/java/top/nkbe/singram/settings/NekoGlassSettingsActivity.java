@@ -60,7 +60,7 @@ import org.telegram.utils.glass.source.GlassSourceWrapped;
 import java.util.Locale;
 
 import top.nkbe.singram.config.ConfigItem;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.GlassConfigHelper;
 
 public class NekoGlassSettingsActivity extends BaseFragment {
@@ -268,8 +268,8 @@ public class NekoGlassSettingsActivity extends BaseFragment {
                 refreshPreview();
                 NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.reloadInterface);
             } else if (position == mainTabsLiquidGlassRow) {
-                boolean next = !NyaConfig.INSTANCE.getMainTabsLiquidGlass().Bool();
-                NyaConfig.INSTANCE.getMainTabsLiquidGlass().setConfigBool(next);
+                boolean next = !SinConfig.INSTANCE.getMainTabsLiquidGlass().Bool();
+                SinConfig.INSTANCE.getMainTabsLiquidGlass().setConfigBool(next);
                 GlassEngine.notifyGlassParamsChanged();
                 if (view instanceof TextCheckCell cell) {
                     cell.setChecked(next);
@@ -279,8 +279,8 @@ public class NekoGlassSettingsActivity extends BaseFragment {
                     parentLayout.rebuildFragments(0);
                 }
             } else if (position == strokeOnViewsRow) {
-                boolean next = !NyaConfig.INSTANCE.getStrokeOnViews().Bool();
-                NyaConfig.INSTANCE.getStrokeOnViews().setConfigBool(next);
+                boolean next = !SinConfig.INSTANCE.getStrokeOnViews().Bool();
+                SinConfig.INSTANCE.getStrokeOnViews().setConfigBool(next);
                 GlassEngine.notifyGlassParamsChanged();
                 if (view instanceof TextCheckCell cell) {
                     cell.setChecked(next);
@@ -288,15 +288,15 @@ public class NekoGlassSettingsActivity extends BaseFragment {
                 refreshPreview();
                 NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.reloadInterface);
             } else if (position == menuBlurChatBgRow) {
-                boolean next = !NyaConfig.INSTANCE.getGlassMenuBlurChatBg().Bool();
-                NyaConfig.INSTANCE.getGlassMenuBlurChatBg().setConfigBool(next);
+                boolean next = !SinConfig.INSTANCE.getGlassMenuBlurChatBg().Bool();
+                SinConfig.INSTANCE.getGlassMenuBlurChatBg().setConfigBool(next);
                 if (view instanceof TextCheckCell cell) {
                     cell.setChecked(next);
                 }
                 refreshPreview();
             } else if (position == menuSlideSelectRow) {
-                boolean next = !NyaConfig.INSTANCE.getGlassMenuSlideSelect().Bool();
-                NyaConfig.INSTANCE.getGlassMenuSlideSelect().setConfigBool(next);
+                boolean next = !SinConfig.INSTANCE.getGlassMenuSlideSelect().Bool();
+                SinConfig.INSTANCE.getGlassMenuSlideSelect().setConfigBool(next);
                 if (view instanceof TextCheckCell cell) {
                     cell.setChecked(next);
                 }
@@ -432,16 +432,16 @@ public class NekoGlassSettingsActivity extends BaseFragment {
                         cell.setTextAndCheck(getString(R.string.LiteOptionsLiquidGlass), supported && LiteMode.isEnabled(LiteMode.FLAG_LIQUID_GLASS), mainTabsLiquidGlassRow != -1 || strokeOnViewsRow != -1);
                         cell.setEnabled(supported, null);
                     } else if (position == mainTabsLiquidGlassRow) {
-                        cell.setTextAndCheck(getString(R.string.MainTabsLiquidGlass), NyaConfig.INSTANCE.getMainTabsLiquidGlass().Bool(), strokeOnViewsRow != -1);
+                        cell.setTextAndCheck(getString(R.string.MainTabsLiquidGlass), SinConfig.INSTANCE.getMainTabsLiquidGlass().Bool(), strokeOnViewsRow != -1);
                         cell.setEnabled(true, null);
                     } else if (position == strokeOnViewsRow) {
-                        cell.setTextAndCheck(getString(R.string.StrokeOnViews), NyaConfig.INSTANCE.getStrokeOnViews().Bool(), true);
+                        cell.setTextAndCheck(getString(R.string.StrokeOnViews), SinConfig.INSTANCE.getStrokeOnViews().Bool(), true);
                         cell.setEnabled(true, null);
                     } else if (position == menuBlurChatBgRow) {
-                        cell.setTextAndValueAndCheck(getString(R.string.GlassMenuBlurChatBg), getString(R.string.GlassMenuBlurChatBgInfo), NyaConfig.INSTANCE.getGlassMenuBlurChatBg().Bool(), true, true);
+                        cell.setTextAndValueAndCheck(getString(R.string.GlassMenuBlurChatBg), getString(R.string.GlassMenuBlurChatBgInfo), SinConfig.INSTANCE.getGlassMenuBlurChatBg().Bool(), true, true);
                         cell.setEnabled(true, null);
                     } else if (position == menuSlideSelectRow) {
-                        cell.setTextAndValueAndCheck(getString(R.string.GlassMenuSlideSelect), getString(R.string.GlassMenuSlideSelectInfo), NyaConfig.INSTANCE.getGlassMenuSlideSelect().Bool(), true, false);
+                        cell.setTextAndValueAndCheck(getString(R.string.GlassMenuSlideSelect), getString(R.string.GlassMenuSlideSelectInfo), SinConfig.INSTANCE.getGlassMenuSlideSelect().Bool(), true, false);
                         cell.setEnabled(true, null);
                     }
                     break;
@@ -535,13 +535,13 @@ public class NekoGlassSettingsActivity extends BaseFragment {
 
         private ConfigItem getConfigItem() {
             switch (sliderType) {
-                case SLIDER_GLASS_OPACITY: return NyaConfig.INSTANCE.getGlassOpacity();
-                case SLIDER_MAIN_TABS_OPACITY: return NyaConfig.INSTANCE.getGlassMainTabsOpacity();
-                case SLIDER_MENU_OPACITY: return NyaConfig.INSTANCE.getGlassMenuOpacity();
-                case SLIDER_MENU_BLUR: return NyaConfig.INSTANCE.getGlassMenuBlur();
-                case SLIDER_RIM_STRENGTH: return NyaConfig.INSTANCE.getGlassRimStrength();
-                case SLIDER_REFRACT_STRENGTH: return NyaConfig.INSTANCE.getGlassRefractStrength();
-                case SLIDER_REFRACT_ANGLE: return NyaConfig.INSTANCE.getGlassRefractAngle();
+                case SLIDER_GLASS_OPACITY: return SinConfig.INSTANCE.getGlassOpacity();
+                case SLIDER_MAIN_TABS_OPACITY: return SinConfig.INSTANCE.getGlassMainTabsOpacity();
+                case SLIDER_MENU_OPACITY: return SinConfig.INSTANCE.getGlassMenuOpacity();
+                case SLIDER_MENU_BLUR: return SinConfig.INSTANCE.getGlassMenuBlur();
+                case SLIDER_RIM_STRENGTH: return SinConfig.INSTANCE.getGlassRimStrength();
+                case SLIDER_REFRACT_STRENGTH: return SinConfig.INSTANCE.getGlassRefractStrength();
+                case SLIDER_REFRACT_ANGLE: return SinConfig.INSTANCE.getGlassRefractAngle();
                 default: return null;
             }
         }
@@ -687,7 +687,7 @@ public class NekoGlassSettingsActivity extends BaseFragment {
         private void rebuildDrawables() {
             final boolean blurOn = LiteMode.isEnabled(LiteMode.FLAG_CHAT_BLUR);
             final boolean liquidOn = Build.VERSION.SDK_INT >= 33 && LiteMode.isEnabled(LiteMode.FLAG_LIQUID_GLASS);
-            final boolean tabsLiquidOn = liquidOn && NyaConfig.INSTANCE.getMainTabsLiquidGlass().Bool();
+            final boolean tabsLiquidOn = liquidOn && SinConfig.INSTANCE.getMainTabsLiquidGlass().Bool();
 
             glassFactory.setLiquidGlassEffectAllowed(liquidOn);
 
@@ -836,7 +836,7 @@ public class NekoGlassSettingsActivity extends BaseFragment {
             Drawable wallpaper = Theme.getCachedWallpaperNonBlocking();
             boolean isDark = getResourceProvider() != null ? getResourceProvider().isDark() : Theme.isCurrentThemeDark();
             drawSceneBackground(canvas, w, h, wallpaper, isDark);
-            if (NyaConfig.INSTANCE.getGlassMenuBlurChatBg().Bool()
+            if (SinConfig.INSTANCE.getGlassMenuBlurChatBg().Bool()
                     && LiteMode.isEnabled(LiteMode.FLAG_CHAT_BLUR)
                     && blurredMenuBitmap != null && !blurredMenuBitmap.isRecycled()
                     && GlassConfigHelper.getMenuBlurDownscale() > 0) {

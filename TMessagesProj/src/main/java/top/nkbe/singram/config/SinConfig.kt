@@ -23,7 +23,7 @@ import java.io.ObjectInputStream
 import java.util.Arrays
 
 
-object NyaConfig {
+object SinConfig {
     @Volatile
     private var initialized = false
 

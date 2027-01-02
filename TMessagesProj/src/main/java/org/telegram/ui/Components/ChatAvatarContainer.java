@@ -78,7 +78,7 @@ import java.util.concurrent.atomic.AtomicReference;
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.ChatHeaderConfigHelper;
 import top.nkbe.singram.helpers.MessageHelper;
 
@@ -1268,7 +1268,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
 
 
     public void showTimeItem(boolean animated) {
-        if (avatarImageView.getVisibility() != VISIBLE || NyaConfig.INSTANCE.getHideAvatarTtlBadge().Bool()) {
+        if (avatarImageView.getVisibility() != VISIBLE || SinConfig.INSTANCE.getHideAvatarTtlBadge().Bool()) {
             return;
         }
         animatorTimeVisible.setValue(true, animated);
@@ -1282,7 +1282,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
         if (timerDrawable == null) {
             return;
         }
-        boolean show = !stars && !NyaConfig.INSTANCE.getHideAvatarTtlBadge().Bool();
+        boolean show = !stars && !SinConfig.INSTANCE.getHideAvatarTtlBadge().Bool();
         if (value == 0 && !secretChatTimer) {
             show = false;
             return;
@@ -1346,7 +1346,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
     }
 
     public AnimatedEmojiDrawable.SwapAnimatedEmojiDrawable getBotVerificationDrawable(long icon, boolean animated) {
-        if (icon == 0 || NyaConfig.INSTANCE.getHideChatHeaderVerifiedBadge().Bool()) {
+        if (icon == 0 || SinConfig.INSTANCE.getHideChatHeaderVerifiedBadge().Bool()) {
             return null;
         }
         botVerificationDrawable.set(icon, animated);
@@ -1383,7 +1383,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
                 rightDrawable2ContentDescription = getString(type == ScamDrawable.TYPE_SPAM ? R.string.SpamBadge : R.string.ScamMessage);
                 rightDrawableIsScamOrVerified = true;
             }
-        } else if (verified && NyaConfig.INSTANCE.getHideChatHeaderVerifiedBadge().Bool()) {
+        } else if (verified && SinConfig.INSTANCE.getHideChatHeaderVerifiedBadge().Bool()) {
             titleTextView.setRightDrawable2(null);
             rightDrawableIsScamOrVerified = false;
             rightDrawable2ContentDescription = null;
@@ -1573,13 +1573,13 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
             }
         }
 
-        if (chat != null && NyaConfig.INSTANCE.getHideGroupSubscribers().Bool()) {
+        if (chat != null && SinConfig.INSTANCE.getHideGroupSubscribers().Bool()) {
             if (getSubtitleTextView() != null && getSubtitleTextView().getVisibility() != GONE) {
                 getSubtitleTextView().setVisibility(GONE);
             }
             titleTextView.setTranslationY(0.0f);
             return;
-        } else if (user != null && user.bot && NyaConfig.INSTANCE.getHideBotSubtitle().Bool()) {
+        } else if (user != null && user.bot && SinConfig.INSTANCE.getHideBotSubtitle().Bool()) {
             if (getSubtitleTextView() != null && getSubtitleTextView().getVisibility() != GONE) {
                 getSubtitleTextView().setVisibility(GONE);
             }
@@ -2064,7 +2064,7 @@ public class ChatAvatarContainer extends FrameLayout implements FactorAnimator.T
         } else if (currentConnectionState == ConnectionsManager.ConnectionStateConnectingToProxy) {
             title = getString(R.string.ConnectingToProxy);
         }
-        if (NyaConfig.INSTANCE.getHideChatHeaderConnectionState().Bool()) {
+        if (SinConfig.INSTANCE.getHideChatHeaderConnectionState().Bool()) {
             title = null;
         }
         if (title == null) {

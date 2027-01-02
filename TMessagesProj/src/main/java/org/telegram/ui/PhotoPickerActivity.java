@@ -120,7 +120,7 @@ import top.nkbe.singram.llm.LlmConfig;
 import top.nkbe.singram.translate.Translator;
 import top.nkbe.singram.translate.TranslatorKt;
 import top.nkbe.singram.utils.AlertUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class PhotoPickerActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -407,7 +407,7 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
 
         @Override
         public boolean cancelButtonPressed() {
-            delegate.actionButtonPressed(true, !NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0);
+            delegate.actionButtonPressed(true, !SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0);
             finishFragment();
             return true;
         }
@@ -1091,7 +1091,7 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
                 if (chatActivity != null && chatActivity.isInScheduleMode()) {
                     AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> sendSelectedPhotos(notify, scheduleDate, 0));
                 } else {
-                    sendSelectedPhotos(!NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0);
+                    sendSelectedPhotos(!SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0);
                 }
             });
             writeButton.setOnLongClickListener(view -> {
@@ -1142,7 +1142,7 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
                                 itemCells[a].setTextAndIcon(LocaleController.getString(R.string.ScheduleMessage), R.drawable.msg_calendar2);
                             }
                         } else if (num == 1) {
-                            boolean sendWithoutSoundNax = NyaConfig.INSTANCE.getSilentMessageByDefault().Bool();
+                            boolean sendWithoutSoundNax = SinConfig.INSTANCE.getSilentMessageByDefault().Bool();
                             itemCells[a].setTextAndIcon(sendWithoutSoundNax ? getString(R.string.SendWithSound) : getString(R.string.SendWithoutSound), sendWithoutSoundNax ? R.drawable.input_notify_on : R.drawable.input_notify_off);
                         } else if (num == 2) {
                             String languageText = Translator.getInputTranslateLangForChat(ChatsHelper.getChatId()).toUpperCase();
@@ -1165,7 +1165,7 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
                             if (num == 0) {
                                 AlertsCreator.createScheduleDatePickerDialog(getParentActivity(), chatActivity.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> sendSelectedPhotos(notify, scheduleDate, 0));
                             } else if (num == 1) {
-                                sendSelectedPhotos(NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0); // sendSelectedPhotos(true, 0, 0); ← Telegram bug
+                                sendSelectedPhotos(SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0); // sendSelectedPhotos(true, 0, 0); ← Telegram bug
                             } else if (num == 2 || num == 3) {
                                 translateComment(Translator.getInputTranslateLangLocaleForChat(ChatsHelper.getChatId()), num == 3 ? 0 : Translator.providerLLMTranslator);
                             }
@@ -1204,7 +1204,7 @@ public class PhotoPickerActivity extends BaseFragment implements NotificationCen
                 sendPopupWindow.showAtLocation(view, Gravity.LEFT | Gravity.TOP, location[0] + view.getMeasuredWidth() - sendPopupLayout.getMeasuredWidth() + AndroidUtilities.dp(8), location[1] - sendPopupLayout.getMeasuredHeight() - AndroidUtilities.dp(2));
                 sendPopupWindow.dimBehind();
                 try {
-                    if (!NyaConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                    if (!SinConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                 } catch (Exception ignored) {}
 
                 return false;

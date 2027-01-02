@@ -63,7 +63,7 @@ import org.telegram.ui.Components.UItem;
 import org.telegram.ui.Components.UniversalAdapter;
 import org.telegram.ui.Components.UniversalRecyclerView;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -7252,7 +7252,7 @@ public class RichEditorListView extends UniversalRecyclerView {
     }
 
     private static List<BlockRow> parseMarkdownTableRows(CharSequence text, Map<Long, TL_iv.RichText> authors) {
-        if (NyaConfig.INSTANCE.getDisableMarkdown().Bool() || !MarkdownParser.containsMarkdownTable(text)) {
+        if (SinConfig.INSTANCE.getDisableMarkdown().Bool() || !MarkdownParser.containsMarkdownTable(text)) {
             return null;
         }
         final TLGen_RichMessage rich = MarkdownParser.parseRichMessage(text.toString());

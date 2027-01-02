@@ -128,7 +128,7 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.ProtectedContentPolicyHelper;
 
 public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate, DownloadController.FileDownloadProgressListener {
@@ -2641,7 +2641,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
                 onReorderTouch = null;
             }
             ThemeBind.backgroundColor(cell, Theme.key_dialogBackground, resourcesProvider);
-            boolean blockNoForwards = ProtectedContentPolicyHelper.shouldBlockNoForwards(noforwards, NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool());
+            boolean blockNoForwards = ProtectedContentPolicyHelper.shouldBlockNoForwards(noforwards, SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool());
             cell.setMessageObject(messageObject, isMyList(), isMyList() || blockNoForwards || messageObject.getId() <= 0 ? null : btn -> showOptions(cell, messageObject), needDivider, onReorderTouch);
         }
 
@@ -3037,7 +3037,7 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
                 }, false);
             });
         } else {
-            final boolean blockNoForwards = ProtectedContentPolicyHelper.shouldBlockNoForwards(noforwards, NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool());
+            final boolean blockNoForwards = ProtectedContentPolicyHelper.shouldBlockNoForwards(noforwards, SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool());
             ItemOptions o2 = buildSaveOptions(o, messageObject);
 
             o.addIf(!noforwards, R.drawable.msg_stories_save, getString(R.string.AudioSaveTo), () -> o.openSwipeback(o2));
@@ -3205,9 +3205,9 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
             document = null;
         }
         if (fmessages != null) {
-            SendMessagesHelper.getInstance(currentAccount).sendMessage(fmessages, dialogId, false, false, !NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0);
+            SendMessagesHelper.getInstance(currentAccount).sendMessage(fmessages, dialogId, false, false, !SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0);
         } else {
-            SendMessagesHelper.getInstance(currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(document, null, messageObject.messageOwner.attachPath, dialogId, null, null, null, null, null, null, !NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, 0, savedMusicList, null, false, false));
+            SendMessagesHelper.getInstance(currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(document, null, messageObject.messageOwner.attachPath, dialogId, null, null, null, null, null, null, !SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, 0, savedMusicList, null, false, false));
         }
         final BaseFragment lastFragment = LaunchActivity.getLastFragment();
         if (lastFragment != null) {
@@ -3251,12 +3251,12 @@ public class AudioPlayerAlert extends BottomSheet implements NotificationCenter.
                 for (int a = 0; a < dids.size(); a++) {
                     long did = dids.get(a).dialogId;
                     if (message != null) {
-                        SendMessagesHelper.getInstance(currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(message.toString(), did, null, null, null, true, null, null, null, !NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, null, false));
+                        SendMessagesHelper.getInstance(currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(message.toString(), did, null, null, null, true, null, null, null, !SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, null, false));
                     }
                     if (fmessages != null) {
-                        SendMessagesHelper.getInstance(currentAccount).sendMessage(fmessages, did, false, false, !NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0);
+                        SendMessagesHelper.getInstance(currentAccount).sendMessage(fmessages, did, false, false, !SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0);
                     } else {
-                        SendMessagesHelper.getInstance(currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(document, null, messageObject.messageOwner.attachPath, did, null, null, null, null, null, null, notify && !NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), scheduleDate, 0, 0, savedMusicList, null, false, false));
+                        SendMessagesHelper.getInstance(currentAccount).sendMessage(SendMessagesHelper.SendMessageParams.of(document, null, messageObject.messageOwner.attachPath, did, null, null, null, null, null, null, notify && !SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), scheduleDate, 0, 0, savedMusicList, null, false, false));
                     }
                 }
                 fragment1.finishFragment();

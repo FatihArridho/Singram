@@ -44,7 +44,7 @@ import java.util.ArrayList;
 
 import kotlin.Unit;
 import top.nkbe.singram.DatacenterActivity;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.remote.UpdateHelper;
 import top.nkbe.singram.ui.PopupBuilder;
 import top.nkbe.singram.ui.cells.HeaderCell;

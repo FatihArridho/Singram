@@ -79,7 +79,7 @@ import java.util.List;
 import top.nkbe.singram.config.ConfigItem;
 import top.nkbe.singram.helpers.PinnedElementsHelper;
 import top.nkbe.singram.ui.cells.ReactionsContainerPreviewCell;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class PinnedReactionsActivity extends BaseFragment {
 
@@ -546,11 +546,11 @@ public class PinnedReactionsActivity extends BaseFragment {
         }
 
         private ConfigItem getCurrentState() {
-            return type == PAGE_CHATS ? NyaConfig.INSTANCE.getUsePinnedReactionsChats() : NyaConfig.INSTANCE.getUsePinnedReactionsChannels();
+            return type == PAGE_CHATS ? SinConfig.INSTANCE.getUsePinnedReactionsChats() : SinConfig.INSTANCE.getUsePinnedReactionsChannels();
         }
 
         private ConfigItem getList() {
-            return type == PAGE_CHATS ? NyaConfig.INSTANCE.getPinnedReactionsChats() : NyaConfig.INSTANCE.getPinnedReactionsChannels();
+            return type == PAGE_CHATS ? SinConfig.INSTANCE.getPinnedReactionsChats() : SinConfig.INSTANCE.getPinnedReactionsChannels();
         }
 
         private void initEmojiView() {

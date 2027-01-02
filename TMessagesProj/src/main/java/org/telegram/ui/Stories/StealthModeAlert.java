@@ -37,7 +37,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 
 import java.util.Locale;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class StealthModeAlert extends BottomSheet {
 
@@ -174,7 +174,7 @@ public class StealthModeAlert extends BottomSheet {
 
                     }));
                     try {
-                        if (!NyaConfig.disableVibration.Bool()) containerView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                        if (!SinConfig.disableVibration.Bool()) containerView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                     } catch (Exception ignored) {}
                     dismiss();
                     if (type == TYPE_FROM_STORIES) {

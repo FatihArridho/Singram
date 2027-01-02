@@ -71,7 +71,7 @@ import java.util.Set;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.stream.Collectors;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.utils.HttpClient;
 
 @SuppressWarnings("ResultOfMethodCallIgnored")
@@ -304,8 +304,8 @@ public class EmojiHelper extends BaseRemoteHelper implements NotificationCenter.
     public void setEmojiPack(String pack, boolean manually) {
         emojiPack = pack;
         preferences.edit().putString("emoji_pack", pack).apply();
-        if (manually && NyaConfig.useSystemEmoji.Bool()) {
-            NyaConfig.useSystemEmoji.setConfigBool(false);
+        if (manually && SinConfig.useSystemEmoji.Bool()) {
+            SinConfig.useSystemEmoji.setConfigBool(false);
         }
     }
 
@@ -318,7 +318,7 @@ public class EmojiHelper extends BaseRemoteHelper implements NotificationCenter.
     }
 
     public Typeface getCurrentTypeface() {
-        if (NyaConfig.useSystemEmoji.Bool()) {
+        if (SinConfig.useSystemEmoji.Bool()) {
             return getSystemEmojiTypeface();
         } else {
             return getSelectedTypeface();
@@ -377,7 +377,7 @@ public class EmojiHelper extends BaseRemoteHelper implements NotificationCenter.
     }
 
     public String getSelectedPackName() {
-        if (NyaConfig.useSystemEmoji.Bool()) return "System";
+        if (SinConfig.useSystemEmoji.Bool()) return "System";
         return emojiPacksInfo
                 .parallelStream()
                 .filter(e -> {

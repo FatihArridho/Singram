@@ -38,7 +38,7 @@ import top.nkbe.singram.translate.locale2code
 import top.nkbe.singram.translate.source.LLMTranslator
 import top.nkbe.singram.utils.AlertUtil
 import top.nkbe.singram.utils.AppScope
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 import top.nkbe.singram.llm.LlmConfig
 import java.util.Locale
 import java.util.WeakHashMap
@@ -243,7 +243,7 @@ fun ChatActivity.translateMessagesWithMessages(messages: List<MessageObject>) =
 
 @JvmOverloads
 fun ChatActivity.translateMessages(
-    targetLocale: Locale = NyaConfig.translateToLang.String().code2Locale,
+    targetLocale: Locale = SinConfig.translateToLang.String().code2Locale,
     provider: Int = 0,
     messages: List<MessageObject> = messageForTranslate?.let { listOf(it) }
         ?: selectedObjectGroup?.messages
@@ -252,7 +252,7 @@ fun ChatActivity.translateMessages(
     if (messages.any { translateController.isTranslating(it) }) return
 
     val targetLanguage = targetLocale.locale2code.lowercase(Locale.getDefault())
-    val translatorMode = NyaConfig.translatorMode.Int()
+    val translatorMode = SinConfig.translatorMode.Int()
     val canReuseCache = provider == 0
 
     // Check if all messages are already translated, hide translation if so
@@ -501,7 +501,7 @@ private suspend fun ChatActivity.translateRichMessageContent(
         return RichMessageTransHelper.hasFullCache(richMessage, targetLanguage)
     }
 
-    val effectiveProvider = if (provider != 0) provider else NyaConfig.translationProvider.Int().takeIf { it != 0 } ?: Translator.providerGoogle
+    val effectiveProvider = if (provider != 0) provider else SinConfig.translationProvider.Int().takeIf { it != 0 } ?: Translator.providerGoogle
     val dispatcher = Dispatchers.IO.limitedParallelism(3)
     return runCatching {
         supervisorScope {
@@ -841,11 +841,11 @@ private val llmBatchDispatcher4 by lazy { Dispatchers.IO.limitedParallelism(4) }
 private val defaultBatchDispatcher5 by lazy { Dispatchers.IO.limitedParallelism(5) }
 
 private fun getBatchTranslationDispatcher(provider: Int): kotlinx.coroutines.CoroutineDispatcher {
-    val effectiveProvider = provider.takeIf { it != 0 } ?: NyaConfig.translationProvider.Int()
+    val effectiveProvider = provider.takeIf { it != 0 } ?: SinConfig.translationProvider.Int()
     if (effectiveProvider != Translator.providerLLMTranslator) {
         return defaultBatchDispatcher5
     }
-    val rawKeys = LlmConfig.getApiKeyConfigItem(NyaConfig.llmProviderPreset.Int()).String()
+    val rawKeys = LlmConfig.getApiKeyConfigItem(SinConfig.llmProviderPreset.Int()).String()
     val keyCount = rawKeys?.split(",")?.count { it.trim().isNotEmpty() } ?: 0
     return when {
         keyCount >= 3 -> defaultBatchDispatcher5
@@ -855,8 +855,8 @@ private fun getBatchTranslationDispatcher(provider: Int): kotlinx.coroutines.Cor
 }
 
 private fun shouldUseLlmContext(provider: Int): Boolean {
-    val effectiveProvider = provider.takeIf { it != 0 } ?: NyaConfig.translationProvider.Int()
-    return effectiveProvider == Translator.providerLLMTranslator && NyaConfig.llmUseContext.Bool()
+    val effectiveProvider = provider.takeIf { it != 0 } ?: SinConfig.translationProvider.Int()
+    return effectiveProvider == Translator.providerLLMTranslator && SinConfig.llmUseContext.Bool()
 }
 
 private fun extractLlmContextText(message: MessageObject): String? {

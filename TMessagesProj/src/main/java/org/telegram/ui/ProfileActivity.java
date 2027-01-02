@@ -401,7 +401,7 @@ import top.nkbe.singram.utils.AlertUtil;
 import top.nkbe.singram.utils.AndroidUtil;
 import top.nkbe.singram.utils.FileUtil;
 import top.nkbe.singram.utils.ShareUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class ProfileActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate, SharedMediaLayout.SharedMediaPreloaderDelegate, ImageUpdater.ImageUpdaterDelegate, SharedMediaLayout.Delegate, MainTabsActivity.TabFragmentDelegate {
     private RecyclerListView listView;
@@ -1018,7 +1018,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
         public void createBlurEffect(int actionsSize) {
             this.actionsSize = actionsSize;
-            this.blurEnabled = !NyaConfig.INSTANCE.getDisableProfileAvatarBlur().Bool(); // actionsSize > 0;
+            this.blurEnabled = !SinConfig.INSTANCE.getDisableProfileAvatarBlur().Bool(); // actionsSize > 0;
         }
 
         public AvatarImageView(Context context) {
@@ -1436,7 +1436,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 actionBarBackgroundColor = currentColor;
                 hasColorById = false;
                 if (AndroidUtilities.computePerceivedBrightness(getThemedColor(Theme.key_actionBarDefault)) > .8f) {
-                    if (NyaConfig.INSTANCE.getDisableProfileAvatarBlur().Bool()) {
+                    if (SinConfig.INSTANCE.getDisableProfileAvatarBlur().Bool()) {
                         if (Theme.getActiveTheme().isMonet()) {
                             emojiColor = getThemedColor(Theme.key_chat_botKeyboardButtonBackground);
                             btnColor = Theme.multAlpha(getThemedColor(Theme.key_chat_botKeyboardButtonBackground), .15f * 3);
@@ -4006,7 +4006,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
             @Override
             protected boolean isStoriesView() {
-                return myProfile && !NyaConfig.INSTANCE.getDisableStories().Bool();
+                return myProfile && !SinConfig.INSTANCE.getDisableStories().Bool();
             }
 
             @Override
@@ -5980,7 +5980,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 //        }
         overlaysView = new OverlaysView(context);
         avatarsBlurView = new ProfileGalleryBlurView(context);
-        avatarsBlurView.setSize(NyaConfig.INSTANCE.getDisableProfileAvatarBlur().Bool() ? 0 : getActionsExtraHeight());
+        avatarsBlurView.setSize(SinConfig.INSTANCE.getDisableProfileAvatarBlur().Bool() ? 0 : getActionsExtraHeight());
         avatarsViewPager = new ProfileGalleryView(context, userId != 0 ? userId : -chatId, actionBar, listView, avatarImage, getClassGuid(), overlaysView, avatarsBlurView) {
             @Override
             protected void setCustomAvatarProgress(float progress) {
@@ -6117,7 +6117,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         });
         ratingView.setOnClickListener(this::showStarRatingBottomSheet);
         if (userInfo != null) {
-            ratingView.set(top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool() ? null : userInfo.stars_rating);
+            ratingView.set(top.nkbe.singram.config.SinConfig.INSTANCE.getHideStarsRating().Bool() ? null : userInfo.stars_rating);
         }
 
         avatarContainer2.addView(ratingView);
@@ -7138,7 +7138,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 return dp(needInsetForStories() ? 24 : 38);
             }
         }
-        if (NyaConfig.INSTANCE.getShowSquareAvatar().Bool()) {
+        if (SinConfig.INSTANCE.getShowSquareAvatar().Bool()) {
             return dp(needInsetForStories() ? 24 : 38);
         }
         return dp(50);
@@ -7854,7 +7854,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             }
 
             boolean result = (canEditAdmin || canEditTag || canRestrict || allowKick);
-            boolean showJoinDate = NyaConfig.INSTANCE.getShowGroupMemberJoinDate().Bool() && joined != 0;
+            boolean showJoinDate = SinConfig.INSTANCE.getShowGroupMemberJoinDate().Bool() && joined != 0;
             if (resultOnly || (!result && !showJoinDate)) {
                 return result || showJoinDate;
             }
@@ -8351,7 +8351,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 builder.addItem(getString(R.string.TranslateMessageLLM), R.drawable.magic_stick_solar, __ -> {
                     try {
                         if (!TextUtils.isEmpty(about)) {
-                            DialogTransKt.startTrans(getParentActivity(), about, NyaConfig.translateToLang.String(), Translator.providerLLMTranslator);
+                            DialogTransKt.startTrans(getParentActivity(), about, SinConfig.translateToLang.String(), Translator.providerLLMTranslator);
                         }
                     } catch (Exception e) {
                         FileLog.e(e);
@@ -9133,7 +9133,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private void checkStarRatingVisible() {
         if (ratingView != null) {
-            ratingView.setVisibility(!top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool() && !mediaHeaderVisible && isStarRatingVisible1);
+            ratingView.setVisibility(!top.nkbe.singram.config.SinConfig.INSTANCE.getHideStarsRating().Bool() && !mediaHeaderVisible && isStarRatingVisible1);
         }
     }
 
@@ -9504,7 +9504,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         avatarsViewPager.setVisibility(View.VISIBLE);
 
                         try {
-                            if (!NyaConfig.disableVibration.Bool()) avatarContainer.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                            if (!SinConfig.disableVibration.Bool()) avatarContainer.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
                         } catch (Exception ignore) {
                         }
                     }
@@ -9587,7 +9587,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         expandAnimator.start();
                         ignoreScrollOnFullExpand = false;
                         try {
-                            if (!NyaConfig.disableVibration.Bool()) avatarContainer.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                            if (!SinConfig.disableVibration.Bool()) avatarContainer.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
                         } catch (Exception ignore) {
                         }
                     }
@@ -10086,7 +10086,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     avatarImage.setHasStories(needInsetForStories());
                 }
                 if (chatId != 0) {
-                    boolean gift = !top.nkbe.singram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !getMessagesController().premiumPurchaseBlocked() && chatInfo != null && chatInfo.stargifts_available;
+                    boolean gift = !top.nkbe.singram.config.SinConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !getMessagesController().premiumPurchaseBlocked() && chatInfo != null && chatInfo.stargifts_available;
                     otherItem.setSubItemShown(gift_premium, gift);
                     if (actionsView != null) {
                         actionsView.set(ProfileActionsView.KEY_GIFT, gift);
@@ -10186,7 +10186,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             if (uid == userId) {
                 userInfo = (TLGen_UserFull) args[1];
                 if (ratingView != null) {
-                    ratingView.set(top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool() ? null : userInfo.stars_rating);
+                    ratingView.set(top.nkbe.singram.config.SinConfig.INSTANCE.getHideStarsRating().Bool() ? null : userInfo.stars_rating);
                 }
                 if (storyView != null) {
                     storyView.setStories(userInfo.stories);
@@ -10221,7 +10221,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             resumeDelayedFragmentAnimation();
                             needLayout(true);
                         }
-                        if (NyaConfig.INSTANCE.getPreferCommonGroupsTab().Bool() && userInfo.common_chats_count > 0 && sharedMediaLayout.scrollSlidingTextTabStrip != null && sharedMediaLayout.scrollSlidingTextTabStrip.getCurrentTabId() == SharedMediaLayout.TAB_GIFTS) {
+                        if (SinConfig.INSTANCE.getPreferCommonGroupsTab().Bool() && userInfo.common_chats_count > 0 && sharedMediaLayout.scrollSlidingTextTabStrip != null && sharedMediaLayout.scrollSlidingTextTabStrip.getCurrentTabId() == SharedMediaLayout.TAB_GIFTS) {
                             AndroidUtilities.runOnUIThread(() -> {
                                 sharedMediaLayout.scrollToPage(SharedMediaLayout.TAB_COMMON_GROUPS);
                                 sharedMediaLayout.scrollSlidingTextTabStrip.selectTabWithId(SharedMediaLayout.TAB_COMMON_GROUPS, 1.0f, true);
@@ -10432,7 +10432,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
 
         boolean visible = false;
-        if (!NyaConfig.INSTANCE.getHideAvatarArrowBadge().Bool() && previousTransitionFragment instanceof ChatActivity) {
+        if (!SinConfig.INSTANCE.getHideAvatarArrowBadge().Bool() && previousTransitionFragment instanceof ChatActivity) {
             final TLGen_Chat chat = ((ChatActivity) previousTransitionFragment).getCurrentChat();
             visible = chat != null && chat.linked_community_id != 0;
         }
@@ -10450,7 +10450,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             return;
         }
         final boolean fromMonoforum = previousTransitionFragment instanceof ChatActivity && ChatObject.isMonoForum(((ChatActivity) previousTransitionFragment).getCurrentChat());
-        if (fromMonoforum || NyaConfig.INSTANCE.getHideAvatarTtlBadge().Bool()) {
+        if (fromMonoforum || SinConfig.INSTANCE.getHideAvatarTtlBadge().Bool()) {
             timeItem.setTag(null);
             timeItem.setVisibility(View.GONE);
         } else if (currentEncryptedChat != null) {
@@ -10498,7 +10498,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     @Override
     public boolean needDelayOpenAnimation() {
-        if (NyaConfig.INSTANCE.getBackAnimationStyle().Int() == ActionBarLayout.BACK_ANIMATION_SPRING || NyaConfig.INSTANCE.getCenterActionBarTitle().Bool() && NyaConfig.INSTANCE.getCenterActionBarTitleType().Int() != 2) {
+        if (SinConfig.INSTANCE.getBackAnimationStyle().Int() == ActionBarLayout.BACK_ANIMATION_SPRING || SinConfig.INSTANCE.getCenterActionBarTitle().Bool() && SinConfig.INSTANCE.getCenterActionBarTitleType().Int() != 2) {
             return false;
         } else {
             return playProfileAnimation == 0;
@@ -10605,7 +10605,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             return false;
         }
         if (AndroidUtilities.addToClipboard(name)) {
-            if (fragmentView != null && !NyaConfig.disableVibration.Bool()) {
+            if (fragmentView != null && !SinConfig.disableVibration.Bool()) {
                 fragmentView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
             }
             BulletinFactory.of(this).createCopyBulletin(getString(R.string.TextCopied), resourcesProvider).show();
@@ -11707,7 +11707,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         }
         fetchUsersFromChannelInfo();
         if (chatId != 0) {
-            boolean gift = !top.nkbe.singram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !getMessagesController().premiumPurchaseBlocked() && chatInfo != null && chatInfo.stargifts_available;
+            boolean gift = !top.nkbe.singram.config.SinConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !getMessagesController().premiumPurchaseBlocked() && chatInfo != null && chatInfo.stargifts_available;
             otherItem.setSubItemShown(gift_premium, gift);
             if (actionsView != null) {
                 actionsView.set(ProfileActionsView.KEY_GIFT, gift);
@@ -11726,7 +11726,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     ) {
         userInfo = value;
         if (ratingView != null) {
-            ratingView.set(top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool() ? null : userInfo.stars_rating);
+            ratingView.set(top.nkbe.singram.config.SinConfig.INSTANCE.getHideStarsRating().Bool() ? null : userInfo.stars_rating);
         }
         if (storyView != null) {
             storyView.setStories(userInfo.stories);
@@ -12006,7 +12006,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     numberRow = rowCount++;
                 }
                 setUsernameRow = rowCount++;
-                if (NyaConfig.INSTANCE.getIdDcType().Int() != 0) {
+                if (SinConfig.INSTANCE.getIdDcType().Int() != 0) {
                     idDcRow = rowCount++;
                 }
                 bioRow = rowCount++;
@@ -12040,8 +12040,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 devicesRow = rowCount++;
                 languageRow = rowCount++;
                 // hide premium / help
-                boolean hidePremium = NyaConfig.INSTANCE.getHidePremiumSection().Bool();
-                boolean hideHelp = NyaConfig.INSTANCE.getHideHelpSection().Bool();
+                boolean hidePremium = SinConfig.INSTANCE.getHidePremiumSection().Bool();
+                boolean hideHelp = SinConfig.INSTANCE.getHideHelpSection().Bool();
                 if (!(hidePremium && hideHelp)) {
                     devicesSectionRow = rowCount++;
                 }
@@ -12117,11 +12117,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (user != null && username != null) {
                     usernameRow = rowCount++;
                 }
-                if (NyaConfig.INSTANCE.getIdDcType().Int() != 0) {
+                if (SinConfig.INSTANCE.getIdDcType().Int() != 0) {
                     idDcRow = rowCount++;
                 }
                 loadFromChatJoinDateIfNeeded();
-                if (fromChatJoined != 0 && NyaConfig.INSTANCE.getShowGroupMemberJoinDate().Bool()) {
+                if (fromChatJoined != 0 && SinConfig.INSTANCE.getShowGroupMemberJoinDate().Bool()) {
                     groupMemberJoinDateRow = rowCount++;
                 }
                 if (userInfo != null) {
@@ -12322,11 +12322,11 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     emptyRow = rowCount++;
                 }
             }
-            if (NyaConfig.INSTANCE.getIdDcType().Int() != 0) {
+            if (SinConfig.INSTANCE.getIdDcType().Int() != 0) {
                 idDcRow = rowCount++;
             }
             selfChatJoined = ProfileDateHelper.resolveSelfChatJoinDate(currentChat, chatInfo, getUserConfig().getClientUserId());
-            if (selfChatJoined != 0 && NyaConfig.INSTANCE.getShowGroupMemberJoinDate().Bool()) {
+            if (selfChatJoined != 0 && SinConfig.INSTANCE.getShowGroupMemberJoinDate().Bool()) {
                 chatJoinDateRow = rowCount++;
             }
             if (actionsView == null) {
@@ -12848,7 +12848,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (userInfo != null && userInfo.stars_rating != null && userInfo.stars_rating.stars < 0) {
                         newString2 = getString(R.string.StarRatingLevelNegative).toLowerCase(Locale.ROOT);
                     } else {
-                        if (!NyaConfig.sendOnlinePackets.Bool() || NyaConfig.sendOfflinePacketAfterOnline.Bool()) {
+                        if (!SinConfig.sendOnlinePackets.Bool() || SinConfig.sendOfflinePacketAfterOnline.Bool()) {
                             newString2 = getString(R.string.VoipOfflineTitle);
                         } else {
                             newString2 = LocaleController.getString(R.string.Online);
@@ -13522,7 +13522,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                             } else {
                                 otherItem.hideSubItem(bot_privacy);
                             }
-                            if (NyaConfig.ignoreBlocked.Bool()) {
+                            if (SinConfig.ignoreBlocked.Bool()) {
                                 boolean customFiltered = AyuFilter.getCustomFilteredUsersList().contains(userId);
                                 otherItem.addSubItem(shadow_ban, R.drawable.hide_title, getString(customFiltered ? R.string.UnshadowBan : R.string.ShadowBan));
                             }
@@ -13533,7 +13533,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                                 otherItem.addSubItem(block_contact, R.drawable.msg_retry, LocaleController.getString(R.string.BotRestart));
                             }
                         } else {
-                            if (NyaConfig.ignoreBlocked.Bool()) {
+                            if (SinConfig.ignoreBlocked.Bool()) {
                                 boolean customFiltered = AyuFilter.getCustomFilteredUsersList().contains(userId);
                                 otherItem.addSubItem(shadow_ban, R.drawable.hide_title, getString(customFiltered ? R.string.UnshadowBan : R.string.ShadowBan));
                             }
@@ -13551,7 +13551,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     if (!TextUtils.isEmpty(user.phone)) {
                         otherItem.addSubItem(share_contact, R.drawable.msg_share, LocaleController.getString(R.string.ShareContact));
                     }
-                    if (NyaConfig.ignoreBlocked.Bool()) {
+                    if (SinConfig.ignoreBlocked.Bool()) {
                         boolean customFiltered = AyuFilter.getCustomFilteredUsersList().contains(userId);
                         otherItem.addSubItem(shadow_ban, R.drawable.hide_title, getString(customFiltered ? R.string.UnshadowBan : R.string.ShadowBan));
                     }
@@ -13560,7 +13560,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     otherItem.addSubItem(delete_contact, R.drawable.msg_delete, LocaleController.getString(R.string.DeleteContact));
                 }
                 if (!UserObject.isDeleted(user) && !isBot && currentEncryptedChat == null && !userBlocked && userId != 333000 && userId != 777000 && userId != 42777) {
-                    if (!top.nkbe.singram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !user.self && !user.bot && !MessagesController.isSupportUser(user) && !getMessagesController().premiumPurchaseBlocked()) {
+                    if (!top.nkbe.singram.config.SinConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !user.self && !user.bot && !MessagesController.isSupportUser(user) && !getMessagesController().premiumPurchaseBlocked()) {
                         StarsController.getInstance(currentAccount).loadStarGifts();
                         otherItem.addSubItem(gift_premium, R.drawable.msg_gift_premium, LocaleController.getString(R.string.ProfileSendAGift));
                         giftAction = true;
@@ -13668,7 +13668,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         shareAction = !chat.creator;
                         otherItem.addSubItem(share, R.drawable.msg_shareout, getString(R.string.BotShare));
                     }
-                    if (!top.nkbe.singram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !getMessagesController().premiumPurchaseBlocked()) {
+                    if (!top.nkbe.singram.config.SinConfig.INSTANCE.getHideGiftButtons().Bool() && !BuildVars.IS_BILLING_UNAVAILABLE && !getMessagesController().premiumPurchaseBlocked()) {
                         StarsController.getInstance(currentAccount).loadStarGifts();
                         otherItem.addSubItem(gift_premium, R.drawable.msg_gift_premium, LocaleController.getString(R.string.ProfileSendAGiftToChannel));
                         otherItem.setSubItemShown(gift_premium, chatInfo != null && chatInfo.stargifts_available);
@@ -13762,7 +13762,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
             actionsView.set(ProfileActionsView.KEY_VOICE_CHAT, voiceChatAction);
             actionsView.set(ProfileActionsView.KEY_STREAM, streamAction);
 
-            actionsView.set(ProfileActionsView.KEY_GIFT, !top.nkbe.singram.config.NyaConfig.INSTANCE.getHideGiftButtons().Bool() && giftAction);
+            actionsView.set(ProfileActionsView.KEY_GIFT, !top.nkbe.singram.config.SinConfig.INSTANCE.getHideGiftButtons().Bool() && giftAction);
             callItemVisible = videoCallItemVisible = false;
             if (!discussAction) {
                 if (isTopic) {
@@ -13786,7 +13786,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     private void createGhostModeExclusionItem(long chatId) {
-        if (!NyaConfig.showGhostInDrawer.Bool() || ChatObject.isChannelAndNotMegaGroup(currentChat)) {
+        if (!SinConfig.showGhostInDrawer.Bool() || ChatObject.isChannelAndNotMegaGroup(currentChat)) {
             return;
         }
         if (currentEncryptedChat instanceof TLRPC.TL_encryptedChat) {
@@ -13797,13 +13797,13 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     private void createSaveExclusionItem(long chatId) {
-        if (!NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) return;
+        if (!SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) return;
         var autoTranslatePopupWrapper = new SaveExclusionPopupWrapper(ProfileActivity.this, otherItem.getPopupLayout().getSwipeBack(), chatId, getResourceProvider());
         otherItem.addSwipeBackItem(R.drawable.msg_delete_24_solar, null, getString(R.string.SaveDeletedExclusionMenu), autoTranslatePopupWrapper.windowLayout);
     }
 
     private void createMessageFilterItem() {
-        if (!NyaConfig.INSTANCE.getRegexFiltersEnabled().Bool()) {
+        if (!SinConfig.INSTANCE.getRegexFiltersEnabled().Bool()) {
             return;
         }
         var popupLayout = otherItem.getPopupLayout();
@@ -14901,7 +14901,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                         String text;
                         TLGen_User user = getMessagesController().getUser(userId);
                         String phoneNumber;
-                        boolean shouldHide = NyaConfig.hidePhone.Bool() && (myProfile || (user != null && user.self));
+                        boolean shouldHide = SinConfig.hidePhone.Bool() && (myProfile || (user != null && user.self));
                         if (!shouldHide && user != null && !TextUtils.isEmpty(vcardPhone)) {
                             text = PhoneFormat.getInstance().format("+" + vcardPhone);
                             phoneNumber = vcardPhone;
@@ -15034,7 +15034,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     } else if (position == numberRow) {
                         TLGen_User user = UserConfig.getInstance(currentAccount).getCurrentUser();
                         String value;
-                        if (user != null && user.phone != null && user.phone.length() != 0 && !NyaConfig.hidePhone.Bool()) {
+                        if (user != null && user.phone != null && user.phone.length() != 0 && !SinConfig.hidePhone.Bool()) {
                             value = PhoneFormat.getInstance().format("+" + user.phone);
                         } else {
                             value = LocaleController.getString(R.string.NumberUnknown);
@@ -17413,7 +17413,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private float lastRatingViewTranslationXOffset;
     private float getRatingViewTranslationXOffset() {
-        if (top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool()) {
+        if (top.nkbe.singram.config.SinConfig.INSTANCE.getHideStarsRating().Bool()) {
             return 0;
         }
         return (ratingView != null) ? dp(22) * ratingView.getVisibilityFactor() : 0;
@@ -17421,7 +17421,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private float lastRatingViewTranslationYOffset;
     private float getRatingViewTranslationYOffset() {
-        if (top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool()) {
+        if (top.nkbe.singram.config.SinConfig.INSTANCE.getHideStarsRating().Bool()) {
             return 0;
         }
         return (ratingView != null) ? dp(3) * ratingView.getVisibilityFactor() : 0;
@@ -18202,7 +18202,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         if (starRatingBottomSheet != null && starRatingBottomSheet.isShowing()) {
             return;
         }
-        if (top.nkbe.singram.config.NyaConfig.INSTANCE.getHideStarsRating().Bool()) {
+        if (top.nkbe.singram.config.SinConfig.INSTANCE.getHideStarsRating().Bool()) {
             return;
         }
         final Context context = getContext();
@@ -18664,7 +18664,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private long getId(boolean styled) {
         long id = userId != 0 ? userId : chatId != 0 ? chatId : 0;
-        if (styled && chatId != 0 && NyaConfig.INSTANCE.getIdDcType().Int() == NyaConfig.ID_TYPE_BOT_API) {
+        if (styled && chatId != 0 && SinConfig.INSTANCE.getIdDcType().Int() == SinConfig.ID_TYPE_BOT_API) {
             var chat = getMessagesController().getChat(chatId);
             if (chat != null) {
                 if (ChatObject.isChannel(chat)) {
@@ -18706,7 +18706,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
 
     private void loadFromChatJoinDateIfNeeded() {
         if (fromChatJoined != 0 || fromChatId == 0 || userId == 0 || fromChatJoinDateRequested
-                || !NyaConfig.INSTANCE.getShowGroupMemberJoinDate().Bool()) {
+                || !SinConfig.INSTANCE.getShowGroupMemberJoinDate().Bool()) {
             return;
         }
         TLGen_ChatFull fromChatFull = getMessagesController().getChatFull(fromChatId);

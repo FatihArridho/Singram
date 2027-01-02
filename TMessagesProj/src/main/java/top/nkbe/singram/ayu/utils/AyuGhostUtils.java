@@ -14,7 +14,7 @@ import org.telegram.tgnet.TLObject;
 import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.*;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class AyuGhostUtils {
 
@@ -78,7 +78,7 @@ public class AyuGhostUtils {
                 }
                 if (internal) FileLog.d("GhostMode: Read-after-send request completed.");
                 // Go offline after sending
-                if (NyaConfig.sendOfflinePacketAfterOnline.Bool() && !internal) {
+                if (SinConfig.sendOfflinePacketAfterOnline.Bool() && !internal) {
                     Utilities.globalQueue.postRunnable(() -> performStatusRequest(true), OFFLINE_DELAY_MS);
                 }
             }
@@ -130,7 +130,7 @@ public class AyuGhostUtils {
                 }
                 if (internal) FileLog.d("GhostMode: Read-after-send request completed.");
                 // Go offline after sending
-                if (NyaConfig.sendOfflinePacketAfterOnline.Bool() && !internal) {
+                if (SinConfig.sendOfflinePacketAfterOnline.Bool() && !internal) {
                     Utilities.globalQueue.postRunnable(() -> performStatusRequest(true), OFFLINE_DELAY_MS);
                 }
             }
@@ -150,7 +150,7 @@ public class AyuGhostUtils {
         boolean typingExcluded = dialogId != null && AyuGhostPreferences.getGhostModeTypingExclusion(dialogId);
 
         // Block typing if disabled
-        if (!NyaConfig.sendUploadProgress.Bool() && (object instanceof TLMethod_messages_setTyping || object instanceof TLMethod_messages_setEncryptedTyping)) {
+        if (!SinConfig.sendUploadProgress.Bool() && (object instanceof TLMethod_messages_setTyping || object instanceof TLMethod_messages_setEncryptedTyping)) {
             if (!typingExcluded) {
                 FileLog.d("GhostMode: Blocking typing status request.");
                 return InterceptResult.Blocked(onCompleteOrig);
@@ -158,7 +158,7 @@ public class AyuGhostUtils {
         }
 
         // Disable view increment in Ghost Mode instead of blocking the request, so views/forwards/replies still refresh
-        if (!NyaConfig.sendReadMessagePackets.Bool() && object instanceof TLMethod_messages_getMessagesViews obj && obj.increment) {
+        if (!SinConfig.sendReadMessagePackets.Bool() && object instanceof TLMethod_messages_getMessagesViews obj && obj.increment) {
             if (!AyuState.getAllowReadPacket() && !readExcluded) {
                 FileLog.d("GhostMode: Disabling view increment on getMessagesViews request.");
                 obj.increment = false;
@@ -166,14 +166,14 @@ public class AyuGhostUtils {
         }
 
         // Block read receipts if disabled
-        if (!NyaConfig.sendReadMessagePackets.Bool() && (isReadMessageRequest(object))) {
+        if (!SinConfig.sendReadMessagePackets.Bool() && (isReadMessageRequest(object))) {
             if (!AyuState.getAllowReadPacket() && !readExcluded) {
                 FileLog.d("GhostMode: Blocking read status request and sending fake response.");
                 sendFakeReadResponse(object, onCompleteOrig);
                 return InterceptResult.Blocked(onCompleteOrig);
             }
         }
-        if (!NyaConfig.sendReadStoriesPackets.Bool() && isReadStoriesRequest(object)) {
+        if (!SinConfig.sendReadStoriesPackets.Bool() && isReadStoriesRequest(object)) {
             if (!readExcluded) {
                 FileLog.d("GhostMode: Blocking story read request.");
                 return InterceptResult.Blocked(onCompleteOrig);
@@ -181,7 +181,7 @@ public class AyuGhostUtils {
         }
 
         // Force offline if online status sending disabled
-        if (!NyaConfig.sendOnlinePackets.Bool() && object instanceof TLMethod_account_updateStatus updateStatus) {
+        if (!SinConfig.sendOnlinePackets.Bool() && object instanceof TLMethod_account_updateStatus updateStatus) {
             FileLog.d("GhostMode: Forcing offline status in updateStatus request.");
             updateStatus.offline = true;
         }
@@ -196,7 +196,7 @@ public class AyuGhostUtils {
     }
 
     private static void handleReadAfterSend(TLObject object) {
-        if (NyaConfig.markReadAfterSend.Bool() && !NyaConfig.sendReadMessagePackets.Bool()) {
+        if (SinConfig.markReadAfterSend.Bool() && !SinConfig.sendReadMessagePackets.Bool()) {
             TLGen_InputPeer peer = extractPeerFromSendObject(object);
 
             if (peer != null) {
@@ -214,7 +214,7 @@ public class AyuGhostUtils {
     }
 
     private static RequestDelegate handleOfflineAfterSend(TLObject object, RequestDelegate onCompleteOrig) {
-        if (NyaConfig.sendOfflinePacketAfterOnline.Bool() && isMessageSendRequest(object)) {
+        if (SinConfig.sendOfflinePacketAfterOnline.Bool() && isMessageSendRequest(object)) {
             TLGen_InputPeer peer = extractPeerFromSendObject(object);
             if (peer != null && AyuGhostPreferences.getGhostModeTypingExclusion(getDialogId(peer))) {
                 return onCompleteOrig;

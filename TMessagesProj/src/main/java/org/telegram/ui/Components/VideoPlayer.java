@@ -115,7 +115,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 @SuppressLint("NewApi")
 @OptIn(markerClass = UnstableApi.class)
@@ -260,7 +260,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
     }
 
     private int getPlayerExtensionRendererMode() {
-        return switch (NyaConfig.INSTANCE.getPlayerDecoder().Int()) {
+        return switch (SinConfig.INSTANCE.getPlayerDecoder().Int()) {
             case 0 -> DefaultRenderersFactory.EXTENSION_RENDERER_MODE_OFF;
             case 1 -> DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON;
             default -> DefaultRenderersFactory.EXTENSION_RENDERER_MODE_PREFER;
@@ -509,11 +509,11 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
 
     public static Quality getDefaultSavedQuality(ArrayList<Quality> qualities) {
         if (qualities == null || qualities.isEmpty()) return null;
-        int v = NyaConfig.INSTANCE.getDefaultHlsVideoQuality().Int();
+        int v = SinConfig.INSTANCE.getDefaultHlsVideoQuality().Int();
         if (v == 0) { // Auto
             return null;
         }
-        final boolean preferH264 = NyaConfig.INSTANCE.getPreferH264Video().Bool();
+        final boolean preferH264 = SinConfig.INSTANCE.getPreferH264Video().Bool();
         if (v == 1) { // Original (原画)
             for (Quality q : qualities) {
                 if (q.original) return q;
@@ -583,7 +583,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
         final SharedPreferences preferences = ApplicationLoader.applicationContext.getSharedPreferences("media_saved_pos", Activity.MODE_PRIVATE);
         final String setting = preferences.getString(did + "_" + mid + "q2", "");
         if (TextUtils.isEmpty(setting)) {
-            if (NyaConfig.INSTANCE.getPreferOriginalQuality().Bool() || NyaConfig.INSTANCE.getDefaultHlsVideoQuality().Int() == 1) {
+            if (SinConfig.INSTANCE.getPreferOriginalQuality().Bool() || SinConfig.INSTANCE.getDefaultHlsVideoQuality().Int() == 1) {
                 for (Quality q : qualities) {
                     if (q.original) return q;
                 }
@@ -917,7 +917,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
 
         boolean reset = false;
 
-        final boolean preferH264 = NyaConfig.INSTANCE.getPreferH264Video().Bool();
+        final boolean preferH264 = SinConfig.INSTANCE.getPreferH264Video().Bool();
         videoQualityToSelect = quality;
         if (quality == null) { // AUTO
             final Uri hlsManifest = makeManifest(videoQualities, preferH264);
@@ -1094,7 +1094,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
         }
 
         ArrayList<Quality> grouped = Quality.group(qualities);
-        if (NyaConfig.INSTANCE.getPreferH264Video().Bool()) {
+        if (SinConfig.INSTANCE.getPreferH264Video().Bool()) {
             for (int i = 0; i < grouped.size(); ++i) {
                 Quality q = grouped.get(i);
                 if (q.uris.size() > 1 && hasH264Uri(q)) {
@@ -1131,7 +1131,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
     }
 
     public static VideoUri getQualityForThumb(ArrayList<Quality> qualities) {
-        final boolean preferH264 = NyaConfig.INSTANCE.getPreferH264Video().Bool();
+        final boolean preferH264 = SinConfig.INSTANCE.getPreferH264Video().Bool();
         if (preferH264) {
             for (final Quality q : qualities) {
                 for (final VideoUri v : q.uris) {
@@ -1203,11 +1203,11 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
         if (defaultQuality != null) {
             return defaultQuality.getDownloadUri();
         }
-        final boolean preferH264 = NyaConfig.INSTANCE.getPreferH264Video().Bool();
+        final boolean preferH264 = SinConfig.INSTANCE.getPreferH264Video().Bool();
         final boolean hasH264 = preferH264 && hasAnyH264Quality(qualities);
         for (final Quality q : qualities) {
             for (final VideoUri v : q.uris) {
-                if (v.original && ((v.isCached() && (!hasH264 || isH264Codec(v.codec))) || NyaConfig.INSTANCE.getPreferOriginalQuality().Bool() || NyaConfig.INSTANCE.getDefaultHlsVideoQuality().Int() == 1))
+                if (v.original && ((v.isCached() && (!hasH264 || isH264Codec(v.codec))) || SinConfig.INSTANCE.getPreferOriginalQuality().Bool() || SinConfig.INSTANCE.getDefaultHlsVideoQuality().Int() == 1))
                     return v;
             }
         }
@@ -1410,7 +1410,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
     }
 
     public Uri makeManifest(ArrayList<Quality> qualities) {
-        return makeManifest(qualities, NyaConfig.INSTANCE.getPreferH264Video().Bool());
+        return makeManifest(qualities, SinConfig.INSTANCE.getPreferH264Video().Bool());
     }
 
     private Uri makeManifest(ArrayList<Quality> qualities, boolean preferH264) {
@@ -1574,7 +1574,7 @@ public class VideoPlayer implements Player.Listener, VideoListener, AnalyticsLis
 
         public VideoUri getDownloadUri() {
             if (uris.isEmpty()) return null;
-            if (NyaConfig.INSTANCE.getPreferH264Video().Bool()) {
+            if (SinConfig.INSTANCE.getPreferH264Video().Bool()) {
                 for (VideoUri uri : uris) {
                     if (uri.isCached() && isH264Codec(uri.codec))
                         return uri;

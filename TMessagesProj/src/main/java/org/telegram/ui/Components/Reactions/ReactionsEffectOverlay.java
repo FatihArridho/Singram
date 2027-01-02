@@ -44,7 +44,7 @@ import org.telegram.ui.SelectAnimatedEmojiDialog;
 import java.util.ArrayList;
 import java.util.Random;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class ReactionsEffectOverlay {
 
@@ -477,7 +477,7 @@ public class ReactionsEffectOverlay {
                                 if (!isFinished) {
                                     isFinished = true;
                                     try {
-                                        if (!NyaConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                                        if (!SinConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                                     } catch (Exception ignored) {}
 
                                     ViewGroup viewGroup = (ViewGroup) getParent();
@@ -808,7 +808,7 @@ public class ReactionsEffectOverlay {
             currentOverlay.startTime = System.currentTimeMillis();
             if (currentOverlay.animationType == LONG_ANIMATION && System.currentTimeMillis() - lastHapticTime > 200) {
                 lastHapticTime = System.currentTimeMillis();
-                if (!NyaConfig.disableVibration.Bool()) currentOverlay.cell.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                if (!SinConfig.disableVibration.Bool()) currentOverlay.cell.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
             }
         } else {
             startShortAnimation();
@@ -829,7 +829,7 @@ public class ReactionsEffectOverlay {
             if (currentShortOverlay.animationType == SHORT_ANIMATION && System.currentTimeMillis() - lastHapticTime > 200) {
                 lastHapticTime = System.currentTimeMillis();
                 if (currentShortOverlay.cell != null) {
-                    if (!NyaConfig.disableVibration.Bool()) currentShortOverlay.cell.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    if (!SinConfig.disableVibration.Bool()) currentShortOverlay.cell.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                 }
             }
         }

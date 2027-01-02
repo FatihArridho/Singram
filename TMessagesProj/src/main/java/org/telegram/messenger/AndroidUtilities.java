@@ -254,7 +254,7 @@ import me.vkryl.core.BitwiseUtils;
 
 import top.nkbe.singram.helpers.FontHelper;
 import top.nkbe.singram.helpers.TypefaceHelper;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class AndroidUtilities {
     public final static int REPLACING_TAG_TYPE_LINK = 0;
@@ -2757,7 +2757,7 @@ public class AndroidUtilities {
     public static Typeface getTypeface(String assetPath) {
         return typefaceCache.computeIfAbsent(assetPath, path -> {
             try {
-                if (NyaConfig.typeface.Bool() || FontHelper.hasAnyCustomFont() || NyaConfig.disableBoldFont.Bool()) {
+                if (SinConfig.typeface.Bool() || FontHelper.hasAnyCustomFont() || SinConfig.disableBoldFont.Bool()) {
                     return TypefaceHelper.createTypeface(path);
                 }
                 return TypefaceHelper.createTypefaceFromAsset(path);
@@ -2799,7 +2799,7 @@ public class AndroidUtilities {
     }
 
     public static int getShadowHeight() {
-        if (NyaConfig.INSTANCE.getHideDividers().Bool()) {
+        if (SinConfig.INSTANCE.getHideDividers().Bool()) {
             return 0;
         }
         if (density >= 4.0f) {
@@ -3312,11 +3312,11 @@ public class AndroidUtilities {
     }
 
     public static boolean isTabletForce() {
-        int mode = NyaConfig.tabletMode.Int();
-        if (mode == NyaConfig.TABLET_ENABLE) {
+        int mode = SinConfig.tabletMode.Int();
+        if (mode == SinConfig.TABLET_ENABLE) {
             return true;
         }
-        if (mode == NyaConfig.TABLET_DISABLE) {
+        if (mode == SinConfig.TABLET_DISABLE) {
             return false;
         }
         Resources res = null;
@@ -3329,7 +3329,7 @@ public class AndroidUtilities {
             return false;
         }
         Configuration config = res.getConfiguration();
-        if (mode == NyaConfig.TABLET_LANDSCAPE) {
+        if (mode == SinConfig.TABLET_LANDSCAPE) {
             return config.orientation == Configuration.ORIENTATION_LANDSCAPE;
         }
         return res.getBoolean(R.bool.isTablet);
@@ -3973,7 +3973,7 @@ public class AndroidUtilities {
 
     public static boolean addToClipboard(CharSequence plain, String html) {
         if (html == null) return addToClipboard(plain);
-        if (plain != null && top.nkbe.singram.config.NyaConfig.INSTANCE.getCleanTrackingParams().Bool()) {
+        if (plain != null && top.nkbe.singram.config.SinConfig.INSTANCE.getCleanTrackingParams().Bool()) {
             String s = plain.toString().trim();
             if (s.startsWith("http://") || s.startsWith("https://")) {
                 plain = top.nkbe.singram.utils.UrlCleaner.clean(s);
@@ -3992,7 +3992,7 @@ public class AndroidUtilities {
     }
 
     public static boolean addToClipboard(CharSequence str) {
-        if (str != null && top.nkbe.singram.config.NyaConfig.INSTANCE.getCleanTrackingParams().Bool()) {
+        if (str != null && top.nkbe.singram.config.SinConfig.INSTANCE.getCleanTrackingParams().Bool()) {
             String s = str.toString().trim();
             if (s.startsWith("http://") || s.startsWith("https://")) {
                 str = top.nkbe.singram.utils.UrlCleaner.clean(s);
@@ -5905,7 +5905,7 @@ public class AndroidUtilities {
     }
 
     public static boolean shouldShowUrlInAlert(String url) {
-        if (NyaConfig.skipOpenLinkConfirm.Bool()) {
+        if (SinConfig.skipOpenLinkConfirm.Bool()) {
             return false;
         }
         try {
@@ -6867,22 +6867,22 @@ public class AndroidUtilities {
     }
 
     public static void vibrateCursor(View view) {
-        if (NyaConfig.disableVibration.Bool()) return;
+        if (SinConfig.disableVibration.Bool()) return;
         try {
             if (view == null || view.getContext() == null) return;
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
             if (!((Vibrator) view.getContext().getSystemService(Context.VIBRATOR_SERVICE)).hasAmplitudeControl()) return;
-            if (!NyaConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.TEXT_HANDLE_MOVE, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+            if (!SinConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.TEXT_HANDLE_MOVE, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
         } catch (Exception ignore) {}
     }
 
     public static void vibrate(View view) {
-        if (NyaConfig.disableVibration.Bool()) return;
+        if (SinConfig.disableVibration.Bool()) return;
         try {
             if (view == null || view.getContext() == null) return;
             if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return;
             if (!((Vibrator) view.getContext().getSystemService(Context.VIBRATOR_SERVICE)).hasAmplitudeControl()) return;
-            if (!NyaConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+            if (!SinConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
         } catch (Exception ignore) {}
     }
 

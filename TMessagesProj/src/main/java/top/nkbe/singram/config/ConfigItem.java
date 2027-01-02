@@ -12,7 +12,7 @@ import java.util.HashSet;
 import java.util.Objects;
 import java.util.Set;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 @SuppressWarnings({"unchecked", "unused"})
 public class ConfigItem {
@@ -127,9 +127,9 @@ public class ConfigItem {
 
     // save one item
     public void saveConfig() {
-        synchronized (NyaConfig.sync) {
+        synchronized (SinConfig.sync) {
             try {
-                SharedPreferences.Editor editor = NyaConfig.getPreferences().edit();
+                SharedPreferences.Editor editor = SinConfig.getPreferences().edit();
 
                 if (this.type == configTypeBool) {
                     editor.putBoolean(this.key, (boolean) this.value);

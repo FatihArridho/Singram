@@ -105,7 +105,7 @@ import java.util.function.Consumer;
 
 import top.nkbe.singram.NekoXConfig;
 import top.nkbe.singram.filters.AyuFilter;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class NotificationsController extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -1158,7 +1158,7 @@ public class NotificationsController extends BaseController implements Notificat
                     }
                     continue;
                 }
-                if (NyaConfig.ignoreBlocked.Bool() && (getMessagesController().blockePeers.indexOfKey(messageObject.getFromChatId()) >= 0 || AyuFilter.isCustomFilteredPeer(messageObject.getFromChatId()))) {
+                if (SinConfig.ignoreBlocked.Bool() && (getMessagesController().blockePeers.indexOfKey(messageObject.getFromChatId()) >= 0 || AyuFilter.isCustomFilteredPeer(messageObject.getFromChatId()))) {
                     continue;
                 }
                 if (AyuFilter.isBlockedChannel(messageObject.getFromChatId())) {
@@ -1890,7 +1890,7 @@ public class NotificationsController extends BaseController implements Notificat
 
     private boolean shouldHideNotificationContentForPasscode() {
         return (AndroidUtilities.needShowPasscode() || SharedConfig.isWaitingForPasscodeEnter) &&
-                !NyaConfig.INSTANCE.getShowNotificationPreviewWhenLocked().Bool();
+                !SinConfig.INSTANCE.getShowNotificationPreviewWhenLocked().Bool();
     }
 
     public String getShortStringForMessage(MessageObject messageObject, String[] userName, boolean[] preview) {
@@ -2575,7 +2575,7 @@ public class NotificationsController extends BaseController implements Notificat
             return null;
         }
         StringBuilder stringBuilder = new StringBuilder(text);
-        if (NyaConfig.showSpoilersDirectly.Bool())
+        if (SinConfig.showSpoilersDirectly.Bool())
             return stringBuilder.toString();
         if (messageObject != null && messageObject.didSpoilLoginCode()) {
             return stringBuilder.toString();
@@ -3472,7 +3472,7 @@ public class NotificationsController extends BaseController implements Notificat
                             }
                         });
                     }
-                    boolean iosSounds = top.nkbe.singram.config.NyaConfig.useIosSounds.Bool();
+                    boolean iosSounds = top.nkbe.singram.config.SinConfig.useIosSounds.Bool();
                     if (lastUseIosSounds != iosSounds) {
                         lastUseIosSounds = iosSounds;
                         soundIn = 0;
@@ -3771,7 +3771,7 @@ public class NotificationsController extends BaseController implements Notificat
             } else {
                 icon = IconCompat.createWithResource(ApplicationLoader.applicationContext, R.drawable.book_group);
             }
-            if (supportsBubble && !NyaConfig.disableNotificationBubbles.Bool()) {
+            if (supportsBubble && !SinConfig.disableNotificationBubbles.Bool()) {
                 NotificationCompat.BubbleMetadata.Builder bubbleBuilder =
                         new NotificationCompat.BubbleMetadata.Builder(
                                 PendingIntent.getActivity(ApplicationLoader.applicationContext, 0, intent, PendingIntent.FLAG_MUTABLE | PendingIntent.FLAG_UPDATE_CURRENT),
@@ -4304,7 +4304,7 @@ public class NotificationsController extends BaseController implements Notificat
             }
             SharedPreferences preferences = getAccountInstance().getNotificationsSettings();
             int dismissDate = preferences.getInt("dismissDate", 0);
-            if (!lastMessageObject.isStoryPush && (lastMessageObject.messageOwner.date <= dismissDate && NyaConfig.INSTANCE.getPushServiceType().Int() != 3)) {
+            if (!lastMessageObject.isStoryPush && (lastMessageObject.messageOwner.date <= dismissDate && SinConfig.INSTANCE.getPushServiceType().Int() != 3)) {
                 dismissNotification();
                 return;
             }
@@ -4450,7 +4450,7 @@ public class NotificationsController extends BaseController implements Notificat
                 for (int i = 0; i < count; i++) {
                     MessageObject messageObject = pushMessages.get(i);
                     String message = getStringForMessage(messageObject, false, text, null);
-                    if (message == null || !messageObject.isStoryPush && (messageObject.messageOwner.date <= dismissDate && NyaConfig.INSTANCE.getPushServiceType().Int() != 3)) {
+                    if (message == null || !messageObject.isStoryPush && (messageObject.messageOwner.date <= dismissDate && SinConfig.INSTANCE.getPushServiceType().Int() != 3)) {
                         continue;
                     }
                     if (silent == 2) {
@@ -4976,7 +4976,7 @@ public class NotificationsController extends BaseController implements Notificat
             long dialog_id = messageObject.getDialogId();
             long topicId = MessageObject.getTopicId(currentAccount, messageObject.messageOwner, getMessagesController().isForum(messageObject));
             int dismissDate = preferences.getInt("dismissDate" + dialog_id, 0);
-            if (!messageObject.isStoryPush && (messageObject.messageOwner.date <= dismissDate && NyaConfig.INSTANCE.getPushServiceType().Int() != 3)) {
+            if (!messageObject.isStoryPush && (messageObject.messageOwner.date <= dismissDate && SinConfig.INSTANCE.getPushServiceType().Int() != 3)) {
                 FileLog.d("showExtraNotifications: dialog " + dialog_id + " is skipped, message date (" + messageObject.messageOwner.date + " <= " + dismissDate + ")");
                 continue;
             }
@@ -5040,7 +5040,7 @@ public class NotificationsController extends BaseController implements Notificat
 
         long selfUserId = getUserConfig().getClientUserId();
         boolean waitingForPasscode = AndroidUtilities.needShowPasscode() || SharedConfig.isWaitingForPasscodeEnter;
-        boolean hideNotificationContent = waitingForPasscode && !NyaConfig.INSTANCE.getShowNotificationPreviewWhenLocked().Bool();
+        boolean hideNotificationContent = waitingForPasscode && !SinConfig.INSTANCE.getShowNotificationPreviewWhenLocked().Bool();
         boolean passcode = SharedConfig.passcodeHash.length() > 0;
         FileLog.d("showExtraNotifications: passcode="+passcode+" waitingForPasscode=" + waitingForPasscode + " hideNotificationContent=" + hideNotificationContent + " selfUserId=" + selfUserId + " useSummaryNotification=" + useSummaryNotification);
 
@@ -5440,7 +5440,7 @@ public class NotificationsController extends BaseController implements Notificat
                         FileLog.d("showExtraNotifications: ["+dialogId+"] continue; topic id is not equal: topicId=" + topicId + " messageTopicId=" + messageTopicId + "; selfId=" + getUserConfig().getClientUserId());
                         continue;
                     }
-                    if (NyaConfig.ignoreBlocked.Bool() && (getMessagesController().blockePeers.indexOfKey(messageObject.getFromChatId()) >= 0 || AyuFilter.isCustomFilteredPeer(messageObject.getFromChatId()))) {
+                    if (SinConfig.ignoreBlocked.Bool() && (getMessagesController().blockePeers.indexOfKey(messageObject.getFromChatId()) >= 0 || AyuFilter.isCustomFilteredPeer(messageObject.getFromChatId()))) {
                         continue;
                     }
                     if (AyuFilter.isBlockedChannel(messageObject.getFromChatId())) {
@@ -6282,7 +6282,7 @@ public class NotificationsController extends BaseController implements Notificat
                         }
                     });
                 }
-                boolean iosSounds = top.nkbe.singram.config.NyaConfig.useIosSounds.Bool();
+                boolean iosSounds = top.nkbe.singram.config.SinConfig.useIosSounds.Bool();
                 if (lastUseIosSounds != iosSounds) {
                     lastUseIosSounds = iosSounds;
                     soundIn = 0;
@@ -6639,7 +6639,7 @@ public class NotificationsController extends BaseController implements Notificat
     }
 
     public static int getNotificationIconResId() {
-        int notificationIconConfigValue = NyaConfig.INSTANCE.getNotificationIcon().Int();
+        int notificationIconConfigValue = SinConfig.INSTANCE.getNotificationIcon().Int();
         switch (notificationIconConfigValue) {
             case 0:
                 return R.drawable.notification;

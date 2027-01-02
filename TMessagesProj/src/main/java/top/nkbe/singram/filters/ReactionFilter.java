@@ -16,7 +16,7 @@ import org.telegram.tlgen.*;
 
 import java.util.ArrayList;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class ReactionFilter {
 
@@ -28,7 +28,7 @@ public class ReactionFilter {
     }
 
     public static boolean shouldFilter(int currentAccount, long dialogId) {
-        if (!NyaConfig.ignoreBlocked.Bool() || dialogId >= 0L) {
+        if (!SinConfig.ignoreBlocked.Bool() || dialogId >= 0L) {
             return false;
         }
         int account = currentAccount >= 0 ? currentAccount : UserConfig.selectedAccount;

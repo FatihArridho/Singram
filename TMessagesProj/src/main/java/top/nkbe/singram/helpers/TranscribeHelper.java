@@ -54,7 +54,7 @@ import okhttp3.Request;
 import okhttp3.RequestBody;
 import okhttp3.Response;
 import top.nkbe.singram.utils.HttpClient;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class TranscribeHelper {
     private static final Gson gson = new Gson();
@@ -87,7 +87,7 @@ public class TranscribeHelper {
     private static final String OPENAI_COMPATIBLE_DEFAULT_PROMPT = GEMINI_PROMPT;
 
     public static boolean useTranscribeAI(int account) {
-        int provider = NyaConfig.INSTANCE.getTranscribeProvider().Int();
+        int provider = SinConfig.INSTANCE.getTranscribeProvider().Int();
         return provider == TRANSCRIBE_WORKERSAI || provider == TRANSCRIBE_GEMINI || provider == TRANSCRIBE_OPENAI ||
                 (!UserConfig.getInstance(account).isPremium() && provider == TRANSCRIBE_AUTO);
     }
@@ -139,7 +139,7 @@ public class TranscribeHelper {
         var editTextAccountId = createAndSetupEditText(
                 context,
                 resourcesProvider,
-                NyaConfig.INSTANCE.getTranscribeProviderCfAccountID().String(),
+                SinConfig.INSTANCE.getTranscribeProviderCfAccountID().String(),
                 getString(R.string.CloudflareAccountID),
                 EditorInfo.IME_ACTION_NEXT,
                 true
@@ -149,7 +149,7 @@ public class TranscribeHelper {
         var editTextApiToken = createAndSetupEditText(
                 context,
                 resourcesProvider,
-                NyaConfig.INSTANCE.getTranscribeProviderCfApiToken().String(),
+                SinConfig.INSTANCE.getTranscribeProviderCfApiToken().String(),
                 getString(R.string.CloudflareAPIToken),
                 EditorInfo.IME_ACTION_DONE,
                 false
@@ -176,8 +176,8 @@ public class TranscribeHelper {
                     BotWebViewVibrationEffect.APP_ERROR.vibrate();
                     return;
                 }
-                NyaConfig.INSTANCE.getTranscribeProviderCfAccountID().setConfigString(accountId == null ? "" : accountId.toString());
-                NyaConfig.INSTANCE.getTranscribeProviderCfApiToken().setConfigString(apiToken == null ? "" : apiToken.toString());
+                SinConfig.INSTANCE.getTranscribeProviderCfAccountID().setConfigString(accountId == null ? "" : accountId.toString());
+                SinConfig.INSTANCE.getTranscribeProviderCfApiToken().setConfigString(apiToken == null ? "" : apiToken.toString());
                 dialog.dismiss();
             });
         }
@@ -204,7 +204,7 @@ public class TranscribeHelper {
         var editTextApiKey = createAndSetupEditText(
                 context,
                 resourcesProvider,
-                NyaConfig.INSTANCE.getTranscribeProviderGeminiApiKey().String(),
+                SinConfig.INSTANCE.getTranscribeProviderGeminiApiKey().String(),
                 getString(R.string.LlmApiKey),
                 EditorInfo.IME_ACTION_DONE,
                 true
@@ -214,7 +214,7 @@ public class TranscribeHelper {
         var editTextPrompt = createAndSetupEditText(
                 context,
                 resourcesProvider,
-                NyaConfig.INSTANCE.getTranscribeProviderGeminiPrompt().String(),
+                SinConfig.INSTANCE.getTranscribeProviderGeminiPrompt().String(),
                 getString(R.string.TranscribeProviderGeminiPrompt),
                 EditorInfo.IME_ACTION_DONE,
                 false
@@ -235,12 +235,12 @@ public class TranscribeHelper {
                     BotWebViewVibrationEffect.APP_ERROR.vibrate();
                     return;
                 }
-                NyaConfig.INSTANCE.getTranscribeProviderGeminiApiKey().setConfigString(apiKey == null ? "" : apiKey.toString());
-                if (NyaConfig.INSTANCE.getLlmProviderGeminiKey().String().isEmpty()) {
-                    NyaConfig.INSTANCE.getLlmProviderGeminiKey().setConfigString(apiKey == null ? "" : apiKey.toString());
+                SinConfig.INSTANCE.getTranscribeProviderGeminiApiKey().setConfigString(apiKey == null ? "" : apiKey.toString());
+                if (SinConfig.INSTANCE.getLlmProviderGeminiKey().String().isEmpty()) {
+                    SinConfig.INSTANCE.getLlmProviderGeminiKey().setConfigString(apiKey == null ? "" : apiKey.toString());
                 }
                 var prompt = editTextPrompt.getText();
-                NyaConfig.INSTANCE.getTranscribeProviderGeminiPrompt().setConfigString(prompt == null ? "" : prompt.toString());
+                SinConfig.INSTANCE.getTranscribeProviderGeminiPrompt().setConfigString(prompt == null ? "" : prompt.toString());
                 dialog.dismiss();
             });
         }
@@ -254,7 +254,7 @@ public class TranscribeHelper {
         builder.setTitle(getString(R.string.TranscribeProviderOpenAI));
         var audioTranscriptionsMode = new TextCheckCell(context, 23, true, resourcesProvider);
         audioTranscriptionsMode.setTextAndCheck(getString(R.string.OpenAiUseAudioTranscriptions),
-                NyaConfig.INSTANCE.getTranscribeProviderOpenAiUseTranscriptions().Bool(), false);
+                SinConfig.INSTANCE.getTranscribeProviderOpenAiUseTranscriptions().Bool(), false);
         builder.setMessage(AndroidUtilities.replaceSingleTag(getString(R.string.OpenAiApiCredentialsDialog),
                 -1,
                 AndroidUtilities.REPLACING_TAG_TYPE_LINKBOLD,
@@ -273,8 +273,8 @@ public class TranscribeHelper {
         var editTextApiBase = createAndSetupEditText(
                 context,
                 resourcesProvider,
-                NyaConfig.INSTANCE.getTranscribeProviderOpenAiApiBase().String(),
-                getString(NyaConfig.INSTANCE.getTranscribeProviderOpenAiUseTranscriptions().Bool()
+                SinConfig.INSTANCE.getTranscribeProviderOpenAiApiBase().String(),
+                getString(SinConfig.INSTANCE.getTranscribeProviderOpenAiUseTranscriptions().Bool()
                         ? R.string.OpenAiTranscriptionsApiBaseUrlHint : R.string.OpenAiApiBaseUrlHint),
                 EditorInfo.IME_ACTION_NEXT,
                 true
@@ -292,7 +292,7 @@ public class TranscribeHelper {
         var editTextModel = createAndSetupEditText(
                 context,
                 resourcesProvider,
-                NyaConfig.INSTANCE.getTranscribeProviderOpenAiModel().String(),
+                SinConfig.INSTANCE.getTranscribeProviderOpenAiModel().String(),
                 getString(R.string.LlmModelName),
                 EditorInfo.IME_ACTION_NEXT,
                 false
@@ -302,7 +302,7 @@ public class TranscribeHelper {
         var editTextApiKey = createAndSetupEditText(
                 context,
                 resourcesProvider,
-                NyaConfig.INSTANCE.getTranscribeProviderOpenAiApiKey().String(),
+                SinConfig.INSTANCE.getTranscribeProviderOpenAiApiKey().String(),
                 getString(R.string.LlmApiKey),
                 EditorInfo.IME_ACTION_DONE,
                 false
@@ -312,7 +312,7 @@ public class TranscribeHelper {
         var editTextPrompt = createAndSetupEditText(
                 context,
                 resourcesProvider,
-                NyaConfig.INSTANCE.getTranscribeProviderOpenAiPrompt().String(),
+                SinConfig.INSTANCE.getTranscribeProviderOpenAiPrompt().String(),
                 getString(R.string.TranscribeProviderGeminiPrompt),
                 EditorInfo.IME_ACTION_DONE,
                 false
@@ -332,11 +332,11 @@ public class TranscribeHelper {
                 var apiKey = editTextApiKey.getText();
                 var prompt = editTextPrompt.getText();
 
-                NyaConfig.INSTANCE.getTranscribeProviderOpenAiApiBase().setConfigString(apiBase == null ? "" : apiBase.toString());
-                NyaConfig.INSTANCE.getTranscribeProviderOpenAiModel().setConfigString(model == null ? "" : model.toString());
-                NyaConfig.INSTANCE.getTranscribeProviderOpenAiApiKey().setConfigString(apiKey == null ? "" : apiKey.toString());
-                NyaConfig.INSTANCE.getTranscribeProviderOpenAiPrompt().setConfigString(prompt == null ? "" : prompt.toString());
-                NyaConfig.INSTANCE.getTranscribeProviderOpenAiUseTranscriptions().setConfigBool(audioTranscriptionsMode.isChecked());
+                SinConfig.INSTANCE.getTranscribeProviderOpenAiApiBase().setConfigString(apiBase == null ? "" : apiBase.toString());
+                SinConfig.INSTANCE.getTranscribeProviderOpenAiModel().setConfigString(model == null ? "" : model.toString());
+                SinConfig.INSTANCE.getTranscribeProviderOpenAiApiKey().setConfigString(apiKey == null ? "" : apiKey.toString());
+                SinConfig.INSTANCE.getTranscribeProviderOpenAiPrompt().setConfigString(prompt == null ? "" : prompt.toString());
+                SinConfig.INSTANCE.getTranscribeProviderOpenAiUseTranscriptions().setConfigBool(audioTranscriptionsMode.isChecked());
                 dialog.dismiss();
             });
         }
@@ -423,15 +423,15 @@ public class TranscribeHelper {
     }
 
     public static void sendRequest(String path, boolean video, BiConsumer<String, Exception> callback) {
-        switch (NyaConfig.INSTANCE.getTranscribeProvider().Int()) {
+        switch (SinConfig.INSTANCE.getTranscribeProvider().Int()) {
             case TRANSCRIBE_AUTO:
-                if (!TextUtils.isEmpty(NyaConfig.INSTANCE.getTranscribeProviderGeminiApiKey().String()) ||
-                        !TextUtils.isEmpty(NyaConfig.INSTANCE.getLlmProviderGeminiKey().String())
+                if (!TextUtils.isEmpty(SinConfig.INSTANCE.getTranscribeProviderGeminiApiKey().String()) ||
+                        !TextUtils.isEmpty(SinConfig.INSTANCE.getLlmProviderGeminiKey().String())
                 ) {
                     requestGeminiAi(path, video, callback);
-                } else if (!TextUtils.isEmpty(NyaConfig.INSTANCE.getTranscribeProviderOpenAiApiBase().String()) &&
-                        !TextUtils.isEmpty(NyaConfig.INSTANCE.getTranscribeProviderOpenAiModel().String()) &&
-                        !TextUtils.isEmpty(NyaConfig.INSTANCE.getTranscribeProviderOpenAiApiKey().String())
+                } else if (!TextUtils.isEmpty(SinConfig.INSTANCE.getTranscribeProviderOpenAiApiBase().String()) &&
+                        !TextUtils.isEmpty(SinConfig.INSTANCE.getTranscribeProviderOpenAiModel().String()) &&
+                        !TextUtils.isEmpty(SinConfig.INSTANCE.getTranscribeProviderOpenAiApiKey().String())
                 ) {
                     requestOpenAiCompatible(path, video, callback);
                 }
@@ -451,7 +451,7 @@ public class TranscribeHelper {
     }
 
     private static void requestWorkersAi(String path, boolean video, BiConsumer<String, Exception> callback) {
-        if (TextUtils.isEmpty(NyaConfig.INSTANCE.getTranscribeProviderCfAccountID().String()) || TextUtils.isEmpty(NyaConfig.INSTANCE.getTranscribeProviderCfApiToken().String())) {
+        if (TextUtils.isEmpty(SinConfig.INSTANCE.getTranscribeProviderCfAccountID().String()) || TextUtils.isEmpty(SinConfig.INSTANCE.getTranscribeProviderCfApiToken().String())) {
             callback.accept(null, new Exception(getString(R.string.CloudflareCredentialsNotSet)));
             return;
         }
@@ -468,8 +468,8 @@ public class TranscribeHelper {
 
             var client = getOkHttpClient();
             var request = new Request.Builder()
-                    .url("https://api.cloudflare.com/client/v4/accounts/" + NyaConfig.INSTANCE.getTranscribeProviderCfAccountID().String() + "/ai/run/@cf/openai/whisper-large-v3-turbo")
-                    .header("Authorization", "Bearer " + NyaConfig.INSTANCE.getTranscribeProviderCfApiToken().String())
+                    .url("https://api.cloudflare.com/client/v4/accounts/" + SinConfig.INSTANCE.getTranscribeProviderCfAccountID().String() + "/ai/run/@cf/openai/whisper-large-v3-turbo")
+                    .header("Authorization", "Bearer " + SinConfig.INSTANCE.getTranscribeProviderCfApiToken().String())
                     .header("Content-Type", "application/json")
                     .post(RequestBody.create(jsonBody, MediaType.get("application/json")));
             try (var response = client.newCall(request.build()).execute()) {
@@ -488,15 +488,15 @@ public class TranscribeHelper {
     }
 
     private static void requestGeminiAi(String path, boolean video, BiConsumer<String, Exception> callback) {
-        List<String> apiKeys = splitApiKeys(NyaConfig.INSTANCE.getTranscribeProviderGeminiApiKey().String());
+        List<String> apiKeys = splitApiKeys(SinConfig.INSTANCE.getTranscribeProviderGeminiApiKey().String());
         if (apiKeys.isEmpty()) {
-            apiKeys = splitApiKeys(NyaConfig.INSTANCE.getLlmProviderGeminiKey().String());
+            apiKeys = splitApiKeys(SinConfig.INSTANCE.getLlmProviderGeminiKey().String());
         }
         if (apiKeys.isEmpty()) {
             callback.accept(null, new Exception(getString(R.string.GeminiApiKeyNotSet)));
             return;
         }
-        String customPrompt = NyaConfig.INSTANCE.getTranscribeProviderGeminiPrompt().String();
+        String customPrompt = SinConfig.INSTANCE.getTranscribeProviderGeminiPrompt().String();
         final List<String> finalApiKeys = apiKeys;
         final String finalPrompt = customPrompt.isEmpty() ? GEMINI_PROMPT : customPrompt;
         executorService.submit(() -> {
@@ -616,11 +616,11 @@ public class TranscribeHelper {
     }
 
     private static void requestOpenAiCompatible(String path, boolean video, BiConsumer<String, Exception> callback) {
-        String apiBaseUrl = NyaConfig.INSTANCE.getTranscribeProviderOpenAiApiBase().String();
-        String model = NyaConfig.INSTANCE.getTranscribeProviderOpenAiModel().String();
-        String apiKey = NyaConfig.INSTANCE.getTranscribeProviderOpenAiApiKey().String();
-        String customPrompt = NyaConfig.INSTANCE.getTranscribeProviderOpenAiPrompt().String();
-        boolean useAudioTranscriptions = NyaConfig.INSTANCE.getTranscribeProviderOpenAiUseTranscriptions().Bool();
+        String apiBaseUrl = SinConfig.INSTANCE.getTranscribeProviderOpenAiApiBase().String();
+        String model = SinConfig.INSTANCE.getTranscribeProviderOpenAiModel().String();
+        String apiKey = SinConfig.INSTANCE.getTranscribeProviderOpenAiApiKey().String();
+        String customPrompt = SinConfig.INSTANCE.getTranscribeProviderOpenAiPrompt().String();
+        boolean useAudioTranscriptions = SinConfig.INSTANCE.getTranscribeProviderOpenAiUseTranscriptions().Bool();
 
         if (TextUtils.isEmpty(apiBaseUrl) || TextUtils.isEmpty(model) || TextUtils.isEmpty(apiKey)) {
             callback.accept(null, new Exception(getString(R.string.OpenAiCredentialsNotSet)));

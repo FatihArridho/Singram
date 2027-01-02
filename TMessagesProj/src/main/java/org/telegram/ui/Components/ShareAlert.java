@@ -143,7 +143,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import me.vkryl.core.BitwiseUtils;
 import top.nkbe.singram.helpers.MessageHelper;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import xyz.nextalone.nagram.helper.ForwardTextEdit;
 
 public class ShareAlert extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
@@ -1747,7 +1747,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         writeButton.setOnClickListener(v -> sendInternal(true));
         writeButton.setOnLongClickListener(v -> onSendLongClick(writeButton));
 
-        if (NyaConfig.INSTANCE.getShowForwardTextEdit().Bool()) {
+        if (SinConfig.INSTANCE.getShowForwardTextEdit().Bool()) {
             forwardTextEditableMessage = ForwardTextEdit.getEditableMessage(sendingMessageObjects);
             if (forwardTextEditableMessage != null) {
                 forwardTextEditButton = new ImageView(context);
@@ -2382,7 +2382,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
             sendWithoutSound.setTextColor(getThemedColor(Theme.key_voipgroup_nameText));
             sendWithoutSound.setIconColor(getThemedColor(Theme.key_windowBackgroundWhiteHintText));
         }
-        boolean sendWithoutSoundNax = NyaConfig.INSTANCE.getSilentMessageByDefault().Bool();
+        boolean sendWithoutSoundNax = SinConfig.INSTANCE.getSilentMessageByDefault().Bool();
         sendWithoutSound.setTextAndIcon(sendWithoutSoundNax ? getString(R.string.SendWithSound) : getString(R.string.SendWithoutSound), sendWithoutSoundNax ? R.drawable.input_notify_on : R.drawable.input_notify_off);
         sendWithoutSound.setMinimumWidth(dp(196));
         sendPopupLayout2.addView(sendWithoutSound, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, 48));
@@ -2433,7 +2433,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
         sendPopupWindow.showAtLocation(view, Gravity.LEFT | Gravity.TOP, location[0] + view.getMeasuredWidth() - layout.getMeasuredWidth() + dp(8), y);
         sendPopupWindow.dimBehind();
         try {
-            if (!NyaConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+            if (!SinConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
         } catch (Exception ignored) {}
 
         return true;
@@ -2573,14 +2573,14 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
             if (replyTopMsg != null) {
                 replyTopMsg.isTopicMainMessage = true;
             }
-            if (hasComment && !NyaConfig.sendCommentAfterForward.Bool()) {
+            if (hasComment && !SinConfig.sendCommentAfterForward.Bool()) {
                 sendForwardComment(comment, commentEntities, key, replyTopMsg, monoForumPeerId, withSound);
             }
             if (ForwardTextEdit.withEditedText(editableMessage, editedText, editedEntities, () ->
                     MessageHelper.getInstance(currentAccount).sendMessagesAsCopy(sendingMessageObjects, key, null, replyTopMsg, null, withSound, 0, 0, null, 0, 0, monoForumPeerId, null))) {
                 hasSentAny = true;
             }
-            if (hasComment && NyaConfig.sendCommentAfterForward.Bool()) {
+            if (hasComment && SinConfig.sendCommentAfterForward.Bool()) {
                 sendForwardComment(comment, commentEntities, key, replyTopMsg, monoForumPeerId, withSound);
             }
         }
@@ -2706,7 +2706,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                         replyTopMsg.isTopicMainMessage = true;
                     }
                     int result = 0;
-                    if (NyaConfig.sendCommentAfterForward.Bool()) {
+                    if (SinConfig.sendCommentAfterForward.Bool()) {
                         // send fwd message before comment.
                         result = SendMessagesHelper.getInstance(currentAccount).sendMessage(sendingMessageObjects, key, !showSendersName, false, withSound, 0, 0, replyTopMsg, video_timestamp, price == null ? 0 : price, monoForumPeerId, null);
                     }
@@ -2717,7 +2717,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                         params.monoForumPeer = monoForumPeerId;
                         SendMessagesHelper.getInstance(currentAccount).sendMessage(params);
                     }
-                    if (!NyaConfig.sendCommentAfterForward.Bool()) {
+                    if (!SinConfig.sendCommentAfterForward.Bool()) {
                         // send fwd message after comment.
                         result = SendMessagesHelper.getInstance(currentAccount).sendMessage(sendingMessageObjects, key, !showSendersName,false, withSound, 0, 0, replyTopMsg, video_timestamp, price == null ? 0 : price, monoForumPeerId, null);
                     }
@@ -2787,7 +2787,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                         long monoForumPeerId = topic != null && isMonoForum ? DialogObject.getPeerDialogId(topic.from_id) : 0;
                         MessageObject replyTopMsg = topic != null && !isMonoForum ? new MessageObject(currentAccount, topic.topicStartMessage, false, false) : null;
                         // send fwd message before comment.
-                        if (NyaConfig.sendCommentAfterForward.Bool()) {
+                        if (SinConfig.sendCommentAfterForward.Bool()) {
                             SendMessagesHelper.SendMessageParams params2 = SendMessagesHelper.SendMessageParams.of(sendingText[num], key, replyTopMsg, replyTopMsg, null, true, null, null, null, withSound, 0, 0, null, false);
                             params2.payStars = price == null ? 0 : price;
                             SendMessagesHelper.getInstance(currentAccount).sendMessage(params2);
@@ -2800,7 +2800,7 @@ public class ShareAlert extends BottomSheet implements NotificationCenter.Notifi
                             SendMessagesHelper.getInstance(currentAccount).sendMessage(params);
                         }
                         // send fwd message after comment.
-                        if (!NyaConfig.sendCommentAfterForward.Bool()) {
+                        if (!SinConfig.sendCommentAfterForward.Bool()) {
                             SendMessagesHelper.SendMessageParams params2 = SendMessagesHelper.SendMessageParams.of(sendingText[num], key, replyTopMsg, replyTopMsg, null, true, null, null, null, withSound, 0, 0, null, false);
                             params2.payStars = price == null ? 0 : price;
                             params2.monoForumPeer = monoForumPeerId;SendMessagesHelper.getInstance(currentAccount).sendMessage(params2);

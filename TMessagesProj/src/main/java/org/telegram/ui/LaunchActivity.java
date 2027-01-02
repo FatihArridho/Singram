@@ -287,7 +287,7 @@ import top.nkbe.singram.settings.NekoSettingsActivity;
 import top.nkbe.singram.utils.AlertUtil;
 import top.nkbe.singram.utils.AndroidUtil;
 import top.nkbe.singram.utils.ProxyUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.ui.icons.IconsResources;
 
 public class LaunchActivity extends BasePermissionsActivity implements INavigationLayout.INavigationLayoutDelegate, NotificationCenter.NotificationCenterDelegate, DialogsActivity.DialogsActivityDelegate {
@@ -433,7 +433,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
 
     @Override
     public Resources getResources() {
-        if (NyaConfig.INSTANCE.getIconReplacements().Int() != IconsResources.ICON_REPLACE_SOLAR) {
+        if (SinConfig.INSTANCE.getIconReplacements().Int() != IconsResources.ICON_REPLACE_SOLAR) {
             customResources = null;
             iconsAsset = null;
             return super.getResources();
@@ -581,7 +581,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             }
         });
         launchUpdateChecked = savedInstanceState != null && savedInstanceState.getBoolean(STATE_LAUNCH_UPDATE_CHECKED, false);
-        if (savedInstanceState == null && NyaConfig.enableSplashScreen.Bool()) {
+        if (savedInstanceState == null && SinConfig.enableSplashScreen.Bool()) {
             splashScreenView = new top.nkbe.singram.ui.components.SingramSplashScreenView(this);
             frameLayout.addView(splashScreenView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.MATCH_PARENT));
         }
@@ -795,7 +795,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
         BackupAgent.requestBackup();
 
         RestrictedLanguagesSelectActivity.checkRestrictedLanguages(false);
-        if (Build.VERSION.SDK_INT >= 34 && NyaConfig.INSTANCE.getBackAnimationStyle().Int() == ActionBarLayout.BACK_ANIMATION_PREDICTIVE) {
+        if (Build.VERSION.SDK_INT >= 34 && SinConfig.INSTANCE.getBackAnimationStyle().Int() == ActionBarLayout.BACK_ANIMATION_PREDICTIVE) {
             if (onBackAnimationCallback == null) {
                 onBackAnimationCallback =  new OnBackAnimationCallback() {
                     private AnimationNotificationsLocker locker = new AnimationNotificationsLocker();
@@ -3761,7 +3761,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             if (fragment != null) {
                 Bulletin.make(fragment, layout, duration).show();
                 try {
-                    if (!NyaConfig.disableVibration.Bool()) fragment.fragmentView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                    if (!SinConfig.disableVibration.Bool()) fragment.fragmentView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                 } catch (Exception ignored) {}
             }
         });
@@ -6508,8 +6508,8 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             boolean shouldRun = UpdateCheckPolicy.shouldRunUpdateCheck(
                     false,
                     false,
-                    NyaConfig.INSTANCE.getCheckUpdateOnLaunch().Bool(),
-                    NyaConfig.INSTANCE.getAutoUpdateChannel().Int(),
+                    SinConfig.INSTANCE.getCheckUpdateOnLaunch().Bool(),
+                    SinConfig.INSTANCE.getAutoUpdateChannel().Int(),
                     launchUpdateChecked,
                     UserConfig.getInstance(UserConfig.selectedAccount).isClientActivated()
             );
@@ -7663,7 +7663,7 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
             }
         }
 
-        if (NyaConfig.INSTANCE.getDisableProxyWhenVpnEnabled().Bool()) {
+        if (SinConfig.INSTANCE.getDisableProxyWhenVpnEnabled().Bool()) {
             ProxyUtil.registerNetworkCallback();
         }
         LocalNetworkPermissionHelper.checkActiveProxyOnResume(this);

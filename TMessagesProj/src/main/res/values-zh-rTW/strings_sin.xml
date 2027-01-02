@@ -639,21 +639,21 @@
     <string name="PreferH264Video">優先使用 H.264 編碼播放影片</string>
 
     <!-- Ban by ID in ChatUsersActivity -->
-    <string name="NiaBanById">依使用者 ID 封鎖</string>
-    <string name="NiaBanByIdDialogTitle">依 ID 封鎖使用者</string>
-    <string name="NiaBanByIdDialogMessage">輸入使用者的數字 ID，封鎖請求將直接傳送至 Telegram 伺服器。</string>
-    <string name="NiaBanByIdHint">例如：123456789</string>
-    <string name="NiaBanByIdConfirm">封鎖使用者</string>
-    <string name="NiaBanByIdConfirmTitle">確認封鎖</string>
-    <string name="NiaBanByIdConfirmMessage">確定要封鎖 ID 為 %1$s 的使用者嗎？</string>
-    <string name="NiaBanByIdSuccess">已封鎖 ID 為 %1$s 的使用者。</string>
-    <string name="NiaBanByIdCannotBanSelf">您不能封鎖自己。</string>
-    <string name="NiaBanByIdCannotBanCreator">無法封鎖此群組的擁有者。</string>
-    <string name="NiaBanByIdInvalid">請輸入大於 0 的有效數字 ID。</string>
-    <string name="NiaBanByIdErrorNotParticipant">該使用者不在此群組中。Telegram 不允許封鎖非群組成員。</string>
-    <string name="NiaBanByIdErrorInvalidUser">使用者 ID 無效，或 Telegram 上查無此人。</string>
-    <string name="NiaBanByIdErrorAdminRequired">您的管理員權限不足，無法封鎖該使用者。</string>
-    <string name="NiaBanByIdServerError">封鎖失敗：%1$s</string>
+    <string name="SinBanById">依使用者 ID 封鎖</string>
+    <string name="SinBanByIdDialogTitle">依 ID 封鎖使用者</string>
+    <string name="SinBanByIdDialogMessage">輸入使用者的數字 ID，封鎖請求將直接傳送至 Telegram 伺服器。</string>
+    <string name="SinBanByIdHint">例如：123456789</string>
+    <string name="SinBanByIdConfirm">封鎖使用者</string>
+    <string name="SinBanByIdConfirmTitle">確認封鎖</string>
+    <string name="SinBanByIdConfirmMessage">確定要封鎖 ID 為 %1$s 的使用者嗎？</string>
+    <string name="SinBanByIdSuccess">已封鎖 ID 為 %1$s 的使用者。</string>
+    <string name="SinBanByIdCannotBanSelf">您不能封鎖自己。</string>
+    <string name="SinBanByIdCannotBanCreator">無法封鎖此群組的擁有者。</string>
+    <string name="SinBanByIdInvalid">請輸入大於 0 的有效數字 ID。</string>
+    <string name="SinBanByIdErrorNotParticipant">該使用者不在此群組中。Telegram 不允許封鎖非群組成員。</string>
+    <string name="SinBanByIdErrorInvalidUser">使用者 ID 無效，或 Telegram 上查無此人。</string>
+    <string name="SinBanByIdErrorAdminRequired">您的管理員權限不足，無法封鎖該使用者。</string>
+    <string name="SinBanByIdServerError">封鎖失敗：%1$s</string>
 
     <string name="ProxyAutoSpeedAcceleration">自動選擇最快的代理</string>
     <string name="ProxyAutoSpeedAccelerationInfo">自動測速並切換至延遲最低的可用代理，以獲得最佳連線速度。</string>

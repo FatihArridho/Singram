@@ -145,7 +145,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.location.NekoLocation;
 
 public class LocationActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
@@ -2426,7 +2426,7 @@ public class LocationActivity extends BaseFragment implements NotificationCenter
             for (int i = providers.size() - 1; i >= 0; i--) {
                 l = lm.getLastKnownLocation(providers.get(i));
                 if (l != null) {
-                    if (NyaConfig.fixDriftingForGoogleMaps()) {
+                    if (SinConfig.fixDriftingForGoogleMaps()) {
                         NekoLocation.transform(l);
                     }
                     break;

@@ -27,7 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class ChatThemeController extends BaseController {
 
@@ -368,7 +368,7 @@ public class ChatThemeController extends BaseController {
     }
 
     public TLGen_WallPaper getDialogWallpaper(long dialogId) {
-        if (!NyaConfig.INSTANCE.getPremiumItemCustomWallpaper().Bool()) {
+        if (!SinConfig.INSTANCE.getPremiumItemCustomWallpaper().Bool()) {
             return null;
         }
         if (dialogId >= 0) {

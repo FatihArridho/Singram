@@ -32,7 +32,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 /**
  * Tracks reaction latency to detect automated reactions / auto-reaction bots.
@@ -124,7 +124,7 @@ public final class ReactionLatencyHelper {
     }
 
     public static boolean isEnabled() {
-        return NyaConfig.INSTANCE.getAutoReactionDetect().Bool();
+        return SinConfig.INSTANCE.getAutoReactionDetect().Bool();
     }
 
     public static void recordMessage(int account, long dialogId, MessageObject message) {

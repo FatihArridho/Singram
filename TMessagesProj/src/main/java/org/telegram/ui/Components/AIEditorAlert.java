@@ -100,7 +100,7 @@ import org.telegram.ui.Stories.recorder.HintView2;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class AIEditorAlert extends BottomSheetWithRecyclerListView implements NotificationCenter.NotificationCenterDelegate {
 
@@ -750,7 +750,7 @@ public class AIEditorAlert extends BottomSheetWithRecyclerListView implements No
     @Override
     protected void onPreDraw(Canvas canvas, int top, float progressToFullView) {
         super.onPreDraw(canvas, top, progressToFullView);
-        if (!NyaConfig.INSTANCE.getCenterActionBarTitle().Bool() || NyaConfig.INSTANCE.getCenterActionBarTitleType().Int() == 3) {
+        if (!SinConfig.INSTANCE.getCenterActionBarTitle().Bool() || SinConfig.INSTANCE.getCenterActionBarTitleType().Int() == 3) {
             return;
         }
         final SimpleTextView titleTextView = actionBar.getTitleTextView();

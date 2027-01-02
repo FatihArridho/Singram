@@ -97,7 +97,7 @@ import java.util.Collections;
 
 import me.vkryl.core.BitwiseUtils;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 class ChatMessagePoll {
 
     private final ChatMessageCell cell;
@@ -450,7 +450,7 @@ class ChatMessagePoll {
                         }
                     }
                 }
-                boolean forceShowVote = NyaConfig.INSTANCE.getShowVoteCountBeforeVote().Bool() && !(cell.pollVoted || cell.pollClosed || cell.pollResultsPreview);
+                boolean forceShowVote = SinConfig.INSTANCE.getShowVoteCountBeforeVote().Bool() && !(cell.pollVoted || cell.pollClosed || cell.pollResultsPreview);
                 String text = pollAnswer.text.text;
 
                 if (forceShowVote && media.results != null && media.results.total_voters > 0 && media.results.results != null) {

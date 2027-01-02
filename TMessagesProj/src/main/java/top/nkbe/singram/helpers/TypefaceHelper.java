@@ -25,7 +25,7 @@ import org.telegram.ui.Components.TypefaceSpan;
 
 import java.util.List;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class TypefaceHelper {
 
@@ -65,18 +65,18 @@ public class TypefaceHelper {
         if (custom != null) {
             return custom;
         }
-        if (!NyaConfig.typeface.Bool()) {
-            if (NyaConfig.disableBoldFont.Bool() && (assetPath.contains("medium") || assetPath.contains("bold"))) {
+        if (!SinConfig.typeface.Bool()) {
+            if (SinConfig.disableBoldFont.Bool() && (assetPath.contains("medium") || assetPath.contains("bold"))) {
                 return Typeface.DEFAULT;
             }
             return createTypefaceFromAsset(assetPath);
         }
         return switch (assetPath) {
             case AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM -> {
-                if (NyaConfig.disableBoldFont.Bool()) {
+                if (SinConfig.disableBoldFont.Bool()) {
                     yield Typeface.DEFAULT;
                 }
-                if (NyaConfig.forceFontWeightFallback.Bool()) {
+                if (SinConfig.forceFontWeightFallback.Bool()) {
                     yield createTypeface(700, false);
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -85,10 +85,10 @@ public class TypefaceHelper {
                 yield isMediumWeightSupported() ? Typeface.create("sans-serif-medium", Typeface.NORMAL) : Typeface.create("sans-serif", Typeface.BOLD);
             }
             case AndroidUtilities.TYPEFACE_ROBOTO_MEDIUM_ITALIC -> {
-                if (NyaConfig.disableBoldFont.Bool()) {
+                if (SinConfig.disableBoldFont.Bool()) {
                     yield Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? Typeface.create(Typeface.DEFAULT, 400, true) : Typeface.create("sans-serif", Typeface.ITALIC);
                 }
-                if (NyaConfig.forceFontWeightFallback.Bool()) {
+                if (SinConfig.forceFontWeightFallback.Bool()) {
                     yield createTypeface(700, true);
                 }
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -97,16 +97,16 @@ public class TypefaceHelper {
                 yield isMediumWeightSupported() ? Typeface.create("sans-serif-medium", Typeface.ITALIC) : Typeface.create("sans-serif", Typeface.BOLD_ITALIC);
             }
             case AndroidUtilities.TYPEFACE_RCONDENSED_BOLD ->
-                    NyaConfig.disableBoldFont.Bool() ? Typeface.create("sans-serif-condensed", Typeface.NORMAL) : Typeface.create("sans-serif-condensed", Typeface.BOLD);
+                    SinConfig.disableBoldFont.Bool() ? Typeface.create("sans-serif-condensed", Typeface.NORMAL) : Typeface.create("sans-serif-condensed", Typeface.BOLD);
             case AndroidUtilities.TYPEFACE_ROBOTO_EXTRA_BOLD ->
-                    NyaConfig.disableBoldFont.Bool() ? Typeface.DEFAULT : createTypeface(800, false);
+                    SinConfig.disableBoldFont.Bool() ? Typeface.DEFAULT : createTypeface(800, false);
             case AndroidUtilities.TYPEFACE_RITALIC ->
                     Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? Typeface.create(Typeface.SANS_SERIF, 400, true) : Typeface.create("sans-serif", Typeface.ITALIC);
             case AndroidUtilities.TYPEFACE_ROBOTO_MONO ->
                     Typeface.MONOSPACE;
             default -> {
                 if (assetPath != null && (assetPath.contains("medium") || assetPath.contains("bold"))) {
-                    if (NyaConfig.disableBoldFont.Bool()) {
+                    if (SinConfig.disableBoldFont.Bool()) {
                         yield Typeface.DEFAULT;
                     }
                     yield Build.VERSION.SDK_INT >= Build.VERSION_CODES.P ? Typeface.create(Typeface.DEFAULT, 700, false) : Typeface.create("sans-serif", Typeface.BOLD);
@@ -129,7 +129,7 @@ public class TypefaceHelper {
             Typeface reg = FontHelper.getCustomTypeface(FontHelper.CATEGORY_REGULAR);
             if (reg != null) return Typeface.create(reg, Typeface.ITALIC);
         } else if (assetPath.contains("medium") || assetPath.contains("bold") || assetPath.contains("num")) {
-            if (NyaConfig.disableBoldFont.Bool()) {
+            if (SinConfig.disableBoldFont.Bool()) {
                 Typeface reg = FontHelper.getCustomTypeface(FontHelper.CATEGORY_REGULAR);
                 if (reg != null) return reg;
                 return Typeface.DEFAULT;
@@ -150,7 +150,7 @@ public class TypefaceHelper {
         if (custom != null) {
             return custom;
         }
-        if (NyaConfig.typeface.Bool()) {
+        if (SinConfig.typeface.Bool()) {
             return Typeface.DEFAULT;
         }
         return null;
@@ -224,7 +224,7 @@ public class TypefaceHelper {
     }
 
     public static Typeface createTypeface(int weight, boolean italic) {
-        if (NyaConfig.disableBoldFont.Bool() && weight >= 600) {
+        if (SinConfig.disableBoldFont.Bool() && weight >= 600) {
             weight = 400;
         }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -242,12 +242,12 @@ public class TypefaceHelper {
     }
 
     public static boolean isCustomTitleEnabled() {
-        return NyaConfig.INSTANCE.getCustomTitleUserName().Bool() || !TextUtils.isEmpty(NyaConfig.INSTANCE.getCustomTitle().String());
+        return SinConfig.INSTANCE.getCustomTitleUserName().Bool() || !TextUtils.isEmpty(SinConfig.INSTANCE.getCustomTitle().String());
     }
 
     public static SpannableStringBuilder getTitleText(int currentAccount) {
-        String title = NyaConfig.INSTANCE.getCustomTitle().String();
-        if (NyaConfig.INSTANCE.getCustomTitleUserName().Bool()) {
+        String title = SinConfig.INSTANCE.getCustomTitle().String();
+        if (SinConfig.INSTANCE.getCustomTitleUserName().Bool()) {
             TLGen_User self = UserConfig.getInstance(currentAccount).getCurrentUser();
             if (self != null && self.first_name != null) {
                 title = self.first_name;
@@ -255,7 +255,7 @@ public class TypefaceHelper {
         }
         var builder = new SpannableStringBuilder(title);
         builder.setSpan(new LeadingMarginSpan.Standard(dp(2), 0), 0, builder.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
-        Typeface titleTypeface = NyaConfig.disableBoldFont.Bool() ? createTypeface(400, false) : (NyaConfig.typeface.Bool() && NyaConfig.forceFontWeightFallback.Bool() ? createTypeface(700, false) : createTypeface(600, false));
+        Typeface titleTypeface = SinConfig.disableBoldFont.Bool() ? createTypeface(400, false) : (SinConfig.typeface.Bool() && SinConfig.forceFontWeightFallback.Bool() ? createTypeface(700, false) : createTypeface(600, false));
         builder.setSpan(new TypefaceSpan(titleTypeface, 0, Theme.key_telegram_color_dialogsLogo, null), 0, builder.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
         return builder;
     }

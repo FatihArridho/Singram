@@ -125,7 +125,7 @@ import java.util.IdentityHashMap;
 import java.util.Iterator;
 import java.util.List;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.MainTabsHelper;
 
 public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFragmentDelegate, NotificationCenter.NotificationCenterDelegate, WindowAnimatedInsetsProvider.Listener {
@@ -192,7 +192,7 @@ public class NewsActivity extends BaseFragment implements MainTabsActivity.TabFr
     }
 
     private int getMainTabsBottomInsetDp() {
-        return hasMainTabs && !NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool()
+        return hasMainTabs && !SinConfig.INSTANCE.getHideBottomNavigationBar().Bool()
                 ? MainTabsHelper.getMainTabsHeightWithMargins()
                 : 0;
     }

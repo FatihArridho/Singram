@@ -45,7 +45,7 @@ import top.nkbe.singram.utils.AlertUtil;
 import top.nkbe.singram.utils.FileUtil;
 import top.nkbe.singram.utils.GsonUtil;
 import top.nkbe.singram.utils.ShareUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import xyz.nextalone.nagram.helper.BookmarksHelper;
 import xyz.nextalone.nagram.helper.LocalPeerColorHelper;
 import xyz.nextalone.nagram.helper.LocalPremiumStatusHelper;
@@ -173,7 +173,7 @@ public final class SettingsBackupHelper {
         }
         Map<String, Integer> configTypes = new HashMap<>();
         try {
-            configTypes.putAll(NyaConfig.INSTANCE.getConfigTypes());
+            configTypes.putAll(SinConfig.INSTANCE.getConfigTypes());
         } catch (Throwable ignore) {
         }
         String[] preservePrefixes = {
@@ -284,7 +284,7 @@ public final class SettingsBackupHelper {
     }
 
     private static boolean isCompatibleConfigValue(String key, JsonPrimitive value, int type) {
-        if (key.equals(NyaConfig.INSTANCE.getPushServiceType().getKey())) {
+        if (key.equals(SinConfig.INSTANCE.getPushServiceType().getKey())) {
             return value.isNumber() && value.getAsInt() >= 0 && value.getAsInt() <= 3;
         }
         if (type == ConfigItem.configTypeBool || type == ConfigItem.configTypeBoolLinkInt) {
@@ -339,10 +339,10 @@ public final class SettingsBackupHelper {
     }
 
     private static boolean isDeviceSpecificPushKey(String key) {
-        return key.equals(NyaConfig.INSTANCE.getPushServiceTypeUnifiedSimple().getKey())
-                || key.equals(NyaConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPrivateKey().getKey())
-                || key.equals(NyaConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPublicKey().getKey())
-                || key.equals(NyaConfig.INSTANCE.getPushServiceTypeUnifiedWebPushAuthSecret().getKey());
+        return key.equals(SinConfig.INSTANCE.getPushServiceTypeUnifiedSimple().getKey())
+                || key.equals(SinConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPrivateKey().getKey())
+                || key.equals(SinConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPublicKey().getKey())
+                || key.equals(SinConfig.INSTANCE.getPushServiceTypeUnifiedWebPushAuthSecret().getKey());
     }
 
     private static boolean isCloudExcludedMainConfigKey(String key) {

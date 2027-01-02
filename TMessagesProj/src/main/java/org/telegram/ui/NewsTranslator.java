@@ -27,7 +27,7 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.translate.Translator;
 import top.nkbe.singram.translate.TranslatorKt;
 
@@ -93,7 +93,7 @@ public class NewsTranslator {
 
     /** Whether For you translation is available: offered by Telegram (newsTranslationAllowed) or a third-party translation provider. */
     public static boolean isAvailable(int account) {
-        return MessagesController.getInstance(account).newsTranslationAllowed() || NyaConfig.translationProvider.Int() != Translator.providerTelegram;
+        return MessagesController.getInstance(account).newsTranslationAllowed() || SinConfig.translationProvider.Int() != Translator.providerTelegram;
     }
 
     /** Whether For you is translated now: turned on, and available for this account/provider. */
@@ -323,7 +323,7 @@ public class NewsTranslator {
 
     private void send(ArrayList<TLRPC.Message> posts, String to) {
         final Batch batch = new Batch(posts, to);
-        if (NyaConfig.translationProvider.Int() != Translator.providerTelegram) {
+        if (SinConfig.translationProvider.Int() != Translator.providerTelegram) {
             if (posts.isEmpty()) return;
             sending.add(batch);
             final int[] remaining = {posts.size()};

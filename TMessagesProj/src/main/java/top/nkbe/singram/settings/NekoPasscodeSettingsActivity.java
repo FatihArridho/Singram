@@ -39,7 +39,7 @@ import java.util.Locale;
 import top.nkbe.singram.helpers.PasscodeHelper;
 import top.nkbe.singram.ui.cells.AccountCell;
 import top.nkbe.singram.ui.cells.HeaderCell;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class NekoPasscodeSettingsActivity extends BaseNekoSettingsActivity {
 
@@ -180,7 +180,7 @@ public class NekoPasscodeSettingsActivity extends BaseNekoSettingsActivity {
                 ((TextCheckCell) view).setChecked(!PasscodeHelper.isSettingsHidden());
             }
         } else if (position == showNotificationContentWhenLockedRow) {
-            boolean value = NyaConfig.INSTANCE.getShowNotificationPreviewWhenLocked().toggleConfigBool();
+            boolean value = SinConfig.INSTANCE.getShowNotificationPreviewWhenLocked().toggleConfigBool();
             if (view instanceof TextCheckCell textCheckCell) {
                 textCheckCell.setChecked(value);
             }
@@ -286,7 +286,7 @@ public class NekoPasscodeSettingsActivity extends BaseNekoSettingsActivity {
                     if (position == showInSettingsRow) {
                         textCell.setTextAndCheck(getString(R.string.PasscodeShowInSettings), !PasscodeHelper.isSettingsHidden(), false);
                     } else if (position == showNotificationContentWhenLockedRow) {
-                        textCell.setTextAndCheck(getString(R.string.PasscodeShowMessagePreviewWhenLocked), NyaConfig.INSTANCE.getShowNotificationPreviewWhenLocked().Bool(), false);
+                        textCell.setTextAndCheck(getString(R.string.PasscodeShowMessagePreviewWhenLocked), SinConfig.INSTANCE.getShowNotificationPreviewWhenLocked().Bool(), false);
                     }
                     break;
                 }

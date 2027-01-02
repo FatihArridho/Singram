@@ -439,7 +439,7 @@ import top.nkbe.singram.ui.components.QuickActions;
 import top.nkbe.singram.utils.AlertUtil;
 import top.nkbe.singram.utils.AndroidUtil;
 import top.nkbe.singram.utils.ProxyUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import xyz.nextalone.nagram.ToggleResult;
 import xyz.nextalone.nagram.helper.BookmarksHelper;
 import xyz.nextalone.nagram.helper.DoubleTap;
@@ -1784,7 +1784,7 @@ public class ChatActivity extends BaseFragment implements
             final PhotoViewer.PlaceProviderObject place = ChatActivity.this.getPlaceForPhoto(messageObject, fileLocation, index, needPreview, false);
             if (closing) {
                 pendingScrollToSeenMessage = null;
-                if (top.nkbe.singram.config.NyaConfig.INSTANCE.getScrollToSeenPhotoOnClose().Bool()
+                if (top.nkbe.singram.config.SinConfig.INSTANCE.getScrollToSeenPhotoOnClose().Bool()
                         && messageObject != null
                         && !isPhotoPlaceVisibleInChatList(place)) {
                     pendingScrollToSeenMessage = messageObject;
@@ -2012,7 +2012,7 @@ public class ChatActivity extends BaseFragment implements
             if (isTryingTextSelection() || hasTextSelection() || inPreviewMode || isInsideContainer) {
                 return false;
             }
-            if((scrimPopupWindow != null && NyaConfig.INSTANCE.getDoubleTapAction().Int() == DoubleTap.DOUBLE_TAP_ACTION_SHOW_REACTIONS))
+            if((scrimPopupWindow != null && SinConfig.INSTANCE.getDoubleTapAction().Int() == DoubleTap.DOUBLE_TAP_ACTION_SHOW_REACTIONS))
                 return false;
             wasManualScroll = true;
             boolean result = true;
@@ -2259,7 +2259,7 @@ public class ChatActivity extends BaseFragment implements
             if (message == null) {
                 return false;
             }
-            var doubleTapAction = message.isOutOwner() ? NyaConfig.INSTANCE.getDoubleTapActionOut().Int() : NyaConfig.INSTANCE.getDoubleTapAction().Int();
+            var doubleTapAction = message.isOutOwner() ? SinConfig.INSTANCE.getDoubleTapActionOut().Int() : SinConfig.INSTANCE.getDoubleTapAction().Int();
             if (doubleTapAction == DoubleTap.DOUBLE_TAP_ACTION_NONE) {
                 return false;
             }
@@ -2339,7 +2339,7 @@ public class ChatActivity extends BaseFragment implements
             } else {
                 return;
             }
-            var doubleTapAction = messageObject.isOutOwner() ? NyaConfig.INSTANCE.getDoubleTapActionOut().Int() : NyaConfig.INSTANCE.getDoubleTapAction().Int();
+            var doubleTapAction = messageObject.isOutOwner() ? SinConfig.INSTANCE.getDoubleTapActionOut().Int() : SinConfig.INSTANCE.getDoubleTapAction().Int();
             if (doubleTapAction == DoubleTap.DOUBLE_TAP_ACTION_NONE) {
                 return;
             }
@@ -3232,11 +3232,11 @@ public class ChatActivity extends BaseFragment implements
             hasQuickReplies = false;
             if (currentUser != null && chatMode == 0 && !currentUser.bot) {
                 QuickRepliesController.getInstance(currentAccount).load();
-                if (NyaConfig.INSTANCE.getShowQuickReplyInBotCommands().Bool()) {
+                if (SinConfig.INSTANCE.getShowQuickReplyInBotCommands().Bool()) {
                     hasQuickReplies = QuickRepliesController.getInstance(currentAccount).hasReplies();
                 }
             }
-            if (currentUser != null && currentUser.photo != null && currentUser.photo.has_video && NyaConfig.INSTANCE.getPremiumItemVideoAvatar().Bool()) {
+            if (currentUser != null && currentUser.photo != null && currentUser.photo.has_video && SinConfig.INSTANCE.getPremiumItemVideoAvatar().Bool()) {
                 if (getMessagesController().getUserFull(currentUser.id) == null) {
                     getMessagesController().loadFullUser(currentUser, classGuid, false);
                 }
@@ -4035,7 +4035,7 @@ public class ChatActivity extends BaseFragment implements
             if (chatActivity != null && chatActivity.getDialogId() == UserObject.VERIFY) {
                 return true;
             }
-            if (top.nkbe.singram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool()) {
+            if (top.nkbe.singram.config.SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool()) {
                 return true;
             }
             return chatActivity == null || !(
@@ -4093,7 +4093,7 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         protected boolean canShowAddToFilter() {
-            if (chatActivity == null || !NyaConfig.INSTANCE.getRegexFiltersEnabled().Bool()) return false;
+            if (chatActivity == null || !SinConfig.INSTANCE.getRegexFiltersEnabled().Bool()) return false;
             return !(chatActivity.getDialogId() == chatActivity.getUserConfig().getClientUserId());
         }
 
@@ -4410,7 +4410,7 @@ public class ChatActivity extends BaseFragment implements
                         for (int b = 0; b < ids.size(); b++) {
                             Integer messageId = ids.get(b);
                             MessageObject messageObject = selectedMessagesCanCopyIds[a].get(messageId);
-                            if (b == 0 && NyaConfig.INSTANCE.getCombineMessage().Int() == 0) {
+                            if (b == 0 && SinConfig.INSTANCE.getCombineMessage().Int() == 0) {
                                 replyTo = messageObject.replyMessageObject;
                             }
                             if (str.length() != 0) {
@@ -4431,7 +4431,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                     if (str.length() != 0) {
                         SendMessagesHelper.getInstance(currentAccount)
-                                .sendMessage(str.toString(), dialog_id, replyTo, getThreadMessage(), null, false, null, null, null, !NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, null, false);
+                                .sendMessage(str.toString(), dialog_id, replyTo, getThreadMessage(), null, false, null, null, null, !SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, null, false);
                         MessagesController.getInstance(currentAccount).deleteMessages(toDeleteMessagesIds, null, null, dialog_id, 0, true, MODE_DEFAULT);
                     }
                     clearSelectionMode();
@@ -4984,7 +4984,7 @@ public class ChatActivity extends BaseFragment implements
             searchItem.setIsSearchField(true);
             searchItem.setActionBarMenuItemSearchListener(getSearchItemListener());
             searchItem.setSearchFieldHint(isSupportedTags() ? LocaleController.getString(R.string.SavedTagSearchHint) : LocaleController.getString(R.string.Search));
-            if (chatMode == MODE_SAVED || chatMode == MODE_SUGGESTIONS || threadMessageId == 0 && !UserObject.isReplyUser(currentUser) || threadMessageObject != null && threadMessageObject.getRepliesCount() < 10 || NyaConfig.INSTANCE.getHideChatSearchIcon().Bool()) {
+            if (chatMode == MODE_SAVED || chatMode == MODE_SUGGESTIONS || threadMessageId == 0 && !UserObject.isReplyUser(currentUser) || threadMessageObject != null && threadMessageObject.getRepliesCount() < 10 || SinConfig.INSTANCE.getHideChatSearchIcon().Bool()) {
                 searchItem.setVisibility(View.GONE);
             } else {
                 searchItem.setVisibility(View.VISIBLE);
@@ -5141,23 +5141,23 @@ public class ChatActivity extends BaseFragment implements
 
             if (ChatObject.hasAdminRights(currentChat)) {
                 boolean hasAtLeastOneOption = false;
-                if (NyaConfig.INSTANCE.getShortcutsAdministrators().Bool()) {
+                if (SinConfig.INSTANCE.getShortcutsAdministrators().Bool()) {
                     hasAtLeastOneOption = true;
                     headerItem.lazilyAddSubItem(shortcuts_administrators, R.drawable.msg_admins, LocaleController.getString(R.string.ChannelAdministrators));
                 }
-                if (NyaConfig.INSTANCE.getShortcutsRecentActions().Bool()) {
+                if (SinConfig.INSTANCE.getShortcutsRecentActions().Bool()) {
                     hasAtLeastOneOption = true;
                     headerItem.lazilyAddSubItem(shortcuts_recent_actions, R.drawable.msg_log, LocaleController.getString(R.string.EventLog));
                 }
-                if (NyaConfig.INSTANCE.getShortcutsStatistics().Bool()) {
+                if (SinConfig.INSTANCE.getShortcutsStatistics().Bool()) {
                     hasAtLeastOneOption = true;
                     headerItem.lazilyAddSubItem(shortcuts_statistics, R.drawable.msg_stats, LocaleController.getString(R.string.Statistics));
                 }
-                if (NyaConfig.INSTANCE.getShortcutsPermissions().Bool()) {
+                if (SinConfig.INSTANCE.getShortcutsPermissions().Bool()) {
                     hasAtLeastOneOption = true;
                     headerItem.lazilyAddSubItem(shortcuts_permissions, R.drawable.msg_permissions, LocaleController.getString(R.string.ChannelPermissions));
                 }
-                if (NyaConfig.INSTANCE.getShortcutsMembers().Bool()) {
+                if (SinConfig.INSTANCE.getShortcutsMembers().Bool()) {
                     hasAtLeastOneOption = true;
                     headerItem.lazilyAddSubItem(shortcuts_members, R.drawable.msg_groups, LocaleController.getString(R.string.GroupMembers));
                 }
@@ -5168,7 +5168,7 @@ public class ChatActivity extends BaseFragment implements
 
             if (currentChat != null) {
                 headerItem.lazilyAddSubItem(open_direct, R.drawable.msg_markunread, getString(R.string.ChannelOpenDirect));
-                headerItem.setSubItemShown(open_direct, ChatObject.isChannel(currentChat) && !ChatObject.isMonoForum(currentChat) && currentChat.linked_monoforum_id != 0 && (NyaConfig.INSTANCE.getDisableChannelMuteButton().Bool() || ChatObject.canManageMonoForum(currentAccount, -currentChat.linked_monoforum_id)));
+                headerItem.setSubItemShown(open_direct, ChatObject.isChannel(currentChat) && !ChatObject.isMonoForum(currentChat) && currentChat.linked_monoforum_id != 0 && (SinConfig.INSTANCE.getDisableChannelMuteButton().Bool() || ChatObject.canManageMonoForum(currentAccount, -currentChat.linked_monoforum_id)));
             }
             if (currentUser != null && chatMode != MODE_SAVED) {
                 headerItem.lazilyAddSubItem(call, R.drawable.msg_callback, LocaleController.getString(R.string.Call));
@@ -5204,7 +5204,7 @@ public class ChatActivity extends BaseFragment implements
             }
             if (ChatObject.isBoostSupported(currentChat) && (getUserConfig().isPremium() || ChatObject.isBoosted(chatInfo) || ChatObject.hasAdminRights(currentChat))) {
                 RLottieDrawable drawable = new RLottieDrawable(R.raw.boosts, dp(24), dp(24));
-                if (NyaConfig.INSTANCE.getChatMenuItemBoostGroup().Bool()) headerItem.lazilyAddSubItem(boost_group, drawable, LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(currentChat) ? R.string.BoostingBoostChannelMenu : R.string.BoostingBoostGroupMenu));
+                if (SinConfig.INSTANCE.getChatMenuItemBoostGroup().Bool()) headerItem.lazilyAddSubItem(boost_group, drawable, LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(currentChat) ? R.string.BoostingBoostChannelMenu : R.string.BoostingBoostGroupMenu));
             }
             translateItem = headerItem.lazilyAddSubItem(translate, LlmConfig.llmIsDefaultProvider() ? R.drawable.magic_stick_solar : R.drawable.msg_translate, LocaleController.getString(R.string.TranslateMessage));
             updateTranslateItemVisibility();
@@ -5222,7 +5222,7 @@ public class ChatActivity extends BaseFragment implements
                     text = getString(R.string.LinkedChannelChat);
                     draw = R.drawable.msg_channel;
                 }
-                if (NyaConfig.INSTANCE.getChatMenuItemLinkedChat().Bool()) headerItem.lazilyAddSubItem(nkheaderbtn_linked_chat, draw, text);
+                if (SinConfig.INSTANCE.getChatMenuItemLinkedChat().Bool()) headerItem.lazilyAddSubItem(nkheaderbtn_linked_chat, draw, text);
             }
             if (currentUser != null && currentUser.id != UserObject.VERIFY && currentUser.id != UserObject.REPLY_BOT) {
                 addContactItem = headerItem.lazilyAddSubItem(share_contact, R.drawable.msg_addcontact, LocaleController.getString(R.string.AddToContacts));
@@ -5244,24 +5244,24 @@ public class ChatActivity extends BaseFragment implements
                     LocaleController.getString(UserObject.isBotForum(currentUser) ? R.string.ClearAllHistory : R.string.ClearHistory));
             }
             boolean addedSettings = false;
-            final boolean showToBeginning = NyaConfig.INSTANCE.getChatMenuItemToBeginning().Bool();
-            final boolean showGoToMessage = NyaConfig.INSTANCE.getChatMenuItemGoToMessage().Bool();
-            final boolean showRecentMessages = NyaConfig.INSTANCE.getChatMenuItemMyRecentMessages().Bool()
+            final boolean showToBeginning = SinConfig.INSTANCE.getChatMenuItemToBeginning().Bool();
+            final boolean showGoToMessage = SinConfig.INSTANCE.getChatMenuItemGoToMessage().Bool();
+            final boolean showRecentMessages = SinConfig.INSTANCE.getChatMenuItemMyRecentMessages().Bool()
                     && dialog_id != 0 && !isInPreviewMode() && !inBubbleMode && searchItem != null
                     && (!isThreadChat() || isTopic)
                     && getUserConfig().getCurrentUser() != null && !UserObject.isReplyUser(currentUser)
                     && (currentChat == null || ChatObject.isMegagroup(currentChat) || !ChatObject.isChannel(currentChat));
-            final boolean showBookmarks = NyaConfig.INSTANCE.getShowAddToBookmark().Bool();
-            final boolean showHideTitle = NyaConfig.INSTANCE.getChatMenuItemHideTitle().Bool();
-            final boolean showViewDeleted = NyaConfig.INSTANCE.getChatMenuItemViewDeleted().Bool() && NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool();
-            final boolean showClearDeleted = NyaConfig.INSTANCE.getChatMenuItemClearDeleted().Bool() && NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool();
+            final boolean showBookmarks = SinConfig.INSTANCE.getShowAddToBookmark().Bool();
+            final boolean showHideTitle = SinConfig.INSTANCE.getChatMenuItemHideTitle().Bool();
+            final boolean showViewDeleted = SinConfig.INSTANCE.getChatMenuItemViewDeleted().Bool() && SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool();
+            final boolean showClearDeleted = SinConfig.INSTANCE.getChatMenuItemClearDeleted().Bool() && SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool();
             final boolean showAutoReaction = ReactionLatencyHelper.isEnabled() && currentChat != null && !ChatObject.isChannelAndNotMegaGroup(currentChat);
             final boolean isChatLocked = dialog_id != 0 && top.nkbe.singram.helpers.ChatLockManager.isChatLocked(currentAccount, dialog_id);
-            final boolean showLockChat = dialog_id != 0 && (NyaConfig.INSTANCE.getChatMenuItemLockChat().Bool() || isChatLocked);
-            final boolean showDeleteOwn = !isTopic && NyaConfig.INSTANCE.getChatMenuItemDeleteOwnMessages().Bool()
+            final boolean showLockChat = dialog_id != 0 && (SinConfig.INSTANCE.getChatMenuItemLockChat().Bool() || isChatLocked);
+            final boolean showDeleteOwn = !isTopic && SinConfig.INSTANCE.getChatMenuItemDeleteOwnMessages().Bool()
                     && (ChatObject.isMegagroup(currentChat) || currentChat != null && !ChatObject.isChannel(currentChat));
 
-            if (NyaConfig.INSTANCE.getCollapseChatMenuSingram().Bool()) {
+            if (SinConfig.INSTANCE.getCollapseChatMenuSingram().Bool()) {
                 bookmarksItem = null;
                 hideTitleItem = null;
                 final boolean hasAnySingramOverflowItem = showToBeginning || showGoToMessage || showRecentMessages
@@ -5935,7 +5935,7 @@ public class ChatActivity extends BaseFragment implements
                         if (Math.abs(dx) >= AndroidUtilities.dp(50)) {
                             if (!wasTrackingVibrate) {
                                 try {
-                                    if (!NyaConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                                    if (!SinConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                                 } catch (Exception ignore) {}
                                 wasTrackingVibrate = true;
                             }
@@ -7719,7 +7719,7 @@ public class ChatActivity extends BaseFragment implements
                         wasManualScroll = true;
                         scrollingChatListView = true;
                     } else if (newState == RecyclerView.SCROLL_STATE_DRAGGING) {
-                        if (NyaConfig.hideKeyboardOnChatScroll.Bool()) {
+                        if (SinConfig.hideKeyboardOnChatScroll.Bool()) {
                             if (isKeyboardVisible()) {
                                 AndroidUtilities.hideKeyboard(getParentActivity().getCurrentFocus());
                             } else if (chatActivityEnterView != null) {
@@ -8008,12 +8008,12 @@ public class ChatActivity extends BaseFragment implements
         floatingDateView.setAlpha(0.0f);
         floatingDateView.setImportantForAccessibility(View.IMPORTANT_FOR_ACCESSIBILITY_NO);
         floatingDateView.setInvalidateColors(true);
-        if (NyaConfig.INSTANCE.getHideFloatingDate().Bool()) {
+        if (SinConfig.INSTANCE.getHideFloatingDate().Bool()) {
             floatingDateView.setVisibility(View.GONE);
         }
         contentView.addView(floatingDateView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.CENTER_HORIZONTAL, 0, 4, 0, 0));
         floatingDateView.setOnActionClickListener(view -> {
-            if (floatingDateView.getAlpha() == 0 || actionBar.isActionModeShowed() || isReport() || NyaConfig.INSTANCE.getHideFloatingDate().Bool()) {
+            if (floatingDateView.getAlpha() == 0 || actionBar.isActionModeShowed() || isReport() || SinConfig.INSTANCE.getHideFloatingDate().Bool()) {
                 return;
             }
             Calendar calendar = Calendar.getInstance();
@@ -9041,7 +9041,7 @@ public class ChatActivity extends BaseFragment implements
         });
         if (!noForwards) {
             actionsButtonsLayout.setReplyButtonOnLongClickListener(v -> {
-                if (!NyaConfig.disableVibration.Bool()) v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                if (!SinConfig.disableVibration.Bool()) v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                 chatsHelper.makeReplyButtonLongClick(this, isCurrentLeftButtonNoForwards(), getResourceProvider());
                 return false;
             });
@@ -9348,7 +9348,7 @@ public class ChatActivity extends BaseFragment implements
             }
         });
         bottomChannelButtonsLayout.setButtonOnFullyVisibleListener(ChatActivityChannelButtonsLayout.BUTTON_GIFT, (v, id, firstTime) -> {
-            if (!NyaConfig.INSTANCE.getHideGiftButtons().Bool() && !NyaConfig.INSTANCE.getDisableChannelMuteButton().Bool() && bottomGiftHintView == null && firstTime && (bottomSuggestHintView == null || !bottomSuggestHintView.shown()) && HintsController.Hint.ChannelGiftHint.show()) {
+            if (!SinConfig.INSTANCE.getHideGiftButtons().Bool() && !SinConfig.INSTANCE.getDisableChannelMuteButton().Bool() && bottomGiftHintView == null && firstTime && (bottomSuggestHintView == null || !bottomSuggestHintView.shown()) && HintsController.Hint.ChannelGiftHint.show()) {
                 AndroidUtilities.runOnUIThread(() -> {
                     if (getContext() == null) return;
                     final float offset = windowInsetsStateHolder.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom / AndroidUtilities.density;
@@ -9368,7 +9368,7 @@ public class ChatActivity extends BaseFragment implements
             }
         });
         bottomChannelButtonsLayout.setButtonOnFullyVisibleListener(ChatActivityChannelButtonsLayout.BUTTON_DIRECT, (v, id, firstTime) -> {
-            if (!NyaConfig.INSTANCE.getDisableChannelMuteButton().Bool() && bottomSuggestHintView == null && firstTime && HintsController.Hint.ChannelSuggestHint.show()) {
+            if (!SinConfig.INSTANCE.getDisableChannelMuteButton().Bool() && bottomSuggestHintView == null && firstTime && HintsController.Hint.ChannelSuggestHint.show()) {
                 AndroidUtilities.runOnUIThread(() -> {
                     if (getContext() == null) return;
                     final float offset = windowInsetsStateHolder.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom / AndroidUtilities.density;
@@ -10153,8 +10153,8 @@ public class ChatActivity extends BaseFragment implements
         if (cell == null || cell.timeLayout == null || cell.getMessageObject() == null ||
                 cell.getMessageObject().messageOwner == null ||
                 (chatMode != MODE_DEFAULT && chatMode != MODE_PINNED && chatMode != MODE_SAVED) ||
-                (!cell.getMessageObject().isAyuDeleted() && NyaConfig.INSTANCE.getHideMessageTime().Bool()) ||
-                (NyaConfig.hideTimeForSticker.Bool() && cell.getMessageObject().isAnyKindOfSticker())
+                (!cell.getMessageObject().isAyuDeleted() && SinConfig.INSTANCE.getHideMessageTime().Bool()) ||
+                (SinConfig.hideTimeForSticker.Bool() && cell.getMessageObject().isAnyKindOfSticker())
         ) {
             return;
         }
@@ -12039,7 +12039,7 @@ public class ChatActivity extends BaseFragment implements
         actionModeViews.add(actionMode.addItemWithWidth(star, R.drawable.msg_fave, dp(54), LocaleController.getString(R.string.AddToFavorites)));
         actionModeViews.add(actionMode.addItemWithWidth(copy, R.drawable.msg_copy, dp(54), LocaleController.getString(R.string.Copy)));
         actionModeViews.add(actionMode.addItemWithWidth(combine_message, R.drawable.msg_replace, dp(54), LocaleController.getString(R.string.CombineMessage)));
-        if (currentEncryptedChat == null && getDialogId() != UserObject.VERIFY && NyaConfig.INSTANCE.getActionBarButtonForward().Bool()) {
+        if (currentEncryptedChat == null && getDialogId() != UserObject.VERIFY && SinConfig.INSTANCE.getActionBarButtonForward().Bool()) {
             actionModeViews.add(actionMode.addItemWithWidth(forward, R.drawable.msg_forward_noquote, dp(54), LocaleController.getString(R.string.Forward)));
         }
         actionModeViews.add(actionMode.addItemWithWidth(delete, R.drawable.msg_delete, dp(54), LocaleController.getString(R.string.Delete)));
@@ -12074,13 +12074,13 @@ public class ChatActivity extends BaseFragment implements
         actionModeOtherItem.addSubItem(nkbtn_report, R.drawable.msg_report, LocaleController.getString(R.string.ReportChat));
         actionModeOtherItem.addSubItem(nkbtn_detail,R.drawable.msg_info,LocaleController.getString(R.string.MessageDetails));
 
-        actionMode.setItemVisibility(nkactionbarbtn_reply, canSendMessages && (selectedMessagesIds[0].size() + selectedMessagesIds[1].size() == 1) && NyaConfig.INSTANCE.getActionBarButtonReply().Bool() ? View.VISIBLE : View.GONE);
-        actionMode.setItemVisibility(edit, canEditMessagesCount == 1 && (selectedMessagesIds[0].size() + selectedMessagesIds[1].size() == 1) && NyaConfig.INSTANCE.getActionBarButtonEdit().Bool() ? View.VISIBLE : View.GONE);
-        actionMode.setItemVisibility(nkactionbarbtn_selectBetween, NyaConfig.INSTANCE.getActionBarButtonSelectBetween().Bool() ? View.VISIBLE : View.GONE);
-        actionMode.setItemVisibility(copy, /*!isPeerNoForwards() &&*/ (selectedMessagesCanCopyIds[0].size() + selectedMessagesCanCopyIds[1].size() != 0) && NyaConfig.INSTANCE.getActionBarButtonCopy().Bool() ? View.VISIBLE : View.GONE);
+        actionMode.setItemVisibility(nkactionbarbtn_reply, canSendMessages && (selectedMessagesIds[0].size() + selectedMessagesIds[1].size() == 1) && SinConfig.INSTANCE.getActionBarButtonReply().Bool() ? View.VISIBLE : View.GONE);
+        actionMode.setItemVisibility(edit, canEditMessagesCount == 1 && (selectedMessagesIds[0].size() + selectedMessagesIds[1].size() == 1) && SinConfig.INSTANCE.getActionBarButtonEdit().Bool() ? View.VISIBLE : View.GONE);
+        actionMode.setItemVisibility(nkactionbarbtn_selectBetween, SinConfig.INSTANCE.getActionBarButtonSelectBetween().Bool() ? View.VISIBLE : View.GONE);
+        actionMode.setItemVisibility(copy, /*!isPeerNoForwards() &&*/ (selectedMessagesCanCopyIds[0].size() + selectedMessagesCanCopyIds[1].size() != 0) && SinConfig.INSTANCE.getActionBarButtonCopy().Bool() ? View.VISIBLE : View.GONE);
         actionMode.setItemVisibility(star, selectedMessagesCanStarIds[0].size() + selectedMessagesCanStarIds[1].size() != 0 ? View.VISIBLE : View.GONE);
         actionMode.setItemVisibility(combine_message, selectedMessagesCanCopyIds[0].size() + selectedMessagesCanCopyIds[1].size() != 0 ? View.VISIBLE : View.GONE);
-        actionMode.setItemVisibility(forward, NyaConfig.INSTANCE.getActionBarButtonForward().Bool() ? View.VISIBLE : View.GONE);
+        actionMode.setItemVisibility(forward, SinConfig.INSTANCE.getActionBarButtonForward().Bool() ? View.VISIBLE : View.GONE);
         actionMode.setItemVisibility(delete, cantDeleteMessagesCount == 0 ? View.VISIBLE : View.GONE);
         actionMode.setItemVisibility(tag_message, getUserConfig().isPremium() ? View.VISIBLE : View.GONE);
         actionMode.setItemVisibility(share, View.GONE);
@@ -12440,8 +12440,8 @@ public class ChatActivity extends BaseFragment implements
         };
         if (createUnreadMessageAfterId != 0) {
             scrollToMessageId(createUnreadMessageAfterId, 0, false, returnToLoadIndex, true, 0, null, inCaseLoading);
-        } else if (returnToMessageId > 0 || (NyaConfig.rememberAllBackMessages.Bool() && !returnToMessageIdsStack.empty())) {
-            if (NyaConfig.rememberAllBackMessages.Bool() && !returnToMessageIdsStack.empty())
+        } else if (returnToMessageId > 0 || (SinConfig.rememberAllBackMessages.Bool() && !returnToMessageIdsStack.empty())) {
+            if (SinConfig.rememberAllBackMessages.Bool() && !returnToMessageIdsStack.empty())
                 returnToMessageId = returnToMessageIdsStack.pop();
             scrollToMessageId(returnToMessageId, 0, true, returnToLoadIndex, true, 0, null, inCaseLoading);
         } else {
@@ -14159,7 +14159,7 @@ public class ChatActivity extends BaseFragment implements
             messageObject.messageOwner != null && messageObject.messageOwner.noforwards,
             messageObject.isRoundOnce(),
             messageObject.isVoiceOnce(),
-            NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool()
+            SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool()
         );
     }
 
@@ -15098,7 +15098,7 @@ public class ChatActivity extends BaseFragment implements
         if (getParentActivity() == null || fragmentView == null || hide && voiceHintTextView == null || chatMode != 0 || chatActivityEnterView == null  || chatActivityEnterView.getAudioVideoButtonContainer() == null || chatActivityEnterView.getAudioVideoButtonContainer().getVisibility() != View.VISIBLE || isInPreviewMode()) {
             return;
         }
-        if (NyaConfig.useChatAttachMediaMenu.Bool()) return;
+        if (SinConfig.useChatAttachMediaMenu.Bool()) return;
         if (voiceHintTextView == null) {
             SizeNotifierFrameLayout frameLayout = contentView;
             int index = frameLayout.indexOfChild(chatInputViewsContainer);
@@ -15269,7 +15269,7 @@ public class ChatActivity extends BaseFragment implements
         }
 
         try {
-            if (!NyaConfig.disableVibration.Bool()) fragmentView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+            if (!SinConfig.disableVibration.Bool()) fragmentView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
         } catch (Exception e) {
             FileLog.e(e);
         }
@@ -15739,7 +15739,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     private void showFloatingDateView(boolean scroll) {
-        if (floatingDateView == null || isQuickRepliesOrWelcomeMessagesMode() || floatingDateOverLongVoice || NyaConfig.INSTANCE.getHideFloatingDate().Bool()) {
+        if (floatingDateView == null || isQuickRepliesOrWelcomeMessagesMode() || floatingDateOverLongVoice || SinConfig.INSTANCE.getHideFloatingDate().Bool()) {
             return;
         }
         if (floatingDateView.getTag() == null) {
@@ -16263,7 +16263,7 @@ public class ChatActivity extends BaseFragment implements
         }
     }
 
-    private boolean disableLinkPreview = NyaConfig.disableLinkPreviewByDefault.Bool();
+    private boolean disableLinkPreview = SinConfig.disableLinkPreviewByDefault.Bool();
     private boolean disableLinkPreviewOverridden;
 
     private void applyDisableLinkPreview(boolean disabled) {
@@ -17065,7 +17065,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     public void beforeMessageSend(boolean notify, int scheduleDate, boolean beforeSend, long payStars) {
-        if (beforeSend != NyaConfig.sendCommentAfterForward.Bool()) return;
+        if (beforeSend != SinConfig.sendCommentAfterForward.Bool()) return;
         if (messagePreviewParams != null && messagePreviewParams.forwardMessages != null) {
             forbidForwardingWithDismiss = false;
             // if (messagePreviewParams.quote == null) {
@@ -18005,7 +18005,7 @@ public class ChatActivity extends BaseFragment implements
         if (messageObject == null || messageObject.isOut() || !messageObject.isSecretMedia() || messageObject.messageOwner.destroyTime != 0 || messageObject.messageOwner.ttl <= 0) {
             return null;
         }
-        if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && !force) {
+        if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && !force) {
             return null;
         }
         if (readNow) {
@@ -18041,7 +18041,7 @@ public class ChatActivity extends BaseFragment implements
         if (messageObject == null || messageObject.isOut() || !messageObject.isSecretMedia() || messageObject.messageOwner.ttl != 0x7FFFFFFF) {
             return null;
         }
-        if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && !force) {
+        if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && !force) {
             return null;
         }
         final long taskId = getMessagesController().createDeleteShowOnceTask(dialog_id, messageObject.getId());
@@ -19017,7 +19017,7 @@ public class ChatActivity extends BaseFragment implements
             } else {
                 floatingDateViewOffset = 0;
             }
-            if (isQuickRepliesOrWelcomeMessagesMode() || NyaConfig.INSTANCE.getHideFloatingDate().Bool()) {
+            if (isQuickRepliesOrWelcomeMessagesMode() || SinConfig.INSTANCE.getHideFloatingDate().Bool()) {
                 showFloatingView = false;
                 if (floatingDateView.getTag() != null || floatingDateView.getAlpha() != 0 || floatingDateView.getVisibility() != View.GONE) {
                     if (floatingDateAnimation != null) {
@@ -20043,7 +20043,7 @@ public class ChatActivity extends BaseFragment implements
             }
         }
         returnToMessageId = fromMessageId;
-        if (NyaConfig.rememberAllBackMessages.Bool() && fromMessageId > 0)
+        if (SinConfig.rememberAllBackMessages.Bool() && fromMessageId > 0)
             returnToMessageIdsStack.push(returnToMessageId);
         returnToLoadIndex = loadIndex;
         needSelectFromMessageId = select;
@@ -20612,7 +20612,7 @@ public class ChatActivity extends BaseFragment implements
         }
 
         private boolean drawChildUnpushed(Canvas canvas, View child, long drawingTime) {
-            if (child == floatingDateView && NyaConfig.INSTANCE.getHideFloatingDate().Bool()) {
+            if (child == floatingDateView && SinConfig.INSTANCE.getHideFloatingDate().Bool()) {
                 return false;
             }
             if ((scrimView != null || messageEnterTransitionContainer.isRunning()) && (child == sideControlsButtonsLayout || child == floatingDateView || child == floatingTopicSeparator || child == fireworksOverlay || child == quickShareSelectorOverlay || child == gifHintTextView || child == emojiHintTextView || child == undoView || child == topUndoView)) {
@@ -21190,7 +21190,7 @@ public class ChatActivity extends BaseFragment implements
                 if (mentionContainer == null || mentionContainer.getVisibility() != View.VISIBLE) {
                     super.drawChild(canvas, sideControlsButtonsLayout, SystemClock.uptimeMillis());
                 }
-                if (floatingDateView != null && floatingDateView.getTag() != null && !NyaConfig.INSTANCE.getHideFloatingDate().Bool()) {
+                if (floatingDateView != null && floatingDateView.getTag() != null && !SinConfig.INSTANCE.getHideFloatingDate().Bool()) {
                     super.drawChild(canvas, floatingDateView, SystemClock.uptimeMillis());
                 }
                 if (floatingTopicSeparator != null && floatingTopicSeparator.getTag() != null) {
@@ -21312,7 +21312,7 @@ public class ChatActivity extends BaseFragment implements
                 }*/ else {
                     showSearchAsIcon = false;
                 }
-                showSearchAsIcon = showSearchAsIcon && !isTitleCentered() && !NyaConfig.INSTANCE.getHideChatSearchIcon().Bool();
+                showSearchAsIcon = showSearchAsIcon && !isTitleCentered() && !SinConfig.INSTANCE.getHideChatSearchIcon().Bool();
                 if (showSearchAsIcon || showAudioCallAsIcon || UserObject.isBotForumWithEditableTopics(currentUser)) {
                     if (avatarContainer != null && avatarContainer.getLayoutParams() != null) {
                         // a saved chat has no menu button, but may have the sidebar's button next to the search
@@ -22176,7 +22176,7 @@ public class ChatActivity extends BaseFragment implements
             if (selectedMessagesIds[index].indexOfKey(messageObject.getId()) >= 0) {
                 selectedMessagesIds[index].remove(messageObject.getId());
                 if (!isReport()) {
-                    boolean allowCopy = top.nkbe.singram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
+                    boolean allowCopy = top.nkbe.singram.config.SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
                     if ((messageObject.type == MessageObject.TYPE_TEXT || messageObject.isAnimatedEmoji() || messageObject.caption != null) && (allowCopy || !(messageObject.messageOwner != null && messageObject.messageOwner.noforwards))) {
                         selectedMessagesCanCopyIds[index].remove(messageObject.getId());
                     }
@@ -22214,7 +22214,7 @@ public class ChatActivity extends BaseFragment implements
                 }
                 selectedMessagesIds[index].put(messageObject.getId(), messageObject);
                 if (!isReport()) {
-                    boolean allowCopy = top.nkbe.singram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
+                    boolean allowCopy = top.nkbe.singram.config.SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
                     if ((messageObject.type == MessageObject.TYPE_TEXT || messageObject.isAnimatedEmoji() || messageObject.caption != null) && (allowCopy || !(messageObject.messageOwner != null && messageObject.messageOwner.noforwards))) {
                         selectedMessagesCanCopyIds[index].put(messageObject.getId(), messageObject);
                     }
@@ -22284,7 +22284,7 @@ public class ChatActivity extends BaseFragment implements
                 boolean hasSelectedAyuDeletedMessage = hasSelectedAyuDeletedMessage();
                 boolean noforwards = isPeerNoForwards() || hasSelectedNoforwardsMessage() || hasSelectedAyuDeletedMessage;
                 boolean canForward = chatMode != MODE_SCHEDULED && cantForwardMessagesCount == 0 && !noforwards;
-                boolean showForward = NyaConfig.INSTANCE.getActionBarButtonForward().Bool();
+                boolean showForward = SinConfig.INSTANCE.getActionBarButtonForward().Bool();
                 boolean canSendMessage = ChatObject.canSendMessages(currentChat);
                 boolean canReport = false;
                 if (selectedCount == 1 && !hasSelectedAyuDeletedMessage && chatMode != MODE_SCHEDULED && (currentChat != null || currentUser != null && currentUser.bot)) {
@@ -22295,7 +22295,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                 }
                 if (forwardNoQuoteItem != null) {
-                    forwardNoQuoteItem.setVisibility(canForward && NyaConfig.INSTANCE.getShowNoQuoteForward().Bool());
+                    forwardNoQuoteItem.setVisibility(canForward && SinConfig.INSTANCE.getShowNoQuoteForward().Bool());
                 }
                 if (saveMessageItem != null) {
                     saveMessageItem.setVisibility(canForward);
@@ -22307,8 +22307,8 @@ public class ChatActivity extends BaseFragment implements
                     RepeatAsCopyItem.setVisibility(canSendMessage && (!noforwards || getMessageHelper().canSendMessagesAsCopy(getSelectedMessages1())));
                 }
                 if (forceForwardItem != null) {
-                    boolean noQuoteForwardAvailable = canForward && NyaConfig.INSTANCE.getShowNoQuoteForward().Bool();
-                    forceForwardItem.setVisibility(chatMode != MODE_SCHEDULED && !noQuoteForwardAvailable && NyaConfig.INSTANCE.getShowForceForward().Bool() && getMessageHelper().canSendMessagesAsCopy(getSelectedMessages1()) ? View.VISIBLE : View.GONE);
+                    boolean noQuoteForwardAvailable = canForward && SinConfig.INSTANCE.getShowNoQuoteForward().Bool();
+                    forceForwardItem.setVisibility(chatMode != MODE_SCHEDULED && !noQuoteForwardAvailable && SinConfig.INSTANCE.getShowForceForward().Bool() && getMessageHelper().canSendMessagesAsCopy(getSelectedMessages1()) ? View.VISIBLE : View.GONE);
                 }
                 if (reportItem != null) {
                     reportItem.setVisibility(canReport);
@@ -22359,7 +22359,7 @@ public class ChatActivity extends BaseFragment implements
                 int copyVisible = View.GONE, starVisible = View.GONE, newCopyVisible = View.GONE, newStarVisible = View.GONE;
                 if (copyItem != null) {
                     copyVisible = copyItem.getVisibility();
-                    copyItem.setVisibility((selectedMessagesCanCopyIds[0].size() + selectedMessagesCanCopyIds[1].size() != 0) && NyaConfig.INSTANCE.getActionBarButtonCopy().Bool() ? View.VISIBLE : View.GONE);
+                    copyItem.setVisibility((selectedMessagesCanCopyIds[0].size() + selectedMessagesCanCopyIds[1].size() != 0) && SinConfig.INSTANCE.getActionBarButtonCopy().Bool() ? View.VISIBLE : View.GONE);
                     newCopyVisible = copyItem.getVisibility();
                 }
                 if (starItem != null) {
@@ -22369,7 +22369,7 @@ public class ChatActivity extends BaseFragment implements
                 }
 
                 if (replyItem != null) {
-                    boolean showReplyItem = !hasSelectedAyuDeletedMessage && chatMode != MODE_SCHEDULED && ChatObject.canSendMessages(currentChat) && selectedCount == 1 && NyaConfig.INSTANCE.getActionBarButtonReply().Bool();
+                    boolean showReplyItem = !hasSelectedAyuDeletedMessage && chatMode != MODE_SCHEDULED && ChatObject.canSendMessages(currentChat) && selectedCount == 1 && SinConfig.INSTANCE.getActionBarButtonReply().Bool();
                     boolean doShrinkActionBarItems = isActionBarTooNarrow && newCopyVisible == View.VISIBLE && canForward && canEditMessagesCount == 1 && selectedCount == 1;
                     replyItem.setVisibility(!doShrinkActionBarItems && showReplyItem);
                 }
@@ -22378,7 +22378,7 @@ public class ChatActivity extends BaseFragment implements
                 boolean canSelectBetweenComputed = false;
 
                 if (selectItem != null) {
-                    if (NyaConfig.INSTANCE.getActionBarButtonSelectBetween().Bool()) {
+                    if (SinConfig.INSTANCE.getActionBarButtonSelectBetween().Bool()) {
                         canSelectBetween = canSelectBetweenMessages();
                         canSelectBetweenComputed = true;
                         selectItem.setVisibility(canSelectBetween ? View.VISIBLE : View.GONE);
@@ -22406,7 +22406,7 @@ public class ChatActivity extends BaseFragment implements
                 if (starItem != null) {
                     starItem.setIcon(hasUnfavedSelected ? R.drawable.msg_fave : R.drawable.msg_unfave);
                 }
-                final int newEditVisibility = !hasSelectedAyuDeletedMessage && canEditMessagesCount == 1 && selectedCount == 1 && NyaConfig.INSTANCE.getActionBarButtonEdit().Bool() ? View.VISIBLE : View.GONE;
+                final int newEditVisibility = !hasSelectedAyuDeletedMessage && canEditMessagesCount == 1 && selectedCount == 1 && SinConfig.INSTANCE.getActionBarButtonEdit().Bool() ? View.VISIBLE : View.GONE;
                 if (actionsButtonsLayout != null) {
                     boolean allowChatActions = true;
                     if (bottomChannelButtonsLayout != null && bottomChannelButtonsLayout.getVisibility() == View.VISIBLE && !bottomOverlayChatWaitsReply ||
@@ -22415,7 +22415,7 @@ public class ChatActivity extends BaseFragment implements
                     }
 
                     int newVisibility;
-                    int configuredLeftButtonAction = NyaConfig.INSTANCE.getLeftBottomButton().Int();
+                    int configuredLeftButtonAction = SinConfig.INSTANCE.getLeftBottomButton().Int();
                     if (configuredLeftButtonAction == ChatsHelper.LEFT_BUTTON_SELECT_BETWEEN && !canSelectBetweenComputed) {
                         canSelectBetween = canSelectBetweenMessages();
                         canSelectBetweenComputed = true;
@@ -23483,7 +23483,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     private void sendUriAsDocument(Uri uri) {
-        sendUriAsDocument(uri, !NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0);
+        sendUriAsDocument(uri, !SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0);
     }
     private void sendUriAsDocument(Uri uri, boolean notify, int schedule_date) {
         if (uri == null) {
@@ -24334,7 +24334,7 @@ public class ChatActivity extends BaseFragment implements
         }
 
             // --- AyuGram history hook start
-            if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+            if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
                 long dialogId = getDialogId();
                 long topicId = getTopicId();
 
@@ -25445,7 +25445,7 @@ public class ChatActivity extends BaseFragment implements
                 updateTopPanel(true);
             }
             if (headerItem != null) {
-                headerItem.setSubItemShown(open_direct, ChatObject.isChannel(currentChat) && !ChatObject.isMonoForum(currentChat) && currentChat.linked_monoforum_id != 0 && (NyaConfig.INSTANCE.getDisableChannelMuteButton().Bool() || ChatObject.canManageMonoForum(currentAccount, -currentChat.linked_monoforum_id)));
+                headerItem.setSubItemShown(open_direct, ChatObject.isChannel(currentChat) && !ChatObject.isMonoForum(currentChat) && currentChat.linked_monoforum_id != 0 && (SinConfig.INSTANCE.getDisableChannelMuteButton().Bool() || ChatObject.canManageMonoForum(currentAccount, -currentChat.linked_monoforum_id)));
             }
         } else if (id == NotificationCenter.didReceiveNewMessages) {
             FileLog.d("ChatActivity didReceiveNewMessages start");
@@ -26210,7 +26210,7 @@ public class ChatActivity extends BaseFragment implements
                 builder.setTopAnimationIsNew(true);
                 if (reason == 0) {
                     if (currentChat instanceof TLGen_Chat_channelForbidden) {
-                        if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) return;
+                        if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) return;
                         builder.setTitle(LocaleController.getString(R.string.ChannelCantOpenBannedByAdminTitle));
                         builder.setMessage(LocaleController.getString(R.string.ChannelCantOpenBannedByAdmin));
                     } else {
@@ -26307,7 +26307,7 @@ public class ChatActivity extends BaseFragment implements
                     updateBottomOverlay();
                 }
             }
-            if ((NyaConfig.ignoreBlocked.Bool() || NyaConfig.hideForwardedFromBlocked.Bool()) && chatAdapter != null) {
+            if ((SinConfig.ignoreBlocked.Bool() || SinConfig.hideForwardedFromBlocked.Bool()) && chatAdapter != null) {
                 chatAdapter.notifyDataSetChanged();
             }
         } else if (id == NotificationCenter.fileNewChunkAvailable) {
@@ -26627,7 +26627,7 @@ public class ChatActivity extends BaseFragment implements
                         }
                         if (hasChosen) {
                             try {
-                                if (!NyaConfig.disableVibration.Bool()) pollView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                                if (!SinConfig.disableVibration.Bool()) pollView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                                 } catch (Exception ignored) {
                             }
                             if (isQuizWin) {
@@ -26921,7 +26921,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                 }
                 // AyuHistoryHook: fix replyMessage
-                if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+                if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
                     for (int a = 0, N = messages.size(); a < N; a++) {
                         MessageObject messageObject = messages.get(a);
                         if (messageObject.getReplyMsgId() != 0 && (messageObject.replyMessageObject == null || messageObject.replyMessageObject.messageOwner instanceof TLRPC.TL_messageEmpty)) {
@@ -31458,33 +31458,33 @@ public class ChatActivity extends BaseFragment implements
         SpannableStringBuilder stringBuilder;
         Map<String, java.lang.Runnable> addActions = new HashMap<>();
         addActions.put("translate", () -> {
-            if (NyaConfig.INSTANCE.getShowTextTranslate().Bool()) {
+            if (SinConfig.INSTANCE.getShowTextTranslate().Bool()) {
                 menu.add(R.id.menu_translate, R.id.menu_translate, order.getAndIncrement(), LlmConfig.isLLMTranslatorAvailable() ? getString(R.string.TranslateMessageLLM) : getString(R.string.TranslateMessage));
             }
         });
         addActions.put("bold", () -> {
-            if (NyaConfig.INSTANCE.getShowTextBold().Bool()) {
+            if (SinConfig.INSTANCE.getShowTextBold().Bool()) {
                 SpannableStringBuilder s = new SpannableStringBuilder(getString(R.string.Bold));
                 s.setSpan(new TypefaceSpan(AndroidUtilities.bold()), 0, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 menu.add(R.id.menu_groupbolditalic, R.id.menu_bold, order.getAndIncrement(), s);
             }
         });
         addActions.put("italic", () -> {
-            if (NyaConfig.INSTANCE.getShowTextItalic().Bool()) {
+            if (SinConfig.INSTANCE.getShowTextItalic().Bool()) {
                 SpannableStringBuilder s = new SpannableStringBuilder(getString(R.string.Italic));
                 s.setSpan(new TypefaceSpan(AndroidUtilities.getTypeface("fonts/ritalic.ttf")), 0, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 menu.add(R.id.menu_groupbolditalic, R.id.menu_italic, order.getAndIncrement(), s);
             }
         });
         addActions.put("mono", () -> {
-            if (includeMono && NyaConfig.INSTANCE.getShowTextMono().Bool()) {
+            if (includeMono && SinConfig.INSTANCE.getShowTextMono().Bool()) {
                 SpannableStringBuilder s = new SpannableStringBuilder(LocaleController.getString(R.string.Mono));
                 s.setSpan(new TypefaceSpan(Typeface.MONOSPACE), 0, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 menu.add(R.id.menu_groupbolditalic, R.id.menu_mono, order.getAndIncrement(), s);
             }
         });
         addActions.put("code", () -> {
-            if (NyaConfig.INSTANCE.getShowTextMonoCode().Bool()) {
+            if (SinConfig.INSTANCE.getShowTextMonoCode().Bool()) {
                 SpannableStringBuilder s = new SpannableStringBuilder(getString(R.string.MonoCode));
                 s.setSpan(new TypefaceSpan(Typeface.MONOSPACE), 0, s.length(), Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                 menu.add(R.id.menu_groupbolditalic, R.id.menu_code, order.getAndIncrement(), s);
@@ -31492,7 +31492,7 @@ public class ChatActivity extends BaseFragment implements
         });
         addActions.put("strike", () -> {
             if (encryptedChat == null || AndroidUtilities.getPeerLayerVersion(encryptedChat.layer) >= 101) {
-                if (NyaConfig.INSTANCE.getShowTextStrikethrough().Bool()) {
+                if (SinConfig.INSTANCE.getShowTextStrikethrough().Bool()) {
                     SpannableStringBuilder s = new SpannableStringBuilder(getString(R.string.Strike));
                     TextStyleSpan.TextStyleRun r = new TextStyleSpan.TextStyleRun();
                     r.flags |= TextStyleSpan.FLAG_STYLE_STRIKE;
@@ -31503,7 +31503,7 @@ public class ChatActivity extends BaseFragment implements
         });
         addActions.put("underline", () -> {
             if (encryptedChat == null || AndroidUtilities.getPeerLayerVersion(encryptedChat.layer) >= 101) {
-                if (NyaConfig.INSTANCE.getShowTextUnderline().Bool()) {
+                if (SinConfig.INSTANCE.getShowTextUnderline().Bool()) {
                     SpannableStringBuilder s = new SpannableStringBuilder(getString(R.string.Underline));
                     TextStyleSpan.TextStyleRun r = new TextStyleSpan.TextStyleRun();
                     r.flags |= TextStyleSpan.FLAG_STYLE_UNDERLINE;
@@ -31513,37 +31513,37 @@ public class ChatActivity extends BaseFragment implements
             }
         });
         addActions.put("quote", () -> {
-            if (chat && NyaConfig.INSTANCE.getShowTextQuote().Bool()) {
+            if (chat && SinConfig.INSTANCE.getShowTextQuote().Bool()) {
                 menu.add(R.id.menu_groupbolditalic, R.id.menu_quote, order.getAndIncrement(), getString(R.string.Quote));
             }
         });
         addActions.put("spoiler", () -> {
-            if (includeSpoilers && NyaConfig.INSTANCE.getShowTextSpoiler().Bool()) {
+            if (includeSpoilers && SinConfig.INSTANCE.getShowTextSpoiler().Bool()) {
                 menu.add(R.id.menu_groupbolditalic, R.id.menu_spoiler, order.getAndIncrement(), getString(R.string.Spoiler));
             }
         });
         addActions.put("link", () -> {
-            if (NyaConfig.INSTANCE.getShowTextCreateLink().Bool()) {
+            if (SinConfig.INSTANCE.getShowTextCreateLink().Bool()) {
                 if (includeLinks) menu.add(R.id.menu_groupbolditalic, R.id.menu_link, order.getAndIncrement(), getString(R.string.CreateLink));
             }
         });
         addActions.put("mention", () -> {
-            if (NyaConfig.INSTANCE.getShowTextCreateMention().Bool()) {
+            if (SinConfig.INSTANCE.getShowTextCreateMention().Bool()) {
                 menu.add(R.id.menu_groupbolditalic, R.id.menu_mention, order.getAndIncrement(), getString(R.string.CreateMention));
             }
         });
         addActions.put("date", () -> {
-            if (NyaConfig.INSTANCE.getShowTextCreateDate().Bool() && chat && encryptedChat == null) {
+            if (SinConfig.INSTANCE.getShowTextCreateDate().Bool() && chat && encryptedChat == null) {
                 menu.add(R.id.menu_groupbolditalic, R.id.menu_date, order.getAndIncrement(), getString(R.string.FormattedDate));
             }
         });
         addActions.put("regular", () -> {
-            if (NyaConfig.INSTANCE.getShowTextRegular().Bool()) {
+            if (SinConfig.INSTANCE.getShowTextRegular().Bool()) {
                 menu.add(R.id.menu_groupbolditalic, R.id.menu_regular, order.getAndIncrement(), getString(R.string.Regular));
             }
         });
         // Apply in saved order
-        String orderStr = NyaConfig.INSTANCE.getTextStyleOrder().String();
+        String orderStr = SinConfig.INSTANCE.getTextStyleOrder().String();
         if (!TextUtils.isEmpty(orderStr)) {
             String[] keys = orderStr.split(",");
             for (String k : keys) {
@@ -31589,13 +31589,13 @@ public class ChatActivity extends BaseFragment implements
     }
 
     private boolean shouldHideBottomFor3ButtonNav() {
-        return NyaConfig.INSTANCE.getDisableChannelMuteButton().Bool() && !isGesture() &&
+        return SinConfig.INSTANCE.getDisableChannelMuteButton().Bool() && !isGesture() &&
                 chatMode == MODE_DEFAULT && !isReport() && currentChat != null &&
                 ChatObject.isChannelAndNotMegaGroup(currentChat) && !ChatObject.canWriteToChat(currentChat) && !ChatObject.isNotInChat(currentChat);
     }
 
     private boolean shouldHideBottomForGesture() {
-        if (!NyaConfig.INSTANCE.getDisableChannelMuteButton().Bool()) {
+        if (!SinConfig.INSTANCE.getDisableChannelMuteButton().Bool()) {
             return false;
         }
         if (currentChat == null || !ChatObject.isChannelAndNotMegaGroup(currentChat)) {
@@ -31623,7 +31623,7 @@ public class ChatActivity extends BaseFragment implements
         boolean forceNoBottom = false;
         boolean showGiftButton = false;
         boolean showSuggestButton = false;
-        boolean showSearchButton = !NyaConfig.INSTANCE.getHideChatSearchIcon().Bool() && chatMode == MODE_DEFAULT && ChatObject.isChannelOrGiga(currentChat);
+        boolean showSearchButton = !SinConfig.INSTANCE.getHideChatSearchIcon().Bool() && chatMode == MODE_DEFAULT && ChatObject.isChannelOrGiga(currentChat);
         boolean showGigaGroupButton = false;
         if (chatMode == MODE_DEFAULT && getMessagesController().isFrozen() && !AccountFrozenAlert.isSpamBot(currentAccount, currentUser)) {
             if (bottomOverlayStartButton != null) {
@@ -31740,7 +31740,7 @@ public class ChatActivity extends BaseFragment implements
                             if (isNewsChannel()) setChannelMembershipText(channelMembershipLabel(false), "add_news");
                             else bottomOverlayChatText.setText(LocaleController.getString(ChatObject.isChannelAndNotMegaGroup(currentChat) ? R.string.ChannelJoinNoCaps : R.string.GroupJoinNoCaps));
                             bottomOverlayChatText.setEnabled(true);
-                            showGiftButton = !NyaConfig.INSTANCE.getHideGiftButtons().Bool() && chatInfo != null && chatInfo.stargifts_available;
+                            showGiftButton = !SinConfig.INSTANCE.getHideGiftButtons().Bool() && chatInfo != null && chatInfo.stargifts_available;
                             showSuggestButton = currentChat.broadcast_messages_allowed && currentChat.linked_monoforum_id != 0;
                             accentTextButton = true;
                         }
@@ -31768,7 +31768,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                     showBottomOverlayProgress(false, bottomOverlayProgress.getTag() != null);
                     if (channelMembershipRequest) showBottomOverlayProgress(true, false);
-                    showGiftButton = !NyaConfig.INSTANCE.getHideGiftButtons().Bool() && chatInfo != null && chatInfo.stargifts_available;
+                    showGiftButton = !SinConfig.INSTANCE.getHideGiftButtons().Bool() && chatInfo != null && chatInfo.stargifts_available;
                     showSuggestButton = currentChat.broadcast_messages_allowed && currentChat.linked_monoforum_id != 0;
                 } else if (forumTopic != null && forumTopic.closed) {
                     if (!ChatObject.canManageTopic(currentAccount, currentChat, forumTopic)) {
@@ -32345,7 +32345,7 @@ public class ChatActivity extends BaseFragment implements
         String callLink = callLink(pinnedMessageObject);
         pinnedMessageButtonShown = botButton != null || !TextUtils.isEmpty(callLink);
         SharedPreferences preferences = MessagesController.getNotificationsSettings(currentAccount);
-        if (NyaConfig.INSTANCE.getDefaultHidePinnedMessage().Bool() && !tempShowPinnedMessage && (pinned_msg_id != 0 || !pinnedMessageIds.isEmpty())) {
+        if (SinConfig.INSTANCE.getDefaultHidePinnedMessage().Bool() && !tempShowPinnedMessage && (pinned_msg_id != 0 || !pinnedMessageIds.isEmpty())) {
             changed = hidePinnedMessageView(animated);
             if (headerItem != null) {
                 if (pinnedMessageIds.size() > 0 || pinned_msg_id != 0) {
@@ -32436,7 +32436,7 @@ public class ChatActivity extends BaseFragment implements
                         if (buttonTypeUrl != null) {
                             openClickableLink(null, buttonTypeUrl.url, true, null, buttonMessage, false);
                             try {
-                                if (!NyaConfig.disableVibration.Bool()) buttonTextView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                                if (!SinConfig.disableVibration.Bool()) buttonTextView.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
                             } catch (Exception ignore) {}
                             return true;
                         }
@@ -33822,7 +33822,7 @@ public class ChatActivity extends BaseFragment implements
     public void onResume() {
         super.onResume();
         cachedIsGestureNavigation = AndroidUtil.isGestureNavigation(getContext());
-        if (floatingDateView != null && NyaConfig.INSTANCE.getHideFloatingDate().Bool()) {
+        if (floatingDateView != null && SinConfig.INSTANCE.getHideFloatingDate().Bool()) {
             if (floatingDateAnimation != null) {
                 floatingDateAnimation.cancel();
                 floatingDateAnimation = null;
@@ -33834,7 +33834,7 @@ public class ChatActivity extends BaseFragment implements
         checkShowBlur(false);
         syncCustomChatHeader();
         if (!disableLinkPreviewOverridden) {
-            boolean prefDisabled = NyaConfig.disableLinkPreviewByDefault.Bool();
+            boolean prefDisabled = SinConfig.disableLinkPreviewByDefault.Bool();
             if (disableLinkPreview != prefDisabled) {
                 applyDisableLinkPreview(prefDisabled);
             }
@@ -34589,7 +34589,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     public boolean maybePlayVisibleVideo() {
-        if (NyaConfig.INSTANCE.getDisablePreviewVideoSoundShortcut().Bool()) {
+        if (SinConfig.INSTANCE.getDisablePreviewVideoSoundShortcut().Bool()) {
             return false;
         }
         if (chatListView == null) {
@@ -34999,7 +34999,7 @@ public class ChatActivity extends BaseFragment implements
         }
         allowPin = allowPin && message.getId() > 0 && (message.messageOwner.action == null || message.messageOwner.action instanceof TLGen_MessageAction_messageActionEmpty) && !message.isExpiredStory() && message.type != MessageObject.TYPE_STORY_MENTION;
         boolean noforwards = isPeerNoForwards() || message.messageOwner.noforwards || getDialogId() == UserObject.VERIFY;
-        boolean noforwardsOverride = ProtectedContentPolicyHelper.shouldBlockNoForwards(noforwards, NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool());
+        boolean noforwardsOverride = ProtectedContentPolicyHelper.shouldBlockNoForwards(noforwards, SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool());
         boolean noforwardsOrPaidMedia = noforwardsOverride || message.type == MessageObject.TYPE_PAID_MEDIA;
         boolean allowUnpin = message.getDialogId() != mergeDialogId && allowPin && (pinnedMessageObjects.containsKey(message.getId()) || groupedMessages != null && !groupedMessages.messages.isEmpty() && pinnedMessageObjects.containsKey(groupedMessages.messages.get(0).getId())) && !message.isExpiredStory();
         boolean allowEdit = message.canEditMessage(currentChat) && !chatActivityEnterView.hasAudioToSend() && message.getDialogId() != mergeDialogId && message.type != MessageObject.TYPE_STORY && message.type != MessageObject.TYPE_POLL;
@@ -35144,7 +35144,7 @@ public class ChatActivity extends BaseFragment implements
             }
 
             // AyuMoments menu start
-            if (NyaConfig.INSTANCE.getEnableSaveEditsHistory().Bool()
+            if (SinConfig.INSTANCE.getEnableSaveEditsHistory().Bool()
                     && message.messageOwner.from_id != null
                     && message.messageOwner.from_id.user_id != getAccountInstance().getUserConfig().getClientUserId()
                     && !(AyuMessageUtils.isExpiredDocument(message) && (message.messageOwner.media.voice || message.messageOwner.media.round))
@@ -35156,7 +35156,7 @@ public class ChatActivity extends BaseFragment implements
                 icons.add(idx, R.drawable.msg_log);
             }
 
-            if (!isAyuDeleted && NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+            if (!isAyuDeleted && SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
                 if (message.messageOwner.ttl > 0 || message.isVoiceOnce() || message.isRoundOnce()) {
                     boolean isExpiredVideo = AyuMessageUtils.isExpiredDocument(message);
                     boolean isExpiredPhoto = AyuMessageUtils.isExpiredPhoto(message);
@@ -35178,7 +35178,7 @@ public class ChatActivity extends BaseFragment implements
                 }
             }
             if (!isAyuDeleted) {
-                if (!NyaConfig.sendReadMessagePackets.Bool()
+                if (!SinConfig.sendReadMessagePackets.Bool()
                         && message.messageOwner.from_id != null
                         && message.messageOwner.from_id.user_id != getAccountInstance().getUserConfig().getClientUserId()
                         && !AyuGhostPreferences.getGhostModeReadExclusion(getDialogId())
@@ -35209,7 +35209,7 @@ public class ChatActivity extends BaseFragment implements
 
             List<TLGen_AvailableReaction> availableReacts = getMediaDataController().getEnabledReactionsList();
             final boolean isEphemeral = message != null && message.isEphemeral();
-            final boolean nekoXShowReactionsView = !NyaConfig.INSTANCE.getHideReactions().Bool() && (NyaConfig.INSTANCE.getShowReactions().Bool() || onDoubleTapped); // Show reactions and hide them from tap
+            final boolean nekoXShowReactionsView = !SinConfig.INSTANCE.getHideReactions().Bool() && (SinConfig.INSTANCE.getShowReactions().Bool() || onDoubleTapped); // Show reactions and hide them from tap
             boolean isReactionsViewAvailable = nekoXShowReactionsView && !isEphemeral && !suggestEdit && !isSecretChat() && !isInScheduleMode() && currentUser == null && primaryMessage.hasReactions() && (!ChatObject.isChannel(currentChat) || currentChat.megagroup) && !ChatObject.isMonoForum(currentChat) && !availableReacts.isEmpty() && primaryMessage.messageOwner.reactions.can_see_list && !primaryMessage.isSecretMedia();
             final boolean isReactionsAvailable;
             if (suggestEdit || isEphemeral) {
@@ -36063,7 +36063,7 @@ public class ChatActivity extends BaseFragment implements
                         options.remove(deleteIndex);
                     }
                 }
-                quickActions = NyaConfig.INSTANCE.getGroupedMessageMenu().Bool() && selectedObject != null
+                quickActions = SinConfig.INSTANCE.getGroupedMessageMenu().Bool() && selectedObject != null
                     ? QuickActions.create(getParentActivity(), selectedObject, icons, items, options, OPTION_COPY_PHOTO, this.lastMessageMenuStatus.allowReplyPm, this::processSelectedOption, themeDelegate)
                     : null;
                 scrimPopupWindowItems = new ActionBarMenuSubItem[items.size()];
@@ -36329,7 +36329,7 @@ public class ChatActivity extends BaseFragment implements
                             return true;
                         });
                     }
-                    if (option == nkbtn_translate && !NyaConfig.INSTANCE.getShowTranslateMessageLLM().Bool()) {
+                    if (option == nkbtn_translate && !SinConfig.INSTANCE.getShowTranslateMessageLLM().Bool()) {
                         MessageObject msg = getMessageForTranslate();
                         boolean isRichMessage = msg != null && msg.isRich();
                         if (msg != null && !isRichMessage && !msg.isTranslated()) {
@@ -36770,7 +36770,7 @@ public class ChatActivity extends BaseFragment implements
         if (item != null) {
             item.setVisibility(View.VISIBLE);
         }
-        if (chatMode != MODE_SCHEDULED && actionModeOtherItem != null && NyaConfig.INSTANCE.getShowNoQuoteForward().Bool()) {
+        if (chatMode != MODE_SCHEDULED && actionModeOtherItem != null && SinConfig.INSTANCE.getShowNoQuoteForward().Bool()) {
             actionModeOtherItem.showSubItem(nkbtn_forward_noquote);
         }
         actionMode.setItemVisibility(delete, View.VISIBLE);
@@ -37135,7 +37135,7 @@ public class ChatActivity extends BaseFragment implements
             if (bigEmoji) {
                 if (cell != null) {
                     try {
-                        if (!NyaConfig.disableVibration.Bool()) cell.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                        if (!SinConfig.disableVibration.Bool()) cell.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                     } catch (Exception ignored) {}
                 }
                 ArrayList<TLGen_MessageReactor> reactors = null;
@@ -37157,7 +37157,7 @@ public class ChatActivity extends BaseFragment implements
             }
             if (fragmentView != null) {
                 try {
-                    if (!NyaConfig.disableVibration.Bool()) fragmentView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                    if (!SinConfig.disableVibration.Bool()) fragmentView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
                 } catch (Exception ignore) {}
             }
             final long chatId = -StarsController.MessageId.from(primaryMessage).did;
@@ -38525,7 +38525,7 @@ public class ChatActivity extends BaseFragment implements
                     View view = bulletin.getLayout();
                     view.postDelayed(() -> {
                         try {
-                            if (!NyaConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                            if (!SinConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                         } catch (Exception ignored) {}
                     }, 550);
                 });
@@ -39198,7 +39198,7 @@ public class ChatActivity extends BaseFragment implements
                 for (int a = 0; a < dids.size(); a++) {
                     final long did = dids.get(a).dialogId;
                     final Long price = prices == null ? (Long) 0L : prices.get(did);
-                    if (message != null && !NyaConfig.sendCommentAfterForward.Bool()) {
+                    if (message != null && !SinConfig.sendCommentAfterForward.Bool()) {
                         SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(message.toString(), did, null, null, null, true, null, null, null, notify, scheduleDate, scheduleRepeatPeriod, null, false);
                         params.quick_reply_shortcut = quickReplyShortcut;
                         params.quick_reply_shortcut_id = getQuickReplyId();
@@ -39207,7 +39207,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                     forwardMessages(fmessages, noForwardQuote, noForwardCaption, notify, scheduleDate, did, price == null ? 0 : price);
                     // getSendMessagesHelper().sendMessage(fmessages, did, false, false, notify, scheduleDate, scheduleRepeatPeriod, null, -1, price == null ? 0 : price, getSendMonoForumPeerId(), getSendMessageSuggestionParams());
-                    if (message != null && NyaConfig.sendCommentAfterForward.Bool()) {
+                    if (message != null && SinConfig.sendCommentAfterForward.Bool()) {
                         final SendMessagesHelper.SendMessageParams params = SendMessagesHelper.SendMessageParams.of(message.toString(), did, null, null, null, true, null, null, null, notify, scheduleDate, scheduleRepeatPeriod, null, false);
                         params.sendMessageChatArguments = getMessageChatSendParams();
                         params.payStars = price == null ? 0 : price;
@@ -39986,10 +39986,10 @@ public class ChatActivity extends BaseFragment implements
         }
         if (channelHashtags || forcePublic || ChatObject.isChannelAndNotMegaGroup(currentChat) && ChatObject.isPublic(currentChat) && searchingHashtag != null) {
             defaultSearchPage = 2;
-            defaultSearchPage = NyaConfig.INSTANCE.getSearchHashtagDefaultPageChannel().Int();
+            defaultSearchPage = SinConfig.INSTANCE.getSearchHashtagDefaultPageChannel().Int();
         } else {
             defaultSearchPage = 0;
-            defaultSearchPage = NyaConfig.INSTANCE.getSearchHashtagDefaultPageChat().Int();
+            defaultSearchPage = SinConfig.INSTANCE.getSearchHashtagDefaultPageChat().Int();
         }
         openSearchKeyboard = false;
         if (searchType == SEARCH_CHANNEL_POSTS) {
@@ -41042,7 +41042,7 @@ public class ChatActivity extends BaseFragment implements
                     builder.setTitleMultipleLines(true);
                 }
                 final int finalTimestamp = timestamp;
-                boolean blockNoForwards = (isPeerNoForwards() || (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.noforwards)) && !top.nkbe.singram.config.NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
+                boolean blockNoForwards = (isPeerNoForwards() || (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.noforwards)) && !top.nkbe.singram.config.SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool();
                 CharSequence[] items = blockNoForwards ? new CharSequence[]{
                         getString(R.string.Open)
                 } : new CharSequence[]{
@@ -41440,7 +41440,7 @@ public class ChatActivity extends BaseFragment implements
             return;
         }
         boolean noforwards = isPeerNoForwards() || (messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.noforwards);
-        boolean noforwardsOverride = ProtectedContentPolicyHelper.shouldBlockNoForwards(noforwards, NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool());
+        boolean noforwardsOverride = ProtectedContentPolicyHelper.shouldBlockNoForwards(noforwards, SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool());
         if (url instanceof URLSpanMono) {
             if (!noforwardsOverride || getDialogId() == UserObject.VERIFY) {
                 ((URLSpanMono) url).copyToClipboard();
@@ -41862,7 +41862,7 @@ public class ChatActivity extends BaseFragment implements
                         }
                     }
                     userInfoRow = rowCount++;
-                } else if ((UserObject.isReplyUser(currentUser) || currentUser != null && currentUser.bot && !NyaConfig.INSTANCE.getHideBotInfo().Bool() && !MessagesController.isSupportUser(currentUser) && chatMode == MODE_DEFAULT) && endReached[0]) {
+                } else if ((UserObject.isReplyUser(currentUser) || currentUser != null && currentUser.bot && !SinConfig.INSTANCE.getHideBotInfo().Bool() && !MessagesController.isSupportUser(currentUser) && chatMode == MODE_DEFAULT) && endReached[0]) {
                     botInfoRow = rowCount++;
                 }
 
@@ -41887,7 +41887,7 @@ public class ChatActivity extends BaseFragment implements
 
                 if (currentUser != null && !UserObject.isBot(currentUser) && !UserObject.isReplyUser(currentUser) && !UserInfoCell.isEmpty(getMessagesController().getPeerSettings(currentUser.id)) && !MessagesController.isSupportUser(currentUser) && chatMode == MODE_DEFAULT) {
                     userInfoRow = rowCount++;
-                } else if (UserObject.isReplyUser(currentUser) || currentUser != null && currentUser.bot && !NyaConfig.INSTANCE.getHideBotInfo().Bool() && !MessagesController.isSupportUser(currentUser) && chatMode == MODE_DEFAULT) {
+                } else if (UserObject.isReplyUser(currentUser) || currentUser != null && currentUser.bot && !SinConfig.INSTANCE.getHideBotInfo().Bool() && !MessagesController.isSupportUser(currentUser) && chatMode == MODE_DEFAULT) {
                     botInfoRow = rowCount++;
                 }
             }
@@ -42363,7 +42363,7 @@ public class ChatActivity extends BaseFragment implements
                         true,
                         currentUser == null ? 0 : currentUser.id,
                         mBotInfo != null ? mBotInfo.description : null,
-                        mBotInfo != null && !NyaConfig.INSTANCE.getHideBotInfoMedia().Bool() ? mBotInfo.description_document != null ? mBotInfo.description_document : mBotInfo.description_photo : null,
+                        mBotInfo != null && !SinConfig.INSTANCE.getHideBotInfoMedia().Bool() ? mBotInfo.description_document != null ? mBotInfo.description_document : mBotInfo.description_photo : null,
                         mBotInfo,
                         setup ? DialogObject.getName(currentAccount, userInfo.bot_manager_id) : null
                     );
@@ -43004,7 +43004,7 @@ public class ChatActivity extends BaseFragment implements
                                 || (m.replyMessageObject != null && AyuFilter.isForwardedFromBlocked(currentAccount, m.replyMessageObject))) {
                             continue;
                         }
-                        if (NyaConfig.ignoreBlocked.Bool() && ChatObject.isMegagroup(currentChat)) {
+                        if (SinConfig.ignoreBlocked.Bool() && ChatObject.isMegagroup(currentChat)) {
                             long fromId = m.getFromChatId();
                             if (isBlockedUser(fromId) || AyuFilter.isBlockedChannel(fromId)) {
                                 continue;
@@ -43583,7 +43583,7 @@ public class ChatActivity extends BaseFragment implements
                     searchViewPager.clearViews();
                 }
             }
-            if (chatMode == MODE_SAVED || chatMode == MODE_SUGGESTIONS || threadMessageId == 0 && !UserObject.isReplyUser(currentUser) || threadMessageObject != null && threadMessageObject.getRepliesCount() < 10 || NyaConfig.INSTANCE.getHideChatSearchIcon().Bool()) {
+            if (chatMode == MODE_SAVED || chatMode == MODE_SUGGESTIONS || threadMessageId == 0 && !UserObject.isReplyUser(currentUser) || threadMessageObject != null && threadMessageObject.getRepliesCount() < 10 || SinConfig.INSTANCE.getHideChatSearchIcon().Bool()) {
                 searchItem.setVisibility(View.GONE);
             }
             // NekoX: hide viewInChat Item when searching
@@ -44227,7 +44227,7 @@ public class ChatActivity extends BaseFragment implements
             final boolean isSavedMessages = did == UserConfig.getInstance(UserConfig.selectedAccount).clientUserId;
             final ArrayList<MessageObject> finalArrayList = arrayList;
             Runnable delayedRunnalble = () -> {
-                int result = SendMessagesHelper.getInstance(currentAccount).sendMessage(finalArrayList, did, false, false, !NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, null, -1, 0, getSendMonoForumPeerId(), getSendMessageSuggestionParams());
+                int result = SendMessagesHelper.getInstance(currentAccount).sendMessage(finalArrayList, did, false, false, !SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, null, -1, 0, getSendMonoForumPeerId(), getSendMessageSuggestionParams());
                 AlertsCreator.showSendMediaAlert(result, ChatActivity.this, null);
             };
 
@@ -44413,7 +44413,7 @@ public class ChatActivity extends BaseFragment implements
 
         @Override
         public void didPressTime(ChatMessageCell cell) {
-            if (!cell.getMessageObject().isImportedForward() && NyaConfig.INSTANCE.getShowTimeHint().Bool()) {
+            if (!cell.getMessageObject().isImportedForward() && SinConfig.INSTANCE.getShowTimeHint().Bool()) {
                 showTimeHint(cell);
                 return;
             }
@@ -44509,7 +44509,7 @@ public class ChatActivity extends BaseFragment implements
                 isPeerNoForwards(),
                 messageObject != null && messageObject.messageOwner != null && messageObject.messageOwner.noforwards,
                 messageObject != null && messageObject.type == MessageObject.TYPE_PAID_MEDIA,
-                NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool()
+                SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool()
             );
         }
 
@@ -44520,7 +44520,7 @@ public class ChatActivity extends BaseFragment implements
             }
             final boolean canSave = canSaveRichDocument(cell);
             final boolean isMusic = MessageObject.isMusicDocument(document);
-            final boolean canClear = NyaConfig.showDeleteDownloadedFile.Bool() && getMessageHelper().hasLocalOrLoadingDocument(document);
+            final boolean canClear = SinConfig.showDeleteDownloadedFile.Bool() && getMessageHelper().hasLocalOrLoadingDocument(document);
             cell.setScrimBlockBounds(blockBounds);
             ItemOptions options = ItemOptions.makeOptions(ChatActivity.this, cell);
             if (canSave) {
@@ -45178,7 +45178,7 @@ public class ChatActivity extends BaseFragment implements
                     getMessagesController().pressTranscribeButton();
                 });
                 try {
-                    if (!NyaConfig.disableVibration.Bool()) topUndoView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                    if (!SinConfig.disableVibration.Bool()) topUndoView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                 } catch (Exception ignored) {}
             } else if (type == 1) {
                 String until = LocaleController.formatDateTime(getMessagesController().transcribeAudioTrialCooldownUntil, true);
@@ -45187,7 +45187,7 @@ public class ChatActivity extends BaseFragment implements
                     AndroidUtilities.replaceTags(LocaleController.formatPluralString("TranscriptionTrialLeft", TranscribeButton.getTranscribeTrialCount(currentAccount)));
                 BulletinFactory.of(ChatActivity.this).createSimpleBulletin(R.raw.transcribe, text, 6).show(true);
                 try {
-                    if (!NyaConfig.disableVibration.Bool()) fragmentView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                    if (!SinConfig.disableVibration.Bool()) fragmentView.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                 } catch (Exception ignored) {}
             } else if (type == 2 || type == 3) {
                 String until = LocaleController.formatDateTime(getMessagesController().transcribeAudioTrialCooldownUntil, true);
@@ -45268,7 +45268,7 @@ public class ChatActivity extends BaseFragment implements
                 showDialog(builder.create());
             }
             try {
-                if (!NyaConfig.disableVibration.Bool()) cell.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                if (!SinConfig.disableVibration.Bool()) cell.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
             } catch (Exception ignore) {}
             return true;
         }
@@ -49085,7 +49085,7 @@ public class ChatActivity extends BaseFragment implements
     private void updateBotHelpCellClick(BotHelpCell cell) {
         final CharSequence text = cell.getText();
         if (!TextUtils.isEmpty(text)) {
-            String toLang = NyaConfig.translateToLang.String();
+            String toLang = SinConfig.translateToLang.String();
             cell.setOnClickListener(e -> {
                 ActionBarPopupWindow.ActionBarPopupWindowLayout layout = new ActionBarPopupWindow.ActionBarPopupWindowLayout(getContext());
                 Drawable shadowDrawable2 = ContextCompat.getDrawable(getContext(), R.drawable.popup_fixed_alert4).mutate();
@@ -49356,7 +49356,7 @@ public class ChatActivity extends BaseFragment implements
                         getNotificationCenter().postNotificationName(NotificationCenter.closeChats);
                         finishFragment();
                     });
-                    if (!NyaConfig.disableVibration.Bool()) LaunchActivity.getLastFragment().getFragmentView().performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                    if (!SinConfig.disableVibration.Bool()) LaunchActivity.getLastFragment().getFragmentView().performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                 });
             });
             builder.setNegativeButton(LocaleController.getString(R.string.Cancel), null);
@@ -49845,7 +49845,7 @@ public class ChatActivity extends BaseFragment implements
         } else if (selectedObject != null) {
             messages.add(selectedObject);
         }
-        if (!NyaConfig.repeatConfirm.Bool()) {
+        if (!SinConfig.repeatConfirm.Bool()) {
             doRepeatMessage(isLongClick, messages, isRepeatasCopy);
             return;
         }
@@ -50931,7 +50931,7 @@ public class ChatActivity extends BaseFragment implements
         }
 
         if (chatInfo != null) {
-            final boolean giftUpdate = (!NyaConfig.INSTANCE.getHideGiftButtons().Bool() && chatInfo.stargifts_available)
+            final boolean giftUpdate = (!SinConfig.INSTANCE.getHideGiftButtons().Bool() && chatInfo.stargifts_available)
                 != (bottomChannelButtonsLayout != null && bottomChannelButtonsLayout.isButtonVisible(ChatActivityChannelButtonsLayout.BUTTON_GIFT));
 
             final boolean suggestUpdate = (currentChat != null && currentChat.broadcast_messages_allowed && currentChat.linked_monoforum_id != 0)
@@ -50972,7 +50972,7 @@ public class ChatActivity extends BaseFragment implements
             return;
         }
         if (longpress && reaction.reaction instanceof TLRPC.TL_reactionPaid) {
-            if (!NyaConfig.disableVibration.Bool()) cell.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+            if (!SinConfig.disableVibration.Bool()) cell.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
             ArrayList<TLGen_MessageReactor> reactors = null;
             if (messageObject.messageOwner != null && messageObject.messageOwner.reactions != null) {
                 reactors = messageObject.messageOwner.reactions.top_reactors;
@@ -50985,7 +50985,7 @@ public class ChatActivity extends BaseFragment implements
             return;
         }
         if (longpress || messageObject.areTags() && (isInsideContainer || searchingReaction != null && searchingReaction.isSame(reaction.reaction))) {
-            if (!NyaConfig.disableVibration.Bool()) cell.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+            if (!SinConfig.disableVibration.Bool()) cell.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
             FrameLayout scrimPopupContainerLayout = new FrameLayout(getParentActivity()) {
                 @Override
                 public boolean dispatchKeyEvent(KeyEvent event) {
@@ -51469,7 +51469,7 @@ public class ChatActivity extends BaseFragment implements
         }
         allowPin = allowPin && message.getId() > 0 && (message.messageOwner.action == null || message.messageOwner.action instanceof TLGen_MessageAction_messageActionEmpty) && !message.isExpiredStory() && message.type != MessageObject.TYPE_STORY_MENTION;
         boolean noforwards = isPeerNoForwards() || message.messageOwner.noforwards || getDialogId() == UserObject.VERIFY;
-        boolean noforwardsOverride = ProtectedContentPolicyHelper.shouldBlockNoForwards(noforwards, NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool());
+        boolean noforwardsOverride = ProtectedContentPolicyHelper.shouldBlockNoForwards(noforwards, SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool());
         boolean noforwardsOrPaidMedia = noforwardsOverride || message.type == MessageObject.TYPE_PAID_MEDIA;
         boolean allowUnpin = !isEphemeral && message.getDialogId() != mergeDialogId && allowPin && (pinnedMessageObjects.containsKey(message.getId()) || groupedMessages != null && !groupedMessages.messages.isEmpty() && pinnedMessageObjects.containsKey(groupedMessages.messages.get(0).getId())) && !message.isExpiredStory();
         boolean allowEdit = !isEphemeral && message.canEditMessage(currentChat) && !chatActivityEnterView.hasAudioToSend() && message.getDialogId() != mergeDialogId && message.type != MessageObject.TYPE_STORY && message.type != MessageObject.TYPE_POLL;
@@ -51629,7 +51629,7 @@ public class ChatActivity extends BaseFragment implements
 //                            options.add(OPTION_EDIT_PRICE);
 //                            icons.add(R.drawable.menu_feature_paid);
 //                        }
-                if (NyaConfig.showReport.Bool() && !isAyuDeleted && chatMode != MODE_WELCOME_MESSAGES && selectedObject.contentType == ChatItemType.MESSAGE && !selectedObject.isMediaEmptyWebpage() && selectedObject.getId() > 0 && !selectedObject.isOut() && (currentChat != null || currentUser != null && currentUser.bot)) {
+                if (SinConfig.showReport.Bool() && !isAyuDeleted && chatMode != MODE_WELCOME_MESSAGES && selectedObject.contentType == ChatItemType.MESSAGE && !selectedObject.isMediaEmptyWebpage() && selectedObject.getId() > 0 && !selectedObject.isOut() && (currentChat != null || currentUser != null && currentUser.bot)) {
                     items.add(LocaleController.getString(R.string.ReportChat));
                     options.add(OPTION_REPORT_CHAT);
                     icons.add(R.drawable.msg_report);
@@ -51663,7 +51663,7 @@ public class ChatActivity extends BaseFragment implements
                 icons.add(deleteIconRes);
             }
             boolean allowViewHistory = currentChat != null && chatMode == 0 && !currentChat.broadcast && !(threadMessageObjects != null && threadMessageObjects.contains(message));
-            if (allowViewHistory && NyaConfig.showViewHistory.Bool()) {
+            if (allowViewHistory && SinConfig.showViewHistory.Bool()) {
                 items.add(LocaleController.getString(R.string.ViewHistory));
                 options.add(nkbtn_view_history);
                 icons.add(R.drawable.msg_recent_solar);
@@ -51709,7 +51709,7 @@ public class ChatActivity extends BaseFragment implements
                 }
                 if (!noforwardsOrPaidMedia && !selectedObject.isSponsored() && selectedObject.contentType == ChatItemType.MESSAGE && chatMode == MODE_DEFAULT && !isInsideContainer && currentChat != null && currentUser == null && selectedObject.messageOwner.peer_id.user_id == 0 && selectedObject.messageOwner.from_id.user_id > 0 && selectedObject.messageOwner.from_id.user_id != getUserConfig().getClientUserId() && !isAyuDeleted) {
                     allowReplyPm = true;
-                    if (NyaConfig.INSTANCE.getShowReplyInPrivate().Bool()) {
+                    if (SinConfig.INSTANCE.getShowReplyInPrivate().Bool()) {
                         items.add(LocaleController.getString(R.string.ReplyInPrivate));
                         options.add(nkbtn_reply_private);
                         icons.add(R.drawable.menu_reply);
@@ -51736,7 +51736,7 @@ public class ChatActivity extends BaseFragment implements
                 }
                 if (!isEphemeral && !selectedObject.isSponsored() && chatMode != MODE_SCHEDULED && ChatObject.isChannel(currentChat) && (!ChatObject.isMonoForum(currentChat) || ChatObject.canManageMonoForum(currentAccount, currentChat)) && selectedObject.getDialogId() != mergeDialogId && !selectedObject.isAyuDeleted()) {
                     allowCopyLink = true;
-                    if (NyaConfig.INSTANCE.getShowCopyLink().Bool() || selectedObject.isAnyKindOfSticker() || selectedObject.isPoll()) {
+                    if (SinConfig.INSTANCE.getShowCopyLink().Bool() || selectedObject.isAnyKindOfSticker() || selectedObject.isPoll()) {
                         items.add(LocaleController.getString(R.string.CopyLink));
                         options.add(OPTION_COPY_LINK);
                         icons.add(R.drawable.msg_link);
@@ -51744,7 +51744,7 @@ public class ChatActivity extends BaseFragment implements
                 }
                 if (!selectedObject.isSponsored() && chatMode != MODE_SCHEDULED && currentUser != null && selectedObject.getDialogId() != mergeDialogId) {
                     allowCopyLinkPm = true;
-                    if (NyaConfig.INSTANCE.getShowCopyLink().Bool()) {
+                    if (SinConfig.INSTANCE.getShowCopyLink().Bool()) {
                         items.add(getString(R.string.CopyLink));
                         options.add(nkbtn_copy_link_in_pm);
                         icons.add(R.drawable.msg_link);
@@ -51864,7 +51864,7 @@ public class ChatActivity extends BaseFragment implements
                             options.add(OPTION_SHARE);
                             icons.add(R.drawable.msg_shareout);
                         } else if (selectedObject.getDocument() != null && !selectedObject.isVoiceOnce() && !selectedObject.isRoundOnce()) {
-                            if (NyaConfig.INSTANCE.getShowCopyFrame().Bool()) {
+                            if (SinConfig.INSTANCE.getShowCopyFrame().Bool()) {
                                 BaseCell cell = findMessageCell(selectedObject.getId(), true);
                                 if (cell instanceof ChatMessageCell chatMessageCell) {
                                     AnimatedFileDrawable animation = chatMessageCell.getPhotoImage().getAnimation();
@@ -51892,12 +51892,12 @@ public class ChatActivity extends BaseFragment implements
                                 options.add(OPTION_SAVE_TO_GALLERY);
                                 icons.add(R.drawable.msg_gallery);
                                 allowCopyPhoto = true;
-                                if (NyaConfig.INSTANCE.getShowCopyPhoto().Bool()) {
+                                if (SinConfig.INSTANCE.getShowCopyPhoto().Bool()) {
                                     items.add(LocaleController.getString(R.string.CopyPhoto));
                                     options.add(OPTION_COPY_PHOTO);
                                     icons.add(R.drawable.msg_copy_photo);
                                 }
-                                if (NyaConfig.INSTANCE.getShowCopyAsSticker().Bool()) {
+                                if (SinConfig.INSTANCE.getShowCopyAsSticker().Bool()) {
                                     items.add(LocaleController.getString(R.string.CopyPhotoAsSticker));
                                     options.add(OPTION_COPY_PHOTO_AS_STICKER);
                                     icons.add(R.drawable.msg_copy_photo);
@@ -51951,7 +51951,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                 } else if (type == MESSAGE_TYPE_IMAGE_OR_VIDEO && !noforwardsOrPaidMedia && !selectedObject.hasRevealedExtendedMedia()) {
                     if (!selectedObject.needDrawBluredPreview() && !selectedObject.isVoiceOnce() && !selectedObject.isRoundOnce()) {
-                        if (NyaConfig.INSTANCE.getShowCopyFrame().Bool()) {
+                        if (SinConfig.INSTANCE.getShowCopyFrame().Bool()) {
                             BaseCell cell = findMessageCell(selectedObject.getId(), true);
                             if (cell instanceof ChatMessageCell chatMessageCell) {
                                 AnimatedFileDrawable animation = chatMessageCell.getPhotoImage().getAnimation();
@@ -51989,14 +51989,14 @@ public class ChatActivity extends BaseFragment implements
                                 options.add(OPTION_COPY_PHOTO);
                             }
                         }
-                        if (NyaConfig.INSTANCE.getShowAddToStickers().Bool()) {
+                        if (SinConfig.INSTANCE.getShowAddToStickers().Bool()) {
                             items.add(LocaleController.getString(R.string.AddToStickers));
                             options.add(OPTION_ADD_TO_STICKERS_OR_MASKS);
                             icons.add(R.drawable.msg_sticker);
                         }
                         TLRPC.Document document = selectedObject.getDocument();
                         if (!getMediaDataController().isStickerInFavorites(document)) {
-                            if (NyaConfig.INSTANCE.getShowAddToFavorites().Bool() && getMediaDataController().canAddStickerToFavorites()) {
+                            if (SinConfig.INSTANCE.getShowAddToFavorites().Bool() && getMediaDataController().canAddStickerToFavorites()) {
                                 items.add(LocaleController.getString(R.string.AddToFavorites));
                                 options.add(OPTION_ADD_STICKER_TO_FAVORITES);
                                 icons.add(R.drawable.msg_fave);
@@ -52036,7 +52036,7 @@ public class ChatActivity extends BaseFragment implements
                     }
                     TLRPC.Document document = selectedObject.getDocument();
                     if (!getMediaDataController().isStickerInFavorites(document)) {
-                        if (NyaConfig.INSTANCE.getShowAddToFavorites().Bool() && getMediaDataController().canAddStickerToFavorites() && !selectedObject.isDice()) {
+                        if (SinConfig.INSTANCE.getShowAddToFavorites().Bool() && getMediaDataController().canAddStickerToFavorites() && !selectedObject.isDice()) {
                             items.add(LocaleController.getString(R.string.AddToFavorites));
                             options.add(OPTION_ADD_STICKER_TO_FAVORITES);
                             icons.add(R.drawable.msg_fave);
@@ -52078,28 +52078,28 @@ public class ChatActivity extends BaseFragment implements
                     allowForward = true;
                     items.add(LocaleController.getString(R.string.Forward));
                     options.add(OPTION_FORWARD);
-                    icons.add(NyaConfig.INSTANCE.getShowNoQuoteForward().Bool() ? R.drawable.msg_forward : R.drawable.msg_forward_noquote);
+                    icons.add(SinConfig.INSTANCE.getShowNoQuoteForward().Bool() ? R.drawable.msg_forward : R.drawable.msg_forward_noquote);
                 }
                 // --- Singram Start ---
                 if (chatMode != MODE_SCHEDULED) {
                     if (chatMode != MODE_WELCOME_MESSAGES && !selectedObject.needDrawBluredPreview() && !selectedObject.isLiveLocation() && selectedObject.type != 16) {
-                        if (!noforwards && NyaConfig.INSTANCE.getShowNoQuoteForward().Bool()) {
+                        if (!noforwards && SinConfig.INSTANCE.getShowNoQuoteForward().Bool()) {
                             items.add(LocaleController.getString(R.string.NoQuoteForward));
                             options.add(nkbtn_forward_noquote);
                             icons.add(R.drawable.msg_forward_noquote);
                         }
                     }
-                    if (NyaConfig.INSTANCE.getShowSetReminder().Bool()) {
+                    if (SinConfig.INSTANCE.getShowSetReminder().Bool()) {
                         items.add(LocaleController.getString(R.string.SetReminder));
                         options.add(nkbtn_setReminder);
                         icons.add(R.drawable.msg_calendar2);
                     }
-                    if (chatMode != MODE_WELCOME_MESSAGES && NyaConfig.showAddToSavedMessages.Bool() && !UserObject.isUserSelf(currentUser) && !noforwards && selectedObject.canForwardMessage()) {
+                    if (chatMode != MODE_WELCOME_MESSAGES && SinConfig.showAddToSavedMessages.Bool() && !UserObject.isUserSelf(currentUser) && !noforwards && selectedObject.canForwardMessage()) {
                         items.add(getString(R.string.AddToSavedMessages));
                         options.add(nkbtn_savemessage);
                         icons.add(R.drawable.msg_saved);
                     }
-                    if (NyaConfig.INSTANCE.getShowAddToBookmark().Bool() && selectedObject != null && !selectedObject.isAnyKindOfSticker()) {
+                    if (SinConfig.INSTANCE.getShowAddToBookmark().Bool() && selectedObject != null && !selectedObject.isAnyKindOfSticker()) {
                         boolean bookmarked;
                         if (selectedObjectGroup != null && selectedObjectGroup.messages != null && !selectedObjectGroup.messages.isEmpty()) {
                             int size = selectedObjectGroup.messages.size();
@@ -52116,42 +52116,42 @@ public class ChatActivity extends BaseFragment implements
                         icons.add(bookmarked ? R.drawable.msg_unfave : R.drawable.msg_fave);
                     }
                     boolean allowRepeat = currentUser != null || (currentChat != null && ChatObject.canSendMessages(currentChat));
-                    if (chatMode != MODE_WELCOME_MESSAGES && allowRepeat && !noforwards && selectedObject.canForwardMessage() && NyaConfig.showRepeat.Bool()) {
+                    if (chatMode != MODE_WELCOME_MESSAGES && allowRepeat && !noforwards && selectedObject.canForwardMessage() && SinConfig.showRepeat.Bool()) {
                         items.add(LocaleController.getString(R.string.Repeat));
                         options.add(nkbtn_repeat);
                         icons.add(R.drawable.msg_repeat);
                     }
-                    if (chatMode != MODE_WELCOME_MESSAGES && (NyaConfig.INSTANCE.getShowRepeatAsCopy().Bool() || (NyaConfig.showRepeat.Bool() && noforwards)) && allowRepeat && !isAyuDeleted && !selectedObject.needDrawBluredPreview() && (!noforwards || getMessageHelper().canSendMessageAsCopy(selectedObject, selectedObjectGroup))){
+                    if (chatMode != MODE_WELCOME_MESSAGES && (SinConfig.INSTANCE.getShowRepeatAsCopy().Bool() || (SinConfig.showRepeat.Bool() && noforwards)) && allowRepeat && !isAyuDeleted && !selectedObject.needDrawBluredPreview() && (!noforwards || getMessageHelper().canSendMessageAsCopy(selectedObject, selectedObjectGroup))){
                         items.add(LocaleController.getString(R.string.RepeatAsCopy));
                         options.add(nkbtn_repeatascopy);
                         icons.add(R.drawable.msg_repeat);
                     }
-                    boolean noQuoteForwardAvailable = canForward && NyaConfig.INSTANCE.getShowNoQuoteForward().Bool();
-                    if (chatMode != MODE_WELCOME_MESSAGES && !noQuoteForwardAvailable && NyaConfig.INSTANCE.getShowForceForward().Bool() && !isAyuDeleted && !selectedObject.needDrawBluredPreview() && getMessageHelper().canSendMessageAsCopy(selectedObject, selectedObjectGroup)) {
+                    boolean noQuoteForwardAvailable = canForward && SinConfig.INSTANCE.getShowNoQuoteForward().Bool();
+                    if (chatMode != MODE_WELCOME_MESSAGES && !noQuoteForwardAvailable && SinConfig.INSTANCE.getShowForceForward().Bool() && !isAyuDeleted && !selectedObject.needDrawBluredPreview() && getMessageHelper().canSendMessageAsCopy(selectedObject, selectedObjectGroup)) {
                         items.add(LocaleController.getString(R.string.ForceForward));
                         options.add(nkbtn_force_forward);
                         icons.add(R.drawable.msg_forward);
                     }
-                    if (NyaConfig.showDeleteDownloadedFile.Bool() && MessageHelper.messageObjectIsFile(type, selectedObject, selectedObjectGroup)) {
+                    if (SinConfig.showDeleteDownloadedFile.Bool() && MessageHelper.messageObjectIsFile(type, selectedObject, selectedObjectGroup)) {
                         items.add(LocaleController.getString(R.string.DeleteDownloadedFile));
                         options.add(nkbtn_deldlcache);
                         icons.add(R.drawable.msg_clear);
                     }
                     boolean allowViewHistory = currentChat != null && chatMode == 0 && !currentChat.broadcast && !(threadMessageObjects != null && threadMessageObjects.contains(message));
-                    if (allowViewHistory && NyaConfig.showViewHistory.Bool()) {
+                    if (allowViewHistory && SinConfig.showViewHistory.Bool()) {
                         items.add(LocaleController.getString(R.string.ViewHistory));
                         options.add(nkbtn_view_history);
                         icons.add(R.drawable.msg_recent_solar);
                     }
                     final MessageObject msg = getMessageForTranslate();
                     addManualTranslateMenuOptions(msg, items, options, icons, true);
-                    if (NyaConfig.showShareMessages.Bool() && msg != null) {
+                    if (SinConfig.showShareMessages.Bool() && msg != null) {
                         items.add(LocaleController.getString(R.string.ShareMessages));
                         options.add(nkbtn_sharemessage);
                         icons.add(R.drawable.msg_shareout);
                     }
                 }
-                if (NyaConfig.showMessageHide.Bool()) {
+                if (SinConfig.showMessageHide.Bool()) {
                     items.add(LocaleController.getString(R.string.Hide));
                     options.add(nkbtn_hide);
                     icons.add(R.drawable.msg_disable);
@@ -52219,7 +52219,7 @@ public class ChatActivity extends BaseFragment implements
                         items.add(LocaleController.getString(R.string.BlockContact));
                         options.add(OPTION_REPORT_CHAT);
                         icons.add(R.drawable.msg_block2);
-                    } else if (NyaConfig.showReport.Bool() && !isAyuDeleted) {
+                    } else if (SinConfig.showReport.Bool() && !isAyuDeleted) {
                         items.add(LocaleController.getString(R.string.ReportChat));
                         options.add(OPTION_REPORT_CHAT);
                         icons.add(R.drawable.msg_report);
@@ -52289,12 +52289,12 @@ public class ChatActivity extends BaseFragment implements
                         options.add(OPTION_SAVE_TO_GALLERY);
                         icons.add(R.drawable.msg_gallery);
                         allowCopyPhoto = true;
-                        if (NyaConfig.INSTANCE.getShowCopyPhoto().Bool()) {
+                        if (SinConfig.INSTANCE.getShowCopyPhoto().Bool()) {
                             items.add(LocaleController.getString(R.string.CopyPhoto));
                             options.add(OPTION_COPY_PHOTO);
                             icons.add(R.drawable.msg_copy_photo);
                         }
-                        if (NyaConfig.INSTANCE.getShowCopyAsSticker().Bool()) {
+                        if (SinConfig.INSTANCE.getShowCopyAsSticker().Bool()) {
                             items.add(LocaleController.getString(R.string.CopyPhotoAsSticker));
                             options.add(OPTION_COPY_PHOTO_AS_STICKER);
                             icons.add(R.drawable.msg_copy_photo);
@@ -52308,7 +52308,7 @@ public class ChatActivity extends BaseFragment implements
                     items.add(LocaleController.getString(R.string.ApplyThemeFile));
                     options.add(OPTION_APPLY_LOCALIZATION_OR_THEME);
                     icons.add(R.drawable.msg_theme);
-                } else if (type == MESSAGE_TYPE_STICKER_PACK_NOT_INSTALLED && NyaConfig.INSTANCE.getShowAddToStickers().Bool()) {
+                } else if (type == MESSAGE_TYPE_STICKER_PACK_NOT_INSTALLED && SinConfig.INSTANCE.getShowAddToStickers().Bool()) {
                     items.add(LocaleController.getString(R.string.AddToStickers));
                     options.add(OPTION_ADD_TO_STICKERS_OR_MASKS);
                     icons.add(R.drawable.msg_sticker);
@@ -52334,7 +52334,7 @@ public class ChatActivity extends BaseFragment implements
                         icons.add(R.drawable.msg_callback);
                     }
                 }
-                if (NyaConfig.showDeleteDownloadedFile.Bool() && !options.contains(nkbtn_deldlcache) && MessageHelper.messageObjectIsFile(type, selectedObject, selectedObjectGroup)) {
+                if (SinConfig.showDeleteDownloadedFile.Bool() && !options.contains(nkbtn_deldlcache) && MessageHelper.messageObjectIsFile(type, selectedObject, selectedObjectGroup)) {
                     items.add(LocaleController.getString(R.string.DeleteDownloadedFile));
                     options.add(nkbtn_deldlcache);
                     icons.add(R.drawable.msg_clear);
@@ -52373,13 +52373,13 @@ public class ChatActivity extends BaseFragment implements
                         editingAdmin = participant instanceof TLRPC.TL_chatParticipantAdmin;
                     }
 
-                    if (canEditAdmin && NyaConfig.showAdminActions.Bool()) {
+                    if (canEditAdmin && SinConfig.showAdminActions.Bool()) {
                         items.add(editingAdmin ? LocaleController.getString(R.string.EditAdminRights) : LocaleController.getString(R.string.SetAsAdmin));
                         icons.add(R.drawable.profile_admin);
                         options.add(nkbtn_editAdmin);
                         selectedParticipant = participant;
                     }
-                    if (canRestrict && NyaConfig.showChangePermissions.Bool()) {
+                    if (canRestrict && SinConfig.showChangePermissions.Bool()) {
                         items.add(LocaleController.getString(R.string.ChangePermissions));
                         icons.add(R.drawable.msg_permissions);
                         options.add(nkbtn_editPermission);
@@ -52413,7 +52413,7 @@ public class ChatActivity extends BaseFragment implements
             icons.add(R.drawable.outline_revert_24);
         }
 
-        if (NyaConfig.showMessageDetails.Bool()) {
+        if (SinConfig.showMessageDetails.Bool()) {
             items.add(LocaleController.getString(R.string.MessageDetails));
             options.add(nkbtn_detail);
             icons.add(R.drawable.msg_info);
@@ -52519,8 +52519,8 @@ public class ChatActivity extends BaseFragment implements
         ArrayList<Integer> icons,
         boolean includeSummarizedState
     ) {
-        boolean showTranslate = NyaConfig.showTranslate.Bool() || (NyaConfig.INSTANCE.getShowTranslateMessageLLM().Bool() && LlmConfig.llmIsDefaultProvider());
-        boolean showTranslateLLM = NyaConfig.INSTANCE.getShowTranslateMessageLLM().Bool() && LlmConfig.isLLMTranslatorAvailable() && !LlmConfig.llmIsDefaultProvider();
+        boolean showTranslate = SinConfig.showTranslate.Bool() || (SinConfig.INSTANCE.getShowTranslateMessageLLM().Bool() && LlmConfig.llmIsDefaultProvider());
+        boolean showTranslateLLM = SinConfig.INSTANCE.getShowTranslateMessageLLM().Bool() && LlmConfig.isLLMTranslatorAvailable() && !LlmConfig.llmIsDefaultProvider();
         boolean isTranslatableMessage = msg != null && !msg.isAnimatedEmoji() && !msg.isDice();
         if ((!showTranslate && !showTranslateLLM) || !isTranslatableMessage) {
             return;
@@ -52603,7 +52603,7 @@ public class ChatActivity extends BaseFragment implements
         if (TextUtils.isEmpty(text)) {
             return false;
         }
-        DialogTransKt.startTrans(getParentActivity(), text, toLang != null ? toLang : NyaConfig.translateToLang.String(), Translator.providerLLMTranslator);
+        DialogTransKt.startTrans(getParentActivity(), text, toLang != null ? toLang : SinConfig.translateToLang.String(), Translator.providerLLMTranslator);
         return true;
     }
 
@@ -52623,7 +52623,7 @@ public class ChatActivity extends BaseFragment implements
     }
 
     public boolean isBlockedUser(long senderId) {
-        if (!NyaConfig.ignoreBlocked.Bool()) {
+        if (!SinConfig.ignoreBlocked.Bool()) {
             return false;
         }
         return getMessagesController().blockePeers.indexOfKey(senderId) >= 0 || AyuFilter.isCustomFilteredPeer(senderId);
@@ -53284,11 +53284,11 @@ public class ChatActivity extends BaseFragment implements
                     scrimPopupWindow.dismiss();
                 }
             };
-        } else if (buttonId == ChatActivitySideControlsButtonsLayout.BUTTON_PAGE_DOWN && NyaConfig.rememberAllBackMessages.Bool()) {
+        } else if (buttonId == ChatActivitySideControlsButtonsLayout.BUTTON_PAGE_DOWN && SinConfig.rememberAllBackMessages.Bool()) {
             returnToMessageId = 0;
             returnToMessageIdsStack.clear();
             onPageDownClicked();
-            if (NyaConfig.disableVibration.Bool()) {
+            if (SinConfig.disableVibration.Bool()) {
                 AndroidUtil.disableHapticFeedback(view);
             }
             return true;
@@ -53313,7 +53313,7 @@ public class ChatActivity extends BaseFragment implements
             }
         });
         try {
-            if (!NyaConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+            if (!SinConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
         } catch (Exception ignored) {}
         return true;
     }
@@ -53504,7 +53504,7 @@ public class ChatActivity extends BaseFragment implements
         }
         fireworksOverlay.start();
         try {
-            if (!NyaConfig.disableVibration.Bool()) fireworksOverlay.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+            if (!SinConfig.disableVibration.Bool()) fireworksOverlay.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
         } catch (Exception ignored) {};
     }
 

@@ -137,7 +137,7 @@ import java.util.zip.ZipInputStream;
 
 import top.nkbe.singram.helpers.EmbedFixerHelper;
 import top.nkbe.singram.utils.StringUtils;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.broadcast.SinBroadcast;
 
 public class SendMessagesHelper extends BaseController implements NotificationCenter.NotificationCenterDelegate {
@@ -2545,7 +2545,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                     newMsg.message = "";
                 }
 
-                if (!((newMsg.params.containsKey("fwd_id") || newMsg.params.containsKey("fwd_peer")) || msgObj.isForwarded() || MessageObject.isForwardedMessage(newMsg)) && NyaConfig.INSTANCE.getEnablePanguOnSending().Bool()) {
+                if (!((newMsg.params.containsKey("fwd_id") || newMsg.params.containsKey("fwd_peer")) || msgObj.isForwarded() || MessageObject.isForwardedMessage(newMsg)) && SinConfig.INSTANCE.getEnablePanguOnSending().Bool()) {
                     var pair = StringUtils.spacingText(newMsg.message, msgObj.messageOwner.entities);
                     newMsg.message = pair.getFirst();
                     newMsg.entities = pair.getSecond();
@@ -3155,7 +3155,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                 prevMessageData.cleanup();
 
                 if (pollToAddOptionMessageObject != null) {
-                    if (pollToAddOptionMessageObject.text != null && NyaConfig.INSTANCE.getEnablePanguOnEditing().Bool()) {
+                    if (pollToAddOptionMessageObject.text != null && SinConfig.INSTANCE.getEnablePanguOnEditing().Bool()) {
                         pollToAddOptionMessageObject.text = StringUtils.spacingText(pollToAddOptionMessageObject.text);
                     }
                     TLRPC.TL_messageMediaPoll messageMediaPoll = (TLRPC.TL_messageMediaPoll) newMsg.media;
@@ -3277,7 +3277,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
             if (!retry) {
                 if (messageObject.editingMessage != null) {
-                    if (NyaConfig.INSTANCE.getEnablePanguOnEditing().Bool()) {
+                    if (SinConfig.INSTANCE.getEnablePanguOnEditing().Bool()) {
                         if (messageObject.editingMessageEntities == null) {
                             CharSequence[] messageArr = new CharSequence[]{messageObject.editingMessage};
                             ArrayList<TLRPC.MessageEntity> parsedEntities = getMediaDataController().getEntities(messageArr, supportsSendingNewEntities);
@@ -3674,7 +3674,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
         req.peer = getMessagesController().getInputPeer(messageObject.getDialogId());
         if (message != null) {
-            if (NyaConfig.INSTANCE.getEnablePanguOnEditing().Bool()) {
+            if (SinConfig.INSTANCE.getEnablePanguOnEditing().Bool()) {
                 kotlin.Pair<String, ArrayList<TLRPC.MessageEntity>> pair = StringUtils.spacingText(message, entities);
                 message = pair.getFirst();
                 entities = pair.getSecond();
@@ -3897,7 +3897,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             CharSequence[] message = new CharSequence[]{caption};
             inputPollAnswer.text.entities = getMediaDataController().getEntities(message, true);
             inputPollAnswer.text.text = message[0].toString();
-            if (NyaConfig.INSTANCE.getEnablePanguOnEditing().Bool()) {
+            if (SinConfig.INSTANCE.getEnablePanguOnEditing().Bool()) {
                 inputPollAnswer.text = StringUtils.spacingText(inputPollAnswer.text);
             }
         }
@@ -4150,7 +4150,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
             req.big = true;
         }
         // --- Ghost Mode ---
-        if (req.msg_id != 0 && NyaConfig.markReadAfterSend.Bool() && !NyaConfig.sendReadMessagePackets.Bool()) {
+        if (req.msg_id != 0 && SinConfig.markReadAfterSend.Bool() && !SinConfig.sendReadMessagePackets.Bool()) {
             if (!AyuGhostPreferences.getGhostModeReadExclusion(AyuGhostUtils.getDialogId(req.peer))) {
                 AyuGhostUtils.markReadOnServer(req.msg_id, req.peer, false);
             }
@@ -4615,7 +4615,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         TLGen_RichMessage richMessage = sendMessageParams.richMessage;
 
         boolean canSendGames = sendMessageParams.canSendGames;
-        boolean canUsePangu = sendMessageParams.canUsePangu == null ? NyaConfig.INSTANCE.getEnablePanguOnSending().Bool() : sendMessageParams.canUsePangu;
+        boolean canUsePangu = sendMessageParams.canUsePangu == null ? SinConfig.INSTANCE.getEnablePanguOnSending().Bool() : sendMessageParams.canUsePangu;
 
         if (sendMessageChatArguments.welcomeMessageChatId != 0) {
             peer = -sendMessageChatArguments.welcomeMessageChatId;
@@ -11449,7 +11449,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
                             videoEditedInfo = info.videoEditedInfo != null ? info.videoEditedInfo : createCompressionSettings(info.path, info.livePhotoVideoOffset);
                         }
 
-                        if (NyaConfig.INSTANCE.getSendMp4DocumentAsVideo().Bool() || (!forceDocument && (videoEditedInfo != null || info.path.endsWith("mp4")) || info.isLivePhoto)) {
+                        if (SinConfig.INSTANCE.getSendMp4DocumentAsVideo().Bool() || (!forceDocument && (videoEditedInfo != null || info.path.endsWith("mp4")) || info.isLivePhoto)) {
                             if (info.path == null && info.searchImage != null) {
                                 if (info.searchImage.photo instanceof TLRPC.TL_photo) {
                                     info.path = FileLoader.getInstance(accountInstance.getCurrentAccount()).getPathToAttach(info.searchImage.photo, true).getAbsolutePath();
@@ -12233,7 +12233,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
 
         int selectedCompression = Math.round(DownloadController.getInstance(UserConfig.selectedAccount).getMaxVideoBitrate() / (100f / compressionsCount));
 
-        if (NyaConfig.INSTANCE.getAlwaysSendVideosInHD().Bool() || selectedCompression > compressionsCount) {
+        if (SinConfig.INSTANCE.getAlwaysSendVideosInHD().Bool() || selectedCompression > compressionsCount) {
             selectedCompression = compressionsCount;
         }
         boolean needCompress = false;
@@ -12537,7 +12537,7 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         public MessageObject replyToMsg;
         public MessageObject replyToTopMsg;
         public TLGen_WebPage webPage;
-        public boolean searchLinks = !NyaConfig.disableLinkPreviewByDefault.Bool();
+        public boolean searchLinks = !SinConfig.disableLinkPreviewByDefault.Bool();
         public MessageObject retryMessageObject;
         public ArrayList<TLRPC.MessageEntity> entities;
         public TLRPC.ReplyMarkup replyMarkup;

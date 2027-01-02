@@ -12,7 +12,7 @@ import org.telegram.tgnet.TLRPC
 import org.telegram.ui.ActionBar.AlertDialog
 import org.telegram.ui.ActionBar.BaseFragment
 import org.telegram.ui.Components.BulletinFactory
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 import top.nkbe.singram.translate.Translator
 import top.nkbe.singram.ui.BottomBuilder
 import top.nkbe.singram.ui.PopupBuilder
@@ -172,7 +172,7 @@ object AlertUtil {
             val itemNames = providers.map { getString(it.nameResId) }
             popup.setItems(itemNames.toTypedArray()) { index, _ ->
                 reference.get().dismiss()
-                NyaConfig.translationProvider.setConfigInt(providers[index].providerConstant)
+                SinConfig.translationProvider.setConfigInt(providers[index].providerConstant)
                 (providerChangedRunnable ?: retryRunnable).run()
             }
             popup.show()

@@ -6,7 +6,7 @@ import android.view.Gravity;
 
 import java.util.ArrayList;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public final class MainTabsHelper {
     public static final int MAIN_TABS_HEIGHT = 56;
@@ -31,16 +31,16 @@ public final class MainTabsHelper {
     }
 
     public static boolean isMainTabsShowTitles() {
-        final SharedPreferences prefs = NyaConfig.getPreferences();
-        if (!prefs.contains("MainTabsShowTitles") && NyaConfig.INSTANCE.getMainTabsHideTitles().Bool()) {
+        final SharedPreferences prefs = SinConfig.getPreferences();
+        if (!prefs.contains("MainTabsShowTitles") && SinConfig.INSTANCE.getMainTabsHideTitles().Bool()) {
             return false;
         }
-        return NyaConfig.INSTANCE.getMainTabsShowTitles().Bool();
+        return SinConfig.INSTANCE.getMainTabsShowTitles().Bool();
     }
 
     public static void setMainTabsShowTitles(boolean show) {
-        NyaConfig.INSTANCE.getMainTabsShowTitles().setConfigBool(show);
-        NyaConfig.INSTANCE.getMainTabsHideTitles().setConfigBool(!show);
+        SinConfig.INSTANCE.getMainTabsShowTitles().setConfigBool(show);
+        SinConfig.INSTANCE.getMainTabsHideTitles().setConfigBool(!show);
     }
 
     public static boolean isMainTabsHideTitleStyle() {
@@ -60,20 +60,20 @@ public final class MainTabsHelper {
     }
 
     public static boolean isNewsTabShown() {
-        return NyaConfig.INSTANCE.getMainTabsShowNews().Bool();
+        return SinConfig.INSTANCE.getMainTabsShowNews().Bool();
     }
 
     public static boolean isContactsTabShown() {
-        final SharedPreferences prefs = NyaConfig.getPreferences();
-        if (!prefs.contains("MainTabsShowContacts") && NyaConfig.INSTANCE.getMainTabsHideContacts().Bool()) {
+        final SharedPreferences prefs = SinConfig.getPreferences();
+        if (!prefs.contains("MainTabsShowContacts") && SinConfig.INSTANCE.getMainTabsHideContacts().Bool()) {
             return false;
         }
-        return NyaConfig.INSTANCE.getMainTabsShowContacts().Bool();
+        return SinConfig.INSTANCE.getMainTabsShowContacts().Bool();
     }
 
     public static void setContactsTabShown(boolean show) {
-        NyaConfig.INSTANCE.getMainTabsShowContacts().setConfigBool(show);
-        NyaConfig.INSTANCE.getMainTabsHideContacts().setConfigBool(!show);
+        SinConfig.INSTANCE.getMainTabsShowContacts().setConfigBool(show);
+        SinConfig.INSTANCE.getMainTabsHideContacts().setConfigBool(!show);
     }
 
     public static boolean isContactsTabHidden() {
@@ -81,35 +81,35 @@ public final class MainTabsHelper {
     }
 
     public static boolean isCallsTabShown() {
-        return NyaConfig.INSTANCE.getMainTabsShowCalls().Bool();
+        return SinConfig.INSTANCE.getMainTabsShowCalls().Bool();
     }
 
     public static boolean isSettingsTabShown() {
-        return NyaConfig.INSTANCE.getMainTabsShowSettings().Bool();
+        return SinConfig.INSTANCE.getMainTabsShowSettings().Bool();
     }
 
     public static boolean isProfileTabShown() {
-        return NyaConfig.INSTANCE.getMainTabsShowProfile().Bool();
+        return SinConfig.INSTANCE.getMainTabsShowProfile().Bool();
     }
 
     public static boolean isSearchButtonShown() {
-        return NyaConfig.INSTANCE.getMainTabsShowSearch().Bool();
+        return SinConfig.INSTANCE.getMainTabsShowSearch().Bool();
     }
 
     public static boolean isSettingsOnNegativeOne() {
-        return NyaConfig.INSTANCE.getMainTabsSettingsOnNegativeOne().Bool();
+        return SinConfig.INSTANCE.getMainTabsSettingsOnNegativeOne().Bool();
     }
 
     public static boolean isHidePermissionWarning() {
-        return NyaConfig.INSTANCE.getMainTabsHidePermissionWarning().Bool();
+        return SinConfig.INSTANCE.getMainTabsHidePermissionWarning().Bool();
     }
 
     public static boolean isLongPressChatsRecent() {
-        return NyaConfig.INSTANCE.getMainTabsLongPressChatsRecent().Bool();
+        return SinConfig.INSTANCE.getMainTabsLongPressChatsRecent().Bool();
     }
 
     public static int getButtonWidthPercent() {
-        int val = NyaConfig.INSTANCE.getMainTabsButtonWidth().Int();
+        int val = SinConfig.INSTANCE.getMainTabsButtonWidth().Int();
         if (val < 0) return 0;
         if (val > 100) return 100;
         return val;
@@ -117,7 +117,7 @@ public final class MainTabsHelper {
 
     @SuppressLint("RtlHardcoded")
     public static int getAlignmentGravity() {
-        return switch (NyaConfig.INSTANCE.getMainTabsAlignment().Int()) {
+        return switch (SinConfig.INSTANCE.getMainTabsAlignment().Int()) {
             case ALIGN_LEFT -> Gravity.LEFT;
             case ALIGN_RIGHT -> Gravity.RIGHT;
             default -> Gravity.CENTER_HORIZONTAL;
@@ -125,7 +125,7 @@ public final class MainTabsHelper {
     }
 
     public static int[] buildPagerTabIndices() {
-        if (NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool()) {
+        if (SinConfig.INSTANCE.getHideBottomNavigationBar().Bool()) {
             return isSettingsOnNegativeOne()
                     ? new int[]{INDEX_SETTINGS, INDEX_CHATS}
                     : new int[]{INDEX_CHATS};
@@ -168,7 +168,7 @@ public final class MainTabsHelper {
     }
 
     public static String getLayoutSignature() {
-        return NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool() + "|"
+        return SinConfig.INSTANCE.getHideBottomNavigationBar().Bool() + "|"
                 + isNewsTabShown() + "|"
                 + isContactsTabShown() + "|"
                 + isCallsTabShown() + "|"
@@ -178,25 +178,25 @@ public final class MainTabsHelper {
                 + isSettingsOnNegativeOne() + "|"
                 + isMainTabsShowTitles() + "|"
                 + getButtonWidthPercent() + "|"
-                + NyaConfig.INSTANCE.getMainTabsAlignment().Int() + "|"
-                + NyaConfig.INSTANCE.getMainTabsLiquidGlass().Bool();
+                + SinConfig.INSTANCE.getMainTabsAlignment().Int() + "|"
+                + SinConfig.INSTANCE.getMainTabsLiquidGlass().Bool();
     }
 
     public static void resetToDefaults() {
-        NyaConfig.INSTANCE.getMainTabsShowNews().setConfigBool(true);
+        SinConfig.INSTANCE.getMainTabsShowNews().setConfigBool(true);
         setContactsTabShown(true);
-        NyaConfig.INSTANCE.getMainTabsShowCalls().setConfigBool(false);
-        NyaConfig.INSTANCE.getMainTabsShowSettings().setConfigBool(true);
-        NyaConfig.INSTANCE.getMainTabsShowProfile().setConfigBool(true);
-        NyaConfig.INSTANCE.getMainTabsShowSearch().setConfigBool(false);
+        SinConfig.INSTANCE.getMainTabsShowCalls().setConfigBool(false);
+        SinConfig.INSTANCE.getMainTabsShowSettings().setConfigBool(true);
+        SinConfig.INSTANCE.getMainTabsShowProfile().setConfigBool(true);
+        SinConfig.INSTANCE.getMainTabsShowSearch().setConfigBool(false);
         setMainTabsShowTitles(true);
-        NyaConfig.INSTANCE.getMainTabsButtonWidth().setConfigInt(0);
-        NyaConfig.INSTANCE.getMainTabsAlignment().setConfigInt(ALIGN_CENTER);
-        NyaConfig.INSTANCE.getMainTabsHidePermissionWarning().setConfigBool(false);
-        NyaConfig.INSTANCE.getMainTabsLongPressChatsRecent().setConfigBool(true);
-        NyaConfig.INSTANCE.getMainTabsSettingsOnNegativeOne().setConfigBool(false);
-        NyaConfig.INSTANCE.getMainTabsLiquidGlass().setConfigBool(true);
-        NyaConfig.INSTANCE.getHideBottomNavigationBar().setConfigBool(false);
+        SinConfig.INSTANCE.getMainTabsButtonWidth().setConfigInt(0);
+        SinConfig.INSTANCE.getMainTabsAlignment().setConfigInt(ALIGN_CENTER);
+        SinConfig.INSTANCE.getMainTabsHidePermissionWarning().setConfigBool(false);
+        SinConfig.INSTANCE.getMainTabsLongPressChatsRecent().setConfigBool(true);
+        SinConfig.INSTANCE.getMainTabsSettingsOnNegativeOne().setConfigBool(false);
+        SinConfig.INSTANCE.getMainTabsLiquidGlass().setConfigBool(true);
+        SinConfig.INSTANCE.getHideBottomNavigationBar().setConfigBool(false);
     }
 
     public static int getNewsPosition() {

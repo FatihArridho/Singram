@@ -40,7 +40,7 @@ import java.util.List;
 import me.vkryl.core.BitwiseUtils;
 
 import top.nkbe.singram.DialogConfig;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class ChatObject {
 
@@ -1962,7 +1962,7 @@ public class ChatObject {
     }
 
     public static boolean isNotInChat(TLGen_Chat chat) {
-        if (!NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+        if (!SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
             return chat == null || chat instanceof TLGen_Chat_chatEmpty || isForbidden(chat) || chat.left || chat.kicked || chat.deactivated;
         }
 

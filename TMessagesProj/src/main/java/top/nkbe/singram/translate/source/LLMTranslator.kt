@@ -22,7 +22,7 @@ import top.nkbe.singram.translate.HTMLKeeper
 import top.nkbe.singram.translate.Translator
 import top.nkbe.singram.translate.code2Locale
 import top.nkbe.singram.utils.AndroidUtil
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 import java.io.IOException
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.coroutines.CoroutineContext
@@ -57,7 +57,7 @@ object LLMTranslator : Translator {
 
     @JvmStatic
     fun getContextMessageLimit(): Int {
-        val index = NyaConfig.llmContextSize.Int()
+        val index = SinConfig.llmContextSize.Int()
         return contextMessageLimitOptions.getOrElse(index) { 5 }
     }
 
@@ -79,7 +79,7 @@ object LLMTranslator : Translator {
     private var requestPermits = Semaphore(REQUESTS_PER_KEY)
 
     private fun updateApiKeysLocked() {
-        val llmProvider = NyaConfig.llmProviderPreset.Int()
+        val llmProvider = SinConfig.llmProviderPreset.Int()
         val keyConfig = LlmConfig.getApiKeyConfigItem(llmProvider)
         val key = keyConfig.String()
 
@@ -188,10 +188,10 @@ object LLMTranslator : Translator {
 
     @Throws(IOException::class, RateLimitException::class, UnsupportedOperationException::class, RetryableLlmException::class)
     private suspend fun doLLMTranslate(to: String, query: String): String {
-        val llmProviderPreset = NyaConfig.llmProviderPreset.Int()
+        val llmProviderPreset = SinConfig.llmProviderPreset.Int()
         val model = LlmConfig.getEffectiveModelName(llmProviderPreset)
         val rawContext = currentTranslationContext()
-            ?.takeIf { NyaConfig.llmUseContext.Bool() }
+            ?.takeIf { SinConfig.llmUseContext.Bool() }
             ?.takeIf { it.isNotBlank() }
 
         TranslationCache.get(query, to, model, rawContext)?.let { cached ->
@@ -205,14 +205,14 @@ object LLMTranslator : Translator {
 
         val apiUrl = LlmConfig.getEffectiveBaseUrl(llmProviderPreset)
 
-        val configuredSystemPrompt = NyaConfig.llmSystemPrompt.String()
+        val configuredSystemPrompt = SinConfig.llmSystemPrompt.String()
         val hasCustomSystemPrompt = !configuredSystemPrompt.isNullOrEmpty()
         val sysPrompt = if (hasCustomSystemPrompt) {
             buildSystemPromptWithCustomInstructions(configuredSystemPrompt!!)
         } else {
             generateSystemPrompt()
         }
-        val userPrompt = NyaConfig.llmUserPrompt.String()?.takeIf { it.isNotEmpty() }
+        val userPrompt = SinConfig.llmUserPrompt.String()?.takeIf { it.isNotEmpty() }
             ?.replace("@text", query, ignoreCase = true)
             ?.replace("@toLang", to, ignoreCase = true)
             ?: generatePrompt(query, to)

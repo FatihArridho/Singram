@@ -3,7 +3,7 @@ package top.nkbe.singram.helpers;
 import org.telegram.messenger.LiteMode;
 import org.telegram.utils.glass.GlassEngine;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 /**
  * Centralizes Liquid Glass & frosted menu parameter math, clamping, and resets.
@@ -27,15 +27,15 @@ public final class GlassConfigHelper {
     }
 
     public static float getGlassAlpha() {
-        return clampAlpha(NyaConfig.INSTANCE.getGlassOpacity().Int());
+        return clampAlpha(SinConfig.INSTANCE.getGlassOpacity().Int());
     }
 
     public static float getMainTabsAlpha() {
-        return clampAlpha(NyaConfig.INSTANCE.getGlassMainTabsOpacity().Int());
+        return clampAlpha(SinConfig.INSTANCE.getGlassMainTabsOpacity().Int());
     }
 
     public static float getMenuAlpha() {
-        return clampAlpha(NyaConfig.INSTANCE.getGlassMenuOpacity().Int());
+        return clampAlpha(SinConfig.INSTANCE.getGlassMenuOpacity().Int());
     }
 
     /**
@@ -50,7 +50,7 @@ public final class GlassConfigHelper {
     }
 
     public static int getMenuBlurDownscale() {
-        return menuBlurDownscaleFor(NyaConfig.INSTANCE.getGlassMenuBlur().Int());
+        return menuBlurDownscaleFor(SinConfig.INSTANCE.getGlassMenuBlur().Int());
     }
 
     public static float rimStrengthScaleFor(int percent) {
@@ -58,7 +58,7 @@ public final class GlassConfigHelper {
     }
 
     public static float getRimStrengthScale() {
-        return rimStrengthScaleFor(NyaConfig.INSTANCE.getGlassRimStrength().Int());
+        return rimStrengthScaleFor(SinConfig.INSTANCE.getGlassRimStrength().Int());
     }
 
     public static int scaleRimColor(int color, float scale) {
@@ -86,7 +86,7 @@ public final class GlassConfigHelper {
     }
 
     public static float getRefractIntensityScale() {
-        return refractIntensityScaleFor(NyaConfig.INSTANCE.getGlassRefractStrength().Int());
+        return refractIntensityScaleFor(SinConfig.INSTANCE.getGlassRefractStrength().Int());
     }
 
     public static float refractThicknessScaleFor(int percent) {
@@ -94,7 +94,7 @@ public final class GlassConfigHelper {
     }
 
     public static float getRefractThicknessScale() {
-        return refractThicknessScaleFor(NyaConfig.INSTANCE.getGlassRefractStrength().Int());
+        return refractThicknessScaleFor(SinConfig.INSTANCE.getGlassRefractStrength().Int());
     }
 
     public static float refractIndexOffsetFor(int percent) {
@@ -102,11 +102,11 @@ public final class GlassConfigHelper {
     }
 
     public static float getRefractIndexOffset() {
-        return refractIndexOffsetFor(NyaConfig.INSTANCE.getGlassRefractStrength().Int());
+        return refractIndexOffsetFor(SinConfig.INSTANCE.getGlassRefractStrength().Int());
     }
 
     public static float getRefractAngleRadians() {
-        return (float) Math.toRadians(NyaConfig.INSTANCE.getGlassRefractAngle().Int());
+        return (float) Math.toRadians(SinConfig.INSTANCE.getGlassRefractAngle().Int());
     }
 
     public static boolean shouldBlurChatBehindMenu(
@@ -119,28 +119,28 @@ public final class GlassConfigHelper {
 
     public static boolean isMenuBlurChatBgEnabled() {
         return shouldBlurChatBehindMenu(
-                NyaConfig.INSTANCE.getGlassMenuBlurChatBg().Bool(),
+                SinConfig.INSTANCE.getGlassMenuBlurChatBg().Bool(),
                 LiteMode.isBlurSupported(),
                 LiteMode.isEnabled(LiteMode.FLAG_CHAT_BLUR),
                 getMenuBlurDownscale());
     }
 
     public static boolean isMenuSlideSelectEnabled() {
-        return NyaConfig.INSTANCE.getGlassMenuSlideSelect().Bool();
+        return SinConfig.INSTANCE.getGlassMenuSlideSelect().Bool();
     }
 
     public static void resetDefaults() {
-        NyaConfig.INSTANCE.getGlassOpacity().setConfigInt(DEFAULT_GLASS_OPACITY);
-        NyaConfig.INSTANCE.getGlassMainTabsOpacity().setConfigInt(DEFAULT_MAIN_TABS_OPACITY);
-        NyaConfig.INSTANCE.getGlassMenuOpacity().setConfigInt(DEFAULT_MENU_OPACITY);
-        NyaConfig.INSTANCE.getGlassMenuBlur().setConfigInt(DEFAULT_MENU_BLUR);
-        NyaConfig.INSTANCE.getGlassRimStrength().setConfigInt(DEFAULT_RIM_STRENGTH);
-        NyaConfig.INSTANCE.getGlassRefractStrength().setConfigInt(DEFAULT_REFRACT_STRENGTH);
-        NyaConfig.INSTANCE.getGlassRefractAngle().setConfigInt(DEFAULT_REFRACT_ANGLE);
-        NyaConfig.INSTANCE.getGlassMenuBlurChatBg().setConfigBool(DEFAULT_MENU_BLUR_CHAT_BG);
-        NyaConfig.INSTANCE.getGlassMenuSlideSelect().setConfigBool(DEFAULT_MENU_SLIDE_SELECT);
-        NyaConfig.INSTANCE.getStrokeOnViews().setConfigBool(true);
-        NyaConfig.INSTANCE.getMainTabsLiquidGlass().setConfigBool(true);
+        SinConfig.INSTANCE.getGlassOpacity().setConfigInt(DEFAULT_GLASS_OPACITY);
+        SinConfig.INSTANCE.getGlassMainTabsOpacity().setConfigInt(DEFAULT_MAIN_TABS_OPACITY);
+        SinConfig.INSTANCE.getGlassMenuOpacity().setConfigInt(DEFAULT_MENU_OPACITY);
+        SinConfig.INSTANCE.getGlassMenuBlur().setConfigInt(DEFAULT_MENU_BLUR);
+        SinConfig.INSTANCE.getGlassRimStrength().setConfigInt(DEFAULT_RIM_STRENGTH);
+        SinConfig.INSTANCE.getGlassRefractStrength().setConfigInt(DEFAULT_REFRACT_STRENGTH);
+        SinConfig.INSTANCE.getGlassRefractAngle().setConfigInt(DEFAULT_REFRACT_ANGLE);
+        SinConfig.INSTANCE.getGlassMenuBlurChatBg().setConfigBool(DEFAULT_MENU_BLUR_CHAT_BG);
+        SinConfig.INSTANCE.getGlassMenuSlideSelect().setConfigBool(DEFAULT_MENU_SLIDE_SELECT);
+        SinConfig.INSTANCE.getStrokeOnViews().setConfigBool(true);
+        SinConfig.INSTANCE.getMainTabsLiquidGlass().setConfigBool(true);
         GlassEngine.notifyGlassParamsChanged();
     }
 }

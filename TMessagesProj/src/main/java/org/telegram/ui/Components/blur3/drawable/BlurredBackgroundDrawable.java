@@ -411,7 +411,7 @@ public class BlurredBackgroundDrawable extends GlassDrawable implements Theme.Co
     private float lastRimScale = -1f;
 
     private void drawRim(Canvas canvas, float alpha) {
-        if (!top.nkbe.singram.config.NyaConfig.INSTANCE.getStrokeOnViews().Bool()) return;
+        if (!top.nkbe.singram.config.SinConfig.INSTANCE.getStrokeOnViews().Bool()) return;
         if (rim == null && top.nkbe.singram.helpers.GlassConfigHelper.getRimStrengthScale() <= 0.001f) return;
         final Rect r = boundProps.boundsWithPadding;
         if (boundProps.hasArrow()) {

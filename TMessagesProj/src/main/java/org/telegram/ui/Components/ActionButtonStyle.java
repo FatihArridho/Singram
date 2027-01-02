@@ -5,7 +5,7 @@ import android.graphics.Color;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.blur3.drawable.color.BlurredBackgroundColorProviderThemed;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public final class ActionButtonStyle {
 
@@ -17,7 +17,7 @@ public final class ActionButtonStyle {
     }
 
     public static int getCurrentStyle() {
-        return NyaConfig.INSTANCE.getActionButtonStyle().Int();
+        return SinConfig.INSTANCE.getActionButtonStyle().Int();
     }
 
     public static int resolveBackgroundColor(Theme.ResourcesProvider resourcesProvider) {

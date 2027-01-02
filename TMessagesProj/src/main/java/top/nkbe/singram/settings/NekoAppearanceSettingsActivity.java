@@ -46,7 +46,7 @@ import org.telegram.ui.Components.UndoView;
 import org.telegram.ui.LaunchActivity;
 
 import top.nkbe.singram.config.CellGroup;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.config.cell.AbstractConfigCell;
 import top.nkbe.singram.config.cell.ConfigCellCustom;
 import top.nkbe.singram.config.cell.ConfigCellDivider;
@@ -88,18 +88,18 @@ public class NekoAppearanceSettingsActivity extends BaseNekoXSettingsActivity {
     // Main Tabs
     private final AbstractConfigCell headerMainTabs = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.MainTabsSettingsHeader)));
     private final AbstractConfigCell mainTabsSwitchesRow = cellGroup.appendCell(new ConfigCellCustom("MainTabsSwitches", ConfigCellCustom.CUSTOM_ITEM_MainTabsSwitches, false));
-    private final AbstractConfigCell mainTabsShowTitlesRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getMainTabsShowTitles()));
-    private final AbstractConfigCell mainTabsShowSearchRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getMainTabsShowSearch(), getString(R.string.MainTabsShowSearchNotice)));
+    private final AbstractConfigCell mainTabsShowTitlesRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getMainTabsShowTitles()));
+    private final AbstractConfigCell mainTabsShowSearchRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getMainTabsShowSearch(), getString(R.string.MainTabsShowSearchNotice)));
     private final AbstractConfigCell mainTabsButtonWidthRow = cellGroup.appendCell(new ConfigCellCustom("MainTabsButtonWidth", ConfigCellCustom.CUSTOM_ITEM_MainTabsButtonWidth, false));
-    private final AbstractConfigCell mainTabsAlignmentRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.INSTANCE.getMainTabsAlignment(), new String[]{
+    private final AbstractConfigCell mainTabsAlignmentRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.INSTANCE.getMainTabsAlignment(), new String[]{
             getString(R.string.MainTabsAlignCenter),
             getString(R.string.MainTabsAlignLeft),
             getString(R.string.MainTabsAlignRight)
     }, null));
-    private final AbstractConfigCell mainTabsHidePermissionWarningRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getMainTabsHidePermissionWarning()));
-    private final AbstractConfigCell mainTabsLongPressChatsRecentRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getMainTabsLongPressChatsRecent()));
-    private final AbstractConfigCell mainTabsSettingsOnNegativeOneRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getMainTabsSettingsOnNegativeOne()));
-    private final AbstractConfigCell hideBottomNavigationBarRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideBottomNavigationBar()));
+    private final AbstractConfigCell mainTabsHidePermissionWarningRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getMainTabsHidePermissionWarning()));
+    private final AbstractConfigCell mainTabsLongPressChatsRecentRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getMainTabsLongPressChatsRecent()));
+    private final AbstractConfigCell mainTabsSettingsOnNegativeOneRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getMainTabsSettingsOnNegativeOne()));
+    private final AbstractConfigCell hideBottomNavigationBarRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideBottomNavigationBar()));
     private final AbstractConfigCell dividerMainTabs = cellGroup.appendCell(new ConfigCellDivider());
     private final AbstractConfigCell resetMainTabsRow = cellGroup.appendCell(new ConfigCellCustom("MainTabsResetLayout", ConfigCellCustom.CUSTOM_ITEM_MainTabsReset, true));
     private final AbstractConfigCell dividerResetMainTabs = cellGroup.appendCell(new ConfigCellDivider());
@@ -107,55 +107,55 @@ public class NekoAppearanceSettingsActivity extends BaseNekoXSettingsActivity {
     // Blur / Liquid Glass
     private final AbstractConfigCell headerBlur = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.LiteOptionsBlur2)));
     private final AbstractConfigCell glassSettingsRow = cellGroup.appendCell(new ConfigCellText("GlassSettings", () -> presentFragment(new NekoGlassSettingsActivity())));
-    private final AbstractConfigCell disableProfileAvatarBlurRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getDisableProfileAvatarBlur()));
+    private final AbstractConfigCell disableProfileAvatarBlurRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getDisableProfileAvatarBlur()));
     private final AbstractConfigCell dividerBlur = cellGroup.appendCell(new ConfigCellDivider());
 
     // Appearance
     private final AbstractConfigCell headerAppearance = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.Appearance)));
     private final AbstractConfigCell typefaceRow = cellGroup.appendCell(new ConfigCellText("FontSettings", () -> presentFragment(new NekoFontSettingsActivity())));
     private final AbstractConfigCell chatHeaderSettingsRow = cellGroup.appendCell(new ConfigCellText("ChatHeaderSettings", () -> presentFragment(new NekoChatHeaderSettingsActivity())));
-    private final AbstractConfigCell centerActionBarTitleRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.INSTANCE.getCenterActionBarTitleType(), new String[]{
+    private final AbstractConfigCell centerActionBarTitleRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.INSTANCE.getCenterActionBarTitleType(), new String[]{
             getString(R.string.CenterActionBarTitleOff),
             getString(R.string.CenterActionBarTitleOn),
             getString(R.string.CenterActionBarTitleExcludeViewer)
     }, new int[]{0, 1, 2}, null));
-    private final AbstractConfigCell hideDividers = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideDividers()));
-    private final AbstractConfigCell alwaysShowDownloadIconRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getAlwaysShowDownloadIcon()));
-    private final AbstractConfigCell showStickersInTopLevelRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getShowStickersRowToplevel()));
-    private final AbstractConfigCell hidePremiumSectionRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHidePremiumSection()));
-    private final AbstractConfigCell hideHelpSectionRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideHelpSection()));
-    private final AbstractConfigCell iconReplacements = cellGroup.appendCell(new ConfigCellSelectBox("IconReplacements", NyaConfig.INSTANCE.getIconReplacements(), new String[]{
+    private final AbstractConfigCell hideDividers = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideDividers()));
+    private final AbstractConfigCell alwaysShowDownloadIconRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getAlwaysShowDownloadIcon()));
+    private final AbstractConfigCell showStickersInTopLevelRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getShowStickersRowToplevel()));
+    private final AbstractConfigCell hidePremiumSectionRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHidePremiumSection()));
+    private final AbstractConfigCell hideHelpSectionRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideHelpSection()));
+    private final AbstractConfigCell iconReplacements = cellGroup.appendCell(new ConfigCellSelectBox("IconReplacements", SinConfig.INSTANCE.getIconReplacements(), new String[]{
             getString(R.string.Default),
             getString(R.string.IconReplacementSolar),
     }, null));
-    private final AbstractConfigCell switchStyleRow = cellGroup.appendCell(new ConfigCellSelectBox("SwitchStyle", NyaConfig.INSTANCE.getSwitchStyle(), new String[]{
+    private final AbstractConfigCell switchStyleRow = cellGroup.appendCell(new ConfigCellSelectBox("SwitchStyle", SinConfig.INSTANCE.getSwitchStyle(), new String[]{
             getString(R.string.Default),
             getString(R.string.StyleModern),
             getString(R.string.StyleMaterialDesign3)
     }, null));
-    private final AbstractConfigCell sliderStyleRow = cellGroup.appendCell(new ConfigCellSelectBox("SliderStyle", NyaConfig.INSTANCE.getSliderStyle(), new String[]{
+    private final AbstractConfigCell sliderStyleRow = cellGroup.appendCell(new ConfigCellSelectBox("SliderStyle", SinConfig.INSTANCE.getSliderStyle(), new String[]{
             getString(R.string.Default),
             getString(R.string.StyleModern),
             getString(R.string.StyleMaterialDesign3)
     }, null));
-    private final AbstractConfigCell actionBarDecorationRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.actionBarDecoration, new String[]{
+    private final AbstractConfigCell actionBarDecorationRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.actionBarDecoration, new String[]{
             getString(R.string.DependsOnDate),
             getString(R.string.Snowflakes),
             getString(R.string.Fireworks),
             getString(R.string.DecorationNone),
     }, null));
-    private final AbstractConfigCell chatDecorationRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.INSTANCE.getChatDecoration(), new String[]{
+    private final AbstractConfigCell chatDecorationRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.INSTANCE.getChatDecoration(), new String[]{
             getString(R.string.DependsOnDate),
             getString(R.string.Snowflakes),
             getString(R.string.DecorationNone),
     }, null));
-    private final AbstractConfigCell notificationIconRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.INSTANCE.getNotificationIcon(), new String[]{
+    private final AbstractConfigCell notificationIconRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.INSTANCE.getNotificationIcon(), new String[]{
             getString(R.string.NotificationIconTelegram),
             getString(R.string.NotificationIconSingram),
             getString(R.string.NotificationIconNeko),
             getString(R.string.NotificationIconColorful)
     }, null));
-    private final AbstractConfigCell tabletModeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.tabletMode, new String[]{
+    private final AbstractConfigCell tabletModeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.tabletMode, new String[]{
             getString(R.string.TabletModeDefault),
             getString(R.string.TabletModeOn),
             getString(R.string.TabletModeOff),
@@ -164,15 +164,15 @@ public class NekoAppearanceSettingsActivity extends BaseNekoXSettingsActivity {
     private final AbstractConfigCell dividerAppearance = cellGroup.appendCell(new ConfigCellDivider());
 
     public NekoAppearanceSettingsActivity() {
-        if (!NyaConfig.INSTANCE.getCenterActionBarTitle().Bool() || NyaConfig.INSTANCE.getCenterActionBarTitleType().Int() == 3) {
-            NyaConfig.INSTANCE.getCenterActionBarTitleType().setConfigInt(0);
-            NyaConfig.INSTANCE.getCenterActionBarTitle().setConfigBool(false);
+        if (!SinConfig.INSTANCE.getCenterActionBarTitle().Bool() || SinConfig.INSTANCE.getCenterActionBarTitleType().Int() == 3) {
+            SinConfig.INSTANCE.getCenterActionBarTitleType().setConfigInt(0);
+            SinConfig.INSTANCE.getCenterActionBarTitle().setConfigBool(false);
         }
-        if (!NyaConfig.getPreferences().contains("MainTabsShowTitles") && NyaConfig.INSTANCE.getMainTabsHideTitles().Bool()) {
-            NyaConfig.INSTANCE.getMainTabsShowTitles().setConfigBool(false);
+        if (!SinConfig.getPreferences().contains("MainTabsShowTitles") && SinConfig.INSTANCE.getMainTabsHideTitles().Bool()) {
+            SinConfig.INSTANCE.getMainTabsShowTitles().setConfigBool(false);
         }
-        if (!NyaConfig.getPreferences().contains("MainTabsShowContacts") && NyaConfig.INSTANCE.getMainTabsHideContacts().Bool()) {
-            NyaConfig.INSTANCE.getMainTabsShowContacts().setConfigBool(false);
+        if (!SinConfig.getPreferences().contains("MainTabsShowContacts") && SinConfig.INSTANCE.getMainTabsHideContacts().Bool()) {
+            SinConfig.INSTANCE.getMainTabsShowContacts().setConfigBool(false);
         }
         wasCentered = isCentered();
         wasCenteredAtBeginning = wasCentered;
@@ -193,51 +193,51 @@ public class NekoAppearanceSettingsActivity extends BaseNekoXSettingsActivity {
         setupDefaultListeners();
 
         cellGroup.callBackSettingsChanged = (key, newValue) -> {
-            if (key.equals(NyaConfig.actionBarDecoration.getKey())) {
+            if (key.equals(SinConfig.actionBarDecoration.getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getNotificationIcon().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getNotificationIcon().getKey())) {
                 NotificationsService.updateNotification(getParentActivity() != null ? getParentActivity() : ApplicationLoader.applicationContext);
                 for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
                     if (UserConfig.getInstance(a).isClientActivated()) {
                         NotificationsController.getInstance(a).showNotifications();
                     }
                 }
-            } else if (key.equals(NyaConfig.tabletMode.getKey())) {
+            } else if (key.equals(SinConfig.tabletMode.getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getCenterActionBarTitleType().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getCenterActionBarTitleType().getKey())) {
                 int value = (int) newValue;
-                NyaConfig.INSTANCE.getCenterActionBarTitle().setConfigBool(value != 0);
+                SinConfig.INSTANCE.getCenterActionBarTitle().setConfigBool(value != 0);
                 animateActionBarUpdate(this);
-            } else if (key.equals(NyaConfig.INSTANCE.getHideDividers().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getHideDividers().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getIconReplacements().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getIconReplacements().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getSwitchStyle().getKey()) || key.equals(NyaConfig.INSTANCE.getSliderStyle().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getSwitchStyle().getKey()) || key.equals(SinConfig.INSTANCE.getSliderStyle().getKey())) {
                 if (listView.getLayoutManager() != null) {
                     recyclerViewState = listView.getLayoutManager().onSaveInstanceState();
                     parentLayout.rebuildFragments(INavigationLayout.REBUILD_FLAG_REBUILD_LAST);
                     listView.getLayoutManager().onRestoreInstanceState(recyclerViewState);
                 }
-            } else if (key.equals(NyaConfig.typeface.getKey())) {
+            } else if (key.equals(SinConfig.typeface.getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getHidePremiumSection().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getHidePremiumSection().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getHideHelpSection().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getHideHelpSection().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getAlwaysShowDownloadIcon().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getAlwaysShowDownloadIcon().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getShowStickersRowToplevel().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getShowStickersRowToplevel().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getMainTabsShowTitles().getKey())) {
-                NyaConfig.INSTANCE.getMainTabsHideTitles().setConfigBool(!(boolean) newValue);
+            } else if (key.equals(SinConfig.INSTANCE.getMainTabsShowTitles().getKey())) {
+                SinConfig.INSTANCE.getMainTabsHideTitles().setConfigBool(!(boolean) newValue);
                 reloadUI(0);
-            } else if (key.equals(NyaConfig.INSTANCE.getMainTabsAlignment().getKey())
-                    || key.equals(NyaConfig.INSTANCE.getMainTabsShowSearch().getKey())
-                    || key.equals(NyaConfig.INSTANCE.getMainTabsSettingsOnNegativeOne().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getMainTabsAlignment().getKey())
+                    || key.equals(SinConfig.INSTANCE.getMainTabsShowSearch().getKey())
+                    || key.equals(SinConfig.INSTANCE.getMainTabsSettingsOnNegativeOne().getKey())) {
                 reloadUI(0);
-            } else if (key.equals(NyaConfig.INSTANCE.getMainTabsHidePermissionWarning().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getMainTabsHidePermissionWarning().getKey())) {
                 NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.contactsPermissionBadgeCheck);
-            } else if (key.equals(NyaConfig.INSTANCE.getHideBottomNavigationBar().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getHideBottomNavigationBar().getKey())) {
                 checkMainTabsRows();
                 reloadUI(0);
             }
@@ -380,23 +380,23 @@ public class NekoAppearanceSettingsActivity extends BaseNekoXSettingsActivity {
             }
             switch (idx) {
                 case 1:
-                    NyaConfig.INSTANCE.getMainTabsShowNews().toggleConfigBool();
+                    SinConfig.INSTANCE.getMainTabsShowNews().toggleConfigBool();
                     break;
                 case 2:
                     MainTabsHelper.setContactsTabShown(!MainTabsHelper.isContactsTabShown());
                     break;
                 case 3: {
                     boolean next = !MainTabsHelper.isCallsTabShown();
-                    NyaConfig.INSTANCE.getMainTabsShowCalls().setConfigBool(next);
+                    SinConfig.INSTANCE.getMainTabsShowCalls().setConfigBool(next);
                     getUserConfig().setShowCallsTab(next);
                     NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.callTabsVisibleToggled);
                     break;
                 }
                 case 4:
-                    NyaConfig.INSTANCE.getMainTabsShowSettings().toggleConfigBool();
+                    SinConfig.INSTANCE.getMainTabsShowSettings().toggleConfigBool();
                     break;
                 case 5:
-                    NyaConfig.INSTANCE.getMainTabsShowProfile().toggleConfigBool();
+                    SinConfig.INSTANCE.getMainTabsShowProfile().toggleConfigBool();
                     break;
             }
             updateStates();
@@ -458,7 +458,7 @@ public class NekoAppearanceSettingsActivity extends BaseNekoXSettingsActivity {
             bar.setDelegate(new SeekBarView.SeekBarViewDelegate() {
                 @Override
                 public void onSeekBarDrag(boolean stop, float progress) {
-                    NyaConfig.INSTANCE.getMainTabsButtonWidth().setConfigInt(Math.round(progress * 100f));
+                    SinConfig.INSTANCE.getMainTabsButtonWidth().setConfigInt(Math.round(progress * 100f));
                     invalidate();
                     if (stop) {
                         reloadUI(0);
@@ -497,7 +497,7 @@ public class NekoAppearanceSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private void checkMainTabsRows() {
-        boolean hideBottomNavigationBar = NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool();
+        boolean hideBottomNavigationBar = SinConfig.INSTANCE.getHideBottomNavigationBar().Bool();
         AbstractConfigCell[] visualRows = new AbstractConfigCell[]{
                 mainTabsSwitchesRow,
                 mainTabsShowTitlesRow,
@@ -547,7 +547,7 @@ public class NekoAppearanceSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private boolean isCentered() {
-        return NyaConfig.INSTANCE.getCenterActionBarTitle().Bool() && NyaConfig.INSTANCE.getCenterActionBarTitleType().Int() != 3;
+        return SinConfig.INSTANCE.getCenterActionBarTitle().Bool() && SinConfig.INSTANCE.getCenterActionBarTitleType().Int() != 3;
     }
 
     private void animateActionBarUpdate(BaseNekoXSettingsActivity fragment) {

@@ -38,7 +38,7 @@ import androidx.core.content.ContextCompat;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.R;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.MonetHelper;
 import org.telegram.messenger.Utilities;
 import org.telegram.ui.ActionBar.Theme;
@@ -133,7 +133,7 @@ public class Switch extends View implements Theme.Colorable {
         checkDrawable = ContextCompat.getDrawable(context, R.drawable.floating_check).mutate();
         checkDrawable.setColorFilter(new PorterDuffColorFilter(Theme.getColor(trackCheckedColorKey, resourcesProvider), PorterDuff.Mode.MULTIPLY));
 
-        setHapticFeedbackEnabled(!NyaConfig.disableVibration.Bool());
+        setHapticFeedbackEnabled(!SinConfig.disableVibration.Bool());
     }
 
     @Keep
@@ -405,7 +405,7 @@ public class Switch extends View implements Theme.Colorable {
             return;
         }
 
-        int switchStyle = NyaConfig.INSTANCE.getSwitchStyle().Int();
+        int switchStyle = SinConfig.INSTANCE.getSwitchStyle().Int();
         if (switchStyle != SWITCH_STYLE_DEFAULT) {
             drawCustomSwitch(canvas, switchStyle);
             return;

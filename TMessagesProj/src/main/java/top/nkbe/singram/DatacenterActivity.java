@@ -1,5 +1,5 @@
 package top.nkbe.singram;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 import static org.telegram.messenger.LocaleController.getString;
 
@@ -80,7 +80,7 @@ public class DatacenterActivity extends BaseNekoSettingsActivity implements Noti
     @Override
     protected void onItemClick(View view, int position, float x, float y) {
         if (position > datacentersRow && position < datacenters2Row) {
-            var datacenterInfo = NyaConfig.datacenterInfos.get(position - datacentersRow - 1);
+            var datacenterInfo = SinConfig.datacenterInfos.get(position - datacentersRow - 1);
             if (datacenterInfo.checking) {
                 return;
             }
@@ -104,12 +104,12 @@ public class DatacenterActivity extends BaseNekoSettingsActivity implements Noti
         rowCount += 5;
         datacenters2Row = rowCount++;
 
-        for (var datacenterInfo : NyaConfig.datacenterInfos) {
+        for (var datacenterInfo : SinConfig.datacenterInfos) {
             checkDatacenter(datacenterInfo, false);
         }
     }
 
-    private void checkDatacenter(NyaConfig.DatacenterInfo datacenterInfo, boolean force) {
+    private void checkDatacenter(SinConfig.DatacenterInfo datacenterInfo, boolean force) {
         if (datacenterInfo.checking) {
             return;
         }
@@ -117,7 +117,7 @@ public class DatacenterActivity extends BaseNekoSettingsActivity implements Noti
             return;
         }
         datacenterInfo.checking = true;
-        int position = datacentersRow + NyaConfig.datacenterInfos.indexOf(datacenterInfo) + 1;
+        int position = datacentersRow + SinConfig.datacenterInfos.indexOf(datacenterInfo) + 1;
         if (force) {
             listAdapter.notifyItemChanged(position);
         }
@@ -173,7 +173,7 @@ public class DatacenterActivity extends BaseNekoSettingsActivity implements Noti
                 }
                 case Integer.MAX_VALUE: {
                     DatacenterCell cell = (DatacenterCell) holder.itemView;
-                    cell.setDC(NyaConfig.datacenterInfos.get(position - datacentersRow - 1), position + 1 != datacenters2Row);
+                    cell.setDC(SinConfig.datacenterInfos.get(position - datacentersRow - 1), position + 1 != datacenters2Row);
                     break;
                 }
             }
@@ -199,7 +199,7 @@ public class DatacenterActivity extends BaseNekoSettingsActivity implements Noti
         public boolean isEnabled(RecyclerView.ViewHolder holder) {
             var position = holder.getAdapterPosition();
             if (position > datacentersRow && position < datacenters2Row) {
-                var datacenterInfo = NyaConfig.datacenterInfos.get(position - datacentersRow - 1);
+                var datacenterInfo = SinConfig.datacenterInfos.get(position - datacentersRow - 1);
                 return !datacenterInfo.checking;
             } else {
                 return super.isEnabled(holder);
@@ -312,7 +312,7 @@ public class DatacenterActivity extends BaseNekoSettingsActivity implements Noti
 
         private final TextView textView;
         private final TextView valueTextView;
-        private NyaConfig.DatacenterInfo currentInfo;
+        private SinConfig.DatacenterInfo currentInfo;
 
         private boolean needDivider;
 
@@ -346,7 +346,7 @@ public class DatacenterActivity extends BaseNekoSettingsActivity implements Noti
             super.onMeasure(MeasureSpec.makeMeasureSpec(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.EXACTLY), MeasureSpec.makeMeasureSpec(AndroidUtilities.dp(64) + (needDivider ? 1 : 0), MeasureSpec.EXACTLY));
         }
 
-        public void setDC(NyaConfig.DatacenterInfo info, boolean divider) {
+        public void setDC(SinConfig.DatacenterInfo info, boolean divider) {
             textView.setText(String.format(Locale.US, "DC%d %s, %s", info.id, getDCName(info.id), getDCLocation(info.id)));
             currentInfo = info;
             needDivider = divider;

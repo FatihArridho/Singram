@@ -65,7 +65,7 @@ import java.util.LinkedList;
 import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.stream.Collectors;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 import java.util.List;
 import java.util.Locale;
@@ -1830,7 +1830,7 @@ public class SharedConfig {
             return overrideDevicePerformanceClass;
         }
         if (devicePerformanceClass == -1) {
-            switch (NyaConfig.INSTANCE.getPerformanceClass().Int()) {
+            switch (SinConfig.INSTANCE.getPerformanceClass().Int()) {
                 case 1:
                     devicePerformanceClass = PERFORMANCE_CLASS_HIGH;
                     break;

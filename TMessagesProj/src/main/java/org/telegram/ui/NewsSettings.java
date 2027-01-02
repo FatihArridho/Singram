@@ -23,7 +23,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.translate.Translator;
 
 /**
@@ -106,7 +106,7 @@ public class NewsSettings {
     }
 
     private static boolean useLocalTranslateSettings(int account) {
-        return !MessagesController.getInstance(account).newsTranslationAllowed() && NyaConfig.translationProvider.Int() != Translator.providerTelegram;
+        return !MessagesController.getInstance(account).newsTranslationAllowed() && SinConfig.translationProvider.Int() != Translator.providerTelegram;
     }
 
     /** A server answer: it replaces the cache. Any thread. */

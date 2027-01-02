@@ -200,7 +200,7 @@ import top.nkbe.singram.translate.Translator;
 import top.nkbe.singram.translate.TranslatorKt;
 import top.nkbe.singram.utils.AlertUtil;
 import top.nkbe.singram.utils.AndroidUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 import java.util.Objects;
 
@@ -2500,7 +2500,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
         };
         selectedTextView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
 
-        layouts[0] = photoLayout = new ChatAttachAlertPhotoLayout(this, context, forceDarkTheme, needCamera && !NyaConfig.INSTANCE.getDisableAttachCamera().Bool(), resourcesProvider);
+        layouts[0] = photoLayout = new ChatAttachAlertPhotoLayout(this, context, forceDarkTheme, needCamera && !SinConfig.INSTANCE.getDisableAttachCamera().Bool(), resourcesProvider);
         photoLayout.setTranslationX(0);
         currentAttachLayout = photoLayout;
         selectedId = 1;
@@ -3610,7 +3610,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
                     AndroidUtilities.shakeView(captionLimitView);
                     AndroidUtilities.shakeView(topCaptionLimitView);
                     try {
-                        if (!NyaConfig.disableVibration.Bool()) writeButton.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                        if (!SinConfig.disableVibration.Bool()) writeButton.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                     } catch (Exception ignored) {}
                     if (!MessagesController.getInstance(currentAccount).premiumFeaturesBlocked() && MessagesController.getInstance(currentAccount).config.captionLengthLimitPremium.get() > codepointCount) {
                         showCaptionLimitBulletin(parentFragment);
@@ -3640,9 +3640,9 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
                 } else {
                     boolean shownDialog = false;
                     if (currentAttachLayout == photoLayout || currentAttachLayout == photoPreviewLayout) {
-                        shownDialog = sendPressed(!NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, effectId, isCaptionAbove());
+                        shownDialog = sendPressed(!SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, effectId, isCaptionAbove());
                     } else {
-                        if (!currentAttachLayout.sendSelectedItems(!NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, effectId, isCaptionAbove())) {
+                        if (!currentAttachLayout.sendSelectedItems(!SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, effectId, isCaptionAbove())) {
                             allowPassConfirmationAlert = true;
                             dismiss();
                         }
@@ -3976,7 +3976,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
                 });
             }
             if (editingMessageObject == null && !self) {
-                boolean sendWithoutSoundNax = NyaConfig.INSTANCE.getSilentMessageByDefault().Bool();
+                boolean sendWithoutSoundNax = SinConfig.INSTANCE.getSilentMessageByDefault().Bool();
                 options.add(sendWithoutSoundNax ? R.drawable.input_notify_on : R.drawable.input_notify_off, sendWithoutSoundNax ? getString(R.string.SendWithSound) : getString(R.string.SendWithoutSound), () -> {
                     final long effectId = messageSendPreview != null ? messageSendPreview.getSelectedEffect() : 0;
                     writeButton.setEffect(ChatAttachAlert.this.effectId = effectId);
@@ -4092,7 +4092,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
             messageSendPreview.show();
 
             try {
-                if (!NyaConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                if (!SinConfig.disableVibration.Bool()) view.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
             } catch (Exception ignored) {}
 
             return true;
@@ -4298,7 +4298,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
             AndroidUtilities.shakeView(captionLimitView);
             AndroidUtilities.shakeView(topCaptionLimitView);
             try {
-                if (!NyaConfig.disableVibration.Bool()) writeButton.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                if (!SinConfig.disableVibration.Bool()) writeButton.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
             } catch (Exception ignored) {}
 
             if (!MessagesController.getInstance(currentAccount).premiumFeaturesBlocked() && MessagesController.getInstance(currentAccount).config.captionLengthLimitPremium.get() > codepointCount) {
@@ -4319,9 +4319,9 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
             }, resourcesProvider));
         } else {
             if (currentAttachLayout == photoLayout || currentAttachLayout == photoPreviewLayout) {
-                sendPressed(!NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, effectId, isCaptionAbove());
+                sendPressed(!SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, effectId, isCaptionAbove());
             } else {
-                if (!currentAttachLayout.sendSelectedItems(!NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, effectId, isCaptionAbove())) {
+                if (!currentAttachLayout.sendSelectedItems(!SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, effectId, isCaptionAbove())) {
                     allowPassConfirmationAlert = true;
                     dismiss();
                 }
@@ -8362,7 +8362,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
 
     private boolean shownAiButton;
     private void showAiButton(boolean show_) {
-        final boolean show = show_ && (baseFragment instanceof ChatActivity && !((ChatActivity) baseFragment).isSecretChat()) && !NyaConfig.INSTANCE.getDisableAiEditor().Bool();
+        final boolean show = show_ && (baseFragment instanceof ChatActivity && !((ChatActivity) baseFragment).isSecretChat()) && !SinConfig.INSTANCE.getDisableAiEditor().Bool();
 
         if (shownAiButton == show) return;
         if (show) {
@@ -8576,7 +8576,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
                     if (position == galleryButton) {
                         attachButton.setTextAndIcon(1, getString(R.string.ChatGallery), GlassTabView.TabAnimation.GALLERY);
                         attachButton.setTag(1);
-                        err = NyaConfig.disableInstantCamera.Bool() ? !checkPhotoAndDocumentsPermission(mContext) : !checkPhotoAndCameraPermission(mContext);
+                        err = SinConfig.disableInstantCamera.Bool() ? !checkPhotoAndDocumentsPermission(mContext) : !checkPhotoAndCameraPermission(mContext);
                     } else if (position == moneyButton) {
                         attachButton.setTextAndIcon(LAYOUT_TYPE_MONEY, getString(R.string.WalletAttachMoney), GlassTabView.TabAnimation.GRAM);
                         attachButton.setTag(LAYOUT_TYPE_MONEY);
@@ -8622,7 +8622,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
                     }
                     naturalWidths.put(position, (int) attachButton.glassTabView.measureAttachTabWidth());
                     attachButton.glassTabView.setAdditionalWidth(getAdditionalWidth(position));
-                    final boolean showPermErr = err && !NyaConfig.INSTANCE.getHideAttachPermissionBadge().Bool();
+                    final boolean showPermErr = err && !SinConfig.INSTANCE.getHideAttachPermissionBadge().Bool();
                     attachButton.glassTabView.setCounter(showPermErr ? "!" : null, showPermErr, false);
                     attachButton.glassTabView.setPremiumBadge(needPremium && !UserConfig.getInstance(currentAccount).isPremium());
                     // a recycled button (a rebind of all, e.g. after a permission prompt) takes this tab's selection
@@ -8665,7 +8665,7 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
         @Override
         public int getItemCount() {
             int count = buttonsCount;
-            if (NyaConfig.INSTANCE.getChatAttachShowBots().Bool() && editingMessageObject == null && baseFragment instanceof ChatActivity && !isPollAttach) {
+            if (SinConfig.INSTANCE.getChatAttachShowBots().Bool() && editingMessageObject == null && baseFragment instanceof ChatActivity && !isPollAttach) {
                 count += MediaDataController.getInstance(currentAccount).inlineBots.size();
             }
             return count;
@@ -8738,37 +8738,37 @@ public class ChatAttachAlert extends AttachSheetDialog implements NotificationCe
                 TLGen_Chat chat = baseFragment instanceof ChatActivity ? ((ChatActivity) baseFragment).getCurrentChat() : null;
                 final boolean paidUser = user != null && ((ChatActivity) baseFragment).getMessagesController().getSendPaidMessagesStars(user.id) > 0;
                 galleryButton = buttonsCount++;
-                if (NyaConfig.INSTANCE.getChatAttachShowDocument().Bool()) {
+                if (SinConfig.INSTANCE.getChatAttachShowDocument().Bool()) {
                     documentButton = buttonsCount++;
                 }
-                if (NyaConfig.INSTANCE.getChatAttachShowMoney().Bool() && MessagesController.getInstance(currentAccount).config.walletAvailable.get() && ((ChatActivity) baseFragment).getChatMode() == ChatActivity.MODE_DEFAULT && isMoneyTabRecipient(user)) {
+                if (SinConfig.INSTANCE.getChatAttachShowMoney().Bool() && MessagesController.getInstance(currentAccount).config.walletAvailable.get() && ((ChatActivity) baseFragment).getChatMode() == ChatActivity.MODE_DEFAULT && isMoneyTabRecipient(user)) {
                     moneyButton = buttonsCount++;
                 }
 
-                if (plainTextEnabled && NyaConfig.INSTANCE.getChatAttachShowLocation().Bool()) {
+                if (plainTextEnabled && SinConfig.INSTANCE.getChatAttachShowLocation().Bool()) {
                     locationButton = buttonsCount++;
                 }
-                if (plainTextEnabled && NyaConfig.INSTANCE.getChatAttachShowRich().Bool() && MessagesController.getInstance(currentAccount).richEditorAvailable() && !NyaConfig.INSTANCE.getDisableRichEditor().Bool()) {
+                if (plainTextEnabled && SinConfig.INSTANCE.getChatAttachShowRich().Bool() && MessagesController.getInstance(currentAccount).richEditorAvailable() && !SinConfig.INSTANCE.getDisableRichEditor().Bool()) {
                     richButton = buttonsCount++;
                 }
 
-                if (pollsEnabled && NyaConfig.INSTANCE.getChatAttachShowPoll().Bool()) {
+                if (pollsEnabled && SinConfig.INSTANCE.getChatAttachShowPoll().Bool()) {
                     pollButton = buttonsCount++;
                 }
-                if (plainTextEnabled && NyaConfig.INSTANCE.getChatAttachShowContact().Bool()) {
+                if (plainTextEnabled && SinConfig.INSTANCE.getChatAttachShowContact().Bool()) {
                     contactButton = buttonsCount++;
                 }
-                if (NyaConfig.INSTANCE.getChatAttachShowMusic().Bool()) {
+                if (SinConfig.INSTANCE.getChatAttachShowMusic().Bool()) {
                     musicButton = buttonsCount++;
                 }
-                if (todoEnabled && NyaConfig.INSTANCE.getChatAttachShowTodo().Bool() && UserConfig.getInstance(currentAccount).isPremium()) {
+                if (todoEnabled && SinConfig.INSTANCE.getChatAttachShowTodo().Bool() && UserConfig.getInstance(currentAccount).isPremium()) {
                     todoButton = buttonsCount++;
                 }
-                if (NyaConfig.INSTANCE.getChatAttachShowQuickReplies().Bool() && baseFragment instanceof ChatActivity && ((ChatActivity) baseFragment).getChatMode() == 0 && user != null && !paidUser && !user.bot && QuickRepliesController.getInstance(currentAccount).hasReplies()) {
+                if (SinConfig.INSTANCE.getChatAttachShowQuickReplies().Bool() && baseFragment instanceof ChatActivity && ((ChatActivity) baseFragment).getChatMode() == 0 && user != null && !paidUser && !user.bot && QuickRepliesController.getInstance(currentAccount).hasReplies()) {
                     quickRepliesButton = buttonsCount++;
                 }
 
-                if (NyaConfig.INSTANCE.getChatAttachShowBots().Bool() && (photosEnabled || videosEnabled) && !paidUser && (chat == null || !ChatObject.isMonoForum(chat))) {
+                if (SinConfig.INSTANCE.getChatAttachShowBots().Bool() && (photosEnabled || videosEnabled) && !paidUser && (chat == null || !ChatObject.isMonoForum(chat))) {
                     if (baseFragment instanceof ChatActivity && !((ChatActivity) baseFragment).isInScheduleMode() && !((ChatActivity) baseFragment).isSecretChat() && ((ChatActivity) baseFragment).getChatMode() != ChatActivity.MODE_QUICK_REPLIES) {
                         ChatActivity chatActivity = (ChatActivity) baseFragment;
 

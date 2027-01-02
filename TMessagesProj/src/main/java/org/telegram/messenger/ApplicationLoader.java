@@ -64,7 +64,7 @@ import java.util.Locale;
 import java.util.concurrent.CountDownLatch;
 
 import top.nkbe.singram.utils.AndroidUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.filters.AyuFilter;
 import top.nkbe.singram.helpers.NetworkConnectivityHelper;
 import top.nkbe.singram.helpers.PushKeepAliveHelper;
@@ -289,7 +289,7 @@ public class ApplicationLoader extends Application {
         }
 
         SharedConfig.loadConfig();
-        NyaConfig.init();
+        SinConfig.init();
         SharedPrefsHelper.init(applicationContext);
         boolean enableDiagnostics = AndroidUtil.shouldEnableCrashlytics();
         FirebaseCrashlytics.getInstance().setCrashlyticsCollectionEnabled(enableDiagnostics);
@@ -488,7 +488,7 @@ public class ApplicationLoader extends Application {
             }
         }
         return PushKeepAliveHelper.shouldRunKeepAliveService(
-            NyaConfig.INSTANCE.getPushServiceType().Int(),
+            SinConfig.INSTANCE.getPushServiceType().Int(),
             anyEnabled,
             anyExplicit
         );
@@ -545,8 +545,8 @@ public class ApplicationLoader extends Application {
             if (keepAliveEnabled && !deferImmediateServiceStart) {
                 boolean useForeground = PushKeepAliveHelper.shouldUseForegroundService(
                     SDK_INT,
-                    NyaConfig.INSTANCE.getPushServiceType().Int(),
-                    NyaConfig.INSTANCE.getPushServiceTypeInAppDialog().Bool(),
+                    SinConfig.INSTANCE.getPushServiceType().Int(),
+                    SinConfig.INSTANCE.getPushServiceTypeInAppDialog().Bool(),
                     false
                 );
                 boolean inForeground = ForegroundDetector.getInstance() != null && ForegroundDetector.getInstance().isForeground();

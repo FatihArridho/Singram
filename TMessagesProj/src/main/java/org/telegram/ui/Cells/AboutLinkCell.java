@@ -70,7 +70,7 @@ import java.util.concurrent.atomic.AtomicReference;
 
 import kotlin.Unit;
 import top.nkbe.singram.ui.BottomBuilder;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class AboutLinkCell extends FrameLayout implements Theme.Colorable {
 
@@ -421,7 +421,7 @@ public class AboutLinkCell extends FrameLayout implements Theme.Colorable {
                 }
 
                 try {
-                    if (!NyaConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                    if (!SinConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                 } catch (Exception ignore) {}
 
                 final Layout layout = pressedLinkLayout;
@@ -732,7 +732,7 @@ public class AboutLinkCell extends FrameLayout implements Theme.Colorable {
             textLayout = makeTextLayout(stringBuilder, maxWidth);
             shouldExpand = textLayout.getLineCount() >= 4; // && valueTextView.getVisibility() != View.VISIBLE;
 
-            if (NyaConfig.INSTANCE.getShowFullAbout().Bool() && shouldExpand) {
+            if (SinConfig.INSTANCE.getShowFullAbout().Bool() && shouldExpand) {
                 shouldExpand = false;
             }
 

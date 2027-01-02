@@ -202,7 +202,7 @@ import kotlin.Unit;
 import top.nkbe.singram.ui.BottomBuilder;
 import top.nkbe.singram.utils.AlertUtil;
 import top.nkbe.singram.utils.ProxyUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 @SuppressWarnings("unchecked")
 public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, NotificationCenter.NotificationCenterDelegate, DialogCell.DialogCellDelegate, RecyclerListView.SectionContentAboveTop {
@@ -1303,9 +1303,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
                     return object;
                 }
             }
-            if (mediaPages[0].selectedType == 0 && (closing ? (top.nkbe.singram.config.NyaConfig.INSTANCE.getScrollToSeenPhotoOnClose().Bool() || (firstVisiblePosition >= 0 && lastVisiblePosition >= 0)) : (firstVisiblePosition >= 0 && lastVisiblePosition >= 0))) {
+            if (mediaPages[0].selectedType == 0 && (closing ? (top.nkbe.singram.config.SinConfig.INSTANCE.getScrollToSeenPhotoOnClose().Bool() || (firstVisiblePosition >= 0 && lastVisiblePosition >= 0)) : (firstVisiblePosition >= 0 && lastVisiblePosition >= 0))) {
                 int position = photoVideoAdapter.getPositionForIndex(index);
-                if (closing && top.nkbe.singram.config.NyaConfig.INSTANCE.getScrollToSeenPhotoOnClose().Bool() && position >= 0) {
+                if (closing && top.nkbe.singram.config.SinConfig.INSTANCE.getScrollToSeenPhotoOnClose().Bool() && position >= 0) {
                     mediaPages[0].layoutManager.scrollToPositionWithOffset(position, 0);
                     delegate.scrollToSharedMedia();
                 } else if (position <= firstVisiblePosition) {
@@ -1543,14 +1543,14 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             main_tab = null;
         }
         if (initialTab == TAB_GIFTS || initialTab == TAB_RECOMMENDED_CHANNELS || initialTab == TAB_SAVED_DIALOGS || initialTab == TAB_COMMON_GROUPS) {
-            this.initialTab = NyaConfig.INSTANCE.getPreferCommonGroupsTab().Bool() && initialTab == TAB_GIFTS && userInfo != null && userInfo.common_chats_count > 0 ? TAB_COMMON_GROUPS : initialTab;
+            this.initialTab = SinConfig.INSTANCE.getPreferCommonGroupsTab().Bool() && initialTab == TAB_GIFTS && userInfo != null && userInfo.common_chats_count > 0 ? TAB_COMMON_GROUPS : initialTab;
         } else if (user != null && user.bot && user.bot_has_main_app && user.bot_can_edit) {
             this.initialTab = TAB_BOT_PREVIEWS;
         } else if (userInfo != null && userInfo.bot_info != null && userInfo.bot_info.has_preview_medias) {
             this.initialTab = TAB_STORIES;
         } else if (main_tab == TLGen_ProfileTab.profileTabPosts && (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView())) {
             this.initialTab = TAB_STORIES;
-        } else if (main_tab == TLGen_ProfileTab.profileTabGifts && (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0 && !NyaConfig.INSTANCE.getPreferCommonGroupsTab().Bool())) {
+        } else if (main_tab == TLGen_ProfileTab.profileTabGifts && (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0 && !SinConfig.INSTANCE.getPreferCommonGroupsTab().Bool())) {
             this.initialTab = TAB_GIFTS;
         } else if (main_tab == TLGen_ProfileTab.profileTabFiles && (hasMedia[1] == -1 || hasMedia[1] > 0)) {
             this.initialTab = TAB_FILES;
@@ -1562,9 +1562,9 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             this.initialTab = TAB_AUDIO;
         } else if (main_tab == TLGen_ProfileTab.profileTabVoice && (hasMedia[2] == -1 || hasMedia[2] > 0)) {
             this.initialTab = TAB_VOICE;
-        } else if (!NyaConfig.INSTANCE.getDisableStories().Bool() && (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView())) {
+        } else if (!SinConfig.INSTANCE.getDisableStories().Bool() && (userInfo != null && userInfo.stories_pinned_available || chatInfo != null && chatInfo.stories_pinned_available || isStoriesView())) {
             this.initialTab = getInitialTab();
-        } else if (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0 && !NyaConfig.INSTANCE.getPreferCommonGroupsTab().Bool()) {
+        } else if (userInfo != null && userInfo.stargifts_count > 0 || chatInfo != null && chatInfo.stargifts_count > 0 && !SinConfig.INSTANCE.getPreferCommonGroupsTab().Bool()) {
             this.initialTab = getInitialTabWithGifts(ChatObject.isChannelAndNotMegaGroup(parent.getMessagesController().getChat(-did)));
             fallbackTab = preloader.areMediaCountsLoaded() ? -1 : this.initialTab;
         } else if (initialTab != -1 && topicId == 0) {
@@ -3411,7 +3411,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
     }
 
     protected boolean includeStories() {
-        return !NyaConfig.INSTANCE.getDisableStories().Bool();
+        return !SinConfig.INSTANCE.getDisableStories().Bool();
 //        return true;
     }
 
@@ -6333,7 +6333,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
         boolean hasEditBotPreviews = user != null && user.bot && user.bot_has_main_app && user.bot_can_edit;
         boolean hasBotPreviews = user != null && user.bot && !user.bot_can_edit && (userInfo != null && userInfo.bot_info != null && userInfo.bot_info.has_preview_medias) && !hasEditBotPreviews;
         boolean hasStories = (DialogObject.isUserDialog(dialog_id) || DialogObject.isChatDialog(dialog_id)) && !DialogObject.isEncryptedDialog(dialog_id) && (userInfo != null && userInfo.stories_pinned_available || info != null && info.stories_pinned_available || isStoriesView()) && includeStories();
-        hasStories = !NyaConfig.INSTANCE.getDisableStories().Bool() && hasStories;
+        hasStories = !SinConfig.INSTANCE.getDisableStories().Bool() && hasStories;
         boolean hasGifts = giftsContainer != null && (userInfo != null && userInfo.stargifts_count > 0 || info != null && info.stargifts_count > 0);
         final TLGen_ProfileTab main_tab = info != null ? info.main_tab : userInfo != null ? userInfo.main_tab : null;
         int changed = 0;
@@ -6447,7 +6447,7 @@ public class SharedMediaLayout extends FrameLayout implements Theme.Colorable, N
             }
             if (hasBotPreviews) {
                 tabs.add(new Pair(TAB_STORIES, getString(R.string.ProfileBotPreviewTab)));
-            } else if (!NyaConfig.INSTANCE.getDisableStories().Bool() && ((DialogObject.isUserDialog(dialog_id) || DialogObject.isChatDialog(dialog_id)) && !DialogObject.isEncryptedDialog(dialog_id) && (userInfo != null && userInfo.stories_pinned_available || info != null && info.stories_pinned_available || isStoriesView()) && includeStories())) {
+            } else if (!SinConfig.INSTANCE.getDisableStories().Bool() && ((DialogObject.isUserDialog(dialog_id) || DialogObject.isChatDialog(dialog_id)) && !DialogObject.isEncryptedDialog(dialog_id) && (userInfo != null && userInfo.stories_pinned_available || info != null && info.stories_pinned_available || isStoriesView()) && includeStories())) {
                 if (isArchivedOnlyStoriesView()) {
                     tabs.add(new Pair(TAB_ARCHIVED_STORIES, getString(R.string.ProfileArchivedStories)));
                     scrollSlidingTextTabStrip.animationDuration = 420;

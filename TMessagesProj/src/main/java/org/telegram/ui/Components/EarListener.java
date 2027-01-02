@@ -21,7 +21,7 @@ import org.telegram.messenger.SharedConfig;
 import org.telegram.messenger.voip.VoIPService;
 import org.telegram.ui.PhotoViewer;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class EarListener implements SensorEventListener {
 
@@ -53,7 +53,7 @@ public class EarListener implements SensorEventListener {
         }
 
         powerManager = (PowerManager) ApplicationLoader.applicationContext.getSystemService(Context.POWER_SERVICE);
-        proximityWakeLock = NyaConfig.disableProximityEvents.Bool() ? null : powerManager.newWakeLock(0x00000020, "telegram:proximity_lock2");
+        proximityWakeLock = SinConfig.disableProximityEvents.Bool() ? null : powerManager.newWakeLock(0x00000020, "telegram:proximity_lock2");
 
         audioManager = (AudioManager) ApplicationLoader.applicationContext.getSystemService(Context.AUDIO_SERVICE);
     }
@@ -287,7 +287,7 @@ public class EarListener implements SensorEventListener {
     }
 
     private boolean isNearToSensor(float value) {
-        return !NyaConfig.disableProximityEvents.Bool() && value < 5.0f && value != proximitySensor.getMaximumRange();
+        return !SinConfig.disableProximityEvents.Bool() && value < 5.0f && value != proximitySensor.getMaximumRange();
     }
 
     @Override

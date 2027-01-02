@@ -29,7 +29,7 @@ import java.util.ArrayList;
 import org.telegram.messenger.FileLog;
 import java.util.HashSet;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public abstract class ViewPagerActivity extends BaseFragment {
     protected final SparseArray<FragmentState> fragmentsArr = new SparseArray<>();
@@ -213,7 +213,7 @@ public abstract class ViewPagerActivity extends BaseFragment {
     public void clearViews() {
         if (viewPager != null) {
             final int count = getFragmentsCount();
-            initialFragmentPosition = NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool() ? getStartPosition() : viewPager.getCurrentPosition();
+            initialFragmentPosition = SinConfig.INSTANCE.getHideBottomNavigationBar().Bool() ? getStartPosition() : viewPager.getCurrentPosition();
             if (initialFragmentPosition < 0 || initialFragmentPosition >= count) {
                 initialFragmentPosition = getStartPosition();
             }

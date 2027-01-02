@@ -49,7 +49,7 @@ import top.nkbe.singram.config.cell.ConfigCellHeader;
 import top.nkbe.singram.config.cell.ConfigCellSelectBox;
 import top.nkbe.singram.config.cell.ConfigCellTextCheck;
 import top.nkbe.singram.ui.PopupBuilder;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 @SuppressLint("RtlHardcoded")
 @SuppressWarnings("unused")
@@ -80,7 +80,7 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
 
     // General
     private final AbstractConfigCell headerGeneral = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.General)));
-    private final AbstractConfigCell backAnimationStyleRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.INSTANCE.getBackAnimationStyle(),
+    private final AbstractConfigCell backAnimationStyleRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.INSTANCE.getBackAnimationStyle(),
             Build.VERSION.SDK_INT >= 34 ? new String[]{
                     getString(R.string.BackAnimationClassic),
                     getString(R.string.BackAnimationSpring),
@@ -89,27 +89,27 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
                     getString(R.string.BackAnimationClassic),
                     getString(R.string.BackAnimationSpring),
             }, null));
-    private final AbstractConfigCell springAnimationCrossfadeRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getSpringAnimationCrossfade()));
-    private final AbstractConfigCell splashScreenRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.enableSplashScreen, getString(R.string.EnableSplashScreenDesc)));
-    private final AbstractConfigCell localPremiumRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.localPremium));
-    private final AbstractConfigCell unlimitedPinnedDialogsRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.unlimitedPinnedDialogs, getString(R.string.UnlimitedPinnedDialogsAbout)));
-    private final AbstractConfigCell unlimitedFavedStickersRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.unlimitedFavedStickers, getString(R.string.UnlimitedFavoredStickersAbout)));
+    private final AbstractConfigCell springAnimationCrossfadeRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getSpringAnimationCrossfade()));
+    private final AbstractConfigCell splashScreenRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.enableSplashScreen, getString(R.string.EnableSplashScreenDesc)));
+    private final AbstractConfigCell localPremiumRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.localPremium));
+    private final AbstractConfigCell unlimitedPinnedDialogsRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.unlimitedPinnedDialogs, getString(R.string.UnlimitedPinnedDialogsAbout)));
+    private final AbstractConfigCell unlimitedFavedStickersRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.unlimitedFavedStickers, getString(R.string.UnlimitedFavoredStickersAbout)));
     private final AbstractConfigCell dividerGeneral = cellGroup.appendCell(new ConfigCellDivider());
 
     // Connections
     private final AbstractConfigCell headerConnection = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.Connection)));
-    private final AbstractConfigCell disableProxyWhenVpnEnabledRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getDisableProxyWhenVpnEnabled(), getString(R.string.DisableProxyWhenVpnEnabledDesc)));
-    private final AbstractConfigCell boostUploadRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.uploadBoost));
-    private final AbstractConfigCell enhancedFileLoaderRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.enhancedFileLoader, new String[]{
+    private final AbstractConfigCell disableProxyWhenVpnEnabledRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getDisableProxyWhenVpnEnabled(), getString(R.string.DisableProxyWhenVpnEnabledDesc)));
+    private final AbstractConfigCell boostUploadRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.uploadBoost));
+    private final AbstractConfigCell enhancedFileLoaderRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.enhancedFileLoader, new String[]{
             getString(R.string.enhancedFileLoaderOff),
             getString(R.string.enhancedFileLoaderBalanced),
             getString(R.string.enhancedFileLoaderExtreme)
     }, new int[]{
-            NyaConfig.ENHANCED_LOADER_OFF,
-            NyaConfig.ENHANCED_LOADER_BALANCED,
-            NyaConfig.ENHANCED_LOADER_EXTREME
+            SinConfig.ENHANCED_LOADER_OFF,
+            SinConfig.ENHANCED_LOADER_BALANCED,
+            SinConfig.ENHANCED_LOADER_EXTREME
     }, null));
-    private final AbstractConfigCell maxConcurrentDownloadsRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.maxConcurrentDownloads, new String[]{
+    private final AbstractConfigCell maxConcurrentDownloadsRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.maxConcurrentDownloads, new String[]{
             "1",
             "2",
             "3",
@@ -126,11 +126,11 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
 
     // Media
     private final AbstractConfigCell headerMedia = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.MediaSettings)));
-    private final AbstractConfigCell audioEnhanceRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getNoiseSuppressAndVoiceEnhance()));
-    private final AbstractConfigCell sendMp4DocumentAsVideoRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getSendMp4DocumentAsVideo()));
-    private final AbstractConfigCell enhancedVideoBitrateRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getEnhancedVideoBitrate()));
+    private final AbstractConfigCell audioEnhanceRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getNoiseSuppressAndVoiceEnhance()));
+    private final AbstractConfigCell sendMp4DocumentAsVideoRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getSendMp4DocumentAsVideo()));
+    private final AbstractConfigCell enhancedVideoBitrateRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getEnhancedVideoBitrate()));
     private final AbstractConfigCell customAudioBitrateRow = cellGroup.appendCell(new ConfigCellCustom("customGroupVoipAudioBitrate", CellGroup.ITEM_TYPE_TEXT_SETTINGS_CELL, true));
-    private final AbstractConfigCell playerDecoderRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.INSTANCE.getPlayerDecoder(), new String[]{
+    private final AbstractConfigCell playerDecoderRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.INSTANCE.getPlayerDecoder(), new String[]{
             getString(R.string.VideoPlayerDecoderHardware),
             getString(R.string.VideoPlayerDecoderPreferHW),
             getString(R.string.VideoPlayerDecoderPreferSW),
@@ -139,36 +139,36 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
 
     // N-Config
     private final AbstractConfigCell headerNConfig = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.N_Config)));
-    private final AbstractConfigCell showRPCErrorRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getShowRPCError()));
-    private final AbstractConfigCell disableChoosingStickerRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.disableChoosingSticker));
+    private final AbstractConfigCell showRPCErrorRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getShowRPCError()));
+    private final AbstractConfigCell disableChoosingStickerRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.disableChoosingSticker));
     private final AbstractConfigCell disableFilteringRow = cellGroup.appendCell(new ConfigCellCustom("SensitiveDisableFiltering", CellGroup.ITEM_TYPE_TEXT_CHECK, true));
-    private final AbstractConfigCell devicePerformanceClassRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.INSTANCE.getPerformanceClass(), new String[]{
+    private final AbstractConfigCell devicePerformanceClassRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.INSTANCE.getPerformanceClass(), new String[]{
             getString(R.string.QualityAuto) + " [" + SharedConfig.getPerformanceClassName(SharedConfig.measureDevicePerformanceClass()) + "]",
             getString(R.string.PerformanceClassHigh),
             getString(R.string.PerformanceClassAverage),
             getString(R.string.PerformanceClassLow),
     }, null));
-    private final AbstractConfigCell allowScreenCaptureRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getAllowScreenCapture(), getString(R.string.AllowScreenCaptureNotice)));
-    private final AbstractConfigCell allowCopyProtectedContentRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getAllowCopyProtectedContent(), getString(R.string.AllowCopyProtectedContentNotice)));
-    private final AbstractConfigCell saveTTLMediaRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getSaveTTLMedia(), getString(R.string.SaveTTLMediaNotice)));
-    private final AbstractConfigCell compactChatInputRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getCompactChatInput(), getString(R.string.CompactChatInputNotice)));
+    private final AbstractConfigCell allowScreenCaptureRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getAllowScreenCapture(), getString(R.string.AllowScreenCaptureNotice)));
+    private final AbstractConfigCell allowCopyProtectedContentRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getAllowCopyProtectedContent(), getString(R.string.AllowCopyProtectedContentNotice)));
+    private final AbstractConfigCell saveTTLMediaRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getSaveTTLMedia(), getString(R.string.SaveTTLMediaNotice)));
+    private final AbstractConfigCell compactChatInputRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getCompactChatInput(), getString(R.string.CompactChatInputNotice)));
     private final AbstractConfigCell dividerNConfig = cellGroup.appendCell(new ConfigCellDivider());
 
     // Story
     private final AbstractConfigCell headerStory = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.Story)));
-    private final AbstractConfigCell disableStoriesRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getDisableStories()));
-    private final AbstractConfigCell hideFromHeaderRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideStoriesFromHeader()));
+    private final AbstractConfigCell disableStoriesRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getDisableStories()));
+    private final AbstractConfigCell hideFromHeaderRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideStoriesFromHeader()));
     private final AbstractConfigCell dividerStory = cellGroup.appendCell(new ConfigCellDivider());
 
     // Pangu
     private final AbstractConfigCell headerPangu = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.Pangu)));
-    private final AbstractConfigCell enablePanguOnReceivingRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getEnablePanguOnReceiving()));
-    private final AbstractConfigCell enablePanguOnSendingRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getEnablePanguOnSending()));
-    private final AbstractConfigCell enablePanguOnEditingRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getEnablePanguOnEditing()));
+    private final AbstractConfigCell enablePanguOnReceivingRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getEnablePanguOnReceiving()));
+    private final AbstractConfigCell enablePanguOnSendingRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getEnablePanguOnSending()));
+    private final AbstractConfigCell enablePanguOnEditingRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getEnablePanguOnEditing()));
     private final AbstractConfigCell panguInfoRow = cellGroup.appendCell(new ConfigCellCustom("PanguInfo", CellGroup.ITEM_TYPE_TEXT, false));
 
     public NekoExperimentalSettingsActivity() {
-        if (NyaConfig.INSTANCE.getBackAnimationStyle().Int() != ActionBarLayout.BACK_ANIMATION_SPRING) {
+        if (SinConfig.INSTANCE.getBackAnimationStyle().Int() != ActionBarLayout.BACK_ANIMATION_SPRING) {
             cellGroup.rows.remove(springAnimationCrossfadeRow);
         }
         checkStoriesRows();
@@ -188,13 +188,13 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
 
         // Cells: Set OnSettingChanged Callbacks
         cellGroup.callBackSettingsChanged = (key, newValue) -> {
-            if (key.equals(NyaConfig.INSTANCE.getDisableStories().getKey())) {
+            if (key.equals(SinConfig.INSTANCE.getDisableStories().getKey())) {
                 checkStoriesRows();
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.localPremium.getKey())) {
+            } else if (key.equals(SinConfig.localPremium.getKey())) {
                 NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.mainUserInfoChanged);
                 NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.reloadInterface);
-            } else if (key.equals(NyaConfig.INSTANCE.getBackAnimationStyle().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getBackAnimationStyle().getKey())) {
                 final int style = (int) newValue;
                 if (style != ActionBarLayout.BACK_ANIMATION_SPRING) {
                     if (cellGroup.rows.contains(springAnimationCrossfadeRow)) {
@@ -211,27 +211,27 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
                 }
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
                 addRowsToMap(cellGroup);
-            } else if (key.equals(NyaConfig.INSTANCE.getSpringAnimationCrossfade().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getSpringAnimationCrossfade().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getPerformanceClass().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getPerformanceClass().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getPlayerDecoder().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getPlayerDecoder().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getDisableProxyWhenVpnEnabled().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getDisableProxyWhenVpnEnabled().getKey())) {
                 ProxyUtil.checkVpnState();
-            } else if (key.equals(NyaConfig.INSTANCE.getHideStoriesFromHeader().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getHideStoriesFromHeader().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getEnablePanguOnReceiving().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getEnablePanguOnReceiving().getKey())) {
                 NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.reloadInterface);
-            } else if (key.equals(NyaConfig.enhancedFileLoader.getKey())) {
+            } else if (key.equals(SinConfig.enhancedFileLoader.getKey())) {
                 final int mode = (int) newValue;
-                if (mode == NyaConfig.ENHANCED_LOADER_BALANCED) {
+                if (mode == SinConfig.ENHANCED_LOADER_BALANCED) {
                     showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider())
                             .setTitle(getString(R.string.enhancedFileLoader))
                             .setMessage(getString(R.string.enhancedFileLoaderBalancedNotice))
                             .setPositiveButton(getString(R.string.OK), null)
                             .create());
-                } else if (mode == NyaConfig.ENHANCED_LOADER_EXTREME) {
+                } else if (mode == SinConfig.ENHANCED_LOADER_EXTREME) {
                     showDialog(new AlertDialog.Builder(getParentActivity(), getResourceProvider())
                             .setTitle(getString(R.string.enhancedFileLoader))
                             .setMessage(getString(R.string.enhancedFileLoaderExtremeNotice))
@@ -300,22 +300,22 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
             }, (i, __) -> {
                 switch (i) {
                     case 0:
-                        NyaConfig.customAudioBitrate.setConfigInt(32);
+                        SinConfig.customAudioBitrate.setConfigInt(32);
                         break;
                     case 1:
-                        NyaConfig.customAudioBitrate.setConfigInt(64);
+                        SinConfig.customAudioBitrate.setConfigInt(64);
                         break;
                     case 2:
-                        NyaConfig.customAudioBitrate.setConfigInt(128);
+                        SinConfig.customAudioBitrate.setConfigInt(128);
                         break;
                     case 3:
-                        NyaConfig.customAudioBitrate.setConfigInt(192);
+                        SinConfig.customAudioBitrate.setConfigInt(192);
                         break;
                     case 4:
-                        NyaConfig.customAudioBitrate.setConfigInt(256);
+                        SinConfig.customAudioBitrate.setConfigInt(256);
                         break;
                     case 5:
-                        NyaConfig.customAudioBitrate.setConfigInt(320);
+                        SinConfig.customAudioBitrate.setConfigInt(320);
                         break;
                 }
                 listAdapter.notifyItemChanged(position);
@@ -410,8 +410,8 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
             } else if (holder.itemView instanceof TextSettingsCell textSettingsCell) {
                 textSettingsCell.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
                 if (position == cellGroup.rows.indexOf(customAudioBitrateRow)) {
-                    String value = NyaConfig.customAudioBitrate.Int() + "kbps";
-                    if (NyaConfig.customAudioBitrate.Int() == 32)
+                    String value = SinConfig.customAudioBitrate.Int() + "kbps";
+                    if (SinConfig.customAudioBitrate.Int() == 32)
                         value += " (" + getString(R.string.Default) + ")";
                     textSettingsCell.setTextAndValue(getString(R.string.customGroupVoipAudioBitrate), value, true);
                 }
@@ -424,7 +424,7 @@ public class NekoExperimentalSettingsActivity extends BaseNekoXSettingsActivity 
     }
 
     private void checkStoriesRows() {
-        boolean disabled = NyaConfig.INSTANCE.getDisableStories().Bool();
+        boolean disabled = SinConfig.INSTANCE.getDisableStories().Bool();
         if (listAdapter == null) {
             if (disabled) {
                 cellGroup.rows.remove(hideFromHeaderRow);

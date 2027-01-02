@@ -536,21 +536,21 @@
     <string name="DefaultHlsVideoQualityLow">Lage kwaliteit (480p)</string>
 
     <!-- Ban by ID in ChatUsersActivity -->
-    <string name="NiaBanById">Verbannen op gebruikers-ID</string>
-    <string name="NiaBanByIdDialogTitle">Gebruiker verbannen op ID</string>
-    <string name="NiaBanByIdDialogMessage">Voer de numerieke ID van de gebruiker in. Het verbanningsverzoek gaat rechtstreeks naar de servers van Telegram.</string>
-    <string name="NiaBanByIdHint">bijv. 123456789</string>
-    <string name="NiaBanByIdConfirm">Gebruiker verbannen</string>
-    <string name="NiaBanByIdConfirmTitle">Verbanning bevestigen</string>
-    <string name="NiaBanByIdConfirmMessage">De gebruiker met ID %1$s verbannen?</string>
-    <string name="NiaBanByIdSuccess">De gebruiker met ID %1$s is verbannen.</string>
-    <string name="NiaBanByIdCannotBanSelf">Je kunt jezelf niet verbannen.</string>
-    <string name="NiaBanByIdCannotBanCreator">Je kunt de eigenaar van deze groep niet verbannen.</string>
-    <string name="NiaBanByIdInvalid">Voer een geldige numerieke ID groter dan 0 in.</string>
-    <string name="NiaBanByIdErrorNotParticipant">Deze gebruiker zit niet in de groep. Telegram staat niet toe dat je niet-leden verbant.</string>
-    <string name="NiaBanByIdErrorInvalidUser">Ongeldige gebruikers-ID of de gebruiker bestaat niet op Telegram.</string>
-    <string name="NiaBanByIdErrorAdminRequired">Je hebt onvoldoende beheerdersrechten om deze gebruiker te verbannen.</string>
-    <string name="NiaBanByIdServerError">Kan gebruiker niet verbannen: %1$s</string>
+    <string name="SinBanById">Verbannen op gebruikers-ID</string>
+    <string name="SinBanByIdDialogTitle">Gebruiker verbannen op ID</string>
+    <string name="SinBanByIdDialogMessage">Voer de numerieke ID van de gebruiker in. Het verbanningsverzoek gaat rechtstreeks naar de servers van Telegram.</string>
+    <string name="SinBanByIdHint">bijv. 123456789</string>
+    <string name="SinBanByIdConfirm">Gebruiker verbannen</string>
+    <string name="SinBanByIdConfirmTitle">Verbanning bevestigen</string>
+    <string name="SinBanByIdConfirmMessage">De gebruiker met ID %1$s verbannen?</string>
+    <string name="SinBanByIdSuccess">De gebruiker met ID %1$s is verbannen.</string>
+    <string name="SinBanByIdCannotBanSelf">Je kunt jezelf niet verbannen.</string>
+    <string name="SinBanByIdCannotBanCreator">Je kunt de eigenaar van deze groep niet verbannen.</string>
+    <string name="SinBanByIdInvalid">Voer een geldige numerieke ID groter dan 0 in.</string>
+    <string name="SinBanByIdErrorNotParticipant">Deze gebruiker zit niet in de groep. Telegram staat niet toe dat je niet-leden verbant.</string>
+    <string name="SinBanByIdErrorInvalidUser">Ongeldige gebruikers-ID of de gebruiker bestaat niet op Telegram.</string>
+    <string name="SinBanByIdErrorAdminRequired">Je hebt onvoldoende beheerdersrechten om deze gebruiker te verbannen.</string>
+    <string name="SinBanByIdServerError">Kan gebruiker niet verbannen: %1$s</string>
 
     <!-- Proxy Auto Acceleration -->
     <string name="ProxyAutoSpeedAcceleration">Snelste proxy automatisch kiezen</string>

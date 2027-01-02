@@ -536,21 +536,21 @@
     <string name="DefaultHlsVideoQualityLow">جودة منخفضة (480p)</string>
 
     <!-- Ban by ID in ChatUsersActivity -->
-    <string name="NiaBanById">الحظر بمعرّف المستخدم</string>
-    <string name="NiaBanByIdDialogTitle">حظر مستخدم بالمعرّف</string>
-    <string name="NiaBanByIdDialogMessage">أدخل المعرّف الرقمي للمستخدم. يُرسل طلب الحظر مباشرةً إلى خوادم Telegram.</string>
-    <string name="NiaBanByIdHint">مثال: 123456789</string>
-    <string name="NiaBanByIdConfirm">حظر المستخدم</string>
-    <string name="NiaBanByIdConfirmTitle">تأكيد الحظر</string>
-    <string name="NiaBanByIdConfirmMessage">هل تريد حظر المستخدم صاحب المعرّف %1$s؟</string>
-    <string name="NiaBanByIdSuccess">تم حظر المستخدم صاحب المعرّف %1$s.</string>
-    <string name="NiaBanByIdCannotBanSelf">لا يمكنك حظر نفسك.</string>
-    <string name="NiaBanByIdCannotBanCreator">لا يمكنك حظر مالك هذه المجموعة.</string>
-    <string name="NiaBanByIdInvalid">يُرجى إدخال معرّف رقمي صالح أكبر من 0.</string>
-    <string name="NiaBanByIdErrorNotParticipant">هذا المستخدم ليس عضوًا في المجموعة، ولا يسمح Telegram بحظر غير الأعضاء.</string>
-    <string name="NiaBanByIdErrorInvalidUser">معرّف المستخدم غير صالح أو لا يوجد مستخدم بهذا المعرّف على Telegram.</string>
-    <string name="NiaBanByIdErrorAdminRequired">ليست لديك صلاحيات إشراف كافية لحظر هذا المستخدم.</string>
-    <string name="NiaBanByIdServerError">تعذّر حظر المستخدم: %1$s</string>
+    <string name="SinBanById">الحظر بمعرّف المستخدم</string>
+    <string name="SinBanByIdDialogTitle">حظر مستخدم بالمعرّف</string>
+    <string name="SinBanByIdDialogMessage">أدخل المعرّف الرقمي للمستخدم. يُرسل طلب الحظر مباشرةً إلى خوادم Telegram.</string>
+    <string name="SinBanByIdHint">مثال: 123456789</string>
+    <string name="SinBanByIdConfirm">حظر المستخدم</string>
+    <string name="SinBanByIdConfirmTitle">تأكيد الحظر</string>
+    <string name="SinBanByIdConfirmMessage">هل تريد حظر المستخدم صاحب المعرّف %1$s؟</string>
+    <string name="SinBanByIdSuccess">تم حظر المستخدم صاحب المعرّف %1$s.</string>
+    <string name="SinBanByIdCannotBanSelf">لا يمكنك حظر نفسك.</string>
+    <string name="SinBanByIdCannotBanCreator">لا يمكنك حظر مالك هذه المجموعة.</string>
+    <string name="SinBanByIdInvalid">يُرجى إدخال معرّف رقمي صالح أكبر من 0.</string>
+    <string name="SinBanByIdErrorNotParticipant">هذا المستخدم ليس عضوًا في المجموعة، ولا يسمح Telegram بحظر غير الأعضاء.</string>
+    <string name="SinBanByIdErrorInvalidUser">معرّف المستخدم غير صالح أو لا يوجد مستخدم بهذا المعرّف على Telegram.</string>
+    <string name="SinBanByIdErrorAdminRequired">ليست لديك صلاحيات إشراف كافية لحظر هذا المستخدم.</string>
+    <string name="SinBanByIdServerError">تعذّر حظر المستخدم: %1$s</string>
 
     <!-- Proxy Auto Acceleration -->
     <string name="ProxyAutoSpeedAcceleration">اختيار أسرع وكيل تلقائيًا</string>

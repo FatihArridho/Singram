@@ -261,7 +261,7 @@ import top.nkbe.singram.translate.Translator;
 import top.nkbe.singram.translate.TranslatorKt;
 import top.nkbe.singram.ui.BottomBuilder;
 import top.nkbe.singram.utils.AlertUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 import me.vkryl.android.animator.BoolAnimator;
 import me.vkryl.android.animator.FactorAnimator;
@@ -1053,7 +1053,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     private ChatActivity.ReplyQuote replyingQuote;
     private MessageObject botMessageObject;
     private TLGen_WebPage messageWebPage;
-    private boolean messageWebPageSearch = !NyaConfig.disableLinkPreviewByDefault.Bool();
+    private boolean messageWebPageSearch = !SinConfig.disableLinkPreviewByDefault.Bool();
     private ChatActivityEnterViewDelegate delegate;
     private TrendingStickersAlert trendingStickersAlert;
 
@@ -1233,7 +1233,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     }
                 }
                 // 0 = front, 1 = rear, 2 = ask
-                int cameraMode = NyaConfig.INSTANCE.getCameraInVideoMessages().Int();
+                int cameraMode = SinConfig.INSTANCE.getCameraInVideoMessages().Int();
                 if (cameraMode == 2 && pendingCameraFront == null) {
                     recordAudioVideoRunnableStarted = false;
                     calledRecordRunnable = false;
@@ -4881,13 +4881,13 @@ public class ChatActivityEnterView extends FrameLayout implements
                                     }
                                     delegate.toggleVideoRecordingPause();
                                     AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialog_id, 1, payStars -> {
-                                        sendMessageInternal(!NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, payStars, false);
+                                        sendMessageInternal(!SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, payStars, false);
                                     });
                                     return true;
                                 }
-                                delegate.needStartRecordVideo(NyaConfig.confirmAVMessage.Bool() ? 3 : 1, true, 0, 0, voiceOnce ? 0x7FFFFFFF : 0, effectId, 0);
+                                delegate.needStartRecordVideo(SinConfig.confirmAVMessage.Bool() ? 3 : 1, true, 0, 0, voiceOnce ? 0x7FFFFFFF : 0, effectId, 0);
                                 sendButton.setEffect(effectId = 0);
-                            } else if (NyaConfig.confirmAVMessage.Bool()) {
+                            } else if (SinConfig.confirmAVMessage.Bool()) {
                                 MediaController.getInstance().stopRecording(2, true, 0, voiceOnce, 0);
                             } else {
                                 if (recordingAudioVideo && isInScheduleMode()) {
@@ -4910,7 +4910,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                                         }
                                     }
                                     AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialog_id, 1, payStars -> {
-                                        sendMessageInternal(!NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, payStars, false);
+                                        sendMessageInternal(!SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, payStars, false);
                                     });
                                     return true;
                                 }
@@ -4918,7 +4918,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                                 MediaController.getInstance().stopRecording(isInScheduleMode() ? 3 : 1, true, 0, voiceOnce, 0);
                                 delegate.needStartRecordAudio(0);
                             }
-                            if (!NyaConfig.confirmAVMessage.Bool()) {
+                            if (!SinConfig.confirmAVMessage.Bool()) {
                                 vmHideControlsForSend(); // before the flight, not 0.2–0.5 s into it
                                 recordingAudioVideo = false;
                                 messageTransitionIsRunning = false;
@@ -5029,7 +5029,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                             } else {
                                 delegate.needShowMediaBanHint();
                             }
-                            if (!NyaConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                            if (!SinConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                             sendAccessibilityEvent(AccessibilityEvent.TYPE_VIEW_CLICKED);
                         } else if (!hasRecordVideo || calledRecordRunnable) {
                             startedDraggingX = -1;
@@ -5040,13 +5040,13 @@ public class ChatActivityEnterView extends FrameLayout implements
                                     }
                                     delegate.toggleVideoRecordingPause();
                                     AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialog_id, 1, payStars -> {
-                                        sendMessageInternal(!NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, payStars, false);
+                                        sendMessageInternal(!SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, payStars, false);
                                     });
                                     return true;
                                 }
                                 CameraController.getInstance().cancelOnInitRunnable(onFinishInitCameraRunnable);
                                 pendingCameraFront = null;
-                                delegate.needStartRecordVideo(NyaConfig.confirmAVMessage.Bool() ? 3 : 1, true, 0, 0, voiceOnce ? 0x7FFFFFFF : 0, effectId, 0);
+                                delegate.needStartRecordVideo(SinConfig.confirmAVMessage.Bool() ? 3 : 1, true, 0, 0, voiceOnce ? 0x7FFFFFFF : 0, effectId, 0);
                                 sendButton.setEffect(effectId = 0);
                             } else if (dictHoldMode) {
                                 // [DICT-VOICE] lifted: listening stops, the text stays in the field (Enhance, the bin)
@@ -5065,18 +5065,18 @@ public class ChatActivityEnterView extends FrameLayout implements
                                         slideText.setEnabled(false);
                                     }
                                     AlertsCreator.ensurePaidMessageConfirmation(currentAccount, dialog_id, 1, payStars -> {
-                                        sendMessageInternal(!NyaConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, payStars, false);
+                                        sendMessageInternal(!SinConfig.INSTANCE.getSilentMessageByDefault().Bool(), 0, 0, payStars, false);
                                     });
                                     return true;
                                 }
-                                if (!NyaConfig.confirmAVMessage.Bool() && recordingAudioVideo && isInScheduleMode()) {
+                                if (!SinConfig.confirmAVMessage.Bool() && recordingAudioVideo && isInScheduleMode()) {
                                     AlertsCreator.createScheduleDatePickerDialog(parentActivity, parentFragment.getDialogId(), (notify, scheduleDate, scheduleRepeatPeriod) -> MediaController.getInstance().stopRecording(1, notify, scheduleDate, voiceOnce, 0), () -> MediaController.getInstance().stopRecording(0, false, 0, voiceOnce, 0), resourcesProvider);
                                 }
                                 voiceLiveAttachTranscription();
                                 delegate.needStartRecordAudio(0);
-                                MediaController.getInstance().stopRecording(NyaConfig.confirmAVMessage.Bool() ? 2 : isInScheduleMode() ? 3 : 1, true, 0, voiceOnce, 0);
+                                MediaController.getInstance().stopRecording(SinConfig.confirmAVMessage.Bool() ? 2 : isInScheduleMode() ? 3 : 1, true, 0, voiceOnce, 0);
                             }
-                            if (!NyaConfig.confirmAVMessage.Bool()) {
+                            if (!SinConfig.confirmAVMessage.Bool()) {
                                 vmHideControlsForSend(); // before the flight, not 0.2–0.5 s into it
                                 recordingAudioVideo = false;
                                 messageTransitionIsRunning = false;
@@ -5399,7 +5399,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     final int cx = getMeasuredWidth() / 2, cy = getMeasuredHeight() / 2, h = dp(12);
                     dictHoldIcon.setBounds(cx - h, cy - h, cx + h, cy + h);
                     dictHoldIcon.draw(canvas);
-                } else if (audioVideoButtonContainerForbidden && (!NyaConfig.useChatAttachMediaMenu.Bool() || isIosButtonPlacement())) {
+                } else if (audioVideoButtonContainerForbidden && (!SinConfig.useChatAttachMediaMenu.Bool() || isIosButtonPlacement())) {
                     tmpRectF.set(0, 0, getMeasuredWidth(), getMeasuredHeight());
                     tmpRectF.inset(dp(7.5f), dp(7.5f));
                     Drawable d = getCurrentState() == State.VIDEO ? cameraOutline : micOutline;
@@ -7361,7 +7361,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             }
             if (delegate.getSendAsPeers() != null) {
                 try {
-                    if (!NyaConfig.disableVibration.Bool()) v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                    if (!SinConfig.disableVibration.Bool()) v.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                 } catch (Exception ignored) {
                 }
                 if (senderSelectPopupWindow != null) {
@@ -7572,7 +7572,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                                                 if (!performedHapticFeedback && value >= endY) {
                                                     performedHapticFeedback = true;
                                                     try {
-                                                        if (!NyaConfig.disableVibration.Bool()) avatar.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                                                        if (!SinConfig.disableVibration.Bool()) avatar.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                                                     } catch (Exception ignored) {
                                                     }
                                                 }
@@ -7689,7 +7689,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             boolean open = !botCommandsMenuButton.isOpened();
             botCommandsMenuButton.setOpened(open);
             try {
-                if (!NyaConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                if (!SinConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
             } catch (Exception ignore) {}
             if (hasBotWebView()) {
                 if (open) {
@@ -7888,7 +7888,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     private void startLockTransition() {
         AnimatorSet animatorSet = new AnimatorSet();
         try {
-            if (!NyaConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+            if (!SinConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
         } catch (Exception ignored) {}
 
         ObjectAnimator translate = ObjectAnimator.ofFloat(this, "lockAnimatedTranslation", startTranslation);
@@ -7964,21 +7964,21 @@ public class ChatActivityEnterView extends FrameLayout implements
     public boolean isStories;
 
     public boolean isIosButtonPlacement() {
-        return NyaConfig.INSTANCE.getIosButtonPlacement().Bool();
+        return SinConfig.INSTANCE.getIosButtonPlacement().Bool();
     }
 
     // iOS button placement already puts attach on the left, so the input menu must not
     // also turn the right audio/video button into a menu (⋮) button.
     private boolean useInputMenu() {
-        return NyaConfig.useChatAttachMediaMenu.Bool() && !isStories && !isIosButtonPlacement();
+        return SinConfig.useChatAttachMediaMenu.Bool() && !isStories && !isIosButtonPlacement();
     }
 
     public boolean isIosInputAppearance() {
-        return NyaConfig.INSTANCE.getIosInputAppearance().Bool();
+        return SinConfig.INSTANCE.getIosInputAppearance().Bool();
     }
 
     public boolean isCompactInputSize() {
-        return NyaConfig.INSTANCE.getCompactInputSize().Bool() && isIosInputAppearance();
+        return SinConfig.INSTANCE.getCompactInputSize().Bool() && isIosInputAppearance();
     }
 
     private BlurredBackgroundDrawableViewFactory glassBackgroundDrawableFactory;
@@ -8259,7 +8259,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     recordAudioVideoRunnable.run();
                     delegate.onSwitchRecordMode(isInVideoMode);
                     setRecordVideoButtonVisible(isInVideoMode, true);
-                    if (!NyaConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                    if (!SinConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                     sendButtonVisible = true;
                     startLockTransition();
                 }
@@ -8284,7 +8284,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     }
 
                     if (checkMenuPermissions(true)) {
-                        int cameraMode = NyaConfig.INSTANCE.getCameraInVideoMessages().Int();
+                        int cameraMode = SinConfig.INSTANCE.getCameraInVideoMessages().Int();
                         if (cameraMode == 2) {
                             showCameraSelectionPopup(audioVideoButtonContainer, () -> {
                                 pendingCameraFront = true;
@@ -8299,7 +8299,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                         recordAudioVideoRunnable.run();
                         delegate.onSwitchRecordMode(isInVideoMode);
                         setRecordVideoButtonVisible(isInVideoMode, true);
-                        if (!NyaConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+                        if (!SinConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
                         sendButtonVisible = true;
                         startLockTransition();
                     }
@@ -8455,7 +8455,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         if (isInScheduleMode() || parentFragment != null && parentFragment.getChatMode() == ChatActivity.MODE_QUICK_REPLIES || animatorEphemeralMessageVisibility.getValue()) {
             return false;
         }
-        boolean sendWithoutSoundNax = NyaConfig.INSTANCE.getSilentMessageByDefault().Bool();
+        boolean sendWithoutSoundNax = SinConfig.INSTANCE.getSilentMessageByDefault().Bool();
         if (isStories || (messageEditText == null || TextUtils.isEmpty(messageEditText.getText())) && parentFragment != null && parentFragment.messagePreviewParams != null && parentFragment.messagePreviewParams.forwardMessages != null && parentFragment.messagePreviewParams.forwardMessages.messages != null && !parentFragment.messagePreviewParams.forwardMessages.messages.isEmpty()) {
 
             boolean self = parentFragment != null && UserObject.isUserSelf(parentFragment.getCurrentUser());
@@ -9856,7 +9856,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
     // [AI-SEND-MENU] shared by the AI button (3+ lines) and the send long-press menu (any length)
     private boolean canOpenAiEditor() {
-        if (NyaConfig.INSTANCE.getDisableAiEditor().Bool()) return false;
+        if (SinConfig.INSTANCE.getDisableAiEditor().Bool()) return false;
         if (parentFragment == null || parentFragment.isSecretChat() || isStories) return false;
         if (dictation != null && dictation.isActive()) return false;
         if (richDraftActive) return richDraftMessage != null;
@@ -9946,7 +9946,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
     private boolean shownAiButton;
     private void showAiButton(boolean show_) {
-        final boolean show = (show_ || richDraftActive) && !NyaConfig.INSTANCE.getDisableAiEditor().Bool() && parentFragment != null && !parentFragment.isSecretChat() && (dictation == null || !dictation.isActive()) // [DICTATION] the styles island replaces it
+        final boolean show = (show_ || richDraftActive) && !SinConfig.INSTANCE.getDisableAiEditor().Bool() && parentFragment != null && !parentFragment.isSecretChat() && (dictation == null || !dictation.isActive()) // [DICTATION] the styles island replaces it
             && !isAgentModelBarShown(); // [AGENT-MODEL] the text goes over the whole field
 
         if (shownAiButton == show) return;
@@ -10027,7 +10027,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     }
     private void showRichButton(boolean show_) {
         final boolean dictating = dictation != null && dictation.isActive(); // [DICTATION] no expand button during voice-to-text
-        final boolean show = !dictating && (richDraftActive || (show_ && !NyaConfig.INSTANCE.getDisableRichEditor().Bool())) && parentFragment != null && !parentFragment.isSecretChat() && editingMessageObject == null && MessagesController.getInstance(currentAccount).richEditorAvailable()
+        final boolean show = !dictating && (richDraftActive || (show_ && !SinConfig.INSTANCE.getDisableRichEditor().Bool())) && parentFragment != null && !parentFragment.isSecretChat() && editingMessageObject == null && MessagesController.getInstance(currentAccount).richEditorAvailable()
             && !isAgentModelBarShown(); // [AGENT-MODEL]
 
         if (shownRichButton == show) return;
@@ -10301,7 +10301,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
     // [AI-REWRITE-MENU] where the per-chat Auto-Rewrite exists at all (AIEditorAlert offers "Always use" only there)
     private boolean canAutoRewrite() {
-        return !NyaConfig.INSTANCE.getDisableAiEditor().Bool() && parentFragment != null && !parentFragment.isSecretChat() && !isStories && aiDialogId() != 0;
+        return !SinConfig.INSTANCE.getDisableAiEditor().Bool() && parentFragment != null && !parentFragment.isSecretChat() && !isStories && aiDialogId() != 0;
     }
 
     // [AI-REWRITE-MENU] the two-line tooltip over the send button (bold state, regular how-to), its tail on the button
@@ -10413,7 +10413,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
     public void updateAiAlways() {
         if (!(sendButton instanceof SendButton)) return;
-        final boolean on = !NyaConfig.INSTANCE.getDisableAiEditor().Bool() && AiAlways.get(currentAccount, aiDialogId()) != null;
+        final boolean on = !SinConfig.INSTANCE.getDisableAiEditor().Bool() && AiAlways.get(currentAccount, aiDialogId()) != null;
         if (aiFx == null) {
             if (!on) return;
             aiFx = new AiAlways.SendFx(sendButton);
@@ -12763,7 +12763,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
     private boolean isDefaultWebPageSearchEnabled() {
         int status = delegate != null ? delegate.getDisableLinkPreviewStatus() : LinkPreviewStateHelper.STATUS_UNSUPPORTED;
-        return LinkPreviewStateHelper.shouldEnableWebPageSearchByDefault(status, NyaConfig.disableLinkPreviewByDefault.Bool());
+        return LinkPreviewStateHelper.shouldEnableWebPageSearchByDefault(status, SinConfig.disableLinkPreviewByDefault.Bool());
     }
 
     public void setWebPage(TLGen_WebPage webPage, boolean searchWebPages) {
@@ -13585,7 +13585,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             return;
         }
         ArrayList<TLRPC.MessageEntity> entities = MediaDataController.getInstance(currentAccount).getEntities(message, supportsSendingNewEntities());
-        if (!TextUtils.equals(message[0], editingMessageObject.messageText) || (NyaConfig.INSTANCE.getEnablePanguOnEditing().Bool() && StringUtils.canUsePangu(message[0] != null ? message[0].toString() : null)) || entities != null && !entities.isEmpty() || !editingMessageObject.messageOwner.entities.isEmpty() || editingMessageObject.messageOwner.media instanceof TLRPC.TL_messageMediaWebPage) {
+        if (!TextUtils.equals(message[0], editingMessageObject.messageText) || (SinConfig.INSTANCE.getEnablePanguOnEditing().Bool() && StringUtils.canUsePangu(message[0] != null ? message[0].toString() : null)) || entities != null && !entities.isEmpty() || !editingMessageObject.messageOwner.entities.isEmpty() || editingMessageObject.messageOwner.media instanceof TLRPC.TL_messageMediaWebPage) {
             editingMessageObject.editingMessage = message[0];
             editingMessageObject.editingMessageEntities = entities;
             editingMessageObject.editingMessageSearchWebPage = messageWebPageSearch;
@@ -13643,7 +13643,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                 sendMessageParams.hasMediaSpoilers = editingMessageObject.hasMediaSpoilers();
                 sendMessageParams.replyToMsg = editingMessageObject;
                 sendMessageParams.parentObject = editingMessageObject;
-                sendMessageParams.canUsePangu = NyaConfig.INSTANCE.getEnablePanguOnEditing().Bool();
+                sendMessageParams.canUsePangu = SinConfig.INSTANCE.getEnablePanguOnEditing().Bool();
 
                 if (editingMessageObject.getDocument() instanceof TLRPC.TL_document) {
                     sendMessageParams.document = (TLRPC.TL_document) editingMessageObject.getDocument();
@@ -13865,7 +13865,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     }
 
                     if (attachLayout != null && !isIosButtonPlacement()) {
-                        if (!NyaConfig.useChatAttachMediaMenu.Bool() || isStories) {
+                        if (!SinConfig.useChatAttachMediaMenu.Bool() || isStories) {
                             runningAnimation2 = new AnimatorSet();
                             ArrayList<Animator> animators = new ArrayList<>();
                             animators.add(ObjectAnimator.ofFloat(attachLayout, ATTACH_LAYOUT_ALPHA, 0.0f));
@@ -13875,10 +13875,10 @@ public class ChatActivityEnterView extends FrameLayout implements
                             if (hasScheduled) {
                                 createScheduledButton();
                             }
-                            if (sideButtons != null && (!NyaConfig.useChatAttachMediaMenu.Bool() || isStories)) {
+                            if (sideButtons != null && (!SinConfig.useChatAttachMediaMenu.Bool() || isStories)) {
                                 sideButtons.showButton(ChatActivitySideControlsButtonsLayout.BUTTON_ATTACH, false, true);
                             }
-                            if (attachButton != null && (!NyaConfig.useChatAttachMediaMenu.Bool() || isStories)) {
+                            if (attachButton != null && (!SinConfig.useChatAttachMediaMenu.Bool() || isStories)) {
                                 animators.add(ObjectAnimator.ofFloat(attachButton, View.ALPHA, attachButtonAlpha = 0.0f));
                                 animators.add(ObjectAnimator.ofFloat(attachButton, View.SCALE_X, 0.5f));
                                 animators.add(ObjectAnimator.ofFloat(attachButton, View.SCALE_Y, 0.5f));
@@ -13930,7 +13930,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     runningAnimation = new AnimatorSet();
 
                     ArrayList<Animator> animators = new ArrayList<>();
-                    if (NyaConfig.useChatAttachMediaMenu.Bool() && !isStories && botButton != null && botButton.getVisibility() == VISIBLE) {
+                    if (SinConfig.useChatAttachMediaMenu.Bool() && !isStories && botButton != null && botButton.getVisibility() == VISIBLE) {
                         animators.add(ObjectAnimator.ofFloat(botButton, View.SCALE_X, 0.1f));
                         animators.add(ObjectAnimator.ofFloat(botButton, View.SCALE_Y, 0.1f));
                         animators.add(ObjectAnimator.ofFloat(botButton, View.ALPHA, 0.0f));
@@ -14076,7 +14076,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     }
 
                     if (attachLayout != null) {
-                        if ((!NyaConfig.useChatAttachMediaMenu.Bool() || isStories) && !(isStories && isIosButtonPlacement())) {
+                        if ((!SinConfig.useChatAttachMediaMenu.Bool() || isStories) && !(isStories && isIosButtonPlacement())) {
                             runningAnimation2 = new AnimatorSet();
                             ArrayList<Animator> animators = new ArrayList<>();
                             animators.add(ObjectAnimator.ofFloat(attachLayout, ATTACH_LAYOUT_ALPHA, 0.0f));
@@ -14085,14 +14085,14 @@ public class ChatActivityEnterView extends FrameLayout implements
                                 attachButtonAnimator.cancel();
                                 attachButtonAnimator = null;
                             }
-                            if (sideButtons != null && (!NyaConfig.useChatAttachMediaMenu.Bool() || isStories)) {
+                            if (sideButtons != null && (!SinConfig.useChatAttachMediaMenu.Bool() || isStories)) {
                                 sideButtons.showButton(ChatActivitySideControlsButtonsLayout.BUTTON_ATTACH, captionNearAttach && !voiceLiveClipActive(), true);
                                 if (attachButton != null) {
                                     animators.add(ObjectAnimator.ofFloat(attachButton, View.ALPHA, attachButtonAlpha = attachHiddenBySend(captionNearAttach) ? 0.0f : 1.0f));
                                     animators.add(ObjectAnimator.ofFloat(attachButton, View.SCALE_X, attachHiddenBySend(captionNearAttach) ? 0.5f : 1.0f));
                                     animators.add(ObjectAnimator.ofFloat(attachButton, View.SCALE_Y, attachHiddenBySend(captionNearAttach) ? 0.5f : 1.0f));
                                 }
-                            } else if (attachButton != null && (!NyaConfig.useChatAttachMediaMenu.Bool() || isStories)) {
+                            } else if (attachButton != null && (!SinConfig.useChatAttachMediaMenu.Bool() || isStories)) {
                                 animators.add(ObjectAnimator.ofFloat(attachButton, View.ALPHA, attachButtonAlpha = 0.0f));
                                 animators.add(ObjectAnimator.ofFloat(attachButton, View.SCALE_X, 0.5f));
                                 animators.add(ObjectAnimator.ofFloat(attachButton, View.SCALE_Y, 0.5f));
@@ -14146,7 +14146,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     runningAnimation = new AnimatorSet();
 
                     ArrayList<Animator> animators = new ArrayList<>();
-                    if (botButton != null && NyaConfig.useChatAttachMediaMenu.Bool() && !isStories && botButton.getVisibility() == VISIBLE) {
+                    if (botButton != null && SinConfig.useChatAttachMediaMenu.Bool() && !isStories && botButton.getVisibility() == VISIBLE) {
                         animators.add(ObjectAnimator.ofFloat(botButton, View.SCALE_X, 0.1f));
                         animators.add(ObjectAnimator.ofFloat(botButton, View.SCALE_Y, 0.1f));
                         animators.add(ObjectAnimator.ofFloat(botButton, View.ALPHA, 0.0f));
@@ -14192,7 +14192,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                         @Override
                         public void onAnimationEnd(Animator animation) {
                             if (animation.equals(runningAnimation)) {
-                                if (NyaConfig.useChatAttachMediaMenu.Bool() && !isStories && botButton != null) {
+                                if (SinConfig.useChatAttachMediaMenu.Bool() && !isStories && botButton != null) {
                                     botButton.setVisibility(View.GONE);
                                     updateFieldRight(1);
                                 }
@@ -14258,7 +14258,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                         expandStickersButton.setVisibility(GONE);
                     }
                     if (attachLayout != null) {
-                        if ((!NyaConfig.useChatAttachMediaMenu.Bool() || isStories) && !(isStories && isIosButtonPlacement())) {
+                        if ((!SinConfig.useChatAttachMediaMenu.Bool() || isStories) && !(isStories && isIosButtonPlacement())) {
                             attachLayout.setVisibility(GONE);
                             if (delegate != null && getVisibility() == VISIBLE) {
                                 delegate.onAttachButtonHidden();
@@ -14295,7 +14295,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     }
                 }
             } else {
-                if (sideButtons != null && (!NyaConfig.useChatAttachMediaMenu.Bool() || isStories) && !(isStories && isIosButtonPlacement())) {
+                if (sideButtons != null && (!SinConfig.useChatAttachMediaMenu.Bool() || isStories) && !(isStories && isIosButtonPlacement())) {
                     sideButtons.showButton(ChatActivitySideControlsButtonsLayout.BUTTON_ATTACH, captionNearAttach && !voiceLiveClipActive(), true);
                     if (attachButton != null) {
                         if (attachButtonAnimator != null) {
@@ -14333,10 +14333,10 @@ public class ChatActivityEnterView extends FrameLayout implements
                     ArrayList<Animator> animators = new ArrayList<>();
                     animators.add(ObjectAnimator.ofFloat(attachLayout, ATTACH_LAYOUT_ALPHA, 1.0f));
                     animators.add(ObjectAnimator.ofFloat(attachLayout, View.SCALE_X, 1.0f));
-                    if (sideButtons != null && (!NyaConfig.useChatAttachMediaMenu.Bool() || isStories)) {
+                    if (sideButtons != null && (!SinConfig.useChatAttachMediaMenu.Bool() || isStories)) {
                         sideButtons.showButton(ChatActivitySideControlsButtonsLayout.BUTTON_ATTACH, false, true);
                     }
-                    if (attachButton != null && (!NyaConfig.useChatAttachMediaMenu.Bool() || isStories)) {
+                    if (attachButton != null && (!SinConfig.useChatAttachMediaMenu.Bool() || isStories)) {
                         if (attachButtonAnimator != null) {
                             attachButtonAnimator.cancel();
                             attachButtonAnimator = null;
@@ -14516,10 +14516,10 @@ public class ChatActivityEnterView extends FrameLayout implements
                     ArrayList<Animator> animators = new ArrayList<>();
                     animators.add(ObjectAnimator.ofFloat(attachLayout, ATTACH_LAYOUT_ALPHA, 1.0f));
                     animators.add(ObjectAnimator.ofFloat(attachLayout, View.SCALE_X, 1.0f));
-                    if (sideButtons != null && (!NyaConfig.useChatAttachMediaMenu.Bool() || isStories)) {
+                    if (sideButtons != null && (!SinConfig.useChatAttachMediaMenu.Bool() || isStories)) {
                         sideButtons.showButton(ChatActivitySideControlsButtonsLayout.BUTTON_ATTACH, false, true);
                     }
-                    if (attachButton != null && (!NyaConfig.useChatAttachMediaMenu.Bool() || isStories)) {
+                    if (attachButton != null && (!SinConfig.useChatAttachMediaMenu.Bool() || isStories)) {
                         if (attachButtonAnimator != null) {
                             attachButtonAnimator.cancel();
                             attachButtonAnimator = null;
@@ -14551,7 +14551,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                             scheduledButton.setTranslationX(0);
                         }
                     }
-                    if (NyaConfig.useChatAttachMediaMenu.Bool() && !isStories && checkBotButton()) {
+                    if (SinConfig.useChatAttachMediaMenu.Bool() && !isStories && checkBotButton()) {
                         animators.add(ObjectAnimator.ofFloat(botButton, View.SCALE_X, 1f));
                         animators.add(ObjectAnimator.ofFloat(botButton, View.SCALE_Y, 1f));
                         animators.add(ObjectAnimator.ofFloat(botButton, View.ALPHA, 1f));
@@ -14564,7 +14564,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                             if (animation.equals(runningAnimation2)) {
                                 runningAnimation2 = null;
                             }
-                            if (NyaConfig.useChatAttachMediaMenu.Bool() && !isStories && checkBotButton()) {
+                            if (SinConfig.useChatAttachMediaMenu.Bool() && !isStories && checkBotButton()) {
                                 updateBotButton(true);
                                 updateFieldRight(1);
                             }
@@ -14679,7 +14679,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     checkAttachButton(false, 0);
                     updateFieldRight(1);
                 }
-                if (attachButton != null && (!NyaConfig.useChatAttachMediaMenu.Bool() || isStories)) {
+                if (attachButton != null && (!SinConfig.useChatAttachMediaMenu.Bool() || isStories)) {
                     if (attachButtonAnimator != null) {
                         attachButtonAnimator.cancel();
                         attachButtonAnimator = null;
@@ -15516,7 +15516,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     audioVideoButtonContainer.setScaleY(0);
 
                     if (attachButton != null) {
-                        if (NyaConfig.useChatAttachMediaMenu.Bool() && !isStories) {
+                        if (SinConfig.useChatAttachMediaMenu.Bool() && !isStories) {
                             checkAttachButton(false, 150);
                         } else if (attachButton.getVisibility() == View.VISIBLE) {
                             attachButton.setScaleX(0.5f);
@@ -17209,7 +17209,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     manualWebPageRemoved,
                     isTextOrEmoji,
                     disableStatus,
-                    NyaConfig.disableLinkPreviewByDefault.Bool()
+                    SinConfig.disableLinkPreviewByDefault.Bool()
             );
             if (!keyboardVisible) {
                 final CharSequence textToSetWithKeyboardFinal = textToSetWithKeyboard;
@@ -17955,7 +17955,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         } else {
             final CharSequence fieldText = messageEditText.getText();
             TLGen_RichMessage mdRich = null;
-            if (!NyaConfig.INSTANCE.getDisableMarkdown().Bool() && MarkdownParser.containsMarkdownTable(fieldText)) {
+            if (!SinConfig.INSTANCE.getDisableMarkdown().Bool() && MarkdownParser.containsMarkdownTable(fieldText)) {
                 mdRich = MarkdownParser.parseRichMessage(fieldText.toString());
             }
             if (mdRich != null) {
@@ -18041,8 +18041,8 @@ public class ChatActivityEnterView extends FrameLayout implements
             }
             final String html = clip.getDescription().hasMimeType("text/html") ? clip.getItemAt(0).getHtmlText() : null;
             if (TextUtils.isEmpty(html)) {
-                if (!NyaConfig.INSTANCE.getDisableMarkdown().Bool()
-                        && !NyaConfig.INSTANCE.getDisableRichEditor().Bool()
+                if (!SinConfig.INSTANCE.getDisableMarkdown().Bool()
+                        && !SinConfig.INSTANCE.getDisableRichEditor().Bool()
                         && MessagesController.getInstance(currentAccount).richEditorAvailable()) {
                     final CharSequence plain = clip.getItemAt(0).coerceToText(getContext());
                     if (MarkdownParser.containsMarkdownTable(plain)) {
@@ -18065,7 +18065,7 @@ public class ChatActivityEnterView extends FrameLayout implements
 
             if (RichMessageConvert.isLossy(rows, authors)) {
                 if (!MessagesController.getInstance(currentAccount).richEditorAvailable()
-                        || NyaConfig.INSTANCE.getDisableRichEditor().Bool()) {
+                        || SinConfig.INSTANCE.getDisableRichEditor().Bool()) {
                     return false;
                 }
                 final int selStart = Math.max(0, messageEditText.getSelectionStart());
@@ -18566,7 +18566,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             return;
         }
         createMessageEditText();
-        if (NyaConfig.hideSendAsChannel.Bool())
+        if (SinConfig.hideSendAsChannel.Bool())
             return;
         TLGen_Chat chat;
         TLGen_Peer defPeer;
@@ -18826,7 +18826,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     botButton.setContentDescription(getString("AccDescrBotKeyboard", R.string.AccDescrBotKeyboard));
                 }
             } else {
-                if (!canShowBotsMenu && !NyaConfig.INSTANCE.getHideBotButtonInInputField().Bool()) {
+                if (!canShowBotsMenu && !SinConfig.INSTANCE.getHideBotButtonInInputField().Bool()) {
                     createBotButton();
                     botButtonDrawable.setIcon(R.drawable.input_bot1, true);
                     botButton.setContentDescription(getString("AccDescrBotCommands", R.string.AccDescrBotCommands));
@@ -18901,7 +18901,7 @@ public class ChatActivityEnterView extends FrameLayout implements
                     return true;
                 }
             } else {
-                if (!canShowBotsMenu && !NyaConfig.INSTANCE.getHideBotButtonInInputField().Bool()) {
+                if (!canShowBotsMenu && !SinConfig.INSTANCE.getHideBotButtonInInputField().Bool()) {
                     botButtonDrawable.setIcon(R.drawable.input_bot1, true);
                     botButton.setContentDescription(LocaleController.getString("AccDescrBotCommands", R.string.AccDescrBotCommands));
                     return true;
@@ -19057,7 +19057,7 @@ public class ChatActivityEnterView extends FrameLayout implements
             sendButton.setEffect(effectId = 0);
             SendMessagesHelper.getInstance(currentAccount).sendMessage(params);
         } else if (buttonTypeUrl != null) {
-            if (Browser.urlMustNotHaveConfirmation(buttonTypeUrl.url) && !NyaConfig.INSTANCE.getConfirmAllLinks().Bool()) {
+            if (Browser.urlMustNotHaveConfirmation(buttonTypeUrl.url) && !SinConfig.INSTANCE.getConfirmAllLinks().Bool()) {
                 Browser.openUrl(parentActivity, Uri.parse(buttonTypeUrl.url), true, true, progress);
             } else {
                 AlertsCreator.showOpenUrlAlert(parentFragment, buttonTypeUrl.url, false, true, true, progress, resourcesProvider);
@@ -23770,7 +23770,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         // setup recording mode
         delegate.onSwitchRecordMode(isInVideoMode());
         setRecordVideoButtonVisible(isInVideoMode(), true);
-        if (!NyaConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+        if (!SinConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
         sendButtonVisible = true;
         startLockTransition();
     }
@@ -23849,7 +23849,7 @@ public class ChatActivityEnterView extends FrameLayout implements
         }
         cameraSelectionPopup.showAtLocation(anchorView, Gravity.LEFT | Gravity.TOP, x, y);
         cameraSelectionPopup.dimBehind();
-        if (!NyaConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
+        if (!SinConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP);
     }
 
     public static void disableNewLines(EditText editText) {
@@ -23882,7 +23882,7 @@ public class ChatActivityEnterView extends FrameLayout implements
     }
     public void updateFieldTextSize() {
         if (messageEditText != null) {
-            int customSize = top.nkbe.singram.config.NyaConfig.INSTANCE.getInputFieldTextSize().Int();
+            int customSize = top.nkbe.singram.config.SinConfig.INSTANCE.getInputFieldTextSize().Int();
             float size = customSize > 0 ? customSize : 18;
             messageEditText.setTextSize(TypedValue.COMPLEX_UNIT_DIP, size);
             messageEditText.setCursorSize(dp(size + 2));
@@ -23980,10 +23980,10 @@ public class ChatActivityEnterView extends FrameLayout implements
 
     @Nullable
     private String buildInputTranslationContext(int provider) {
-        if (!NyaConfig.INSTANCE.getLlmUseContext().Bool()) {
+        if (!SinConfig.INSTANCE.getLlmUseContext().Bool()) {
             return null;
         }
-        int effectiveProvider = provider != 0 ? provider : NyaConfig.translationProvider.Int();
+        int effectiveProvider = provider != 0 ? provider : SinConfig.translationProvider.Int();
         if (effectiveProvider != Translator.providerLLMTranslator) {
             return null;
         }

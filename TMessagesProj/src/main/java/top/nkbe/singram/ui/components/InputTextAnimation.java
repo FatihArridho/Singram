@@ -24,7 +24,7 @@ import org.telegram.ui.Components.EditTextEffects;
 import java.util.ArrayList;
 import java.util.Random;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 /** Visual-only effects: keep the editable, shaping, selection and IME owned by TextView. */
 public final class InputTextAnimation implements TextWatcher {
@@ -48,7 +48,7 @@ public final class InputTextAnimation implements TextWatcher {
     }
 
     private float strength() {
-        switch (Math.max(0, Math.min(4, NyaConfig.INSTANCE.getInputAnimationStrength().Int()))) {
+        switch (Math.max(0, Math.min(4, SinConfig.INSTANCE.getInputAnimationStrength().Int()))) {
             case 0: return .35f;
             case 1: return .65f;
             case 3: return 1.5f;
@@ -62,7 +62,7 @@ public final class InputTextAnimation implements TextWatcher {
     }
 
     private boolean enabled(CharSequence text) {
-        return NyaConfig.INSTANCE.getInputTextAnimations().Bool()
+        return SinConfig.INSTANCE.getInputTextAnimations().Bool()
                 && view.isShown() && !view.suppressOnTextChanged
                 && !view.isInputAnimationSuppressed()
                 && (view.getTransformationMethod() == null

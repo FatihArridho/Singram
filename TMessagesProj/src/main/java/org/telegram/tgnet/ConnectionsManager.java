@@ -89,7 +89,7 @@ import top.nkbe.singram.ErrorDatabase;
 import top.nkbe.singram.NekoXConfig;
 import top.nkbe.singram.utils.DnsFactory;
 import top.nkbe.singram.utils.ProxyUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 @OptIn(markerClass = UnstableApi.class)
 public class ConnectionsManager extends BaseController {
@@ -438,7 +438,7 @@ public class ConnectionsManager extends BaseController {
                         if (BuildVars.LOGS_ENABLED && error.code != -2000) {
                             FileLog.e(object + " got error " + error.code + " " + error.text);
                         }
-                        if (NyaConfig.INSTANCE.getShowRPCError().Bool()) {
+                        if (SinConfig.INSTANCE.getShowRPCError().Bool()) {
                             ErrorDatabase.showErrorToast(object, errorText);
                         }
                     }
@@ -928,7 +928,7 @@ public class ConnectionsManager extends BaseController {
                 }
                 lastDnsRequestTime = System.currentTimeMillis();
 
-                if (NyaConfig.dnsType.Int() != NyaConfig.DNS_TYPE_DEFAULT && NyaConfig.dnsType.Int() != NyaConfig.DNS_TYPE_SYSTEM) {
+                if (SinConfig.dnsType.Int() != SinConfig.DNS_TYPE_DEFAULT && SinConfig.dnsType.Int() != SinConfig.DNS_TYPE_SYSTEM) {
                     FileLog.d("start custom dns txt task");
                     DnsTxtLoadTask task = new DnsTxtLoadTask(currentAccount);
                     task.executeOnExecutor(AsyncTask.THREAD_POOL_EXECUTOR, null, null, null);
@@ -1171,7 +1171,7 @@ public class ConnectionsManager extends BaseController {
                 }
             }
             if (hasIpv6) {
-                if (!hasIpv4 || forceTryIpV6 || NyaConfig.useIPv6.Bool()) {
+                if (!hasIpv4 || forceTryIpV6 || SinConfig.useIPv6.Bool()) {
                     return USE_IPV6_ONLY;
                 } else if (hasStrangeIpv4) {
                     return USE_IPV4_IPV6_RANDOM;

@@ -39,7 +39,7 @@ import org.telegram.ui.Components.CubicBezierInterpolator;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.RadialProgressView;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.remote.EmojiHelper;
 
 @SuppressLint("ViewConstructor")
@@ -164,7 +164,7 @@ public class EmojiSetCell extends FrameLayout {
             if (!animated) checkDownloaded(false);
         } else {
             textView.setText(getString(R.string.EmojiSets));
-            if (NyaConfig.useSystemEmoji.Bool()) {
+            if (SinConfig.useSystemEmoji.Bool()) {
                 valueTextView.setText(EmojiHelper.getInstance().getSelectedPackName(), animated);
                 imageView.setImageBitmap(EmojiHelper.getInstance().getSystemEmojiPreview());
             } else if (emojiPackInfo == null) {

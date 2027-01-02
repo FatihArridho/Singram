@@ -76,7 +76,7 @@ import org.telegram.ui.Stories.DarkThemeResourceProvider;
 import java.util.ArrayList;
 import java.util.Objects;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class VideoAds {
 
@@ -330,7 +330,7 @@ public static VideoAds make(
         closeDrawable.setColor(Theme.getColor(Theme.key_featuredStickers_addButton, bulletinFactory.getResourcesProvider()));
         layout.buttonView.setImageDrawable(closeDrawable);
         layout.buttonView.setOnClickListener(v -> {
-            if (NyaConfig.hideSponsoredMessage.Bool() || closeDrawable.isCrossAvailable()) {
+            if (SinConfig.hideSponsoredMessage.Bool() || closeDrawable.isCrossAvailable()) {
                 if (bulletin != null) {
                     bulletin.hide();
                 }

@@ -83,7 +83,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import xyz.nextalone.nagram.helper.ForwardTextEdit;
 
 public class MessagePreviewView extends FrameLayout {
@@ -1052,7 +1052,7 @@ public class MessagePreviewView extends FrameLayout {
                     captionButton = forwardCaptionButton = null;
                 }
 
-                if (NyaConfig.INSTANCE.getShowForwardTextEdit().Bool()) {
+                if (SinConfig.INSTANCE.getShowForwardTextEdit().Bool()) {
                     editForwardTextButton = new ActionBarMenuSubItem(context, true, false, resourcesProvider);
                     editForwardTextButton.setTextAndIcon(LocaleController.getString(R.string.AccDescrForwardTextEdit), R.drawable.msg_edit);
                     editForwardTextButton.setOnClickListener(view -> {

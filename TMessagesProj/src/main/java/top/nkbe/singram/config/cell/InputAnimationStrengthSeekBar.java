@@ -14,7 +14,7 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.SeekBarView;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class InputAnimationStrengthSeekBar extends FrameLayout {
     private final SeekBarView bar;
@@ -32,7 +32,7 @@ public class InputAnimationStrengthSeekBar extends FrameLayout {
         bar.setDelegate((stop, progress) -> {
             int level = Math.max(0, Math.min(4, Math.round(progress * 4)));
             if (level != level())
-                NyaConfig.INSTANCE.getInputAnimationStrength().setConfigInt(level);
+                SinConfig.INSTANCE.getInputAnimationStrength().setConfigInt(level);
             if (stop) bar.setProgress(level / 4f);
             updateDescription();
             invalidate();
@@ -42,7 +42,7 @@ public class InputAnimationStrengthSeekBar extends FrameLayout {
     }
 
     private int level() {
-        return Math.max(0, Math.min(4, NyaConfig.INSTANCE.getInputAnimationStrength().Int()));
+        return Math.max(0, Math.min(4, SinConfig.INSTANCE.getInputAnimationStrength().Int()));
     }
 
     private void updateDescription() {

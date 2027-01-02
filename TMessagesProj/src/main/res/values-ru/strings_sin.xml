@@ -837,21 +837,21 @@
     <string name="DefaultHlsVideoQualityLow">Низкое качество (480p)</string>
 
     <!-- Ban by User ID -->
-    <string name="NiaBanById">Заблокировать по ID пользователя</string>
-    <string name="NiaBanByIdDialogTitle">Заблокировать пользователя по ID</string>
-    <string name="NiaBanByIdDialogMessage">Введите числовой ID пользователя. Запрос на блокировку будет отправлен напрямую на серверы Telegram.</string>
-    <string name="NiaBanByIdHint">напр. 123456789</string>
-    <string name="NiaBanByIdConfirm">Заблокировать пользователя</string>
-    <string name="NiaBanByIdConfirmTitle">Подтвердить блокировку</string>
-    <string name="NiaBanByIdConfirmMessage">Вы уверены, что хотите заблокировать пользователя с ID: %1$s?</string>
-    <string name="NiaBanByIdSuccess">Пользователь с ID %1$s успешно заблокирован.</string>
-    <string name="NiaBanByIdCannotBanSelf">Вы не можете заблокировать себя.</string>
-    <string name="NiaBanByIdCannotBanCreator">Невозможно заблокировать владельца этой группы.</string>
-    <string name="NiaBanByIdInvalid">Введите корректный числовой ID больше 0.</string>
-    <string name="NiaBanByIdErrorNotParticipant">Этого пользователя нет в группе. Сервер Telegram не позволяет блокировать пользователей, которые не состоят в группе.</string>
-    <string name="NiaBanByIdErrorInvalidUser">Недействительный ID пользователя или пользователь не найден в Telegram.</string>
-    <string name="NiaBanByIdErrorAdminRequired">У вас недостаточно прав администратора, чтобы заблокировать этого пользователя.</string>
-    <string name="NiaBanByIdServerError">Не удалось заблокировать пользователя: %1$s</string>
+    <string name="SinBanById">Заблокировать по ID пользователя</string>
+    <string name="SinBanByIdDialogTitle">Заблокировать пользователя по ID</string>
+    <string name="SinBanByIdDialogMessage">Введите числовой ID пользователя. Запрос на блокировку будет отправлен напрямую на серверы Telegram.</string>
+    <string name="SinBanByIdHint">напр. 123456789</string>
+    <string name="SinBanByIdConfirm">Заблокировать пользователя</string>
+    <string name="SinBanByIdConfirmTitle">Подтвердить блокировку</string>
+    <string name="SinBanByIdConfirmMessage">Вы уверены, что хотите заблокировать пользователя с ID: %1$s?</string>
+    <string name="SinBanByIdSuccess">Пользователь с ID %1$s успешно заблокирован.</string>
+    <string name="SinBanByIdCannotBanSelf">Вы не можете заблокировать себя.</string>
+    <string name="SinBanByIdCannotBanCreator">Невозможно заблокировать владельца этой группы.</string>
+    <string name="SinBanByIdInvalid">Введите корректный числовой ID больше 0.</string>
+    <string name="SinBanByIdErrorNotParticipant">Этого пользователя нет в группе. Сервер Telegram не позволяет блокировать пользователей, которые не состоят в группе.</string>
+    <string name="SinBanByIdErrorInvalidUser">Недействительный ID пользователя или пользователь не найден в Telegram.</string>
+    <string name="SinBanByIdErrorAdminRequired">У вас недостаточно прав администратора, чтобы заблокировать этого пользователя.</string>
+    <string name="SinBanByIdServerError">Не удалось заблокировать пользователя: %1$s</string>
 
     <!-- Fastest Proxy -->
     <string name="ProxyAutoSpeedAcceleration">Автовыбор самого быстрого прокси</string>

@@ -9,19 +9,19 @@ import org.telegram.ui.Components.Reactions.ReactionsLayoutInBubble;
 import java.util.ArrayList;
 
 import top.nkbe.singram.ui.PinnedReactionsActivity;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class PinnedElementsHelper {
 
     public static ArrayList<ReactionsLayoutInBubble.VisibleReaction> getFavoriteReactions(boolean isChannel) {
         ArrayList<ReactionsLayoutInBubble.VisibleReaction> reactions = new ArrayList<>();
 
-        if ((isChannel && !NyaConfig.INSTANCE.getUsePinnedReactionsChannels().Bool() || (!isChannel && !NyaConfig.INSTANCE.getUsePinnedReactionsChats().Bool()))) {
+        if ((isChannel && !SinConfig.INSTANCE.getUsePinnedReactionsChannels().Bool() || (!isChannel && !SinConfig.INSTANCE.getUsePinnedReactionsChats().Bool()))) {
             return reactions;
         }
 
         try {
-            String value = isChannel ? NyaConfig.INSTANCE.getPinnedReactionsChannels().String() : NyaConfig.INSTANCE.getPinnedReactionsChats().String();
+            String value = isChannel ? SinConfig.INSTANCE.getPinnedReactionsChannels().String() : SinConfig.INSTANCE.getPinnedReactionsChats().String();
             JSONArray list = new JSONArray(new JSONTokener(value));
 
             int successHandled = 0;

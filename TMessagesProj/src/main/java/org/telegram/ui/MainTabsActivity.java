@@ -112,7 +112,7 @@ import top.nkbe.singram.settings.GhostModeActivity;
 import top.nkbe.singram.settings.NekoSettingsActivity;
 import top.nkbe.singram.ui.BookmarkManagerActivity;
 import top.nkbe.singram.utils.BrowserUtils;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class MainTabsActivity extends ViewPagerActivity implements NotificationCenter.NotificationCenterDelegate, FactorAnimator.Target {
 
@@ -158,7 +158,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     private static final int ANIMATOR_ID_TABS_VISIBLE = 0;
     private final BoolAnimator animatorTabsVisible = new BoolAnimator(ANIMATOR_ID_TABS_VISIBLE,
         this, CubicBezierInterpolator.EASE_OUT_QUINT, 380,
-        !NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool());
+        !SinConfig.INSTANCE.getHideBottomNavigationBar().Bool());
 
 
     private IUpdateLayout updateLayout;
@@ -191,7 +191,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         Bulletin.Delegate delegate = new Bulletin.Delegate() {
             @Override
             public int getBottomOffset(int tag) {
-                return navigationBarHeight + (NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool() ? 0 : dp(MainTabsHelper.getMainTabsHeight() + MainTabsHelper.getMainTabsMargin()));
+                return navigationBarHeight + (SinConfig.INSTANCE.getHideBottomNavigationBar().Bool() ? 0 : dp(MainTabsHelper.getMainTabsHeight() + MainTabsHelper.getMainTabsMargin()));
             }
         };
 
@@ -537,7 +537,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             iBlur3SourceTabFrosted != null ? iBlur3SourceTabFrosted : iBlur3SourceColor,
             iBlur3SourceColor);
         iBlur3FactoryGlass.setSourceRootView(viewPositionWatcher, contentView);
-        iBlur3FactoryGlass.setLiquidGlassEffectAllowed(NyaConfig.INSTANCE.getMainTabsLiquidGlass().Bool());
+        iBlur3FactoryGlass.setLiquidGlassEffectAllowed(SinConfig.INSTANCE.getMainTabsLiquidGlass().Bool());
 
         tabsViewBackground = iBlur3FactoryGlass.create(tabsView, BlurredBackgroundProviderImpl.mainTabs(resourceProvider));
         tabsViewBackground.setRadius(dp(MainTabsHelper.getMainTabsHeight() / 2f));
@@ -573,7 +573,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         contentView.addView(fadeView, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 0, Gravity.BOTTOM));
 
         final int alignGravity = MainTabsHelper.getAlignmentGravity();
-        final int sideMarginDp = NyaConfig.INSTANCE.getMainTabsAlignment().Int() == MainTabsHelper.ALIGN_CENTER ? 0 : 4;
+        final int sideMarginDp = SinConfig.INSTANCE.getMainTabsAlignment().Int() == MainTabsHelper.ALIGN_CENTER ? 0 : 4;
         tabsBarContainer = new BottomBarContainer(context);
         tabsBarContainer.setClipChildren(false);
         tabsBarContainer.setClipToPadding(false);
@@ -708,7 +708,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         final ItemOptions o = ItemOptions.makeOptions(this, anchor);
         o.add(R.drawable.menu_call_create, getString(R.string.GroupCallCreate2), () -> CallLogActivity.openCreateCall(this));
         o.add(R.drawable.msg_archive_hide, getString(R.string.HideCallTab), () -> {
-            NyaConfig.INSTANCE.getMainTabsShowCalls().setConfigBool(false);
+            SinConfig.INSTANCE.getMainTabsShowCalls().setConfigBool(false);
             getUserConfig().setShowCallsTab(false);
             NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.callTabsVisibleToggled);
             if (getParentLayout() != null) {
@@ -1220,7 +1220,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     }
 
     private boolean canScrollInternal(MotionEvent ev, boolean forward) {
-        if ((NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool() && !MainTabsHelper.isSettingsOnNegativeOne()) || getFragmentsCount() <= 1) {
+        if ((SinConfig.INSTANCE.getHideBottomNavigationBar().Bool() && !MainTabsHelper.isSettingsOnNegativeOne()) || getFragmentsCount() <= 1) {
             return false;
         }
         final BaseFragment fragment = getCurrentVisibleFragment();
@@ -1255,7 +1255,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
 
         ViewGroup.MarginLayoutParams lp;
         {
-            final int height = navigationBarHeight + updateLayoutHeight + (NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool() ? 0 : dp(MainTabsHelper.getMainTabsHeightWithMargins()));
+            final int height = navigationBarHeight + updateLayoutHeight + (SinConfig.INSTANCE.getHideBottomNavigationBar().Bool() ? 0 : dp(MainTabsHelper.getMainTabsHeightWithMargins()));
             lp = (ViewGroup.MarginLayoutParams) fadeView.getLayoutParams();
             if (lp.height != height) {
                 lp.height = height;
@@ -1415,7 +1415,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             tabsView.setViewVisible(tabs[INDEX_PROFILE], MainTabsHelper.isProfileTabShown(), animated);
         }
         if (searchButton != null) {
-            final boolean showSearch = !NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool() && MainTabsHelper.isSearchButtonShown();
+            final boolean showSearch = !SinConfig.INSTANCE.getHideBottomNavigationBar().Bool() && MainTabsHelper.isSearchButtonShown();
             searchButton.setVisibility(showSearch ? View.VISIBLE : View.GONE);
             checkUi_tabsPosition();
             if (tabsBarContainer != null) {
@@ -1474,7 +1474,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     }
 
     private void checkUi_fadeView() {
-        if (viewPager == null || fadeView == null || NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool()) {
+        if (viewPager == null || fadeView == null || SinConfig.INSTANCE.getHideBottomNavigationBar().Bool()) {
             return;
         }
 
@@ -1496,7 +1496,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         if (tabsViewWrapper == null || tabsView == null || updateLayoutWrapper == null) {
             return;
         }
-        if (NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool()) {
+        if (SinConfig.INSTANCE.getHideBottomNavigationBar().Bool()) {
             tabsView.setVisibility(View.GONE);
             if (searchButton != null) {
                 searchButton.setVisibility(View.GONE);
@@ -1595,7 +1595,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
     private boolean accountSwitchHintShown;
 
     private void showAccountChangeHint() {
-        if (accountSwitchHintShown || UserConfig.getActivatedAccountsCount() < 2 || NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool() || !MainTabsHelper.isProfileTabShown()) return;
+        if (accountSwitchHintShown || UserConfig.getActivatedAccountsCount() < 2 || SinConfig.INSTANCE.getHideBottomNavigationBar().Bool() || !MainTabsHelper.isProfileTabShown()) return;
 
         if (accountSwitchHint == null && HintsController.Hint.AccountSwitchHint.show()) {
             AndroidUtilities.runOnUIThread(() -> {
@@ -1765,15 +1765,15 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
         }
         if (index == INDEX_SETTINGS) {
             ItemOptions o = ItemOptions.makeOptions(this, button);
-            if (NyaConfig.showGhostInDrawer.Bool()) {
-                final String msg = NyaConfig.isGhostModeActive()
+            if (SinConfig.showGhostInDrawer.Bool()) {
+                final String msg = SinConfig.isGhostModeActive()
                     ? getString(R.string.DisableGhostMode)
                     : getString(R.string.EnableGhostMode);
                 o.add(R.drawable.ayu_ghost, msg, () -> presentFragment(new GhostModeActivity()), () -> {
-                    final String toggleMsg = NyaConfig.isGhostModeActive()
+                    final String toggleMsg = SinConfig.isGhostModeActive()
                         ? getString(R.string.GhostModeDisabled)
                         : getString(R.string.GhostModeEnabled);
-                    NyaConfig.toggleGhostMode();
+                    SinConfig.toggleGhostMode();
                     BulletinFactory.of(contentView, resourceProvider).createSuccessBulletin(toggleMsg).show();
                     NotificationCenter.getInstance(UserConfig.selectedAccount).postNotificationName(NotificationCenter.mainUserInfoChanged);
                 });
@@ -1823,7 +1823,7 @@ public class MainTabsActivity extends ViewPagerActivity implements NotificationC
             args.putLong("user_id", UserConfig.getInstance(currentAccount).getClientUserId());
             presentFragment(new ChatActivity(args));
         });
-        if (NyaConfig.INSTANCE.getShowAddToBookmark().Bool()) {
+        if (SinConfig.INSTANCE.getShowAddToBookmark().Bool()) {
             o.add(R.drawable.msg_fave, getString(R.string.BookmarksManager), () -> presentFragment(new BookmarkManagerActivity()));
         }
     }

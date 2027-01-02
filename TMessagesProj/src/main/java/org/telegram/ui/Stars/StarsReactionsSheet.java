@@ -110,7 +110,7 @@ import java.util.Collections;
 
 import me.vkryl.android.animator.BoolAnimator;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class StarsReactionsSheet extends BottomSheet implements NotificationCenter.NotificationCenterDelegate {
 
@@ -980,7 +980,7 @@ public class StarsReactionsSheet extends BottomSheet implements NotificationCent
                 doneRipple[0] = true;
                 LaunchActivity.makeRipple(to.centerX(), to.centerY(), 1.5f);
                 try {
-                    if (!NyaConfig.disableVibration.Bool()) container.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                    if (!SinConfig.disableVibration.Bool()) container.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
                 } catch (Exception ignore) {}
                 if (pushed != null) {
                     pushed.run();
@@ -1008,7 +1008,7 @@ public class StarsReactionsSheet extends BottomSheet implements NotificationCent
                     doneRipple[0] = true;
                     LaunchActivity.makeRipple(to.centerX(), to.centerY(), 1.5f);
                     try {
-                        if (!NyaConfig.disableVibration.Bool()) container.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
+                        if (!SinConfig.disableVibration.Bool()) container.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS, HapticFeedbackConstants.FLAG_IGNORE_VIEW_SETTING);
                     } catch (Exception ignore) {}
                     if (pushed != null) {
                         pushed.run();

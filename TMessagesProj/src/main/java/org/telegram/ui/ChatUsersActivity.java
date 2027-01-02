@@ -44,7 +44,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.telegram.messenger.AndroidUtilities;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.ProfileDateHelper;
 import org.telegram.messenger.AnimationNotificationsLocker;
 import org.telegram.messenger.BotWebViewVibrationEffect;
@@ -753,7 +753,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
             if (type == TYPE_KICKED) {
                 doneItem = simpleActionBar.createDoneButton(done_button, getString(R.string.Save));
             } else if (type == TYPE_BANNED && ChatObject.canBlockUsers(currentChat)) {
-                menu.addItemWithWidth(ban_by_id_button, R.drawable.msg_block, dp(56), getString(R.string.NiaBanById));
+                menu.addItemWithWidth(ban_by_id_button, R.drawable.msg_block, dp(56), getString(R.string.SinBanById));
             }
         } else if (type == TYPE_ADMIN && ChatObject.isChannelAndNotMegaGroup(currentChat) && ChatObject.hasAdminRights(currentChat)) {
             doneItem = simpleActionBar.createDoneButton(done_button, getString(R.string.Save));
@@ -1959,7 +1959,7 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
             }
 
             boolean result = allowSetAdmin || (ChatObject.canBlockUsers(currentChat) && canEditAdmin);
-            boolean showJoinDate = NyaConfig.INSTANCE.getShowGroupMemberJoinDate().Bool() && joined != 0;
+            boolean showJoinDate = SinConfig.INSTANCE.getShowGroupMemberJoinDate().Bool() && joined != 0;
             if (resultOnly || (!result && !showJoinDate)) {
                 return result || showJoinDate;
             }
@@ -4307,47 +4307,47 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
     private void showBanByIdDialog() {
         if (getParentActivity() == null) return;
         org.telegram.ui.ActionBar.AlertDialog.Builder builder = new org.telegram.ui.ActionBar.AlertDialog.Builder(getParentActivity());
-        builder.setTitle(getString(R.string.NiaBanByIdDialogTitle));
+        builder.setTitle(getString(R.string.SinBanByIdDialogTitle));
 
         LinearLayout layout = new LinearLayout(getParentActivity());
         layout.setOrientation(LinearLayout.VERTICAL);
         layout.setPadding(AndroidUtilities.dp(24), AndroidUtilities.dp(16), AndroidUtilities.dp(24), AndroidUtilities.dp(8));
 
         TextView messageView = new TextView(getParentActivity());
-        messageView.setText(getString(R.string.NiaBanByIdDialogMessage));
+        messageView.setText(getString(R.string.SinBanByIdDialogMessage));
         messageView.setTextColor(getThemedColor(Theme.key_dialogTextBlack));
         messageView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 14);
         layout.addView(messageView);
 
         org.telegram.ui.Components.EditTextBoldCursor editText = new org.telegram.ui.Components.EditTextBoldCursor(getParentActivity());
         editText.setInputType(InputType.TYPE_CLASS_NUMBER);
-        editText.setHint(getString(R.string.NiaBanByIdHint));
+        editText.setHint(getString(R.string.SinBanByIdHint));
         editText.setHintTextColor(getThemedColor(Theme.key_dialogTextHint));
         editText.setTextColor(getThemedColor(Theme.key_dialogTextBlack));
         editText.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 16);
         layout.addView(editText, org.telegram.ui.Components.LayoutHelper.createLinear(org.telegram.ui.Components.LayoutHelper.MATCH_PARENT, org.telegram.ui.Components.LayoutHelper.WRAP_CONTENT, 0, 16, 0, 0));
 
         builder.setView(layout);
-        builder.setPositiveButton(getString(R.string.NiaBanByIdConfirm), (dialog, which) -> {
+        builder.setPositiveButton(getString(R.string.SinBanByIdConfirm), (dialog, which) -> {
             String text = editText.getText().toString().trim();
             if (TextUtils.isEmpty(text)) return;
             try {
                 long targetId = Long.parseLong(text);
                 if (targetId <= 0) {
-                    org.telegram.ui.Components.BulletinFactory.of(this).createErrorBulletin(getString(R.string.NiaBanByIdInvalid)).show();
+                    org.telegram.ui.Components.BulletinFactory.of(this).createErrorBulletin(getString(R.string.SinBanByIdInvalid)).show();
                     return;
                 }
                 if (targetId == getUserConfig().getClientUserId()) {
-                    org.telegram.ui.Components.BulletinFactory.of(this).createErrorBulletin(getString(R.string.NiaBanByIdCannotBanSelf)).show();
+                    org.telegram.ui.Components.BulletinFactory.of(this).createErrorBulletin(getString(R.string.SinBanByIdCannotBanSelf)).show();
                     return;
                 }
                 if (currentChat != null && currentChat.creator && targetId == currentChat.id) {
-                    org.telegram.ui.Components.BulletinFactory.of(this).createErrorBulletin(getString(R.string.NiaBanByIdCannotBanCreator)).show();
+                    org.telegram.ui.Components.BulletinFactory.of(this).createErrorBulletin(getString(R.string.SinBanByIdCannotBanCreator)).show();
                     return;
                 }
                 showConfirmBanDialog(targetId);
             } catch (Exception e) {
-                org.telegram.ui.Components.BulletinFactory.of(this).createErrorBulletin(getString(R.string.NiaBanByIdInvalid)).show();
+                org.telegram.ui.Components.BulletinFactory.of(this).createErrorBulletin(getString(R.string.SinBanByIdInvalid)).show();
             }
         });
         builder.setNegativeButton(getString(R.string.Cancel), null);
@@ -4357,9 +4357,9 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
     private void showConfirmBanDialog(long targetId) {
         if (getParentActivity() == null) return;
         new org.telegram.ui.ActionBar.AlertDialog.Builder(getParentActivity())
-                .setTitle(getString(R.string.NiaBanByIdConfirmTitle))
-                .setMessage(LocaleController.formatString(R.string.NiaBanByIdConfirmMessage, String.valueOf(targetId)))
-                .setPositiveButton(getString(R.string.NiaBanByIdConfirm), (dialog, which) -> executeBanUser(targetId))
+                .setTitle(getString(R.string.SinBanByIdConfirmTitle))
+                .setMessage(LocaleController.formatString(R.string.SinBanByIdConfirmMessage, String.valueOf(targetId)))
+                .setPositiveButton(getString(R.string.SinBanByIdConfirm), (dialog, which) -> executeBanUser(targetId))
                 .setNegativeButton(getString(R.string.Cancel), null)
                 .show();
     }
@@ -4405,19 +4405,19 @@ public class ChatUsersActivity extends BaseFragment implements NotificationCente
                 if (isFinishing() || getParentActivity() == null) return;
                 if (error == null) {
                     org.telegram.ui.Components.BulletinFactory.of(ChatUsersActivity.this).createSuccessBulletin(
-                            LocaleController.formatString(R.string.NiaBanByIdSuccess, String.valueOf(targetId))
+                            LocaleController.formatString(R.string.SinBanByIdSuccess, String.valueOf(targetId))
                     ).show();
                     getMessagesController().loadFullChat(chatId, 0, true);
                 } else {
                     String errorText;
                     if ("USER_NOT_PARTICIPANT".equals(error.text)) {
-                        errorText = getString(R.string.NiaBanByIdErrorNotParticipant);
+                        errorText = getString(R.string.SinBanByIdErrorNotParticipant);
                     } else if ("USER_ID_INVALID".equals(error.text) || "PEER_ID_INVALID".equals(error.text)) {
-                        errorText = getString(R.string.NiaBanByIdErrorInvalidUser);
+                        errorText = getString(R.string.SinBanByIdErrorInvalidUser);
                     } else if ("CHAT_ADMIN_REQUIRED".equals(error.text)) {
-                        errorText = getString(R.string.NiaBanByIdErrorAdminRequired);
+                        errorText = getString(R.string.SinBanByIdErrorAdminRequired);
                     } else {
-                        errorText = LocaleController.formatString(R.string.NiaBanByIdServerError, error.text);
+                        errorText = LocaleController.formatString(R.string.SinBanByIdServerError, error.text);
                     }
                     org.telegram.ui.Components.BulletinFactory.of(ChatUsersActivity.this).createErrorBulletin(errorText).show();
                 }

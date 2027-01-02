@@ -66,19 +66,19 @@ class TelegramBuildAppPlugin : Plugin<Project> {
             ) {
                 stringsXml.from(
                     telegramModule.fileTree("src/main/res/values") {
-                        include("strings.xml", "strings_nia.xml")
+                        include("strings.xml", "strings_sin.xml")
                     },
                     project.fileTree("src/main/res/values") {
-                        include("strings.xml", "strings_nia.xml")
+                        include("strings.xml", "strings_sin.xml")
                     }
                 )
 
                 localizationFiles.from(
                     telegramModule.fileTree("src/main/res") {
-                        include("values-*/strings.xml", "values-*/strings_nia.xml")
+                        include("values-*/strings.xml", "values-*/strings_sin.xml")
                     },
                     project.fileTree("src/main/res") {
-                        include("values-*/strings.xml", "values-*/strings_nia.xml")
+                        include("values-*/strings.xml", "values-*/strings_sin.xml")
                     }
                 )
 

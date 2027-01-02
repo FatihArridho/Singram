@@ -179,7 +179,7 @@ import java.util.stream.Collectors;
 import static top.nkbe.singram.settings.NekoChatSettingsActivity.getDeleteMenuChecks;
 import top.nkbe.singram.helpers.PasscodeHelper;
 import top.nkbe.singram.helpers.ScheduleTimeHelper;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 import top.nkbe.singram.ayu.AyuConstants;
 import top.nkbe.singram.ayu.messages.AyuMessagesController;
@@ -993,7 +993,7 @@ public class AlertsCreator {
                     s.delete(maxLength, s.length());
                     AndroidUtilities.shakeView(editText);
                     try {
-                        if (!NyaConfig.disableVibration.Bool()) editText.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
+                        if (!SinConfig.disableVibration.Bool()) editText.performHapticFeedback(HapticFeedbackConstants.KEYBOARD_TAP, HapticFeedbackConstants.FLAG_IGNORE_GLOBAL_SETTING);
                     } catch (Exception ignore) {}
                     ignoreTextChange = false;
                 }
@@ -1814,11 +1814,11 @@ public class AlertsCreator {
 
     public static void showOpenUrlAlert(Context context, String url, boolean punycode, boolean tryTelegraph, boolean ask, boolean forceNotInternalForApps, long inlineReturn, Browser.Progress progress, @Nullable TLGen_WebPage webPage, Theme.ResourcesProvider resourcesProvider) {
         if (!AndroidUtilities.isContextSafe(context)) return;
-        final String cleanUrl = (url != null && NyaConfig.INSTANCE.getCleanTrackingParams().Bool())
+        final String cleanUrl = (url != null && SinConfig.INSTANCE.getCleanTrackingParams().Bool())
                 ? top.nkbe.singram.utils.UrlCleaner.clean(url)
                 : url;
         final String scheme = cleanUrl == null ? null : Uri.parse(cleanUrl).getScheme();
-        if ((Browser.isInternalUrl(cleanUrl, null) || !ask || "mailto".equalsIgnoreCase(scheme) || NyaConfig.skipOpenLinkConfirm.Bool()) && !NyaConfig.INSTANCE.getConfirmAllLinks().Bool()) {
+        if ((Browser.isInternalUrl(cleanUrl, null) || !ask || "mailto".equalsIgnoreCase(scheme) || SinConfig.skipOpenLinkConfirm.Bool()) && !SinConfig.INSTANCE.getConfirmAllLinks().Bool()) {
             Browser.openUrl(context, Uri.parse(cleanUrl), inlineReturn == 0, tryTelegraph, forceNotInternalForApps && checkInternalBotApp(cleanUrl), progress, null, false, true, false);
             return;
         }
@@ -2788,7 +2788,7 @@ public class AlertsCreator {
             } else if (clear) {
                 cell[0].setText(LocaleController.formatString(R.string.ClearHistoryOptionAlso, UserObject.getFirstName(user)), "", false, false);
             } else {
-                deleteForAll[0] = NyaConfig.INSTANCE.getDeleteChatForBothSides().Bool();
+                deleteForAll[0] = SinConfig.INSTANCE.getDeleteChatForBothSides().Bool();
                 cell[0].setText(LocaleController.formatString(R.string.DeleteMessagesOptionAlso, UserObject.getFirstName(user)), "", deleteForAll[0], false);
             }
             cell[0].setMultiline(true);
@@ -3101,7 +3101,7 @@ public class AlertsCreator {
         textView.setSingleLine(true);
         textView.setGravity((LocaleController.isRTL ? Gravity.RIGHT : Gravity.LEFT) | Gravity.CENTER_VERTICAL);
         textView.setEllipsize(TextUtils.TruncateAt.END);
-        deleteForAll[0] = NyaConfig.INSTANCE.getDeleteChatForBothSides().Bool();
+        deleteForAll[0] = SinConfig.INSTANCE.getDeleteChatForBothSides().Bool();
         if (canDeleteHistory) {
             if (hasDialogsToRevoke) {
                 cell[0] = new CheckBoxCell(context, 1, resourcesProvider);
@@ -4521,7 +4521,7 @@ public class AlertsCreator {
         titleLayout.addView(titleView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 0, 12, 0, 0));
         titleView.setOnTouchListener((v, event) -> true);
 
-        final boolean[] notify = new boolean[] { !top.nkbe.singram.config.NyaConfig.INSTANCE.getSilentMessageByDefault().Bool() };
+        final boolean[] notify = new boolean[] { !top.nkbe.singram.config.SinConfig.INSTANCE.getSilentMessageByDefault().Bool() };
         ActionBarMenuItem optionsButton = null;
         if (DialogObject.isUserDialog(dialogId) && dialogId != selfUserId) {
             TLGen_User user = MessagesController.getInstance(UserConfig.selectedAccount).getUser(dialogId);
@@ -8095,7 +8095,7 @@ public class AlertsCreator {
                 ayuFrameLayout = frameLayout;
                 CheckBoxCell cell = new CheckBoxCell(activity, 1, resourcesProvider);
                 cell.setBackgroundDrawable(Theme.getSelectorDrawable(false));
-                deleteForAll[0] = NyaConfig.INSTANCE.getDeleteChatForBothSides().Bool();
+                deleteForAll[0] = SinConfig.INSTANCE.getDeleteChatForBothSides().Bool();
                 if (canDeleteInbox) {
                     cell.setVisibility(hasAyuDeletedMessages ? View.GONE : View.VISIBLE);
                     cell.setText(LocaleController.formatString("DeleteMessagesOptionAlso", R.string.DeleteMessagesOptionAlso, UserObject.getFirstName(user)), "", deleteForAll[0], false);
@@ -8118,7 +8118,7 @@ public class AlertsCreator {
 
         // --- AyuGram hook
         final boolean[] keepLocally = {false};
-        if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && (selectedMessage == null || !selectedMessage.isEphemeral())) {
+        if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && (selectedMessage == null || !selectedMessage.isEphemeral())) {
             if (ayuFrameLayout == null) {
                 ayuFrameLayout = new FrameLayout(activity);
                 builder.setView(ayuFrameLayout);
@@ -8204,7 +8204,7 @@ public class AlertsCreator {
                     thisDialogId = mergeDialogId;
                 }
                 // --- AyuGram hook
-                if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+                if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
                     ArrayList<Integer> finalIds = ids;
                     AndroidUtilities.runOnUIThread(() -> {
                         // invalidating views
@@ -8244,7 +8244,7 @@ public class AlertsCreator {
                         }
                     }
                     // --- AyuGram hook
-                    if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+                    if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
                         ArrayList<Integer> finalIds = ids;
                         AndroidUtilities.runOnUIThread(() -> {
                             // invalidating views

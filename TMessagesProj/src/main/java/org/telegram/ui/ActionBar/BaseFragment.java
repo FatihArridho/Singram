@@ -90,7 +90,7 @@ import top.nkbe.singram.helpers.CloudStorageHelper;
 import top.nkbe.singram.helpers.UserHelper;
 import top.nkbe.singram.helpers.MessageHelper;
 import top.nkbe.singram.utils.AndroidUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public abstract class BaseFragment {
 
@@ -382,7 +382,7 @@ public abstract class BaseFragment {
         if (actionBar == null || actionBar.isGlassMode()) {
             return false;
         }
-        if (NyaConfig.INSTANCE.getBackAnimationStyle().Int() == ActionBarLayout.BACK_ANIMATION_SPRING) {
+        if (SinConfig.INSTANCE.getBackAnimationStyle().Int() == ActionBarLayout.BACK_ANIMATION_SPRING) {
             if (getLastStoryViewer() != null && getLastStoryViewer().attachedToParent()) {
                 return false;
             }
@@ -457,7 +457,7 @@ public abstract class BaseFragment {
     public void setParentFragment(BaseFragment fragment) {
         setParentLayout(fragment.parentLayout);
         fragmentView = createView(parentLayout.getView().getContext());
-        if (NyaConfig.disableVibration.Bool()) {
+        if (SinConfig.disableVibration.Bool()) {
             AndroidUtil.disableHapticFeedback(fragmentView);
         }
     }

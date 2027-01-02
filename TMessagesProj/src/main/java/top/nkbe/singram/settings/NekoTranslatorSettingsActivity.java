@@ -91,7 +91,7 @@ import top.nkbe.singram.translate.Translator;
 import top.nkbe.singram.translate.TranslatorKt;
 import top.nkbe.singram.ui.PopupBuilder;
 import top.nkbe.singram.utils.AndroidUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 @SuppressLint("NotifyDataSetChanged")
 public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
@@ -114,17 +114,17 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     private final int initialTranslationProvider;
     private final CellGroup cellGroup = new CellGroup(this);
     private final AbstractConfigCell headerOptions = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.TranslatorOptions)));
-    private final AbstractConfigCell showTranslateRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.showTranslate, null, getString(R.string.ShowTranslateButton)));
-    private final AbstractConfigCell useTelegramUIAutoTranslateRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getTelegramUIAutoTranslate()));
-    private final AbstractConfigCell autoTranslateChannelMinimizeRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.autoTranslateChannelMinimize, getString(R.string.AutoTranslateChannelMinimizeDesc)));
-    private final AbstractConfigCell keepMarkdownRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getTranslatorKeepMarkdown()));
-    private final AbstractConfigCell showCocoonAttributionRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.showCocoonAttribution, getString(R.string.ShowCocoonAttributionDescription)));
+    private final AbstractConfigCell showTranslateRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.showTranslate, null, getString(R.string.ShowTranslateButton)));
+    private final AbstractConfigCell useTelegramUIAutoTranslateRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getTelegramUIAutoTranslate()));
+    private final AbstractConfigCell autoTranslateChannelMinimizeRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.autoTranslateChannelMinimize, getString(R.string.AutoTranslateChannelMinimizeDesc)));
+    private final AbstractConfigCell keepMarkdownRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getTranslatorKeepMarkdown()));
+    private final AbstractConfigCell showCocoonAttributionRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.showCocoonAttribution, getString(R.string.ShowCocoonAttributionDescription)));
     private final AbstractConfigCell dividerOptions = cellGroup.appendCell(new ConfigCellDivider());
 
     // Translation
     private final AbstractConfigCell headerTranslation = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.Translate)));
-    private final AbstractConfigCell translationProviderRow = cellGroup.appendCell(new ConfigCellCustom(NyaConfig.translationProvider.getKey(), CellGroup.ITEM_TYPE_TEXT_SETTINGS_CELL, true));
-    private final AbstractConfigCell translatorModeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.INSTANCE.getTranslatorMode(), new String[]{
+    private final AbstractConfigCell translationProviderRow = cellGroup.appendCell(new ConfigCellCustom(SinConfig.translationProvider.getKey(), CellGroup.ITEM_TYPE_TEXT_SETTINGS_CELL, true));
+    private final AbstractConfigCell translatorModeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.INSTANCE.getTranslatorMode(), new String[]{
             getString(R.string.TranslatorWithOriginalTextOff),
             getString(R.string.TranslatorWithOriginalTextManualOnly),
             getString(R.string.TranslatorWithOriginalTextOn),
@@ -134,25 +134,25 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     private final AbstractConfigCell preferredTranslateTargetLangRow = cellGroup.appendCell(
             new ConfigCellTextInput(
                     getString(R.string.PreferredTranslateTargetLangName),
-                    NyaConfig.INSTANCE.getPreferredTranslateTargetLang(),
+                    SinConfig.INSTANCE.getPreferredTranslateTargetLang(),
                     getString(R.string.PreferredTranslateTargetLangExample),
                     null,
                     (value) -> {
-                        NyaConfig.INSTANCE.getPreferredTranslateTargetLang().setConfigString(value);
-                        NyaConfig.INSTANCE.updatePreferredTranslateTargetLangList();
+                        SinConfig.INSTANCE.getPreferredTranslateTargetLang().setConfigString(value);
+                        SinConfig.INSTANCE.updatePreferredTranslateTargetLangList();
                         return value;
                     }
             )
     );
-    private final AbstractConfigCell googleCloudTranslateKeyRow = cellGroup.appendCell(new ConfigCellTextDetail(NyaConfig.googleCloudTranslateKey, (view, position) -> showConfigDialog(position, NyaConfig.googleCloudTranslateKey, getString(R.string.GoogleCloudTransKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true));
-    private final AbstractConfigCell deepLTranslateKeyRow = cellGroup.appendCell(new ConfigCellTextDetail(NyaConfig.INSTANCE.getDeepLTranslateKey(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getDeepLTranslateKey(), getString(R.string.DeepLTranslateKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true));
-    private final AbstractConfigCell deepLxCustomApiRow = cellGroup.appendCell(new ConfigCellTextDetail(NyaConfig.INSTANCE.getDeepLxCustomApi(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getDeepLxCustomApi(), getString(R.string.DeepLXCustomApiNotice), getString(R.string.LlmApiUrlHint)), getString(R.string.None), true));
+    private final AbstractConfigCell googleCloudTranslateKeyRow = cellGroup.appendCell(new ConfigCellTextDetail(SinConfig.googleCloudTranslateKey, (view, position) -> showConfigDialog(position, SinConfig.googleCloudTranslateKey, getString(R.string.GoogleCloudTransKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true));
+    private final AbstractConfigCell deepLTranslateKeyRow = cellGroup.appendCell(new ConfigCellTextDetail(SinConfig.INSTANCE.getDeepLTranslateKey(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getDeepLTranslateKey(), getString(R.string.DeepLTranslateKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true));
+    private final AbstractConfigCell deepLxCustomApiRow = cellGroup.appendCell(new ConfigCellTextDetail(SinConfig.INSTANCE.getDeepLxCustomApi(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getDeepLxCustomApi(), getString(R.string.DeepLXCustomApiNotice), getString(R.string.LlmApiUrlHint)), getString(R.string.None), true));
 
     private final AbstractConfigCell dividerTranslation = cellGroup.appendCell(new ConfigCellDivider());
 
     // AI Translator
     private final AbstractConfigCell headerAITranslatorSettings = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.AITranslatorSettings)));
-    private final AbstractConfigCell llmProviderRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.INSTANCE.getLlmProviderPreset(), new String[]{
+    private final AbstractConfigCell llmProviderRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.INSTANCE.getLlmProviderPreset(), new String[]{
             getString(R.string.LlmProviderCustom),
             "OpenAI",
             "Google AI Studio",
@@ -183,35 +183,35 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
 
     {
         llmProviderConfigMap.put(PresetRegistry.CUSTOM, List.of(
-                new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmApiKey(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmApiKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true),
-                new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmApiUrl(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmApiUrl(), getString(R.string.LlmApiUrlNotice), getString(R.string.LlmApiUrlHint)), getString(R.string.LlmApiUrlDefault))));
+                new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmApiKey(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmApiKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true),
+                new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmApiUrl(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmApiUrl(), getString(R.string.LlmApiUrlNotice), getString(R.string.LlmApiUrlHint)), getString(R.string.LlmApiUrlDefault))));
         llmProviderConfigMap.put(PresetRegistry.OPENAI, List.of(
-                new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmProviderOpenAIKey(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmProviderOpenAIKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
+                new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmProviderOpenAIKey(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmProviderOpenAIKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
         llmProviderConfigMap.put(PresetRegistry.GOOGLE_AI_STUDIO, List.of(
-                new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmProviderGeminiKey(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmProviderGeminiKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
+                new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmProviderGeminiKey(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmProviderGeminiKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
         llmProviderConfigMap.put(PresetRegistry.GROQ, List.of(
-                new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmProviderGroqKey(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmProviderGroqKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
+                new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmProviderGroqKey(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmProviderGroqKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
         llmProviderConfigMap.put(PresetRegistry.DEEPSEEK, List.of(
-                new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmProviderDeepSeekKey(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmProviderDeepSeekKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
+                new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmProviderDeepSeekKey(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmProviderDeepSeekKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
         llmProviderConfigMap.put(PresetRegistry.XAI, List.of(
-                new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmProviderXAIKey(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmProviderXAIKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
+                new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmProviderXAIKey(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmProviderXAIKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
         llmProviderConfigMap.put(PresetRegistry.CEREBRAS, List.of(
-                new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmProviderCerebrasKey(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmProviderCerebrasKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
+                new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmProviderCerebrasKey(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmProviderCerebrasKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
         llmProviderConfigMap.put(PresetRegistry.OLLAMA_CLOUD, List.of(
-                new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmProviderOllamaCloudKey(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmProviderOllamaCloudKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
+                new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmProviderOllamaCloudKey(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmProviderOllamaCloudKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
         llmProviderConfigMap.put(PresetRegistry.OPENROUTER, List.of(
-                new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmProviderOpenRouterKey(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmProviderOpenRouterKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
+                new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmProviderOpenRouterKey(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmProviderOpenRouterKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
         llmProviderConfigMap.put(PresetRegistry.VERCEL_AI_GATEWAY, List.of(
-                new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmProviderVercelAIGatewayKey(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmProviderVercelAIGatewayKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
+                new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmProviderVercelAIGatewayKey(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmProviderVercelAIGatewayKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
         llmProviderConfigMap.put(PresetRegistry.GOOGLE_AGENT_PLATFORM, List.of(
-                new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmProviderVertexKey(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmProviderVertexKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
+                new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmProviderVertexKey(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmProviderVertexKey(), getString(R.string.LlmApiKeyNotice), getString(R.string.LlmApiKey)), getString(R.string.None), true, getString(R.string.LlmApiKey))));
     }
 
-    private final AbstractConfigCell llmSystemPromptRow = cellGroup.appendCell(new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmSystemPrompt(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmSystemPrompt(), getString(R.string.LlmSystemPromptNotice) + "\n", getString(R.string.LlmSystemPromptHint)), getString(R.string.Default)));
-    private final AbstractConfigCell llmUserPromptRow = cellGroup.appendCell(new ConfigCellTextDetail(NyaConfig.INSTANCE.getLlmUserPrompt(), (view, position) -> showConfigDialog(position, NyaConfig.INSTANCE.getLlmUserPrompt(), getString(R.string.LlmUserPromptNotice) + "\n", getString(R.string.LlmUserPromptHint)), getString(R.string.Default)));
-    private final AbstractConfigCell llmUseContextRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getLlmUseContext(), getString(R.string.LlmUseContextNotice)));
-    private final AbstractConfigCell llmUseContextInAutoTranslateRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getLlmUseContextInAutoTranslate(), getString(R.string.LlmUseContextInAutoTranslateNotice)));
-    private final AbstractConfigCell llmContextSizeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.INSTANCE.getLlmContextSize(), new String[]{
+    private final AbstractConfigCell llmSystemPromptRow = cellGroup.appendCell(new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmSystemPrompt(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmSystemPrompt(), getString(R.string.LlmSystemPromptNotice) + "\n", getString(R.string.LlmSystemPromptHint)), getString(R.string.Default)));
+    private final AbstractConfigCell llmUserPromptRow = cellGroup.appendCell(new ConfigCellTextDetail(SinConfig.INSTANCE.getLlmUserPrompt(), (view, position) -> showConfigDialog(position, SinConfig.INSTANCE.getLlmUserPrompt(), getString(R.string.LlmUserPromptNotice) + "\n", getString(R.string.LlmUserPromptHint)), getString(R.string.Default)));
+    private final AbstractConfigCell llmUseContextRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getLlmUseContext(), getString(R.string.LlmUseContextNotice)));
+    private final AbstractConfigCell llmUseContextInAutoTranslateRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getLlmUseContextInAutoTranslate(), getString(R.string.LlmUseContextInAutoTranslateNotice)));
+    private final AbstractConfigCell llmContextSizeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.INSTANCE.getLlmContextSize(), new String[]{
             "1",
             "3",
             "5",
@@ -224,13 +224,13 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
 
     // article translation
     private final AbstractConfigCell headerArticleTranslation = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.InstantViewTranslation)));
-    private final AbstractConfigCell enableSeparateArticleTranslatorRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getEnableSeparateArticleTranslator()));
+    private final AbstractConfigCell enableSeparateArticleTranslatorRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getEnableSeparateArticleTranslator()));
     private final AbstractConfigCell articleTranslationProviderRow = cellGroup.appendCell(new ConfigCellCustom("ArticleTranslationProvider", CellGroup.ITEM_TYPE_TEXT_SETTINGS_CELL, true));
     private final AbstractConfigCell dividerArticleTranslation = cellGroup.appendCell(new ConfigCellDivider());
 
     private final AbstractConfigCell headerExperimental = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.Experimental)));
-    private final AbstractConfigCell googleTranslateExpRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getGoogleTranslateExp()));
-    private final AbstractConfigCell keepTranslatorPrefRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getKeepTranslatorPreferences(), getString(R.string.KeepTranslatorPreferencesNotice)));
+    private final AbstractConfigCell googleTranslateExpRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getGoogleTranslateExp()));
+    private final AbstractConfigCell keepTranslatorPrefRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getKeepTranslatorPreferences(), getString(R.string.KeepTranslatorPreferencesNotice)));
     private final AbstractConfigCell dividerExperimental = cellGroup.appendCell(new ConfigCellDivider());
 
     private ListAdapter listAdapter;
@@ -238,9 +238,9 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     private final boolean isAutoTranslateEnabled;
 
     public NekoTranslatorSettingsActivity() {
-        initialTranslationProvider = NyaConfig.translationProvider.Int();
-        isAutoTranslateEnabled = NyaConfig.INSTANCE.getTelegramUIAutoTranslate().Bool();
-        oldLlmProvider = NyaConfig.INSTANCE.getLlmProviderPreset().Int();
+        initialTranslationProvider = SinConfig.translationProvider.Int();
+        isAutoTranslateEnabled = SinConfig.INSTANCE.getTelegramUIAutoTranslate().Bool();
+        oldLlmProvider = SinConfig.INSTANCE.getLlmProviderPreset().Int();
         rebuildRowsForLlmProvider(oldLlmProvider);
         checkContextRows();
         checkTemperatureRows();
@@ -262,29 +262,29 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private String getProviderKeyUrl(ConfigItem bind) {
-        if (bind == NyaConfig.INSTANCE.getLlmProviderOpenAIKey()) {
+        if (bind == SinConfig.INSTANCE.getLlmProviderOpenAIKey()) {
             return "https://platform.openai.com/api-keys";
-        } else if (bind == NyaConfig.INSTANCE.getLlmProviderGeminiKey()) {
+        } else if (bind == SinConfig.INSTANCE.getLlmProviderGeminiKey()) {
             return "https://aistudio.google.com/app/apikey";
-        } else if (bind == NyaConfig.INSTANCE.getLlmProviderVertexKey()) {
+        } else if (bind == SinConfig.INSTANCE.getLlmProviderVertexKey()) {
             return "https://console.cloud.google.com/agent-platform/studio/settings/api-keys";
-        } else if (bind == NyaConfig.INSTANCE.getLlmProviderGroqKey()) {
+        } else if (bind == SinConfig.INSTANCE.getLlmProviderGroqKey()) {
             return "https://console.groq.com/keys";
-        } else if (bind == NyaConfig.INSTANCE.getLlmProviderDeepSeekKey()) {
+        } else if (bind == SinConfig.INSTANCE.getLlmProviderDeepSeekKey()) {
             return "https://platform.deepseek.com/api_keys";
-        } else if (bind == NyaConfig.INSTANCE.getLlmProviderXAIKey()) {
+        } else if (bind == SinConfig.INSTANCE.getLlmProviderXAIKey()) {
             return "https://console.x.ai";
-        } else if (bind == NyaConfig.INSTANCE.getLlmProviderCerebrasKey()) {
+        } else if (bind == SinConfig.INSTANCE.getLlmProviderCerebrasKey()) {
             return "https://cloud.cerebras.ai";
-        } else if (bind == NyaConfig.INSTANCE.getLlmProviderOllamaCloudKey()) {
+        } else if (bind == SinConfig.INSTANCE.getLlmProviderOllamaCloudKey()) {
             return "https://ollama.com/settings/keys";
-        } else if (bind == NyaConfig.INSTANCE.getLlmProviderOpenRouterKey()) {
+        } else if (bind == SinConfig.INSTANCE.getLlmProviderOpenRouterKey()) {
             return "https://openrouter.ai/keys";
-        } else if (bind == NyaConfig.INSTANCE.getLlmProviderVercelAIGatewayKey()) {
+        } else if (bind == SinConfig.INSTANCE.getLlmProviderVercelAIGatewayKey()) {
             return "https://vercel.com/ai-gateway";
-        } else if (bind == NyaConfig.googleCloudTranslateKey) {
+        } else if (bind == SinConfig.googleCloudTranslateKey) {
             return "https://console.cloud.google.com/apis/credentials";
-        } else if (bind == NyaConfig.INSTANCE.getDeepLTranslateKey()) {
+        } else if (bind == SinConfig.INSTANCE.getDeepLTranslateKey()) {
             return "https://www.deepl.com/your-account/keys";
         }
         return null;
@@ -294,7 +294,7 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
         PopupBuilder builder = new PopupBuilder(view);
         List<ProviderInfo> filteredProviders = new ArrayList<>();
         for (ProviderInfo provider : ProviderInfo.PROVIDERS) {
-            if (configItem == NyaConfig.INSTANCE.getArticleTranslationProvider() && provider.providerConstant == Translator.providerLLMTranslator) {
+            if (configItem == SinConfig.INSTANCE.getArticleTranslationProvider() && provider.providerConstant == Translator.providerLLMTranslator) {
                 continue;
             }
             filteredProviders.add(provider);
@@ -350,11 +350,11 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
 
         // Cells: Set OnSettingChanged Callbacks
         cellGroup.callBackSettingsChanged = (key, newValue) -> {
-            if (key.equals(NyaConfig.INSTANCE.getPreferredTranslateTargetLang().getKey())) {
+            if (key.equals(SinConfig.INSTANCE.getPreferredTranslateTargetLang().getKey())) {
                 listAdapter.notifyItemChanged(cellGroup.rows.indexOf(translateToLangRow));
-            } else if (key.equals(NyaConfig.INSTANCE.getEnableSeparateArticleTranslator().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getEnableSeparateArticleTranslator().getKey())) {
                 checkSeparateArticleTranslatorRows((boolean) newValue);
-            } else if (key.equals(NyaConfig.INSTANCE.getLlmProviderPreset().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getLlmProviderPreset().getKey())) {
                 int newLlmProvider = (int) newValue;
                 if (newLlmProvider == oldLlmProvider) {
                     return;
@@ -386,9 +386,9 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
                 listAdapter.notifyItemChanged(cellGroup.rows.indexOf(llmModelRow));
                 addRowsToMap(cellGroup);
                 oldLlmProvider = newLlmProvider;
-            } else if (key.equals(NyaConfig.INSTANCE.getGoogleTranslateExp().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getGoogleTranslateExp().getKey())) {
                 checkTranslationKeyRows();
-            } else if (key.equals(NyaConfig.INSTANCE.getLlmUseContext().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getLlmUseContext().getKey())) {
                 checkContextRows();
                 checkTemperatureRows();
             }
@@ -400,8 +400,8 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     @Override
     protected void handleCellClick(View view, int position, float x, float y) {
         if (position == cellGroup.rows.indexOf(useTelegramUIAutoTranslateRow)) {
-            int provider = NyaConfig.translationProvider.Int();
-            boolean telegramUIAutoTranslateEnabled = NyaConfig.INSTANCE.getTelegramUIAutoTranslate().Bool();
+            int provider = SinConfig.translationProvider.Int();
+            boolean telegramUIAutoTranslateEnabled = SinConfig.INSTANCE.getTelegramUIAutoTranslate().Bool();
             boolean isRealPremium = UserConfig.getInstance(currentAccount).isPremium();
             if (provider == Translator.providerTelegram && !telegramUIAutoTranslateEnabled && !isRealPremium) {
                 BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.LoginEmailResetPremiumRequiredTitle)).show();
@@ -416,18 +416,18 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     @Override
     protected void onCustomCellClick(View view, int position, float x, float y) {
         if (position == cellGroup.rows.indexOf(translationProviderRow)) {
-            showProviderSelectionPopup(view, NyaConfig.translationProvider, () -> {
-                int provider = NyaConfig.translationProvider.Int();
+            showProviderSelectionPopup(view, SinConfig.translationProvider, () -> {
+                int provider = SinConfig.translationProvider.Int();
                 if (provider == Translator.providerTelegram) {
                     boolean isRealPremium = UserConfig.getInstance(currentAccount).isPremium();
                     if (isAutoTranslateEnabled && !isRealPremium) {
-                        NyaConfig.INSTANCE.getTelegramUIAutoTranslate().setConfigBool(false);
+                        SinConfig.INSTANCE.getTelegramUIAutoTranslate().setConfigBool(false);
                         listAdapter.notifyItemChanged(cellGroup.rows.indexOf(useTelegramUIAutoTranslateRow));
                         BulletinFactory.of(this).createSimpleBulletin(R.raw.info, getString(R.string.LoginEmailResetPremiumRequiredTitle)).show();
                         AndroidUtil.showInputError(((ConfigCellTextCheck) useTelegramUIAutoTranslateRow).cell);
                     }
                 } else {
-                    NyaConfig.INSTANCE.getTelegramUIAutoTranslate().setConfigBool(isAutoTranslateEnabled);
+                    SinConfig.INSTANCE.getTelegramUIAutoTranslate().setConfigBool(isAutoTranslateEnabled);
                     listAdapter.notifyItemChanged(cellGroup.rows.indexOf(useTelegramUIAutoTranslateRow));
                 }
                 checkTranslationKeyRows();
@@ -435,7 +435,7 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
             });
         } else if (position == cellGroup.rows.indexOf(translateToLangRow)) {
             Translator.showTargetLangSelect(view, false, (locale) -> {
-                NyaConfig.translateToLang.setConfigString(TranslatorKt.getLocale2code(locale));
+                SinConfig.translateToLang.setConfigString(TranslatorKt.getLocale2code(locale));
                 listAdapter.notifyItemChanged(position);
                 return Unit.INSTANCE;
             });
@@ -444,7 +444,7 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
         } else if (position == cellGroup.rows.indexOf(doNotTranslateRow)) {
             presentFragment(new RestrictedLanguagesSelectActivity());
         } else if (position == cellGroup.rows.indexOf(articleTranslationProviderRow)) {
-            showProviderSelectionPopup(view, NyaConfig.INSTANCE.getArticleTranslationProvider(), () -> listAdapter.notifyItemChanged(position));
+            showProviderSelectionPopup(view, SinConfig.INSTANCE.getArticleTranslationProvider(), () -> listAdapter.notifyItemChanged(position));
         }
     }
 
@@ -458,25 +458,25 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
         protected void onBindCustomViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
             if (holder.itemView instanceof TextSettingsCell textCell) {
                 if (position == cellGroup.rows.indexOf(translationProviderRow)) {
-                    if (NyaConfig.translationProvider.Int() == Translator.providerTelegram) {
+                    if (SinConfig.translationProvider.Int() == Translator.providerTelegram) {
                         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                            textCell.setTextAndValue(getString(R.string.TranslationProvider), addPremiumStar(getProviderName(NyaConfig.translationProvider.Int())), true);
+                            textCell.setTextAndValue(getString(R.string.TranslationProvider), addPremiumStar(getProviderName(SinConfig.translationProvider.Int())), true);
                         } else {
-                            textCell.setTextAndValue(getString(R.string.TranslationProvider), getProviderName(NyaConfig.translationProvider.Int()), true);
+                            textCell.setTextAndValue(getString(R.string.TranslationProvider), getProviderName(SinConfig.translationProvider.Int()), true);
                         }
                     } else {
-                        textCell.setTextAndValue(getString(R.string.TranslationProvider), getProviderName(NyaConfig.translationProvider.Int()), true);
+                        textCell.setTextAndValue(getString(R.string.TranslationProvider), getProviderName(SinConfig.translationProvider.Int()), true);
                     }
                 } else if (position == cellGroup.rows.indexOf(translateToLangRow)) {
-                    String value = TextUtils.isEmpty(NyaConfig.translateToLang.String()) ? getString(R.string.TranslationTargetApp) : NekoXConfig.formatLang(NyaConfig.translateToLang.String());
+                    String value = TextUtils.isEmpty(SinConfig.translateToLang.String()) ? getString(R.string.TranslationTargetApp) : NekoXConfig.formatLang(SinConfig.translateToLang.String());
                     textCell.setTextAndValue(getString(R.string.TransToLang), value, true);
                 } else if (position == cellGroup.rows.indexOf(doNotTranslateRow)) {
                     textCell.setTextAndValue(getString(R.string.DoNotTranslate), getRestrictedLanguages(), true, true);
                 } else if (position == cellGroup.rows.indexOf(llmModelRow)) {
-                    int preset = NyaConfig.INSTANCE.getLlmProviderPreset().Int();
+                    int preset = SinConfig.INSTANCE.getLlmProviderPreset().Int();
                     textCell.setTextAndValue(getString(R.string.LlmModelName), LlmConfig.getEffectiveModelName(preset), true);
                 } else if (position == cellGroup.rows.indexOf(articleTranslationProviderRow)) {
-                    textCell.setTextAndValue(getString(R.string.ArticleTranslationProvider), getProviderName(NyaConfig.INSTANCE.getArticleTranslationProvider().Int()), true);
+                    textCell.setTextAndValue(getString(R.string.ArticleTranslationProvider), getProviderName(SinConfig.INSTANCE.getArticleTranslationProvider().Int()), true);
                 }
             }
         }
@@ -509,10 +509,10 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
             sizeBar.setSeparatorsCount(21);
             sizeBar.setDelegate((stop, progress) -> {
                 float value = Math.round(progress * 20) / 10f;
-                NyaConfig.INSTANCE.getLlmTemperature().setConfigFloat(value);
+                SinConfig.INSTANCE.getLlmTemperature().setConfigFloat(value);
                 invalidate();
             });
-            float currentValue = NyaConfig.INSTANCE.getLlmTemperature().Float();
+            float currentValue = SinConfig.INSTANCE.getLlmTemperature().Float();
             sizeBar.setProgress(currentValue / 2f);
             addView(sizeBar, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, 38, Gravity.LEFT | Gravity.TOP, 9, 5, 43, 11));
         }
@@ -520,14 +520,14 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
         @Override
         protected void onDraw(Canvas canvas) {
             textPaint.setColor(Theme.getColor(Theme.key_windowBackgroundWhiteValueText));
-            @SuppressLint("DefaultLocale") String text = String.format("%.1f", NyaConfig.INSTANCE.getLlmTemperature().Float());
+            @SuppressLint("DefaultLocale") String text = String.format("%.1f", SinConfig.INSTANCE.getLlmTemperature().Float());
             canvas.drawText(text, getMeasuredWidth() - AndroidUtilities.dp(39), AndroidUtilities.dp(28), textPaint);
         }
 
         @Override
         protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
             super.onMeasure(widthMeasureSpec, heightMeasureSpec);
-            float currentValue = NyaConfig.INSTANCE.getLlmTemperature().Float();
+            float currentValue = SinConfig.INSTANCE.getLlmTemperature().Float();
             sizeBar.setProgress(currentValue / 2f);
         }
 
@@ -545,7 +545,7 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private void maybeRestoreTranslationProvider() {
-        if (NyaConfig.translationProvider.Int() != Translator.providerLLMTranslator) {
+        if (SinConfig.translationProvider.Int() != Translator.providerLLMTranslator) {
             return;
         }
         if (!isCurrentLlmProviderApiKeyEmpty()) {
@@ -555,7 +555,7 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
         if (providerToRestore == Translator.providerLLMTranslator) {
             providerToRestore = Translator.providerGoogle;
         }
-        NyaConfig.translationProvider.setConfigInt(providerToRestore);
+        SinConfig.translationProvider.setConfigInt(providerToRestore);
     }
 
     private boolean isCurrentLlmProviderApiKeyEmpty() {
@@ -564,18 +564,18 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private ConfigItem getCurrentLlmProviderApiKeyItem() {
-        return switch (NyaConfig.INSTANCE.getLlmProviderPreset().Int()) {
-            case PresetRegistry.CUSTOM -> NyaConfig.INSTANCE.getLlmApiKey();
-            case PresetRegistry.OPENAI -> NyaConfig.INSTANCE.getLlmProviderOpenAIKey();
-            case PresetRegistry.GOOGLE_AI_STUDIO -> NyaConfig.INSTANCE.getLlmProviderGeminiKey();
-            case PresetRegistry.GROQ -> NyaConfig.INSTANCE.getLlmProviderGroqKey();
-            case PresetRegistry.DEEPSEEK -> NyaConfig.INSTANCE.getLlmProviderDeepSeekKey();
-            case PresetRegistry.XAI -> NyaConfig.INSTANCE.getLlmProviderXAIKey();
-            case PresetRegistry.CEREBRAS -> NyaConfig.INSTANCE.getLlmProviderCerebrasKey();
-            case PresetRegistry.OLLAMA_CLOUD -> NyaConfig.INSTANCE.getLlmProviderOllamaCloudKey();
-            case PresetRegistry.OPENROUTER -> NyaConfig.INSTANCE.getLlmProviderOpenRouterKey();
-            case PresetRegistry.VERCEL_AI_GATEWAY -> NyaConfig.INSTANCE.getLlmProviderVercelAIGatewayKey();
-            case PresetRegistry.GOOGLE_AGENT_PLATFORM -> NyaConfig.INSTANCE.getLlmProviderVertexKey();
+        return switch (SinConfig.INSTANCE.getLlmProviderPreset().Int()) {
+            case PresetRegistry.CUSTOM -> SinConfig.INSTANCE.getLlmApiKey();
+            case PresetRegistry.OPENAI -> SinConfig.INSTANCE.getLlmProviderOpenAIKey();
+            case PresetRegistry.GOOGLE_AI_STUDIO -> SinConfig.INSTANCE.getLlmProviderGeminiKey();
+            case PresetRegistry.GROQ -> SinConfig.INSTANCE.getLlmProviderGroqKey();
+            case PresetRegistry.DEEPSEEK -> SinConfig.INSTANCE.getLlmProviderDeepSeekKey();
+            case PresetRegistry.XAI -> SinConfig.INSTANCE.getLlmProviderXAIKey();
+            case PresetRegistry.CEREBRAS -> SinConfig.INSTANCE.getLlmProviderCerebrasKey();
+            case PresetRegistry.OLLAMA_CLOUD -> SinConfig.INSTANCE.getLlmProviderOllamaCloudKey();
+            case PresetRegistry.OPENROUTER -> SinConfig.INSTANCE.getLlmProviderOpenRouterKey();
+            case PresetRegistry.VERCEL_AI_GATEWAY -> SinConfig.INSTANCE.getLlmProviderVercelAIGatewayKey();
+            case PresetRegistry.GOOGLE_AGENT_PLATFORM -> SinConfig.INSTANCE.getLlmProviderVertexKey();
             default -> null;
         };
     }
@@ -639,7 +639,7 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
 
         cellGroup.appendCell(headerArticleTranslation);
         cellGroup.appendCell(enableSeparateArticleTranslatorRow);
-        if (NyaConfig.INSTANCE.getEnableSeparateArticleTranslator().Bool()) {
+        if (SinConfig.INSTANCE.getEnableSeparateArticleTranslator().Bool()) {
             cellGroup.appendCell(articleTranslationProviderRow);
         }
         cellGroup.appendCell(dividerArticleTranslation);
@@ -687,7 +687,7 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private void checkTemperatureRows() {
-        int preset = NyaConfig.INSTANCE.getLlmProviderPreset().Int();
+        int preset = SinConfig.INSTANCE.getLlmProviderPreset().Int();
         String modelName = LlmConfig.getEffectiveModelName(preset);
         boolean showTemperature = !LlmConfig.isGeminiNative(preset) && ModelUtil.supportsTemperature(modelName);
         if (listAdapter == null) {
@@ -699,7 +699,7 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
         }
         boolean changed = false;
         if (showTemperature) {
-            final int index = cellGroup.rows.indexOf(NyaConfig.INSTANCE.getLlmUseContext().Bool() ? llmContextSizeRow : llmUseContextRow);
+            final int index = cellGroup.rows.indexOf(SinConfig.INSTANCE.getLlmUseContext().Bool() ? llmContextSizeRow : llmUseContextRow);
             if (!cellGroup.rows.contains(headerTemperature)) {
                 cellGroup.rows.add(index + 1, headerTemperature);
                 cellGroup.rows.add(index + 2, temperatureValueRow);
@@ -721,7 +721,7 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private void checkContextRows() {
-        boolean useContext = NyaConfig.INSTANCE.getLlmUseContext().Bool();
+        boolean useContext = SinConfig.INSTANCE.getLlmUseContext().Bool();
         if (listAdapter == null) {
             if (!useContext) {
                 cellGroup.rows.remove(llmUseContextInAutoTranslateRow);
@@ -771,14 +771,14 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
         LinearLayout ll = new LinearLayout(context);
         ll.setOrientation(LinearLayout.VERTICAL);
 
-        boolean isPrompt = bind == NyaConfig.INSTANCE.getLlmSystemPrompt() || bind == NyaConfig.INSTANCE.getLlmUserPrompt();
+        boolean isPrompt = bind == SinConfig.INSTANCE.getLlmSystemPrompt() || bind == SinConfig.INSTANCE.getLlmUserPrompt();
         EditTextBoldCursor editText = isPrompt
                 ? EditTextFactory.createAndSetupMultilineEditText(context, resourcesProvider, bind.String(), hint, EditorInfo.IME_ACTION_DONE, true)
                 : EditTextFactory.createAndSetupEditText(context, resourcesProvider, bind.String(), hint, EditorInfo.IME_ACTION_DONE, true);
         ll.addView(editText, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 24, 0, 24, 0));
 
         CharSequence enhancedSubtitle = getEnhancedSubtitleWithLink(bind, subtitle);
-        if (bind == NyaConfig.INSTANCE.getLlmUserPrompt()) {
+        if (bind == SinConfig.INSTANCE.getLlmUserPrompt()) {
             enhancedSubtitle = makePlaceholdersClickable(enhancedSubtitle, editText);
         }
         builder.setMessage(enhancedSubtitle);
@@ -794,7 +794,7 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
         if (button != null) {
             button.setOnClickListener(v -> {
                 String value = editText.getText() != null ? editText.getText().toString() : "";
-                if (bind == NyaConfig.INSTANCE.getLlmApiUrl()) {
+                if (bind == SinConfig.INSTANCE.getLlmApiUrl()) {
                     if (!UrlNormalizer.isValidBaseUrl(value)) {
                         AndroidUtil.showInputError(editText);
                         return;
@@ -814,16 +814,16 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private static boolean shouldUseGenericApiKeyTitle(ConfigItem bind) {
-        return bind == NyaConfig.INSTANCE.getLlmProviderOpenAIKey()
-                || bind == NyaConfig.INSTANCE.getLlmProviderGeminiKey()
-                || bind == NyaConfig.INSTANCE.getLlmProviderVertexKey()
-                || bind == NyaConfig.INSTANCE.getLlmProviderGroqKey()
-                || bind == NyaConfig.INSTANCE.getLlmProviderDeepSeekKey()
-                || bind == NyaConfig.INSTANCE.getLlmProviderXAIKey()
-                || bind == NyaConfig.INSTANCE.getLlmProviderCerebrasKey()
-                || bind == NyaConfig.INSTANCE.getLlmProviderOllamaCloudKey()
-                || bind == NyaConfig.INSTANCE.getLlmProviderOpenRouterKey()
-                || bind == NyaConfig.INSTANCE.getLlmProviderVercelAIGatewayKey();
+        return bind == SinConfig.INSTANCE.getLlmProviderOpenAIKey()
+                || bind == SinConfig.INSTANCE.getLlmProviderGeminiKey()
+                || bind == SinConfig.INSTANCE.getLlmProviderVertexKey()
+                || bind == SinConfig.INSTANCE.getLlmProviderGroqKey()
+                || bind == SinConfig.INSTANCE.getLlmProviderDeepSeekKey()
+                || bind == SinConfig.INSTANCE.getLlmProviderXAIKey()
+                || bind == SinConfig.INSTANCE.getLlmProviderCerebrasKey()
+                || bind == SinConfig.INSTANCE.getLlmProviderOllamaCloudKey()
+                || bind == SinConfig.INSTANCE.getLlmProviderOpenRouterKey()
+                || bind == SinConfig.INSTANCE.getLlmProviderVercelAIGatewayKey();
     }
 
     private static CharSequence makePlaceholdersClickable(CharSequence subtitle, EditTextBoldCursor editText) {
@@ -968,7 +968,7 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
         if (context == null) return;
         var resourcesProvider = getResourceProvider();
 
-        int preset = NyaConfig.INSTANCE.getLlmProviderPreset().Int();
+        int preset = SinConfig.INSTANCE.getLlmProviderPreset().Int();
         String baseUrl = LlmConfig.getEffectiveBaseUrl(preset);
         String apiKey = LlmConfig.getFirstApiKey(preset);
         String defaultModel = LlmConfig.getDefaultModelName(preset);
@@ -976,7 +976,7 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
         final boolean pinDefaultModel;
 
         if (preset == PresetRegistry.CUSTOM) {
-            String userUrl = NyaConfig.INSTANCE.getLlmApiUrl().String();
+            String userUrl = SinConfig.INSTANCE.getLlmApiUrl().String();
             boolean hasCustomUrl = userUrl != null && !userUrl.trim().isEmpty();
             pinDefaultModel = !hasCustomUrl && !TextUtils.isEmpty(defaultModel);
         } else {
@@ -1426,8 +1426,8 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private void checkSeparateArticleTranslatorRows(boolean enabled) {
-        if (NyaConfig.INSTANCE.getEnableSeparateArticleTranslator().Bool() != enabled) {
-            NyaConfig.INSTANCE.getEnableSeparateArticleTranslator().setConfigBool(enabled);
+        if (SinConfig.INSTANCE.getEnableSeparateArticleTranslator().Bool() != enabled) {
+            SinConfig.INSTANCE.getEnableSeparateArticleTranslator().setConfigBool(enabled);
         }
         if (enabled) {
             if (!cellGroup.rows.contains(articleTranslationProviderRow)) {
@@ -1447,15 +1447,15 @@ public class NekoTranslatorSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private boolean shouldShowGoogleCloudTranslateKeyRow() {
-        return NyaConfig.translationProvider.Int() == Translator.providerGoogle && !NyaConfig.INSTANCE.getGoogleTranslateExp().Bool();
+        return SinConfig.translationProvider.Int() == Translator.providerGoogle && !SinConfig.INSTANCE.getGoogleTranslateExp().Bool();
     }
 
     private boolean shouldShowDeepLTranslateKeyRow() {
-        return NyaConfig.translationProvider.Int() == Translator.providerDeepL;
+        return SinConfig.translationProvider.Int() == Translator.providerDeepL;
     }
 
     private boolean shouldShowDeepLxCustomApiRow() {
-        return NyaConfig.translationProvider.Int() == Translator.providerDeepLX;
+        return SinConfig.translationProvider.Int() == Translator.providerDeepLX;
     }
 
     private void checkTranslationKeyRows() {

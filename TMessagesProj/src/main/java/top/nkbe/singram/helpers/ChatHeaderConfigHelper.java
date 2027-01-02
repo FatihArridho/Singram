@@ -1,6 +1,6 @@
 package top.nkbe.singram.helpers;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 /**
  * Centralizes iOS floating capsule chat header options, pure layout math, and resets.
@@ -52,35 +52,35 @@ public final class ChatHeaderConfigHelper {
     }
 
     public static boolean isCompactCapsule() {
-        return NyaConfig.INSTANCE.getChatHeaderCompactCapsule().Bool();
+        return SinConfig.INSTANCE.getChatHeaderCompactCapsule().Bool();
     }
 
     public static int getAvatarPosition() {
-        return clampAvatarPosition(NyaConfig.INSTANCE.getChatHeaderAvatarPosition().Int());
+        return clampAvatarPosition(SinConfig.INSTANCE.getChatHeaderAvatarPosition().Int());
     }
 
     public static boolean isCenterTitle() {
-        return NyaConfig.INSTANCE.getChatHeaderCenterTitle().Bool();
+        return SinConfig.INSTANCE.getChatHeaderCenterTitle().Bool();
     }
 
     public static boolean isHideCapsuleBg() {
-        return NyaConfig.INSTANCE.getChatHeaderHideCapsuleBg().Bool();
+        return SinConfig.INSTANCE.getChatHeaderHideCapsuleBg().Bool();
     }
 
     public static boolean isHideTopicIcon() {
-        return NyaConfig.INSTANCE.getChatHeaderHideTopicIcon().Bool();
+        return SinConfig.INSTANCE.getChatHeaderHideTopicIcon().Bool();
     }
 
     public static boolean isHideAvatarArrowBadge() {
-        return NyaConfig.INSTANCE.getHideAvatarArrowBadge().Bool();
+        return SinConfig.INSTANCE.getHideAvatarArrowBadge().Bool();
     }
 
     public static void resetDefaults() {
-        NyaConfig.INSTANCE.getChatHeaderCompactCapsule().setConfigBool(DEFAULT_COMPACT_CAPSULE);
-        NyaConfig.INSTANCE.getChatHeaderAvatarPosition().setConfigInt(DEFAULT_AVATAR_POSITION);
-        NyaConfig.INSTANCE.getChatHeaderCenterTitle().setConfigBool(DEFAULT_CENTER_TITLE);
-        NyaConfig.INSTANCE.getChatHeaderHideCapsuleBg().setConfigBool(DEFAULT_HIDE_CAPSULE_BG);
-        NyaConfig.INSTANCE.getChatHeaderHideTopicIcon().setConfigBool(DEFAULT_HIDE_TOPIC_ICON);
+        SinConfig.INSTANCE.getChatHeaderCompactCapsule().setConfigBool(DEFAULT_COMPACT_CAPSULE);
+        SinConfig.INSTANCE.getChatHeaderAvatarPosition().setConfigInt(DEFAULT_AVATAR_POSITION);
+        SinConfig.INSTANCE.getChatHeaderCenterTitle().setConfigBool(DEFAULT_CENTER_TITLE);
+        SinConfig.INSTANCE.getChatHeaderHideCapsuleBg().setConfigBool(DEFAULT_HIDE_CAPSULE_BG);
+        SinConfig.INSTANCE.getChatHeaderHideTopicIcon().setConfigBool(DEFAULT_HIDE_TOPIC_ICON);
     }
 
     public static boolean shouldUseForumGlassRadius(

@@ -49,7 +49,7 @@ import top.nkbe.singram.config.cell.ConfigCellTextInput;
 import top.nkbe.singram.config.cell.ConfigCellTextInput2;
 import top.nkbe.singram.helpers.remote.UpdateHelper;
 import top.nkbe.singram.utils.AndroidUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 @SuppressLint("RtlHardcoded")
 @SuppressWarnings({"unused", "FieldCanBeLocal"})
@@ -76,11 +76,11 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
 
     // General
     private final AbstractConfigCell headerGeneral = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.General)));
-    private final AbstractConfigCell customTitleRow = cellGroup.appendCell(new ConfigCellTextInput(null, NyaConfig.INSTANCE.getCustomTitle(),
+    private final AbstractConfigCell customTitleRow = cellGroup.appendCell(new ConfigCellTextInput(null, SinConfig.INSTANCE.getCustomTitle(),
         getString(R.string.CustomTitleHint), null,
-        (input) -> input.isEmpty() ? (String) NyaConfig.INSTANCE.getCustomTitle().defaultValue : input));
-    private final AbstractConfigCell enableQuickScheduleRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getEnableQuickSchedule(), getString(R.string.EnableQuickScheduleNotice)));
-    private final AbstractConfigCell defaultScheduledTimeRow = cellGroup.appendCell(new ConfigCellTextInput(getString(R.string.DefaultScheduleDelay), NyaConfig.INSTANCE.getDefaultScheduledTime(),
+        (input) -> input.isEmpty() ? (String) SinConfig.INSTANCE.getCustomTitle().defaultValue : input));
+    private final AbstractConfigCell enableQuickScheduleRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getEnableQuickSchedule(), getString(R.string.EnableQuickScheduleNotice)));
+    private final AbstractConfigCell defaultScheduledTimeRow = cellGroup.appendCell(new ConfigCellTextInput(getString(R.string.DefaultScheduleDelay), SinConfig.INSTANCE.getDefaultScheduledTime(),
         getString(R.string.DefaultScheduleDelay) + " (s)", null,
         (input) -> {
             try {
@@ -90,32 +90,32 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
                 return "10";
             }
         }));
-    private final AbstractConfigCell folderNameAsTitleRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getFolderNameAsTitle()));
-    private final AbstractConfigCell customTitleUserNameRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getCustomTitleUserName()));
-    private final AbstractConfigCell verifySelfRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.verifySelf, getString(R.string.VerifySelfDetail), getString(R.string.VerifySelf)));
-    private final AbstractConfigCell disableNumberRoundingRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.disableNumberRounding, "4.8K -> 4777"));
-    private final AbstractConfigCell preferCommonGroupsTabRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getPreferCommonGroupsTab(), getString(R.string.PreferCommonGroupsTabNotice)));
-    private final AbstractConfigCell usePersianCalendarRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.usePersianCalendar, getString(R.string.UsePersianCalendarInfo)));
-    private final AbstractConfigCell displayPersianCalendarByLatinRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.displayPersianCalendarByLatin));
-    private final AbstractConfigCell showIdAndDcRow = cellGroup.appendCell(new ConfigCellSelectBox("ShowIdAndDc", NyaConfig.INSTANCE.getIdDcType(), new String[]{
+    private final AbstractConfigCell folderNameAsTitleRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getFolderNameAsTitle()));
+    private final AbstractConfigCell customTitleUserNameRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getCustomTitleUserName()));
+    private final AbstractConfigCell verifySelfRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.verifySelf, getString(R.string.VerifySelfDetail), getString(R.string.VerifySelf)));
+    private final AbstractConfigCell disableNumberRoundingRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.disableNumberRounding, "4.8K -> 4777"));
+    private final AbstractConfigCell preferCommonGroupsTabRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getPreferCommonGroupsTab(), getString(R.string.PreferCommonGroupsTabNotice)));
+    private final AbstractConfigCell usePersianCalendarRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.usePersianCalendar, getString(R.string.UsePersianCalendarInfo)));
+    private final AbstractConfigCell displayPersianCalendarByLatinRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.displayPersianCalendarByLatin));
+    private final AbstractConfigCell showIdAndDcRow = cellGroup.appendCell(new ConfigCellSelectBox("ShowIdAndDc", SinConfig.INSTANCE.getIdDcType(), new String[]{
             getString(R.string.Disable),
             "Telegram API",
             "Bot API"
     }, null));
-    private final AbstractConfigCell nameOrderRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.nameOrder, new String[]{
+    private final AbstractConfigCell nameOrderRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.nameOrder, new String[]{
             getString(R.string.LastFirst),
             getString(R.string.FirstLast)
     }, null));
-    private final AbstractConfigCell disableGooeyAvatarAnimationRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getDisableGooeyAvatarAnimation()));
-    private final AbstractConfigCell showSquareAvatarRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getShowSquareAvatar()));
-    private final AbstractConfigCell clownAvatarForBlockedUsersRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getClownAvatarForBlockedUsers(), getString(R.string.ClownAvatarForBlockedUsersDetail)));
+    private final AbstractConfigCell disableGooeyAvatarAnimationRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getDisableGooeyAvatarAnimation()));
+    private final AbstractConfigCell showSquareAvatarRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getShowSquareAvatar()));
+    private final AbstractConfigCell clownAvatarForBlockedUsersRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getClownAvatarForBlockedUsers(), getString(R.string.ClownAvatarForBlockedUsersDetail)));
     private final AbstractConfigCell dividerGeneral = cellGroup.appendCell(new ConfigCellDivider());
 
     // Storage
     private final AbstractConfigCell headerStorage = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.StorageSettings)));
-    private final AbstractConfigCell saveToChatSubfolderRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getSaveToChatSubfolder()));
+    private final AbstractConfigCell saveToChatSubfolderRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getSaveToChatSubfolder()));
     private final AbstractConfigCell customSavePathRow = cellGroup.appendCell(new ConfigCellTextDetail(
-            NyaConfig.customSavePath,
+            SinConfig.customSavePath,
             getString(R.string.customSavePath),
             getString(R.string.customSavePathHint),
             this::sanitizeCustomSavePath,
@@ -126,8 +126,8 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
 
     // Connections
     private final AbstractConfigCell headerConnection = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.Connection)));
-    private final AbstractConfigCell useIPv6Row = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.useIPv6));
-    private final AbstractConfigCell dnsTypeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.dnsType, new String[]{
+    private final AbstractConfigCell useIPv6Row = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.useIPv6));
+    private final AbstractConfigCell dnsTypeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.dnsType, new String[]{
             getString(R.string.MapPreviewProviderTelegram),
             getString(R.string.DnsTypeCloudflare),
             getString(R.string.DnsTypeGoogle),
@@ -136,20 +136,20 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
             getString(R.string.DnsTypeSystem),
             getString(R.string.CustomDoH),
     }, null));
-    private final AbstractConfigCell customDoHRow = cellGroup.appendCell(new ConfigCellTextInput2(null, NyaConfig.customDoH, getString(R.string.CustomDoHHint), null));
-    private final AbstractConfigCell webProxyModeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.webProxyMode, new String[]{
+    private final AbstractConfigCell customDoHRow = cellGroup.appendCell(new ConfigCellTextInput2(null, SinConfig.customDoH, getString(R.string.CustomDoHHint), null));
+    private final AbstractConfigCell webProxyModeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.webProxyMode, new String[]{
             getString(R.string.WebProxyModeFollow),
             getString(R.string.WebProxyModeDirect),
             getString(R.string.WebProxyModeCustom),
     }, null));
-    private final AbstractConfigCell webProxyTypeRow = cellGroup.appendCell(new ConfigCellSelectBox(getString(R.string.WebProxyType), NyaConfig.webProxyType, new String[]{
+    private final AbstractConfigCell webProxyTypeRow = cellGroup.appendCell(new ConfigCellSelectBox(getString(R.string.WebProxyType), SinConfig.webProxyType, new String[]{
             getString(R.string.WebProxyTypeHttp),
             getString(R.string.WebProxyTypeSocks5),
     }, null));
-    private final AbstractConfigCell webProxyHostRow = cellGroup.appendCell(new ConfigCellTextInput2(getString(R.string.WebProxyHost), NyaConfig.webProxyHost, "127.0.0.1", null));
-    private final AbstractConfigCell webProxyPortRow = cellGroup.appendCell(new ConfigCellTextInput2(getString(R.string.WebProxyPort), NyaConfig.webProxyPort, "7890", null));
-    private final AbstractConfigCell webProxyUserRow = cellGroup.appendCell(new ConfigCellTextInput2(getString(R.string.WebProxyUsername), NyaConfig.webProxyUsername, "", null));
-    private final AbstractConfigCell webProxyPassRow = cellGroup.appendCell(new ConfigCellTextInput2(getString(R.string.WebProxyPassword), NyaConfig.webProxyPassword, "", null));
+    private final AbstractConfigCell webProxyHostRow = cellGroup.appendCell(new ConfigCellTextInput2(getString(R.string.WebProxyHost), SinConfig.webProxyHost, "127.0.0.1", null));
+    private final AbstractConfigCell webProxyPortRow = cellGroup.appendCell(new ConfigCellTextInput2(getString(R.string.WebProxyPort), SinConfig.webProxyPort, "7890", null));
+    private final AbstractConfigCell webProxyUserRow = cellGroup.appendCell(new ConfigCellTextInput2(getString(R.string.WebProxyUsername), SinConfig.webProxyUsername, "", null));
+    private final AbstractConfigCell webProxyPassRow = cellGroup.appendCell(new ConfigCellTextInput2(getString(R.string.WebProxyPassword), SinConfig.webProxyPassword, "", null));
     private final AbstractConfigCell webProxyTestRow = cellGroup.appendCell(new ConfigCellText("WebProxyTest", this::testWebProxy));
     private final AbstractConfigCell dividerConnection = cellGroup.appendCell(new ConfigCellDivider());
 
@@ -157,87 +157,87 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
 
     // Folder
     private final AbstractConfigCell headerFolder = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.Folder)));
-    private final AbstractConfigCell hideAllTabRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.hideAllTab, getString(R.string.HideAllTabAbout)));
-    private final AbstractConfigCell doNotUnarchiveBySwipeRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getDoNotUnarchiveBySwipe()));
-    private final AbstractConfigCell openArchiveOnPullRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.openArchiveOnPull));
-    private final AbstractConfigCell hideArchiveRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideArchive()));
-    private final AbstractConfigCell ignoreUnreadCountRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.INSTANCE.getIgnoreUnreadCount(), new String[]{
+    private final AbstractConfigCell hideAllTabRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.hideAllTab, getString(R.string.HideAllTabAbout)));
+    private final AbstractConfigCell doNotUnarchiveBySwipeRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getDoNotUnarchiveBySwipe()));
+    private final AbstractConfigCell openArchiveOnPullRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.openArchiveOnPull));
+    private final AbstractConfigCell hideArchiveRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideArchive()));
+    private final AbstractConfigCell ignoreUnreadCountRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.INSTANCE.getIgnoreUnreadCount(), new String[]{
             getString(R.string.Disable),
             getString(R.string.FilterMuted),
             getString(R.string.FilterAllChatsShort)
     }, null));
-    private final AbstractConfigCell tabsTitleTypeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.tabsTitleType, new String[]{
+    private final AbstractConfigCell tabsTitleTypeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.tabsTitleType, new String[]{
             getString(R.string.TabTitleTypeText),
             getString(R.string.TabTitleTypeIcon),
             getString(R.string.TabTitleTypeMix)
     }, null));
-    private final AbstractConfigCell folderTabsStrokeRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getFolderTabsStroke()));
-    private final AbstractConfigCell hideFolderTabsShadowRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideFolderTabsShadow()));
+    private final AbstractConfigCell folderTabsStrokeRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getFolderTabsStroke()));
+    private final AbstractConfigCell hideFolderTabsShadowRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideFolderTabsShadow()));
     private final AbstractConfigCell dividerFolder = cellGroup.appendCell(new ConfigCellDivider());
 
     // Dialogs
     private final AbstractConfigCell headerDialogs = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.DialogsSettings)));
-    private final AbstractConfigCell sortByUnreadRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getSortByUnread()));
-    private final AbstractConfigCell hideDialogsSearchFieldRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideDialogsSearchField()));
-    private final AbstractConfigCell moveDialogsSearchToMenuRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getMoveDialogsSearchToMenu()));
-    private final AbstractConfigCell disableDialogsFloatingButtonRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getDisableDialogsFloatingButton()));
-    private final AbstractConfigCell disableBotOpenButtonRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getDisableBotOpenButton()));
-    private final AbstractConfigCell mediaPreviewRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.mediaPreview));
-    private final AbstractConfigCell hideMenuNightModeRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideMenuNightMode()));
-    private final AbstractConfigCell hideMenuProxyRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideMenuProxy()));
+    private final AbstractConfigCell sortByUnreadRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getSortByUnread()));
+    private final AbstractConfigCell hideDialogsSearchFieldRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideDialogsSearchField()));
+    private final AbstractConfigCell moveDialogsSearchToMenuRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getMoveDialogsSearchToMenu()));
+    private final AbstractConfigCell disableDialogsFloatingButtonRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getDisableDialogsFloatingButton()));
+    private final AbstractConfigCell disableBotOpenButtonRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getDisableBotOpenButton()));
+    private final AbstractConfigCell mediaPreviewRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.mediaPreview));
+    private final AbstractConfigCell hideMenuNightModeRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideMenuNightMode()));
+    private final AbstractConfigCell hideMenuProxyRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideMenuProxy()));
     private final AbstractConfigCell dialogsMenuRow = cellGroup.appendCell(new ConfigCellTextCheckIcon(null, "DialogsMenu", null, R.drawable.msg_list, false, () ->
             showDialog(showConfigMenuWithIconAlert(this, R.string.DialogsMenu, new ArrayList<>() {{
-                add(new ConfigCellTextCheckIcon(NyaConfig.INSTANCE.getShowMenuMyProfile(), getString(R.string.MyProfile), R.drawable.left_status_profile));
-                add(new ConfigCellTextCheckIcon(NyaConfig.INSTANCE.getShowMenuNewGroup(), getString(R.string.NewGroup), R.drawable.outline_groups_24));
-                add(new ConfigCellTextCheckIcon(NyaConfig.INSTANCE.getShowMenuNewChannel(), getString(R.string.NewChannel), R.drawable.outline_channel_24));
-                add(new ConfigCellTextCheckIcon(NyaConfig.INSTANCE.getShowMenuContacts(), getString(R.string.Contacts), R.drawable.msg_contacts));
-                add(new ConfigCellTextCheckIcon(NyaConfig.INSTANCE.getShowMenuNews(), getString(R.string.NewsTitle), R.drawable.tabs_news_24));
-                add(new ConfigCellTextCheckIcon(NyaConfig.INSTANCE.getShowMenuRecentChats(), getString(R.string.RecentChats), R.drawable.menu_recent));
-                add(new ConfigCellTextCheckIcon(NyaConfig.INSTANCE.getShowMenuArchive(), getString(R.string.ArchivedChats), R.drawable.msg_archive));
-                add(new ConfigCellTextCheckIcon(NyaConfig.INSTANCE.getShowMenuSavedMessages(), getString(R.string.SavedMessages), R.drawable.outline_saved_24));
-                add(new ConfigCellTextCheckIcon(NyaConfig.INSTANCE.getShowMenuBookmarks(), getString(R.string.BookmarksManager), R.drawable.msg_fave));
-                add(new ConfigCellTextCheckIcon(NyaConfig.INSTANCE.getShowMenuSettings(), getString(R.string.Settings), R.drawable.msg_settings_old));
+                add(new ConfigCellTextCheckIcon(SinConfig.INSTANCE.getShowMenuMyProfile(), getString(R.string.MyProfile), R.drawable.left_status_profile));
+                add(new ConfigCellTextCheckIcon(SinConfig.INSTANCE.getShowMenuNewGroup(), getString(R.string.NewGroup), R.drawable.outline_groups_24));
+                add(new ConfigCellTextCheckIcon(SinConfig.INSTANCE.getShowMenuNewChannel(), getString(R.string.NewChannel), R.drawable.outline_channel_24));
+                add(new ConfigCellTextCheckIcon(SinConfig.INSTANCE.getShowMenuContacts(), getString(R.string.Contacts), R.drawable.msg_contacts));
+                add(new ConfigCellTextCheckIcon(SinConfig.INSTANCE.getShowMenuNews(), getString(R.string.NewsTitle), R.drawable.tabs_news_24));
+                add(new ConfigCellTextCheckIcon(SinConfig.INSTANCE.getShowMenuRecentChats(), getString(R.string.RecentChats), R.drawable.menu_recent));
+                add(new ConfigCellTextCheckIcon(SinConfig.INSTANCE.getShowMenuArchive(), getString(R.string.ArchivedChats), R.drawable.msg_archive));
+                add(new ConfigCellTextCheckIcon(SinConfig.INSTANCE.getShowMenuSavedMessages(), getString(R.string.SavedMessages), R.drawable.outline_saved_24));
+                add(new ConfigCellTextCheckIcon(SinConfig.INSTANCE.getShowMenuBookmarks(), getString(R.string.BookmarksManager), R.drawable.msg_fave));
+                add(new ConfigCellTextCheckIcon(SinConfig.INSTANCE.getShowMenuSettings(), getString(R.string.Settings), R.drawable.msg_settings_old));
             }}))
     ));
-    private final AbstractConfigCell hideAvatarTtlBadgeRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideAvatarTtlBadge()));
-    private final AbstractConfigCell hideAvatarArrowBadgeRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideAvatarArrowBadge(), getString(R.string.HideAvatarArrowBadgeInfo)));
+    private final AbstractConfigCell hideAvatarTtlBadgeRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideAvatarTtlBadge()));
+    private final AbstractConfigCell hideAvatarArrowBadgeRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideAvatarArrowBadge(), getString(R.string.HideAvatarArrowBadgeInfo)));
     private final AbstractConfigCell dividerDialogs = cellGroup.appendCell(new ConfigCellDivider());
 
     // Privacy
     private final AbstractConfigCell headerPrivacy = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.PrivacyTitle)));
-    private final AbstractConfigCell hidePhoneRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.hidePhone));
-    private final AbstractConfigCell hideStarsRatingRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideStarsRating()));
-    private final AbstractConfigCell hideGiftButtonRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getHideGiftButtons()));
-    private final AbstractConfigCell disableSystemAccountRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.disableSystemAccount));
-    private final AbstractConfigCell disableCrashlyticsCollectionRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getDisableCrashlyticsCollection()));
+    private final AbstractConfigCell hidePhoneRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.hidePhone));
+    private final AbstractConfigCell hideStarsRatingRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideStarsRating()));
+    private final AbstractConfigCell hideGiftButtonRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getHideGiftButtons()));
+    private final AbstractConfigCell disableSystemAccountRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.disableSystemAccount));
+    private final AbstractConfigCell disableCrashlyticsCollectionRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getDisableCrashlyticsCollection()));
     private final AbstractConfigCell dividerPrivacy = cellGroup.appendCell(new ConfigCellDivider());
 
     // Notifications
     private final AbstractConfigCell headerNotifications = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.Notifications)));
-    private final AbstractConfigCell pushServiceTypeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, NyaConfig.INSTANCE.getPushServiceType(), new String[]{
+    private final AbstractConfigCell pushServiceTypeRow = cellGroup.appendCell(new ConfigCellSelectBox(null, SinConfig.INSTANCE.getPushServiceType(), new String[]{
             getString(R.string.PushServiceTypeInApp),
             getString(R.string.PushServiceTypeFCM),
             getString(R.string.PushServiceTypeUnified),
             getString(R.string.PushServiceTypeMicroG),
     }, null));
-    private final AbstractConfigCell pushServiceTypeUnifiedGatewayRow = cellGroup.appendCell(new ConfigCellTextInput(null, NyaConfig.INSTANCE.getPushServiceTypeUnifiedGateway(), UnifiedPushService.UP_GATEWAY_DEFAULT, null, (input) -> input.isEmpty() ? (String) NyaConfig.INSTANCE.getPushServiceTypeUnifiedGateway().defaultValue : input));
-    private final AbstractConfigCell pushServiceTypeInAppDialogRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getPushServiceTypeInAppDialog()));
-    private final AbstractConfigCell disableNotificationBubblesRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.disableNotificationBubbles));
+    private final AbstractConfigCell pushServiceTypeUnifiedGatewayRow = cellGroup.appendCell(new ConfigCellTextInput(null, SinConfig.INSTANCE.getPushServiceTypeUnifiedGateway(), UnifiedPushService.UP_GATEWAY_DEFAULT, null, (input) -> input.isEmpty() ? (String) SinConfig.INSTANCE.getPushServiceTypeUnifiedGateway().defaultValue : input));
+    private final AbstractConfigCell pushServiceTypeInAppDialogRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getPushServiceTypeInAppDialog()));
+    private final AbstractConfigCell disableNotificationBubblesRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.disableNotificationBubbles));
     private final AbstractConfigCell dividerNotifications = cellGroup.appendCell(new ConfigCellDivider());
 
     // AutoDownload
     private final AbstractConfigCell headerAutoDownload = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.AutoDownload)));
-    private final AbstractConfigCell win32Row = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.disableAutoDownloadingWin32Executable));
-    private final AbstractConfigCell archiveRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.disableAutoDownloadingArchive));
-    private final AbstractConfigCell noPreloadTrackIfRepeatOneRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.noPreloadTrackIfRepeatOne));
+    private final AbstractConfigCell win32Row = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.disableAutoDownloadingWin32Executable));
+    private final AbstractConfigCell archiveRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.disableAutoDownloadingArchive));
+    private final AbstractConfigCell noPreloadTrackIfRepeatOneRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.noPreloadTrackIfRepeatOne));
     private final AbstractConfigCell dividerAutoDownload = cellGroup.appendCell(new ConfigCellDivider());
 
     // Updates
     private final AbstractConfigCell headerUpdates = cellGroup.appendCell(new ConfigCellHeader(getString(R.string.AppUpdates)));
-    private final AbstractConfigCell checkUpdateOnLaunchRow = cellGroup.appendCell(new ConfigCellTextCheck(NyaConfig.INSTANCE.getCheckUpdateOnLaunch(), getString(R.string.CheckUpdateOnLaunchNotice)));
+    private final AbstractConfigCell checkUpdateOnLaunchRow = cellGroup.appendCell(new ConfigCellTextCheck(SinConfig.INSTANCE.getCheckUpdateOnLaunch(), getString(R.string.CheckUpdateOnLaunchNotice)));
     private final AbstractConfigCell autoUpdateChannelRow = cellGroup.appendCell(new ConfigCellSelectBox(
             "AutoCheckUpdateSwitch",
-            NyaConfig.INSTANCE.getAutoUpdateChannel(),
+            SinConfig.INSTANCE.getAutoUpdateChannel(),
             new String[]{
                     getString(R.string.AutoCheckUpdateRelease),
                     getString(R.string.AutoCheckUpdateBeta)
@@ -252,9 +252,9 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
     private final AbstractConfigCell dividerUpdates = cellGroup.appendCell(new ConfigCellDivider());
 
     public NekoGeneralSettingsActivity() {
-        int currentUpdateChannel = NyaConfig.INSTANCE.getAutoUpdateChannel().Int();
+        int currentUpdateChannel = SinConfig.INSTANCE.getAutoUpdateChannel().Int();
         if (currentUpdateChannel != UpdateHelper.UPDATE_CHANNEL_RELEASE && currentUpdateChannel != UpdateHelper.UPDATE_CHANNEL_BETA) {
-            NyaConfig.INSTANCE.getAutoUpdateChannel().setConfigInt(UpdateHelper.UPDATE_CHANNEL_RELEASE);
+            SinConfig.INSTANCE.getAutoUpdateChannel().setConfigInt(UpdateHelper.UPDATE_CHANNEL_RELEASE);
         }
         if (!shouldShowPersian()) {
             cellGroup.rows.remove(usePersianCalendarRow);
@@ -353,10 +353,10 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
 
         // Cells: Set OnSettingChanged Callbacks
         cellGroup.callBackSettingsChanged = (key, newValue) -> {
-            if (key.equals(NyaConfig.INSTANCE.getClownAvatarForBlockedUsers().getKey())) {
+            if (key.equals(SinConfig.INSTANCE.getClownAvatarForBlockedUsers().getKey())) {
                 getNotificationCenter().postNotificationName(NotificationCenter.blockedUsersDidLoad);
                 getNotificationCenter().postNotificationName(NotificationCenter.updateInterfaces, MessagesController.UPDATE_MASK_AVATAR);
-            } else if (key.equals(NyaConfig.disableSystemAccount.getKey())) {
+            } else if (key.equals(SinConfig.disableSystemAccount.getKey())) {
                 if ((boolean) newValue) {
                     getContactsController().deleteUnknownAppAccounts();
                 } else {
@@ -364,70 +364,70 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
                         ContactsController.getInstance(a).checkAppAccount();
                     }
                 }
-            } else if (key.equals(NyaConfig.INSTANCE.getPushServiceType().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getPushServiceType().getKey())) {
                 PushListenerController.reconcilePushRegistration();
                 if ((int) newValue == 0) {
                     AndroidUtil.setPushService(false);
                 } else {
                     AndroidUtil.disablePushService();
-                    NyaConfig.INSTANCE.getPushServiceTypeInAppDialog().setConfigBool(false);
+                    SinConfig.INSTANCE.getPushServiceTypeInAppDialog().setConfigBool(false);
                 }
                 checkPushServiceTypeRows();
                 ApplicationLoader.startPushService();
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getPushServiceTypeInAppDialog().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getPushServiceTypeInAppDialog().getKey())) {
                 ApplicationLoader.startPushService();
                 NotificationsService.updateNotification(getParentActivity() != null ? getParentActivity() : ApplicationLoader.applicationContext);
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getPushServiceTypeUnifiedGateway().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getPushServiceTypeUnifiedGateway().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getDisableCrashlyticsCollection().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getDisableCrashlyticsCollection().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getCustomTitleUserName().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getCustomTitleUserName().getKey())) {
                 checkCustomTitleRows();
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getSortByUnread().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getSortByUnread().getKey())) {
                 getMessagesController().sortDialogs(null);
                 getNotificationCenter().postNotificationName(NotificationCenter.dialogsNeedReload, true);
-            } else if (key.equals(NyaConfig.INSTANCE.getIgnoreUnreadCount().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getIgnoreUnreadCount().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.hideAllTab.getKey())) {
+            } else if (key.equals(SinConfig.hideAllTab.getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getHideArchive().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getHideArchive().getKey())) {
                 checkOpenArchiveOnPullRows();
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getDisableBotOpenButton().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getDisableBotOpenButton().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.usePersianCalendar.getKey())) {
+            } else if (key.equals(SinConfig.usePersianCalendar.getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.dnsType.getKey())) {
+            } else if (key.equals(SinConfig.dnsType.getKey())) {
                 checkCustomDoHRows();
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.webProxyMode.getKey())) {
+            } else if (key.equals(SinConfig.webProxyMode.getKey())) {
                 checkWebProxyRows();
                 top.nkbe.singram.utils.WebProxyManager.onProxyConfigChanged();
-            } else if (key.equals(NyaConfig.webProxyType.getKey())
-                    || key.equals(NyaConfig.webProxyHost.getKey())
-                    || key.equals(NyaConfig.webProxyPort.getKey())
-                    || key.equals(NyaConfig.webProxyUsername.getKey())
-                    || key.equals(NyaConfig.webProxyPassword.getKey())) {
+            } else if (key.equals(SinConfig.webProxyType.getKey())
+                    || key.equals(SinConfig.webProxyHost.getKey())
+                    || key.equals(SinConfig.webProxyPort.getKey())
+                    || key.equals(SinConfig.webProxyUsername.getKey())
+                    || key.equals(SinConfig.webProxyPassword.getKey())) {
                 top.nkbe.singram.utils.WebProxyManager.onProxyConfigChanged();
-            } else if (key.equals(NyaConfig.INSTANCE.getDisableDialogsFloatingButton().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getDisableDialogsFloatingButton().getKey())) {
                 tooltip.showWithAction(0, UndoView.ACTION_NEED_RESTART, null, null);
-            } else if (key.equals(NyaConfig.INSTANCE.getSaveToChatSubfolder().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getSaveToChatSubfolder().getKey())) {
                 listAdapter.notifyItemChanged(cellGroup.rows.indexOf(customSavePathRow));
-            } else if (key.equals(NyaConfig.INSTANCE.getHideDialogsSearchField().getKey())
-                    || key.equals(NyaConfig.INSTANCE.getHideFolderTabsShadow().getKey())
-                    || key.equals(NyaConfig.INSTANCE.getMoveDialogsSearchToMenu().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getHideDialogsSearchField().getKey())
+                    || key.equals(SinConfig.INSTANCE.getHideFolderTabsShadow().getKey())
+                    || key.equals(SinConfig.INSTANCE.getMoveDialogsSearchToMenu().getKey())) {
                 parentLayout.rebuildFragments(0);
-            } else if (key.equals(NyaConfig.INSTANCE.getEnableQuickSchedule().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getEnableQuickSchedule().getKey())) {
                 checkQuickScheduleRows();
-            } else if (key.equals(NyaConfig.verifySelf.getKey())) {
+            } else if (key.equals(SinConfig.verifySelf.getKey())) {
                 parentLayout.rebuildFragments(0);
-            } else if (key.equals(NyaConfig.INSTANCE.getCheckUpdateOnLaunch().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getCheckUpdateOnLaunch().getKey())) {
                 boolean enabled = (boolean) newValue;
-                if (enabled && NyaConfig.INSTANCE.getAutoUpdateChannel().Int() == UpdateHelper.UPDATE_OFF) {
-                    NyaConfig.INSTANCE.getAutoUpdateChannel().setConfigInt(UpdateHelper.UPDATE_CHANNEL_RELEASE);
+                if (enabled && SinConfig.INSTANCE.getAutoUpdateChannel().Int() == UpdateHelper.UPDATE_OFF) {
+                    SinConfig.INSTANCE.getAutoUpdateChannel().setConfigInt(UpdateHelper.UPDATE_CHANNEL_RELEASE);
                     if (listAdapter != null) {
                         int idx = cellGroup.rows.indexOf(autoUpdateChannelRow);
                         if (idx >= 0) {
@@ -437,7 +437,7 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
                 } else if (!enabled) {
                     UpdateHelper.cleanAppUpdate();
                 }
-            } else if (key.equals(NyaConfig.INSTANCE.getAutoUpdateChannel().getKey())) {
+            } else if (key.equals(SinConfig.INSTANCE.getAutoUpdateChannel().getKey())) {
                 UpdateHelper.cleanAppUpdate();
             }
         };
@@ -509,23 +509,23 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
             ItemOptions options = makeLongClickOptions(view);
             options.add(R.drawable.msg_stats, getString(R.string.Statistics), this::showUnifiedPushStatistics);
             options.add(R.drawable.msg_retry, "p2p.belloworld.it (Default)", () -> {
-                NyaConfig.INSTANCE.getPushServiceTypeUnifiedGateway().setConfigString(UnifiedPushService.UP_GATEWAY_DEFAULT);
+                SinConfig.INSTANCE.getPushServiceTypeUnifiedGateway().setConfigString(UnifiedPushService.UP_GATEWAY_DEFAULT);
                 listAdapter.notifyItemChanged(cellGroup.rows.indexOf(pushServiceTypeUnifiedGatewayRow));
             });
             options.add(R.drawable.msg_retry, "up.vern.cc", () -> {
-                NyaConfig.INSTANCE.getPushServiceTypeUnifiedGateway().setConfigString(UnifiedPushService.UP_GATEWAY_VERN);
+                SinConfig.INSTANCE.getPushServiceTypeUnifiedGateway().setConfigString(UnifiedPushService.UP_GATEWAY_VERN);
                 listAdapter.notifyItemChanged(cellGroup.rows.indexOf(pushServiceTypeUnifiedGatewayRow));
             });
             options.add(R.drawable.msg_retry, "up.graupel.net", () -> {
-                NyaConfig.INSTANCE.getPushServiceTypeUnifiedGateway().setConfigString(UnifiedPushService.UP_GATEWAY_GRAUPEL);
+                SinConfig.INSTANCE.getPushServiceTypeUnifiedGateway().setConfigString(UnifiedPushService.UP_GATEWAY_GRAUPEL);
                 listAdapter.notifyItemChanged(cellGroup.rows.indexOf(pushServiceTypeUnifiedGatewayRow));
             });
             options.add(R.drawable.msg_retry, "up.00100111.de", () -> {
-                NyaConfig.INSTANCE.getPushServiceTypeUnifiedGateway().setConfigString(UnifiedPushService.UP_GATEWAY_00100111);
+                SinConfig.INSTANCE.getPushServiceTypeUnifiedGateway().setConfigString(UnifiedPushService.UP_GATEWAY_00100111);
                 listAdapter.notifyItemChanged(cellGroup.rows.indexOf(pushServiceTypeUnifiedGatewayRow));
             });
             options.add(R.drawable.msg_retry, "gateway.unifiedpush.org", () -> {
-                NyaConfig.INSTANCE.getPushServiceTypeUnifiedGateway().setConfigString(UnifiedPushService.UP_GATEWAY_OFFICIAL);
+                SinConfig.INSTANCE.getPushServiceTypeUnifiedGateway().setConfigString(UnifiedPushService.UP_GATEWAY_OFFICIAL);
                 listAdapter.notifyItemChanged(cellGroup.rows.indexOf(pushServiceTypeUnifiedGatewayRow));
             });
             addDefaultLongClickOptions(options, "general", position);
@@ -569,7 +569,7 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
         builder.setItems(items, (dialog, which) -> {
             if (which >= 0 && which < servers.size()) {
                 String selectedUrl = servers.get(which).getUrl();
-                String current = NyaConfig.customDoH.String().trim();
+                String current = SinConfig.customDoH.String().trim();
                 String newV;
                 if (current.isEmpty()) {
                     newV = selectedUrl;
@@ -579,7 +579,7 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
                 } else {
                     newV = current + ", " + selectedUrl;
                 }
-                NyaConfig.customDoH.setConfigString(newV);
+                SinConfig.customDoH.setConfigString(newV);
                 if (listAdapter != null) {
                     listAdapter.notifyItemChanged(cellGroup.rows.indexOf(customDoHRow));
                 }
@@ -591,7 +591,7 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private void checkCustomDoHRows() {
-        boolean useDoH = NyaConfig.dnsType.Int() == NyaConfig.DNS_TYPE_CUSTOM_DOH;
+        boolean useDoH = SinConfig.dnsType.Int() == SinConfig.DNS_TYPE_CUSTOM_DOH;
         if (listAdapter == null) {
             if (!useDoH) {
                 cellGroup.rows.remove(customDoHRow);
@@ -614,7 +614,7 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private void checkWebProxyRows() {
-        boolean isCustom = NyaConfig.webProxyMode.Int() == NyaConfig.WEB_PROXY_MODE_CUSTOM;
+        boolean isCustom = SinConfig.webProxyMode.Int() == SinConfig.WEB_PROXY_MODE_CUSTOM;
         AbstractConfigCell[] customRows = new AbstractConfigCell[]{
                 webProxyTypeRow,
                 webProxyHostRow,
@@ -655,7 +655,7 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
 
 
     private void checkCustomTitleRows() {
-        boolean useUserName = NyaConfig.INSTANCE.getCustomTitleUserName().Bool();
+        boolean useUserName = SinConfig.INSTANCE.getCustomTitleUserName().Bool();
         if (listAdapter == null) {
             if (useUserName) {
                 cellGroup.rows.remove(customTitleRow);
@@ -679,8 +679,8 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private void checkPushServiceTypeRows() {
-        boolean useInApp = NyaConfig.INSTANCE.getPushServiceType().Int() == 0;
-        boolean useUnified = NyaConfig.INSTANCE.getPushServiceType().Int() == 2;
+        boolean useInApp = SinConfig.INSTANCE.getPushServiceType().Int() == 0;
+        boolean useUnified = SinConfig.INSTANCE.getPushServiceType().Int() == 2;
         if (listAdapter == null) {
             if (!useInApp) {
                 cellGroup.rows.remove(pushServiceTypeInAppDialogRow);
@@ -720,7 +720,7 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private void checkOpenArchiveOnPullRows() {
-        boolean hideArchive = NyaConfig.INSTANCE.getHideArchive().Bool();
+        boolean hideArchive = SinConfig.INSTANCE.getHideArchive().Bool();
         if (listAdapter == null) {
             if (hideArchive) {
                 cellGroup.rows.remove(openArchiveOnPullRow);
@@ -744,7 +744,7 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
     }
 
     private void checkQuickScheduleRows() {
-        boolean enable = NyaConfig.INSTANCE.getEnableQuickSchedule().Bool();
+        boolean enable = SinConfig.INSTANCE.getEnableQuickSchedule().Bool();
         if (listAdapter == null) {
             if (!enable) {
                 cellGroup.rows.remove(defaultScheduledTimeRow);
@@ -774,7 +774,7 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
 
     private String formatCustomSavePathDetail(String rawValue) {
         String folderName = rawValue == null ? "" : rawValue.trim();
-        if (NyaConfig.INSTANCE.getSaveToChatSubfolder().Bool()) {
+        if (SinConfig.INSTANCE.getSaveToChatSubfolder().Bool()) {
             folderName = TextUtils.isEmpty(folderName) ? "<chat_name>" : folderName + File.separator + "<chat_name>";
         }
         return buildCustomSaveAbsolutePath(Environment.DIRECTORY_DOWNLOADS, folderName);
@@ -810,6 +810,6 @@ public class NekoGeneralSettingsActivity extends BaseNekoXSettingsActivity {
         if (normalized.matches("^(?!\\.{1,2}$)[A-Za-z0-9._ -]{1,255}$")) {
             return normalized;
         }
-        return (String) NyaConfig.customSavePath.defaultValue;
+        return (String) SinConfig.customSavePath.defaultValue;
     }
 }

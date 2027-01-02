@@ -54,7 +54,7 @@ public class ChatActivityFadeView extends View implements Theme.Colorable {
         fadeDrawableTop = new BlurredBackgroundWithFadeDrawable(factory.create(this).setColorProvider(colorProvider));
         fadeDrawableTop.setFadeHeight(-dp(30), true);
 
-        fadeDrawableBottom = new BlurredBackgroundWithFadeDrawable(factory.create(this).setColorProvider(colorProvider), top.nkbe.singram.config.NyaConfig.INSTANCE.getChatActivityNavbarTransparent().Bool());
+        fadeDrawableBottom = new BlurredBackgroundWithFadeDrawable(factory.create(this).setColorProvider(colorProvider), top.nkbe.singram.config.SinConfig.INSTANCE.getChatActivityNavbarTransparent().Bool());
         fadeDrawableBottom.setFadeHeight(dp(30), true);
     }
 

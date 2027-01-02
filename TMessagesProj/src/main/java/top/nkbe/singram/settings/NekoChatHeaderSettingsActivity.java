@@ -56,7 +56,7 @@ import org.telegram.utils.glass.source.GlassSourceColor;
 import org.telegram.utils.glass.source.GlassSourceWrapped;
 
 import kotlin.Unit;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.ChatHeaderConfigHelper;
 import top.nkbe.singram.ui.PopupBuilder;
 
@@ -178,8 +178,8 @@ public class NekoChatHeaderSettingsActivity extends BaseFragment {
 
         listView.setOnItemClickListener((view, position) -> {
             if (position == compactCapsuleRow) {
-                boolean next = !NyaConfig.INSTANCE.getChatHeaderCompactCapsule().Bool();
-                NyaConfig.INSTANCE.getChatHeaderCompactCapsule().setConfigBool(next);
+                boolean next = !SinConfig.INSTANCE.getChatHeaderCompactCapsule().Bool();
+                SinConfig.INSTANCE.getChatHeaderCompactCapsule().setConfigBool(next);
                 if (view instanceof TextCheckCell cell) {
                     cell.setChecked(next);
                 }
@@ -187,28 +187,28 @@ public class NekoChatHeaderSettingsActivity extends BaseFragment {
             } else if (position == avatarPositionRow) {
                 showAvatarPositionPopup(view);
             } else if (position == centerTitleRow) {
-                boolean next = !NyaConfig.INSTANCE.getChatHeaderCenterTitle().Bool();
-                NyaConfig.INSTANCE.getChatHeaderCenterTitle().setConfigBool(next);
+                boolean next = !SinConfig.INSTANCE.getChatHeaderCenterTitle().Bool();
+                SinConfig.INSTANCE.getChatHeaderCenterTitle().setConfigBool(next);
                 if (view instanceof TextCheckCell cell) {
                     cell.setChecked(next);
                 }
                 refreshPreview();
             } else if (position == hideCapsuleBgRow) {
-                boolean next = !NyaConfig.INSTANCE.getChatHeaderHideCapsuleBg().Bool();
-                NyaConfig.INSTANCE.getChatHeaderHideCapsuleBg().setConfigBool(next);
+                boolean next = !SinConfig.INSTANCE.getChatHeaderHideCapsuleBg().Bool();
+                SinConfig.INSTANCE.getChatHeaderHideCapsuleBg().setConfigBool(next);
                 if (view instanceof TextCheckCell cell) {
                     cell.setChecked(next);
                 }
                 refreshPreview();
             } else if (position == hideTopicIconRow) {
-                boolean next = !NyaConfig.INSTANCE.getChatHeaderHideTopicIcon().Bool();
-                NyaConfig.INSTANCE.getChatHeaderHideTopicIcon().setConfigBool(next);
+                boolean next = !SinConfig.INSTANCE.getChatHeaderHideTopicIcon().Bool();
+                SinConfig.INSTANCE.getChatHeaderHideTopicIcon().setConfigBool(next);
                 if (view instanceof TextCheckCell cell) {
                     cell.setChecked(next);
                 }
             } else if (position == hideAvatarArrowBadgeRow) {
-                boolean next = !NyaConfig.INSTANCE.getHideAvatarArrowBadge().Bool();
-                NyaConfig.INSTANCE.getHideAvatarArrowBadge().setConfigBool(next);
+                boolean next = !SinConfig.INSTANCE.getHideAvatarArrowBadge().Bool();
+                SinConfig.INSTANCE.getHideAvatarArrowBadge().setConfigBool(next);
                 if (view instanceof TextCheckCell cell) {
                     cell.setChecked(next);
                 }
@@ -248,7 +248,7 @@ public class NekoChatHeaderSettingsActivity extends BaseFragment {
         };
         PopupBuilder builder = new PopupBuilder(anchor);
         builder.setItems(labels, (which, __) -> {
-            NyaConfig.INSTANCE.getChatHeaderAvatarPosition().setConfigInt(ChatHeaderConfigHelper.clampAvatarPosition(which));
+            SinConfig.INSTANCE.getChatHeaderAvatarPosition().setConfigInt(ChatHeaderConfigHelper.clampAvatarPosition(which));
             if (listAdapter != null && avatarPositionRow >= 0) {
                 listAdapter.notifyItemChanged(avatarPositionRow);
             }
@@ -354,25 +354,25 @@ public class NekoChatHeaderSettingsActivity extends BaseFragment {
                     cell.setTextAndValueAndCheck(
                             getString(R.string.ChatHeaderCompactCapsule),
                             getString(R.string.ChatHeaderCompactCapsuleInfo),
-                            NyaConfig.INSTANCE.getChatHeaderCompactCapsule().Bool(),
+                            SinConfig.INSTANCE.getChatHeaderCompactCapsule().Bool(),
                             true,
                             true);
                 } else if (position == centerTitleRow) {
-                    cell.setTextAndCheck(getString(R.string.ChatHeaderCenterTitle), NyaConfig.INSTANCE.getChatHeaderCenterTitle().Bool(), true);
+                    cell.setTextAndCheck(getString(R.string.ChatHeaderCenterTitle), SinConfig.INSTANCE.getChatHeaderCenterTitle().Bool(), true);
                 } else if (position == hideCapsuleBgRow) {
-                    cell.setTextAndCheck(getString(R.string.ChatHeaderHideCapsuleBg), NyaConfig.INSTANCE.getChatHeaderHideCapsuleBg().Bool(), true);
+                    cell.setTextAndCheck(getString(R.string.ChatHeaderHideCapsuleBg), SinConfig.INSTANCE.getChatHeaderHideCapsuleBg().Bool(), true);
                 } else if (position == hideTopicIconRow) {
                     cell.setTextAndValueAndCheck(
                             getString(R.string.ChatHeaderHideTopicIcon),
                             getString(R.string.ChatHeaderHideTopicIconInfo),
-                            NyaConfig.INSTANCE.getChatHeaderHideTopicIcon().Bool(),
+                            SinConfig.INSTANCE.getChatHeaderHideTopicIcon().Bool(),
                             true,
                             true);
                 } else if (position == hideAvatarArrowBadgeRow) {
                     cell.setTextAndValueAndCheck(
                             getString(R.string.HideAvatarArrowBadge),
                             getString(R.string.HideAvatarArrowBadgeInfo),
-                            NyaConfig.INSTANCE.getHideAvatarArrowBadge().Bool(),
+                            SinConfig.INSTANCE.getHideAvatarArrowBadge().Bool(),
                             true,
                             false);
                 }
@@ -382,7 +382,7 @@ public class NekoChatHeaderSettingsActivity extends BaseFragment {
                     cell.setTextColor(getThemedColor(Theme.key_windowBackgroundWhiteBlackText));
                     cell.setTextAndValue(
                             getString(R.string.ChatHeaderAvatarPosition),
-                            getAvatarPositionLabel(NyaConfig.INSTANCE.getChatHeaderAvatarPosition().Int()),
+                            getAvatarPositionLabel(SinConfig.INSTANCE.getChatHeaderAvatarPosition().Int()),
                             true,
                             true);
                 } else if (position == resetRow) {

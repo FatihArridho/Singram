@@ -41,7 +41,7 @@ import org.telegram.tlgen.*;
 import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.ActionBar.ThemeBind;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.filters.AyuFilter;
 
 import java.util.ArrayList;
@@ -170,7 +170,7 @@ public class AvatarDrawable extends Drawable {
         if (id <= 0) {
             return false;
         }
-        return NyaConfig.INSTANCE.getClownAvatarForBlockedUsers().Bool() && isBlockedPeer(currentAccount, id);
+        return SinConfig.INSTANCE.getClownAvatarForBlockedUsers().Bool() && isBlockedPeer(currentAccount, id);
     }
 
     public static boolean isBlockedPeer(int currentAccount, long id) {
@@ -724,7 +724,7 @@ public class AvatarDrawable extends Drawable {
             canvas.rotate(-45, size / 2.0f, size / 2.0f);
         }
         int r = roundRadius;
-        if (r <= 0 && NyaConfig.INSTANCE.getShowSquareAvatar().Bool()) {
+        if (r <= 0 && SinConfig.INSTANCE.getShowSquareAvatar().Bool()) {
             r = (int) (size * SQUARE_AVATAR_RADIUS_FACTOR);
         }
         if (r > 0) {
@@ -963,7 +963,7 @@ public class AvatarDrawable extends Drawable {
     }
 
     public void setRoundRadius(int roundRadius) {
-        if (roundRadius > 0 && NyaConfig.INSTANCE.getShowSquareAvatar().Bool()) {
+        if (roundRadius > 0 && SinConfig.INSTANCE.getShowSquareAvatar().Bool()) {
             this.roundRadius = Math.max(AndroidUtilities.dp(4), Math.round(roundRadius * 0.45f));
         } else {
             this.roundRadius = roundRadius;

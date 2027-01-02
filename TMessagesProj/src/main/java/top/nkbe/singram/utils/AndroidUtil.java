@@ -52,7 +52,7 @@ import java.util.Set;
 import java.util.regex.Pattern;
 
 import top.nkbe.singram.helpers.MessageHelper;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class AndroidUtil {
 
@@ -79,7 +79,7 @@ public class AndroidUtil {
     }
 
     public static int getOnlineColor(TLGen_User user, Theme.ResourcesProvider resourcesProvider) {
-        if (!NyaConfig.INSTANCE.getShowOnlineStatus().Bool()) {
+        if (!SinConfig.INSTANCE.getShowOnlineStatus().Bool()) {
             return 0;
         }
         if (user == null || user.status == null || user.bot || user.self) {
@@ -131,8 +131,8 @@ public class AndroidUtil {
     public static void setPushService(boolean fcm) {
         if (fcm) {
             disablePushService();
-            NyaConfig.INSTANCE.getPushServiceType().setConfigInt(1);
-            NyaConfig.INSTANCE.getPushServiceTypeInAppDialog().setConfigBool(false);
+            SinConfig.INSTANCE.getPushServiceType().setConfigInt(1);
+            SinConfig.INSTANCE.getPushServiceTypeInAppDialog().setConfigBool(false);
         } else {
             for (int a = 0; a < UserConfig.MAX_ACCOUNT_COUNT; a++) {
                 if (a == 0 || UserConfig.getInstance(a).isClientActivated()) {
@@ -142,8 +142,8 @@ public class AndroidUtil {
                             .apply();
                 }
             }
-            NyaConfig.INSTANCE.getPushServiceType().setConfigInt(0);
-            NyaConfig.INSTANCE.getPushServiceTypeInAppDialog().setConfigBool(true);
+            SinConfig.INSTANCE.getPushServiceType().setConfigInt(0);
+            SinConfig.INSTANCE.getPushServiceTypeInAppDialog().setConfigBool(true);
         }
         ApplicationLoader.startPushService();
     }
@@ -176,10 +176,10 @@ public class AndroidUtil {
         }
         String extension = documentName.substring(dotIndex + 1).toLowerCase();
 
-        boolean isExecutable = NyaConfig.disableAutoDownloadingWin32Executable.Bool() &&
+        boolean isExecutable = SinConfig.disableAutoDownloadingWin32Executable.Bool() &&
                 WIN32_EXECUTABLE_EXTENSIONS.contains(extension);
 
-        boolean isArchive = NyaConfig.disableAutoDownloadingArchive.Bool() &&
+        boolean isArchive = SinConfig.disableAutoDownloadingArchive.Bool() &&
                 ARCHIVE_EXTENSIONS.contains(extension);
 
         return isExecutable || isArchive;
@@ -262,7 +262,7 @@ public class AndroidUtil {
     }
 
     public static void performHapticFeedback() {
-        if (!NyaConfig.disableVibration.Bool()) {
+        if (!SinConfig.disableVibration.Bool()) {
             try {
                 Optional.ofNullable(LaunchActivity.getSafeLastFragment())
                         .map(fragment -> fragment.getFragmentView())
@@ -375,6 +375,6 @@ public class AndroidUtil {
     public static boolean shouldEnableCrashlytics() {
         return !BuildConfig.DEBUG
                 && "top.nkbe.singram".equals(BuildConfig.APPLICATION_ID)
-                && !NyaConfig.INSTANCE.getDisableCrashlyticsCollection().Bool();
+                && !SinConfig.INSTANCE.getDisableCrashlyticsCollection().Bool();
     }
 }

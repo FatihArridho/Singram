@@ -55,7 +55,7 @@ import java.util.HashMap;
 import java.util.Locale;
 import java.util.Objects;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.MessageHelper;
 import top.nkbe.singram.helpers.TranscribeHelper;
 import top.nkbe.singram.llm.LlmConfig;
@@ -988,7 +988,7 @@ public class TranscribeButton {
         transcribeOperationsByDialogPosition.put(reqInfoHash(messageObject), messageObject);
 
         String textToTranslate = MessageHelper.getMessagePlainText(messageObject, null);
-        locale = locale != null ? locale : TranslatorKt.getCode2Locale(NyaConfig.translateToLang.String());
+        locale = locale != null ? locale : TranslatorKt.getCode2Locale(SinConfig.translateToLang.String());
         Translator.translate(locale, textToTranslate, LlmConfig.isLLMTranslatorAvailable() ? Translator.providerLLMTranslator : 0, new Translator.Companion.TranslateCallBack() {
             @Override
             public void onSuccess(@NonNull String translatedText) {

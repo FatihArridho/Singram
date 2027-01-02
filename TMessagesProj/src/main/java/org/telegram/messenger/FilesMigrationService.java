@@ -37,7 +37,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.utils.FileUtil;
 
 @RequiresApi(api = Build.VERSION_CODES.R)
@@ -93,7 +93,7 @@ public class FilesMigrationService extends Service {
     }
 
     public void migrateOldFolder() {
-        File path = new File(NyaConfig.cachePath.String());
+        File path = new File(SinConfig.cachePath.String());
         if (!path.exists() || !path.isDirectory()) {
             return;
         }
@@ -221,7 +221,7 @@ public class FilesMigrationService extends Service {
             return;
         }
 
-        File path = new File(NyaConfig.cachePath.String());
+        File path = new File(SinConfig.cachePath.String());
         if (!path.exists() || !path.isDirectory()) {
             return;
         }

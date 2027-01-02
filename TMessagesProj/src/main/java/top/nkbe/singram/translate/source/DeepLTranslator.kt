@@ -12,7 +12,7 @@ import top.nkbe.singram.translate.HTMLKeeper
 import top.nkbe.singram.translate.Translator
 import top.nkbe.singram.translate.source.fallback.DeepLTranslatorNeko
 import top.nkbe.singram.utils.HttpClient
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 import java.io.IOException
 import java.util.Locale
 
@@ -36,7 +36,7 @@ object DeepLTranslator : Translator {
             query, entities, false
         ) else query
 
-        val apiKey = NyaConfig.deepLTranslateKey.String().trim()
+        val apiKey = SinConfig.deepLTranslateKey.String().trim()
         val translatedText = if (apiKey.isEmpty()) {
             try {
                 DeepLTranslatorNeko.translate(

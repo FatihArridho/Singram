@@ -5,7 +5,7 @@ import com.google.gson.Gson
 import org.telegram.messenger.UserConfig
 import org.telegram.tgnet.TLRPC
 import org.telegram.tlgen.TLGen_User
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 
 data class LocalEmojiStatusData(
     var documentId: Long?, var until: Int?
@@ -19,7 +19,7 @@ object LocalPremiumStatusHelper {
 
     @JvmStatic
     fun getDocumentId(user: TLGen_User?): Long? {
-        if (!NyaConfig.localPremium.Bool()) return null
+        if (!SinConfig.localPremium.Bool()) return null
         if (user == null || !isLocalUser(user.id)) return null
 
         val data = getDataForUser(user.id) ?: return null
@@ -60,13 +60,13 @@ object LocalPremiumStatusHelper {
             val gson = Gson()
             val userKey = KEY_PREFIX + userId
 
-            var jsonStr = NyaConfig.getPreferences().getString(userKey, null)
+            var jsonStr = SinConfig.getPreferences().getString(userKey, null)
 
             if (jsonStr.isNullOrEmpty()) {
-                val legacyJson = NyaConfig.useLocalEmojiStatusData.String()
+                val legacyJson = SinConfig.useLocalEmojiStatusData.String()
                 if (legacyJson.isNotEmpty()) {
                     jsonStr = legacyJson
-                    NyaConfig.getPreferences().edit { putString(userKey, jsonStr) }
+                    SinConfig.getPreferences().edit { putString(userKey, jsonStr) }
                 }
             }
 
@@ -82,7 +82,7 @@ object LocalPremiumStatusHelper {
 
     @JvmStatic
     fun apply(status: TLRPC.EmojiStatus?) {
-        if (!NyaConfig.localPremium.Bool()) return
+        if (!SinConfig.localPremium.Bool()) return
 
         val userId = getCurrentUserId()
         if (userId == 0L) return
@@ -91,7 +91,7 @@ object LocalPremiumStatusHelper {
 
         if (status == null || status is TLRPC.TL_emojiStatusEmpty) {
             dataMap[userId] = null
-            NyaConfig.getPreferences().edit { putString(userKey, "") }
+            SinConfig.getPreferences().edit { putString(userKey, "") }
             return
         }
 
@@ -111,6 +111,6 @@ object LocalPremiumStatusHelper {
 
         val localData = LocalEmojiStatusData(documentId, until)
         dataMap[userId] = localData
-        NyaConfig.getPreferences().edit { putString(userKey, Gson().toJson(localData)) }
+        SinConfig.getPreferences().edit { putString(userKey, Gson().toJson(localData)) }
     }
 }

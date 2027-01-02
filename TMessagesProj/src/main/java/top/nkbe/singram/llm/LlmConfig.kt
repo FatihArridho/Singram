@@ -7,7 +7,7 @@ import top.nkbe.singram.llm.net.GeminiNativeClient
 import top.nkbe.singram.llm.preset.PresetRegistry
 import top.nkbe.singram.llm.utils.UrlNormalizer
 import top.nkbe.singram.translate.Translator
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 
 object LlmConfig {
 
@@ -27,17 +27,17 @@ object LlmConfig {
     @JvmStatic
     fun getSavedModelName(preset: Int): String {
         val value = when (preset) {
-            PresetRegistry.OPENAI -> NyaConfig.llmProviderOpenAIModel.String()
-            PresetRegistry.GOOGLE_AI_STUDIO -> NyaConfig.llmProviderGeminiModel.String()
-            PresetRegistry.GROQ -> NyaConfig.llmProviderGroqModel.String()
-            PresetRegistry.DEEPSEEK -> NyaConfig.llmProviderDeepSeekModel.String()
-            PresetRegistry.XAI -> NyaConfig.llmProviderXAIModel.String()
-            PresetRegistry.CEREBRAS -> NyaConfig.llmProviderCerebrasModel.String()
-            PresetRegistry.OLLAMA_CLOUD -> NyaConfig.llmProviderOllamaCloudModel.String()
-            PresetRegistry.OPENROUTER -> NyaConfig.llmProviderOpenRouterModel.String()
-            PresetRegistry.VERCEL_AI_GATEWAY -> NyaConfig.llmProviderVercelAIGatewayModel.String()
-            PresetRegistry.GOOGLE_AGENT_PLATFORM -> NyaConfig.llmProviderVertexModel.String()
-            else -> NyaConfig.llmModelName.String()
+            PresetRegistry.OPENAI -> SinConfig.llmProviderOpenAIModel.String()
+            PresetRegistry.GOOGLE_AI_STUDIO -> SinConfig.llmProviderGeminiModel.String()
+            PresetRegistry.GROQ -> SinConfig.llmProviderGroqModel.String()
+            PresetRegistry.DEEPSEEK -> SinConfig.llmProviderDeepSeekModel.String()
+            PresetRegistry.XAI -> SinConfig.llmProviderXAIModel.String()
+            PresetRegistry.CEREBRAS -> SinConfig.llmProviderCerebrasModel.String()
+            PresetRegistry.OLLAMA_CLOUD -> SinConfig.llmProviderOllamaCloudModel.String()
+            PresetRegistry.OPENROUTER -> SinConfig.llmProviderOpenRouterModel.String()
+            PresetRegistry.VERCEL_AI_GATEWAY -> SinConfig.llmProviderVercelAIGatewayModel.String()
+            PresetRegistry.GOOGLE_AGENT_PLATFORM -> SinConfig.llmProviderVertexModel.String()
+            else -> SinConfig.llmModelName.String()
         }
         return value?.trim() ?: ""
     }
@@ -46,17 +46,17 @@ object LlmConfig {
     fun setSavedModelName(preset: Int, model: String?) {
         val value = model?.trim() ?: ""
         when (preset) {
-            PresetRegistry.OPENAI -> NyaConfig.llmProviderOpenAIModel.setConfigString(value)
-            PresetRegistry.GOOGLE_AI_STUDIO -> NyaConfig.llmProviderGeminiModel.setConfigString(value)
-            PresetRegistry.GROQ -> NyaConfig.llmProviderGroqModel.setConfigString(value)
-            PresetRegistry.DEEPSEEK -> NyaConfig.llmProviderDeepSeekModel.setConfigString(value)
-            PresetRegistry.XAI -> NyaConfig.llmProviderXAIModel.setConfigString(value)
-            PresetRegistry.CEREBRAS -> NyaConfig.llmProviderCerebrasModel.setConfigString(value)
-            PresetRegistry.OLLAMA_CLOUD -> NyaConfig.llmProviderOllamaCloudModel.setConfigString(value)
-            PresetRegistry.OPENROUTER -> NyaConfig.llmProviderOpenRouterModel.setConfigString(value)
-            PresetRegistry.VERCEL_AI_GATEWAY -> NyaConfig.llmProviderVercelAIGatewayModel.setConfigString(value)
-            PresetRegistry.GOOGLE_AGENT_PLATFORM -> NyaConfig.llmProviderVertexModel.setConfigString(value)
-            else -> NyaConfig.llmModelName.setConfigString(value)
+            PresetRegistry.OPENAI -> SinConfig.llmProviderOpenAIModel.setConfigString(value)
+            PresetRegistry.GOOGLE_AI_STUDIO -> SinConfig.llmProviderGeminiModel.setConfigString(value)
+            PresetRegistry.GROQ -> SinConfig.llmProviderGroqModel.setConfigString(value)
+            PresetRegistry.DEEPSEEK -> SinConfig.llmProviderDeepSeekModel.setConfigString(value)
+            PresetRegistry.XAI -> SinConfig.llmProviderXAIModel.setConfigString(value)
+            PresetRegistry.CEREBRAS -> SinConfig.llmProviderCerebrasModel.setConfigString(value)
+            PresetRegistry.OLLAMA_CLOUD -> SinConfig.llmProviderOllamaCloudModel.setConfigString(value)
+            PresetRegistry.OPENROUTER -> SinConfig.llmProviderOpenRouterModel.setConfigString(value)
+            PresetRegistry.VERCEL_AI_GATEWAY -> SinConfig.llmProviderVercelAIGatewayModel.setConfigString(value)
+            PresetRegistry.GOOGLE_AGENT_PLATFORM -> SinConfig.llmProviderVertexModel.setConfigString(value)
+            else -> SinConfig.llmModelName.setConfigString(value)
         }
     }
 
@@ -71,7 +71,7 @@ object LlmConfig {
     @JvmStatic
     fun getEffectiveBaseUrl(preset: Int): String {
         return if (preset == PresetRegistry.CUSTOM) {
-            val userUrl = NyaConfig.llmApiUrl.String().trim()
+            val userUrl = SinConfig.llmApiUrl.String().trim()
             userUrl.ifEmpty {
                 getString(R.string.LlmApiUrlDefault)
             }
@@ -83,23 +83,23 @@ object LlmConfig {
     @JvmStatic
     fun setSavedCustomBaseUrl(baseUrl: String?) {
         val value = UrlNormalizer.normalizeBaseUrl(baseUrl)
-        NyaConfig.llmApiUrl.setConfigString(value)
+        SinConfig.llmApiUrl.setConfigString(value)
     }
 
     @JvmStatic
     fun getApiKeyConfigItem(preset: Int): ConfigItem {
         return when (preset) {
-            PresetRegistry.OPENAI -> NyaConfig.llmProviderOpenAIKey
-            PresetRegistry.GOOGLE_AI_STUDIO -> NyaConfig.llmProviderGeminiKey
-            PresetRegistry.GROQ -> NyaConfig.llmProviderGroqKey
-            PresetRegistry.DEEPSEEK -> NyaConfig.llmProviderDeepSeekKey
-            PresetRegistry.XAI -> NyaConfig.llmProviderXAIKey
-            PresetRegistry.CEREBRAS -> NyaConfig.llmProviderCerebrasKey
-            PresetRegistry.OLLAMA_CLOUD -> NyaConfig.llmProviderOllamaCloudKey
-            PresetRegistry.OPENROUTER -> NyaConfig.llmProviderOpenRouterKey
-            PresetRegistry.VERCEL_AI_GATEWAY -> NyaConfig.llmProviderVercelAIGatewayKey
-            PresetRegistry.GOOGLE_AGENT_PLATFORM -> NyaConfig.llmProviderVertexKey
-            else -> NyaConfig.llmApiKey
+            PresetRegistry.OPENAI -> SinConfig.llmProviderOpenAIKey
+            PresetRegistry.GOOGLE_AI_STUDIO -> SinConfig.llmProviderGeminiKey
+            PresetRegistry.GROQ -> SinConfig.llmProviderGroqKey
+            PresetRegistry.DEEPSEEK -> SinConfig.llmProviderDeepSeekKey
+            PresetRegistry.XAI -> SinConfig.llmProviderXAIKey
+            PresetRegistry.CEREBRAS -> SinConfig.llmProviderCerebrasKey
+            PresetRegistry.OLLAMA_CLOUD -> SinConfig.llmProviderOllamaCloudKey
+            PresetRegistry.OPENROUTER -> SinConfig.llmProviderOpenRouterKey
+            PresetRegistry.VERCEL_AI_GATEWAY -> SinConfig.llmProviderVercelAIGatewayKey
+            PresetRegistry.GOOGLE_AGENT_PLATFORM -> SinConfig.llmProviderVertexKey
+            else -> SinConfig.llmApiKey
         }
     }
 
@@ -116,25 +116,25 @@ object LlmConfig {
 
     @JvmStatic
     fun isLLMTranslatorAvailable(): Boolean {
-        val llmProvider = NyaConfig.llmProviderPreset.Int()
+        val llmProvider = SinConfig.llmProviderPreset.Int()
         val keyConfig = when (llmProvider) {
-            PresetRegistry.OPENAI -> NyaConfig.llmProviderOpenAIKey
-            PresetRegistry.GOOGLE_AI_STUDIO -> NyaConfig.llmProviderGeminiKey
-            PresetRegistry.GROQ -> NyaConfig.llmProviderGroqKey
-            PresetRegistry.DEEPSEEK -> NyaConfig.llmProviderDeepSeekKey
-            PresetRegistry.XAI -> NyaConfig.llmProviderXAIKey
-            PresetRegistry.CEREBRAS -> NyaConfig.llmProviderCerebrasKey
-            PresetRegistry.OLLAMA_CLOUD -> NyaConfig.llmProviderOllamaCloudKey
-            PresetRegistry.OPENROUTER -> NyaConfig.llmProviderOpenRouterKey
-            PresetRegistry.VERCEL_AI_GATEWAY -> NyaConfig.llmProviderVercelAIGatewayKey
-            PresetRegistry.GOOGLE_AGENT_PLATFORM -> NyaConfig.llmProviderVertexKey
-            else -> NyaConfig.llmApiKey
+            PresetRegistry.OPENAI -> SinConfig.llmProviderOpenAIKey
+            PresetRegistry.GOOGLE_AI_STUDIO -> SinConfig.llmProviderGeminiKey
+            PresetRegistry.GROQ -> SinConfig.llmProviderGroqKey
+            PresetRegistry.DEEPSEEK -> SinConfig.llmProviderDeepSeekKey
+            PresetRegistry.XAI -> SinConfig.llmProviderXAIKey
+            PresetRegistry.CEREBRAS -> SinConfig.llmProviderCerebrasKey
+            PresetRegistry.OLLAMA_CLOUD -> SinConfig.llmProviderOllamaCloudKey
+            PresetRegistry.OPENROUTER -> SinConfig.llmProviderOpenRouterKey
+            PresetRegistry.VERCEL_AI_GATEWAY -> SinConfig.llmProviderVercelAIGatewayKey
+            PresetRegistry.GOOGLE_AGENT_PLATFORM -> SinConfig.llmProviderVertexKey
+            else -> SinConfig.llmApiKey
         }
         return keyConfig.String().isNotEmpty()
     }
 
     @JvmStatic
     fun llmIsDefaultProvider(): Boolean {
-        return NyaConfig.translationProvider.Int() == Translator.providerLLMTranslator
+        return SinConfig.translationProvider.Int() == Translator.providerLLMTranslator
     }
 }

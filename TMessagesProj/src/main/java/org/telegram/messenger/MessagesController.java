@@ -145,7 +145,7 @@ import top.nkbe.singram.helpers.ChatsHelper;
 import top.nkbe.singram.helpers.LocalNameHelper;
 import top.nkbe.singram.helpers.MessageHelper;
 import top.nkbe.singram.utils.AlertUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import xyz.nextalone.nagram.helper.LocalPremiumStatusHelper;
 
 import top.nkbe.singram.ayu.AyuConstants;
@@ -713,7 +713,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (dialogFilters.isEmpty()) {
             return;
         }
-        if (!premium && !NyaConfig.localPremium.Bool()) {
+        if (!premium && !SinConfig.localPremium.Bool()) {
             if (!dialogFilters.get(0).isDefault()) {
                 for (int i = 1; i < dialogFilters.size(); i++) {
                     if (dialogFilters.get(i).isDefault()) {
@@ -746,7 +746,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     if (!filtersSortedById.get(i).locked) {
                         changed = true;
                     }
-                    filtersSortedById.get(i).locked = !NyaConfig.localPremium.Bool();
+                    filtersSortedById.get(i).locked = !SinConfig.localPremium.Bool();
                 } else {
                     if (filtersSortedById.get(i).locked) {
                         changed = true;
@@ -785,7 +785,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean isPremiumUser(TLGen_User currentUser) {
-        return currentUser != null && (currentUser.premium || currentUser.id == getUserConfig().getClientUserId() && NyaConfig.localPremium.Bool()) && !isSupportUser(currentUser);
+        return currentUser != null && (currentUser.premium || currentUser.id == getUserConfig().getClientUserId() && SinConfig.localPremium.Bool()) && !isSupportUser(currentUser);
     }
 
     public boolean didPressTranscribeButtonEnough() {
@@ -1500,7 +1500,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 return 0;
             }
         }
-        if (NyaConfig.INSTANCE.getSortByUnread().Bool()) {
+        if (SinConfig.INSTANCE.getSortByUnread().Bool()) {
             boolean priority1 = ChatsHelper.getInstance(currentAccount).isUnreadSortPriority(dialog1);
             boolean priority2 = ChatsHelper.getInstance(currentAccount).isUnreadSortPriority(dialog2);
             if (priority1 != priority2) {
@@ -1554,7 +1554,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 return 0;
             }
         }
-        if (NyaConfig.INSTANCE.getSortByUnread().Bool()) {
+        if (SinConfig.INSTANCE.getSortByUnread().Bool()) {
             boolean priority1 = ChatsHelper.getInstance(currentAccount).isUnreadSortPriority(dialog1);
             boolean priority2 = ChatsHelper.getInstance(currentAccount).isUnreadSortPriority(dialog2);
             if (priority1 != priority2) {
@@ -2371,7 +2371,7 @@ public class MessagesController extends BaseController implements NotificationCe
             } else if (response instanceof TLGen_messages_DialogFilters) {
                 TLGen_messages_DialogFilters res = (TLGen_messages_DialogFilters) response;
                 if (folderTags != res.tags_enabled) {
-                    setFolderTags(res.tags_enabled || !getUserConfig().isPremium() && NyaConfig.localPremium.Bool());
+                    setFolderTags(res.tags_enabled || !getUserConfig().isPremium() && SinConfig.localPremium.Bool());
                     AndroidUtilities.runOnUIThread(() -> {
                         getNotificationCenter().postNotificationName(NotificationCenter.dialogFiltersUpdated);
                     });
@@ -4893,7 +4893,7 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         fromCache = fromCache && user.id / 1000 != 333 && user.id != 777000;
         TLGen_User oldUser = users.get(user.id);
-        if (NyaConfig.INSTANCE.getSaveLocalLastSeen().Bool() && user.id != getUserConfig().getClientUserId() && user.status instanceof TLGen_UserStatus_userStatusOffline) {
+        if (SinConfig.INSTANCE.getSaveLocalLastSeen().Bool() && user.id != getUserConfig().getClientUserId() && user.status instanceof TLGen_UserStatus_userStatusOffline) {
             int lastSeen = user.status.expires;
             if (lastSeen > 0) {
                 LastSeenHelper.saveLastSeen(user.id, lastSeen);
@@ -7201,7 +7201,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 }
                 loadingBlockedPeers = false;
                 getNotificationCenter().postNotificationName(NotificationCenter.blockedUsersDidLoad);
-                if (!reset && !blockedEndReached && (NyaConfig.ignoreBlocked.Bool() || NyaConfig.hideForwardedFromBlocked.Bool())) {
+                if (!reset && !blockedEndReached && (SinConfig.ignoreBlocked.Bool() || SinConfig.hideForwardedFromBlocked.Bool())) {
                     getBlockedPeers(false);
                 }
             }
@@ -7620,7 +7620,7 @@ public class MessagesController extends BaseController implements NotificationCe
 
         // --- AyuGram hook
         int ayuDeletedMessagesCount = 0;
-        if (!scheduled && NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+        if (!scheduled && SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
             var ayuMessagesController = AyuMessagesController.getInstance();
             if (DialogObject.isEncryptedDialog(dialogId) && messages != null && !messages.isEmpty()) { // process TTL messages from secrets
                 final ArrayList<Integer> messagesCopy = new ArrayList<>(messages);
@@ -8220,7 +8220,7 @@ public class MessagesController extends BaseController implements NotificationCe
         if (dialogs == null) {
             return new ArrayList<>();
         }
-        if (NyaConfig.INSTANCE.getHideArchive().Bool() && folderId != 1) {
+        if (SinConfig.INSTANCE.getHideArchive().Bool() && folderId != 1) {
             removeFolder(1);
         }
         return dialogs;
@@ -8429,7 +8429,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     protected void deleteDialog(long did, int first, int onlyHistory, int max_id, boolean revoke, TLGen_InputPeer peer, long taskId) {
-        if (onlyHistory == 3 && NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+        if (onlyHistory == 3 && SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
             return;
         }
         if (onlyHistory == 2) {
@@ -9599,7 +9599,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 Integer threadId = threadEntry.getKey();
                 ArrayList<PrintingUser> arr = threadEntry.getValue();
                 // ignoreBlocked start
-                if (NyaConfig.ignoreBlocked.Bool()) {
+                if (SinConfig.ignoreBlocked.Bool()) {
                     LongSparseIntArray blockePeersCopy = blockePeers.clone();
                     ArrayList<PrintingUser> filteredArr = new ArrayList<>();
                     for (PrintingUser pu : arr) {
@@ -9878,7 +9878,7 @@ public class MessagesController extends BaseController implements NotificationCe
             } else if (action == 9) {
                 req.action = new TLGen_SendMessageAction_sendMessageUploadAudioAction();
             } else if (action == 10) {
-                if (NyaConfig.disableChoosingSticker.Bool())
+                if (SinConfig.disableChoosingSticker.Bool())
                     req.action = new TLGen_SendMessageAction_sendMessageTypingAction();
                 else
                     req.action = new TLGen_SendMessageAction_sendMessageChooseStickerAction();
@@ -12471,7 +12471,7 @@ public class MessagesController extends BaseController implements NotificationCe
     public void processDialogsUpdateRead(final LongSparseIntArray dialogsToUpdate, LongSparseIntArray dialogsMentionsToUpdate) {
         AndroidUtilities.runOnUIThread(() -> {
             boolean filterDialogsChanged = false;
-            final boolean sortByUnread = NyaConfig.INSTANCE.getSortByUnread().Bool();
+            final boolean sortByUnread = SinConfig.INSTANCE.getSortByUnread().Bool();
             boolean unreadSortOrderChanged = false;
             if (dialogsToUpdate != null) {
                 for (int a = 0; a < dialogsToUpdate.size(); a++) {
@@ -13319,7 +13319,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 getMessagesStorage().getStorageQueue().postRunnable(() -> AndroidUtilities.runOnUIThread(() -> {
                     TLGen_Dialog dialog = dialogs_dict.get(dialogId);
                     if (dialog != null) {
-                        final boolean sortByUnread = NyaConfig.INSTANCE.getSortByUnread().Bool();
+                        final boolean sortByUnread = SinConfig.INSTANCE.getSortByUnread().Bool();
                         boolean unreadPriorityBefore = sortByUnread && ChatsHelper.getInstance(currentAccount).isUnreadSortPriority(dialog);
                         int prevCount = dialog.unread_count;
                         if (countDiff == 0 || maxPositiveId >= dialog.top_message) {
@@ -13374,7 +13374,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     getNotificationsController().processReadMessages(null, dialogId, maxDate, 0, popup);
                     TLGen_Dialog dialog = dialogs_dict.get(dialogId);
                     if (dialog != null) {
-                        final boolean sortByUnread = NyaConfig.INSTANCE.getSortByUnread().Bool();
+                        final boolean sortByUnread = SinConfig.INSTANCE.getSortByUnread().Bool();
                         boolean unreadPriorityBefore = sortByUnread && ChatsHelper.getInstance(currentAccount).isUnreadSortPriority(dialog);
                         int prevCount = dialog.unread_count;
                         if (countDiff == 0 || maxNegativeId <= dialog.top_message) {
@@ -14842,7 +14842,7 @@ public class MessagesController extends BaseController implements NotificationCe
         }
         boolean registeredForCurrentPush = getUserConfig().registeredForPush && pushType == SharedConfig.pushType && regid.equals(SharedConfig.pushString);
         if (pushType == PushListenerController.PUSH_TYPE_WEB) {
-            String simplePushToken = NyaConfig.INSTANCE.getPushServiceTypeUnifiedSimple().String();
+            String simplePushToken = SinConfig.INSTANCE.getPushServiceTypeUnifiedSimple().String();
             if (!registeredForCurrentPush || !simplePushToken.equals(registeredSimplePushToken)) {
                 registerSimplePush(simplePushToken);
             }
@@ -16011,7 +16011,7 @@ public class MessagesController extends BaseController implements NotificationCe
                     newTaskId = taskId;
                 }
 
-                if (!NyaConfig.unlimitedPinnedDialogs.Bool()) getConnectionsManager().sendRequest(req, (response, error) -> {
+                if (!SinConfig.unlimitedPinnedDialogs.Bool()) getConnectionsManager().sendRequest(req, (response, error) -> {
                     if (newTaskId != 0) {
                         getMessagesStorage().removePendingTask(newTaskId);
                     }
@@ -16023,7 +16023,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public void loadPinnedDialogs(final int folderId, long newDialogId, ArrayList<Long> order) {
-        if (NyaConfig.unlimitedPinnedDialogs.Bool()) {
+        if (SinConfig.unlimitedPinnedDialogs.Bool()) {
             return;
         }
         if (loadingPinnedDialogs.indexOfKey(folderId) >= 0 || getUserConfig().isPinnedDialogsLoaded(folderId)) {
@@ -18309,7 +18309,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 long dialogId = MessageObject.getPeerId(update.peer);
 
                 getMessagesStorage().updateMessageReactions(dialogId, update.msg_id, update.reactions);
-                if (NyaConfig.INSTANCE.getSaveLocalLastSeen().Bool()) {
+                if (SinConfig.INSTANCE.getSaveLocalLastSeen().Bool()) {
                     LastSeenHelper.saveLastSeenFromMessageReactions(update.reactions, getUserConfig().getClientUserId());
                 }
 
@@ -18483,7 +18483,7 @@ public class MessagesController extends BaseController implements NotificationCe
         }
 
         // --- AyuGram request hook
-        if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && deletedMessages != null) {
+        if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && deletedMessages != null) {
             var ayuMessagesController = AyuMessagesController.getInstance();
             var deletedMessagesFinal = deletedMessages.clone();
             getMessagesStorage().getStorageQueue().postRunnable(() -> {
@@ -18725,7 +18725,7 @@ public class MessagesController extends BaseController implements NotificationCe
                         } else if (update.status instanceof TLGen_UserStatus_userStatusLastMonth) {
                             update.status.expires = -102;
                         }
-                        if (NyaConfig.INSTANCE.getSaveLocalLastSeen().Bool() && update.status instanceof TLGen_UserStatus_userStatusOffline) {
+                        if (SinConfig.INSTANCE.getSaveLocalLastSeen().Bool() && update.status instanceof TLGen_UserStatus_userStatusOffline) {
                             int lastSeen = update.status.expires;
                             if (lastSeen > 0) {
                                 LastSeenHelper.saveLastSeen(update.user_id, lastSeen);
@@ -21544,7 +21544,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public String getRestrictionReason(ArrayList<TLGen_RestrictionReason> reasons) {
-        if (reasons.isEmpty() || NyaConfig.ignoreContentRestrictions.Bool()) {
+        if (reasons.isEmpty() || SinConfig.ignoreContentRestrictions.Bool()) {
             return null;
         }
         for (int a = 0, N = reasons.size(); a < N; a++) {
@@ -22653,7 +22653,7 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     public boolean storiesEnabled() {
-        if (NyaConfig.INSTANCE.getDisableStories().Bool()) return false;
+        if (SinConfig.INSTANCE.getDisableStories().Bool()) return false;
         switch (storiesPosting) {
             case "premium":
                 return getUserConfig().isPremium();
@@ -24621,7 +24621,7 @@ public class MessagesController extends BaseController implements NotificationCe
                 if (registrationId != simplePushRegistrationId) {
                     return;
                 }
-                String currentToken = NyaConfig.getPreferences().getString(NyaConfig.INSTANCE.getPushServiceTypeUnifiedSimple().getKey(), "");
+                String currentToken = SinConfig.getPreferences().getString(SinConfig.INSTANCE.getPushServiceTypeUnifiedSimple().getKey(), "");
                 boolean currentRegistration = token.equals(currentToken);
                 if (TLGen_Bool.boolTrue.is(response) && currentRegistration) {
                     FileLog.d("account " + currentAccount + " registered simple push");

@@ -23,7 +23,7 @@ import org.telegram.ui.Cells.RippleDrawableSafe;
 
 import java.util.ArrayList;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class CanvasButton {
 
@@ -43,7 +43,7 @@ public class CanvasButton {
         @Override
         public void run() {
             checkTouchEvent(MotionEvent.obtain(0, 0, MotionEvent.ACTION_CANCEL, 0, 0, 0));
-            if (!NyaConfig.disableVibration.Bool()) parent.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+            if (!SinConfig.disableVibration.Bool()) parent.performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
             if (longPressRunnable != null) {
                 longPressRunnable.run();
             }

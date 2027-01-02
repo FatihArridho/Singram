@@ -26,7 +26,7 @@ import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.messenger.Emoji;
 
 import top.nkbe.singram.ui.icons.IconsResources;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class BookmarksChatCell extends FrameLayout {
 
@@ -83,7 +83,7 @@ public class BookmarksChatCell extends FrameLayout {
 
     public void setData(TLObject peer, CharSequence title, CharSequence subtitle, int bookmarkCount, boolean divider) {
         needDivider = divider;
-        boolean useSolar = NyaConfig.INSTANCE.getIconReplacements().Int() == IconsResources.ICON_REPLACE_SOLAR;
+        boolean useSolar = SinConfig.INSTANCE.getIconReplacements().Int() == IconsResources.ICON_REPLACE_SOLAR;
 
         if (peer instanceof TLGen_User user) {
             if (UserObject.isUserSelf(user)) {

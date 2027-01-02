@@ -7,7 +7,7 @@ import okhttp3.Route
 import org.telegram.messenger.FileLog
 import org.telegram.messenger.SharedConfig
 import org.telegram.utils.proxy.ProxySettings
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 import java.io.IOException
 import java.net.Authenticator as JavaAuthenticator
 import java.net.InetSocketAddress
@@ -48,8 +48,8 @@ object WebProxyManager {
 
     @JvmStatic
     fun getEffectiveProxy(): Proxy {
-        return when (NyaConfig.webProxyMode.Int()) {
-            NyaConfig.WEB_PROXY_MODE_FOLLOW_TELEGRAM -> {
+        return when (SinConfig.webProxyMode.Int()) {
+            SinConfig.WEB_PROXY_MODE_FOLLOW_TELEGRAM -> {
                 if (SharedConfig.isProxyEnabled() && SharedConfig.currentProxy != null) {
                     val info = SharedConfig.currentProxy
                     if (info.settings.type == ProxySettings.Type.SOCKS5 && !info.address.isNullOrEmpty() && info.port in 1..65535) {
@@ -74,12 +74,12 @@ object WebProxyManager {
                     Proxy.NO_PROXY
                 }
             }
-            NyaConfig.WEB_PROXY_MODE_CUSTOM -> {
-                val host = NyaConfig.webProxyHost.String()?.trim()
-                val port = NyaConfig.webProxyPort.String()?.trim()?.toIntOrNull() ?: 0
+            SinConfig.WEB_PROXY_MODE_CUSTOM -> {
+                val host = SinConfig.webProxyHost.String()?.trim()
+                val port = SinConfig.webProxyPort.String()?.trim()?.toIntOrNull() ?: 0
                 if (!host.isNullOrEmpty() && port in 1..65535) {
                     try {
-                        val proxyType = if (NyaConfig.webProxyType.Int() == NyaConfig.WEB_PROXY_TYPE_SOCKS5) {
+                        val proxyType = if (SinConfig.webProxyType.Int() == SinConfig.WEB_PROXY_TYPE_SOCKS5) {
                             Proxy.Type.SOCKS
                         } else {
                             Proxy.Type.HTTP
@@ -99,8 +99,8 @@ object WebProxyManager {
 
     @JvmStatic
     fun getEffectiveProxyCredentials(): Pair<String, String>? {
-        return when (NyaConfig.webProxyMode.Int()) {
-            NyaConfig.WEB_PROXY_MODE_FOLLOW_TELEGRAM -> {
+        return when (SinConfig.webProxyMode.Int()) {
+            SinConfig.WEB_PROXY_MODE_FOLLOW_TELEGRAM -> {
                 if (SharedConfig.isProxyEnabled() && SharedConfig.currentProxy != null) {
                     val info = SharedConfig.currentProxy
                     if (info.settings.type == ProxySettings.Type.SOCKS5 && !info.username.isNullOrEmpty()) {
@@ -112,9 +112,9 @@ object WebProxyManager {
                     null
                 }
             }
-            NyaConfig.WEB_PROXY_MODE_CUSTOM -> {
-                val user = NyaConfig.webProxyUsername.String()?.trim() ?: ""
-                val pass = NyaConfig.webProxyPassword.String()?.trim() ?: ""
+            SinConfig.WEB_PROXY_MODE_CUSTOM -> {
+                val user = SinConfig.webProxyUsername.String()?.trim() ?: ""
+                val pass = SinConfig.webProxyPassword.String()?.trim() ?: ""
                 if (user.isNotEmpty()) {
                     Pair(user, pass)
                 } else {
@@ -135,15 +135,15 @@ object WebProxyManager {
         ensureJavaAuthenticator()
         return object : ProxySelector() {
             override fun select(uri: URI?): List<Proxy> {
-                val mode = NyaConfig.webProxyMode.Int()
-                if (mode == NyaConfig.WEB_PROXY_MODE_DIRECT) {
+                val mode = SinConfig.webProxyMode.Int()
+                if (mode == SinConfig.WEB_PROXY_MODE_DIRECT) {
                     return listOf(Proxy.NO_PROXY)
                 }
                 val proxy = getEffectiveProxy()
                 if (proxy != Proxy.NO_PROXY) {
                     return listOf(proxy)
                 }
-                if (mode == NyaConfig.WEB_PROXY_MODE_FOLLOW_TELEGRAM && uri != null) {
+                if (mode == SinConfig.WEB_PROXY_MODE_FOLLOW_TELEGRAM && uri != null) {
                     val systemProxies = try {
                         systemProxySelector?.select(uri)
                     } catch (_: Throwable) {

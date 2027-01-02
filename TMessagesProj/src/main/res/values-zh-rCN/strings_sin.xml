@@ -639,21 +639,21 @@
     <string name="PreferH264Video">优先使用 H.264 编码播放视频</string>
 
     <!-- Ban by ID in ChatUsersActivity -->
-    <string name="NiaBanById">按用户 ID 封禁</string>
-    <string name="NiaBanByIdDialogTitle">按 ID 封禁用户</string>
-    <string name="NiaBanByIdDialogMessage">输入用户的数字 ID，封禁请求将直接发送到 Telegram 服务器。</string>
-    <string name="NiaBanByIdHint">例如：123456789</string>
-    <string name="NiaBanByIdConfirm">封禁用户</string>
-    <string name="NiaBanByIdConfirmTitle">确认封禁</string>
-    <string name="NiaBanByIdConfirmMessage">确定要封禁 ID 为 %1$s 的用户吗？</string>
-    <string name="NiaBanByIdSuccess">已封禁 ID 为 %1$s 的用户。</string>
-    <string name="NiaBanByIdCannotBanSelf">您不能封禁自己。</string>
-    <string name="NiaBanByIdCannotBanCreator">无法封禁此群组的群主。</string>
-    <string name="NiaBanByIdInvalid">请输入大于 0 的有效数字 ID。</string>
-    <string name="NiaBanByIdErrorNotParticipant">该用户不在此群组中。Telegram 不允许封禁非群组成员。</string>
-    <string name="NiaBanByIdErrorInvalidUser">用户 ID 无效，或 Telegram 上查无此人。</string>
-    <string name="NiaBanByIdErrorAdminRequired">您的管理员权限不足，无法封禁该用户。</string>
-    <string name="NiaBanByIdServerError">封禁失败：%1$s</string>
+    <string name="SinBanById">按用户 ID 封禁</string>
+    <string name="SinBanByIdDialogTitle">按 ID 封禁用户</string>
+    <string name="SinBanByIdDialogMessage">输入用户的数字 ID，封禁请求将直接发送到 Telegram 服务器。</string>
+    <string name="SinBanByIdHint">例如：123456789</string>
+    <string name="SinBanByIdConfirm">封禁用户</string>
+    <string name="SinBanByIdConfirmTitle">确认封禁</string>
+    <string name="SinBanByIdConfirmMessage">确定要封禁 ID 为 %1$s 的用户吗？</string>
+    <string name="SinBanByIdSuccess">已封禁 ID 为 %1$s 的用户。</string>
+    <string name="SinBanByIdCannotBanSelf">您不能封禁自己。</string>
+    <string name="SinBanByIdCannotBanCreator">无法封禁此群组的群主。</string>
+    <string name="SinBanByIdInvalid">请输入大于 0 的有效数字 ID。</string>
+    <string name="SinBanByIdErrorNotParticipant">该用户不在此群组中。Telegram 不允许封禁非群组成员。</string>
+    <string name="SinBanByIdErrorInvalidUser">用户 ID 无效，或 Telegram 上查无此人。</string>
+    <string name="SinBanByIdErrorAdminRequired">您的管理员权限不足，无法封禁该用户。</string>
+    <string name="SinBanByIdServerError">封禁失败：%1$s</string>
 
     <string name="ProxyAutoSpeedAcceleration">自动选择最快的代理</string>
     <string name="ProxyAutoSpeedAccelerationInfo">自动测速并切换至延迟最低的可用代理，以获得最佳连接速度。</string>

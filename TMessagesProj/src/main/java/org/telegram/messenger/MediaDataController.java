@@ -114,7 +114,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import top.nkbe.singram.helpers.EntitiesHelper;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 @SuppressWarnings("unchecked")
 public class MediaDataController extends BaseController {
@@ -923,11 +923,11 @@ public class MediaDataController extends BaseController {
         if (type == TYPE_PREMIUM_STICKERS) {
             return new ArrayList<>(recentStickers[type]);
         }
-        if (type == TYPE_FAVE && NyaConfig.unlimitedFavedStickers.Bool()) {
+        if (type == TYPE_FAVE && SinConfig.unlimitedFavedStickers.Bool()) {
             return new ArrayList<>(recentStickers[type]);
         }
-        ArrayList<TLRPC.Document> result = new ArrayList<>(arrayList.subList(0, Math.min(arrayList.size(), NyaConfig.maxRecentStickerCount.Int())));
-        if (firstEmpty && !result.isEmpty() && !StickersAlert.DISABLE_STICKER_EDITOR && !NyaConfig.minimizedStickerCreator.Bool()) {
+        ArrayList<TLRPC.Document> result = new ArrayList<>(arrayList.subList(0, Math.min(arrayList.size(), SinConfig.maxRecentStickerCount.Int())));
+        if (firstEmpty && !result.isEmpty() && !StickersAlert.DISABLE_STICKER_EDITOR && !SinConfig.minimizedStickerCreator.Bool()) {
             result.add(0, new TLRPC.TL_documentEmpty());
         }
         return result;
@@ -992,10 +992,10 @@ public class MediaDataController extends BaseController {
             if (remove) {
                 NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_STICKER, document, StickerSetBulletinLayout.TYPE_REMOVED_FROM_FAVORITES);
             } else {
-                boolean replace = !NyaConfig.unlimitedFavedStickers.Bool() && recentStickers[type].size() > getMaxFaveStickersCount();
+                boolean replace = !SinConfig.unlimitedFavedStickers.Bool() && recentStickers[type].size() > getMaxFaveStickersCount();
                 NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_STICKER, document, replace ? StickerSetBulletinLayout.TYPE_REPLACED_TO_FAVORITES : StickerSetBulletinLayout.TYPE_ADDED_TO_FAVORITES);
             }
-            if (!NyaConfig.unlimitedFavedStickers.Bool()) {
+            if (!SinConfig.unlimitedFavedStickers.Bool()) {
                 TLMethod_messages_faveSticker req = new TLMethod_messages_faveSticker();
                 req.id = new TLGen_InputDocument_inputDocument();
                 req.id.id = document.id;
@@ -1015,7 +1015,7 @@ public class MediaDataController extends BaseController {
             } else {
                 AndroidUtilities.runOnUIThread(() -> getMediaDataController().loadRecents(MediaDataController.TYPE_FAVE, false, true, false));
             }
-            maxCount = NyaConfig.unlimitedFavedStickers.Bool() ? Integer.MAX_VALUE : getMaxFaveStickersCount();
+            maxCount = SinConfig.unlimitedFavedStickers.Bool() ? Integer.MAX_VALUE : getMaxFaveStickersCount();
         } else {
             if (type == TYPE_IMAGE && remove) {
                 NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_STICKER, document, StickerSetBulletinLayout.TYPE_REMOVED_FROM_RECENT);
@@ -1034,7 +1034,7 @@ public class MediaDataController extends BaseController {
                     }
                 });
             }
-            maxCount = NyaConfig.maxRecentStickerCount.Int()/*getMessagesController().maxRecentStickersCount*/;
+            maxCount = SinConfig.maxRecentStickerCount.Int()/*getMessagesController().maxRecentStickersCount*/;
         }
         if (recentStickers[type].size() > maxCount || remove) {
             TLRPC.Document old = remove ? document : recentStickers[type].remove(recentStickers[type].size() - 1);
@@ -2108,14 +2108,14 @@ public class MediaDataController extends BaseController {
                         if (type == TYPE_GREETINGS || type == TYPE_PREMIUM_STICKERS) {
                             maxCount = 200;
                         } else if (type == TYPE_FAVE) {
-                            maxCount = NyaConfig.unlimitedFavedStickers.Bool() ? Integer.MAX_VALUE : getMaxFaveStickersCount();
+                            maxCount = SinConfig.unlimitedFavedStickers.Bool() ? Integer.MAX_VALUE : getMaxFaveStickersCount();
                         } else {
-                            maxCount = NyaConfig.maxRecentStickerCount.Int()/*getMessagesController().maxRecentStickersCount*/;
+                            maxCount = SinConfig.maxRecentStickerCount.Int()/*getMessagesController().maxRecentStickersCount*/;
                         }
                     }
                     // For unlimited faved stickers, merge with existing database entries
                     ArrayList<TLRPC.Document> finalDocuments = documents;
-                    if (type == TYPE_FAVE && NyaConfig.unlimitedFavedStickers.Bool() && replace) {
+                    if (type == TYPE_FAVE && SinConfig.unlimitedFavedStickers.Bool() && replace) {
                         HashSet<Long> serverIds = new HashSet<>();
                         for (TLRPC.Document doc : documents) {
                             serverIds.add(doc.id);
@@ -2198,7 +2198,7 @@ public class MediaDataController extends BaseController {
                     } else {
                         cacheType = 5;
                     }
-                    if (replace && (type != TYPE_FAVE || !NyaConfig.unlimitedFavedStickers.Bool())) {
+                    if (replace && (type != TYPE_FAVE || !SinConfig.unlimitedFavedStickers.Bool())) {
                         database.executeFast("DELETE FROM web_recent_v3 WHERE type = " + cacheType).stepThis().dispose();
                     }
                     for (int a = 0; a < count; a++) {
@@ -2310,7 +2310,7 @@ public class MediaDataController extends BaseController {
     }
 
     public void loadFeaturedStickers(boolean emoji, boolean cache) {
-        if (loadingFeaturedStickers[emoji ? 1 : 0] || NyaConfig.disableTrending.Bool()) {
+        if (loadingFeaturedStickers[emoji ? 1 : 0] || SinConfig.disableTrending.Bool()) {
             return;
         }
         loadingFeaturedStickers[emoji ? 1 : 0] = true;
@@ -7449,7 +7449,7 @@ public class MediaDataController extends BaseController {
         boolean isPre = false;
         final String mono = "`";
         final String pre = "```";
-        while (NyaConfig.INSTANCE.getMarkdownParser().Int() == NyaConfig.MARKDOWN_PARSER_TELEGRAM && parseMarkdown && (index = TextUtils.indexOf(message[0], !isPre ? mono : pre, lastIndex)) != -1) {
+        while (SinConfig.INSTANCE.getMarkdownParser().Int() == SinConfig.MARKDOWN_PARSER_TELEGRAM && parseMarkdown && (index = TextUtils.indexOf(message[0], !isPre ? mono : pre, lastIndex)) != -1) {
             if (start == -1) {
                 isPre = message[0].length() - index > 2 && message[0].charAt(index + 1) == '`' && message[0].charAt(index + 2) == '`';
                 start = index;
@@ -7535,7 +7535,7 @@ public class MediaDataController extends BaseController {
             entities.add(entity);
         }
 
-        if (parseMarkdown && NyaConfig.INSTANCE.getMarkdownParser().Int() == NyaConfig.MARKDOWN_PARSER_NEKO)  {
+        if (parseMarkdown && SinConfig.INSTANCE.getMarkdownParser().Int() == SinConfig.MARKDOWN_PARSER_NEKO)  {
             EntitiesHelper.parseMarkdown(message, allowStrike);
         }
 
@@ -7729,7 +7729,7 @@ public class MediaDataController extends BaseController {
 
         CharSequence cs = message[0];
         if (entities == null) entities = new ArrayList<>();
-        if (NyaConfig.INSTANCE.getMarkdownParser().Int() == NyaConfig.MARKDOWN_PARSER_NEKO) return entities;
+        if (SinConfig.INSTANCE.getMarkdownParser().Int() == SinConfig.MARKDOWN_PARSER_NEKO) return entities;
         addTonAddressEntities(cs, entities);
         if (parseMarkdown) {
             cs = parsePattern(cs, BOLD_PATTERN, entities, obj -> new TLRPC.TL_messageEntityBold());

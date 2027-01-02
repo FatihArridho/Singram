@@ -172,7 +172,7 @@ import me.vkryl.core.BitwiseUtils;
 
 import kotlin.Unit;
 import top.nkbe.singram.ui.BottomBuilder;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.utils.AlertUtil;
 import top.nkbe.singram.utils.ProxyUtil;
 
@@ -2801,7 +2801,7 @@ public class ChannelAdminLogActivity extends BaseFragment implements Notificatio
     }
 
     public void showOpenUrlAlert(final String url, boolean ask) {
-        if (Browser.isInternalUrl(url, null) || !ask || NyaConfig.skipOpenLinkConfirm.Bool()) {
+        if (Browser.isInternalUrl(url, null) || !ask || SinConfig.skipOpenLinkConfirm.Bool()) {
             Browser.openUrl(getParentActivity(), url, true);
         } else {
             AlertDialog.Builder builder = new AlertDialog.Builder(getParentActivity());

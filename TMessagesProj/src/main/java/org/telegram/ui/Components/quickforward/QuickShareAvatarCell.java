@@ -29,7 +29,7 @@ import org.telegram.ui.Cells.ChatMessageCell;
 import org.telegram.ui.Components.AvatarDrawable;
 
 import top.nkbe.singram.ui.icons.IconsResources;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 class QuickShareAvatarCell implements ValueAnimator.AnimatorUpdateListener {
     private static final long DURATION = 180L;
@@ -130,7 +130,7 @@ class QuickShareAvatarCell implements ValueAnimator.AnimatorUpdateListener {
         if (blurredAvatarDrawable != null) {
             blurredAvatarDrawable.recycle();
         }
-        if (NyaConfig.INSTANCE.getIconReplacements().Int() == IconsResources.ICON_REPLACE_SOLAR) {
+        if (SinConfig.INSTANCE.getIconReplacements().Int() == IconsResources.ICON_REPLACE_SOLAR) {
             if (imageReceiver != null) {
                 imageReceiver.onDetachedFromWindow();
             }

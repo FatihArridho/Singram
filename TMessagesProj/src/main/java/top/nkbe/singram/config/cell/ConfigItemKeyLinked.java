@@ -4,7 +4,7 @@ import android.content.SharedPreferences;
 
 import org.telegram.messenger.FileLog;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class ConfigItemKeyLinked extends ConfigItem {
     public final ConfigItem keyLinked;
@@ -36,9 +36,9 @@ public class ConfigItemKeyLinked extends ConfigItem {
     }
 
     public void saveConfig() {
-        synchronized (NyaConfig.sync) {
+        synchronized (SinConfig.sync) {
             try {
-                SharedPreferences.Editor editor = NyaConfig.getPreferences().edit();
+                SharedPreferences.Editor editor = SinConfig.getPreferences().edit();
 
                 if (this.type == configTypeBoolLinkInt) {
                     int currentConfig = this.keyLinked.Int();

@@ -50,7 +50,7 @@ import org.telegram.ui.Stories.recorder.HintView2;
 
 import java.util.Locale;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class ChatGreetingsView extends LinearLayout implements Theme.Colorable {
 
@@ -66,7 +66,7 @@ public class ChatGreetingsView extends LinearLayout implements Theme.Colorable {
     public BackupImageView nextStickerToSendView;
     private final Theme.ResourcesProvider resourcesProvider;
     boolean wasDraw;
-    boolean showSticker = !NyaConfig.dontSendGreetingSticker.Bool();
+    boolean showSticker = !SinConfig.dontSendGreetingSticker.Bool();
 
     public ChatGreetingsView(Context context, TLGen_User user, int currentAccount, TLRPC.Document sticker, Theme.ResourcesProvider resourcesProvider) {
         super(context);

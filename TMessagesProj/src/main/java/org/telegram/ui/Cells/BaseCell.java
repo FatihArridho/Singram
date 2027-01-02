@@ -15,7 +15,7 @@ import android.view.MotionEvent;
 import android.view.ViewConfiguration;
 import android.view.ViewGroup;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public abstract class BaseCell extends ViewGroup {
 
@@ -37,7 +37,7 @@ public abstract class BaseCell extends ViewGroup {
                 checkingForLongPress = false;
                 if (onLongPress()) {
                     try {
-                        if (!NyaConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
+                        if (!SinConfig.disableVibration.Bool()) performHapticFeedback(HapticFeedbackConstants.LONG_PRESS);
                     } catch (Exception ignore) {}
                     MotionEvent event = MotionEvent.obtain(0, 0, MotionEvent.ACTION_CANCEL, 0, 0, 0);
                     onTouchEvent(event);
@@ -56,7 +56,7 @@ public abstract class BaseCell extends ViewGroup {
         super(context);
         setWillNotDraw(false);
         setFocusable(true);
-        setHapticFeedbackEnabled(!NyaConfig.disableVibration.Bool());
+        setHapticFeedbackEnabled(!SinConfig.disableVibration.Bool());
     }
 
     public static void setDrawableBounds(Drawable drawable, int x, int y) {

@@ -50,7 +50,7 @@ import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.Objects;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.remote.EmojiHelper;
 import top.nkbe.singram.ui.cells.EmojiSetCell;
 import top.nkbe.singram.ui.cells.HeaderCell;
@@ -144,9 +144,9 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
             }
             listAdapter.notifyEmojiSetsChanged();
         } else if (position == useSystemEmojiRow) {
-            NyaConfig.useSystemEmoji.toggleConfigBool();
+            SinConfig.useSystemEmoji.toggleConfigBool();
             if (view instanceof TextCheckCell) {
-                ((TextCheckCell) view).setChecked(NyaConfig.useSystemEmoji.Bool());
+                ((TextCheckCell) view).setChecked(SinConfig.useSystemEmoji.Bool());
             }
             EmojiHelper.reloadEmoji();
             listAdapter.notifyEmojiSetsChanged();
@@ -434,9 +434,9 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
                     TextCheckCell textCheckCell = (TextCheckCell) holder.itemView;
                     if (position == useSystemEmojiRow) {
                         if (partial) {
-                            textCheckCell.setChecked(NyaConfig.useSystemEmoji.Bool());
+                            textCheckCell.setChecked(SinConfig.useSystemEmoji.Bool());
                         } else {
-                            textCheckCell.setTextAndCheck(getString(R.string.EmojiUseDefault), NyaConfig.useSystemEmoji.Bool(), false);
+                            textCheckCell.setTextAndCheck(getString(R.string.EmojiUseDefault), SinConfig.useSystemEmoji.Bool(), false);
                         }
                     }
                     break;
@@ -471,7 +471,7 @@ public class NekoEmojiSettingsActivity extends BaseNekoSettingsActivity implemen
                     }
                     emojiPackSetCell.setSelected(selectedItems.get(position, false), partial);
                     if (emojiPackInfo != null) {
-                        emojiPackSetCell.setChecked(!hasSelected() && emojiPackInfo.getPackId().equals(EmojiHelper.getInstance().getSelectedEmojiPackId()) && !NyaConfig.useSystemEmoji.Bool(), partial);
+                        emojiPackSetCell.setChecked(!hasSelected() && emojiPackInfo.getPackId().equals(EmojiHelper.getInstance().getSelectedEmojiPackId()) && !SinConfig.useSystemEmoji.Bool(), partial);
                         emojiPackSetCell.setData(emojiPackInfo, partial, position != emojiPacksEndRow - 1);
                     }
                     break;

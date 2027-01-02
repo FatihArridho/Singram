@@ -138,7 +138,7 @@ import java.util.regex.Pattern;
 import me.vkryl.core.BitwiseUtils;
 
 import top.nkbe.singram.filters.ReactionFilter;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.MessageHelper;
 import top.nkbe.singram.helpers.WidePostPolicyHelper;
 import top.nkbe.singram.syntaxhighlight.SyntaxHighlight;
@@ -281,7 +281,7 @@ public class MessageObject {
     public boolean expandedExplanation;
     public boolean forceShowPollResults;
 
-    public boolean isSpoilersRevealed = NyaConfig.showSpoilersDirectly.Bool();
+    public boolean isSpoilersRevealed = SinConfig.showSpoilersDirectly.Bool();
     public boolean isMediaSpoilersRevealed;
     public boolean isMediaSpoilersRevealedInSharedMedia;
     public boolean revealingMediaSpoilers;
@@ -676,7 +676,7 @@ public class MessageObject {
     }
 
     public boolean hasMediaSpoilers() {
-        if (NyaConfig.showSpoilersDirectly.Bool()) return false;
+        if (SinConfig.showSpoilersDirectly.Bool()) return false;
         return !isRepostPreview && (messageOwner.media != null && messageOwner.media.spoiler || needDrawBluredPreview()) || isHiddenSensitive();
     }
 
@@ -736,7 +736,7 @@ public class MessageObject {
     }
 
     public boolean shouldDrawReactions() {
-        if (NyaConfig.INSTANCE.getHideReactions().Bool()) {
+        if (SinConfig.INSTANCE.getHideReactions().Bool()) {
             return false;
         }
         return !isRepostPreview;
@@ -3875,7 +3875,7 @@ public class MessageObject {
         final boolean voiceTranscriptionOpen = messageOwner != null && messageOwner.voiceTranscriptionOpen;
         final boolean manualTranslated = translateController.isManualTranslated(this);
         final boolean autoTranslated = TranslateController.isTranslatable(this) && translateController.isTranslatingDialog(getDialogId());
-        final int translatorMode = NyaConfig.INSTANCE.getTranslatorMode().Int();
+        final int translatorMode = SinConfig.INSTANCE.getTranslatorMode().Int();
         final boolean keepOriginal = MessageHelper.shouldKeepOriginalForDisplay(translatorMode, manualTranslated, autoTranslated);
         final TLRPC.TL_textWithEntities translatedText = messageOwner != null ? (voiceTranscriptionOpen ? messageOwner.translatedVoiceTranscription : messageOwner.translatedText) : null;
         final TLRPC.TL_textWithEntities summarizedText = messageOwner != null && messageOwner.summarizedOpen ? messageOwner.summaryText : null;
@@ -4033,7 +4033,7 @@ public class MessageObject {
     private boolean captionPanguApplied;
 
     public boolean shouldUsePanguOnReceiving() {
-        return NyaConfig.INSTANCE.getEnablePanguOnReceiving().Bool()
+        return SinConfig.INSTANCE.getEnablePanguOnReceiving().Bool()
                 && messageOwner != null
                 && !isOut()
                 && !isRestrictedMessage
@@ -7271,7 +7271,7 @@ public class MessageObject {
         }
         if (layoutCreated) {
             final boolean nowWidePost = isWideChannelPost();
-            final boolean nowHideShareButton = NyaConfig.INSTANCE.getHideShareButtonInChannel().Bool();
+            final boolean nowHideShareButton = SinConfig.INSTANCE.getHideShareButtonInChannel().Bool();
             int newMinSize = AndroidUtilities.isTablet() && eventId != 0
                     ? dp(530)
                     : (nowWidePost ? getWidePostContainerWidth(preview, parentWidth) : getParentWidth());
@@ -9179,7 +9179,7 @@ public class MessageObject {
                 || type == TYPE_ACTION_PHOTO
                 || type == TYPE_ACTION_WALLPAPER;
         return WidePostPolicyHelper.isWidePostEligible(
-                NyaConfig.INSTANCE.getWideChannelPosts().Bool(),
+                SinConfig.INSTANCE.getWideChannelPosts().Bool(),
                 isCompactMode(),
                 isOutOwner(),
                 isSponsored(),
@@ -9198,7 +9198,7 @@ public class MessageObject {
     }
 
     public boolean hasWidePostSideButton() {
-        if (NyaConfig.INSTANCE.getHideShareButtonInChannel().Bool()) {
+        if (SinConfig.INSTANCE.getHideShareButtonInChannel().Bool()) {
             return false;
         }
         if (MessagesController.getInstance(currentAccount).isPeerNoForwards(getDialogId())
@@ -9283,7 +9283,7 @@ public class MessageObject {
     public int getMaxMessageTextWidth() {
         int maxWidth = 0;
         generatedWithWideChannelPosts = isWideChannelPost();
-        generatedWithHideShareButton = NyaConfig.INSTANCE.getHideShareButtonInChannel().Bool();
+        generatedWithHideShareButton = SinConfig.INSTANCE.getHideShareButtonInChannel().Bool();
         if (AndroidUtilities.isTablet() && eventId != 0) {
             generatedWithMinSize = dp(530);
         } else if (generatedWithWideChannelPosts) {

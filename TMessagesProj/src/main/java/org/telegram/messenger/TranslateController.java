@@ -58,7 +58,7 @@ import top.nkbe.singram.helpers.TranslationLanguageHelper;
 import top.nkbe.singram.translate.Translator;
 import top.nkbe.singram.translate.TranslatorKt;
 import top.nkbe.singram.translate.source.LLMTranslator;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class TranslateController extends BaseController {
 
@@ -102,11 +102,11 @@ public class TranslateController extends BaseController {
 
     public boolean isFeatureAvailable() {
         boolean isRealPremium = UserConfig.getInstance(currentAccount).isPremium();
-        return NyaConfig.INSTANCE.getTelegramUIAutoTranslate().Bool() && (isRealPremium || NyaConfig.translationProvider.Int() != Translator.providerTelegram);
+        return SinConfig.INSTANCE.getTelegramUIAutoTranslate().Bool() && (isRealPremium || SinConfig.translationProvider.Int() != Translator.providerTelegram);
     }
 
     public boolean isFeatureAvailable(long dialogId) {
-        return NyaConfig.INSTANCE.getTelegramUIAutoTranslate().Bool() && hasDialogAccess(dialogId);
+        return SinConfig.INSTANCE.getTelegramUIAutoTranslate().Bool() && hasDialogAccess(dialogId);
     }
 
     /**
@@ -114,7 +114,7 @@ public class TranslateController extends BaseController {
      * from News translated (feed_translations_neighbors_nopremium).
      */
     public boolean hasDialogAccess(long dialogId) {
-        if (NyaConfig.translationProvider.Int() != Translator.providerTelegram || getUserConfig().isPremium()) return true;
+        if (SinConfig.translationProvider.Int() != Translator.providerTelegram || getUserConfig().isPremium()) return true;
         final TLGen_Chat chat = getMessagesController().getChat(-dialogId);
         if (chat != null && chat.autotranslation) return true;
         return newsDialogs.contains(dialogId) && getMessagesController().newsNeighborsTranslationAllowed();
@@ -311,7 +311,7 @@ public class TranslateController extends BaseController {
             newsTranslations.put(dialogId + "_" + m.id, t);
         }
         android.util.Log.d("NEWSTR", "premium=" + getUserConfig().isPremium() + " chatTr=" + isChatTranslateEnabled() + " avail=" + isFeatureAvailable(dialogId) + " hasSetting=" + translatingDialogs.indexOfKey(dialogId) + " hidden=" + isTranslateDialogHidden(dialogId) + " restricted=" + isLanguageRestricted(from) + " chatTo=" + getDialogTranslateTo(dialogId));
-        if (!NyaConfig.INSTANCE.getTelegramUIAutoTranslate().Bool() || !isChatTranslateEnabled()) return;
+        if (!SinConfig.INSTANCE.getTelegramUIAutoTranslate().Bool() || !isChatTranslateEnabled()) return;
         if (!getMessagesController().newsNeighborsTranslationAllowed() && !isFeatureAvailable(dialogId)) return;
         if (isTranslateDialogHidden(dialogId) || isLanguageRestricted(from)) return;
         final boolean wasTranslating = isTranslatingDialog(dialogId);
@@ -405,7 +405,7 @@ public class TranslateController extends BaseController {
     public String getDialogTranslateTo(long dialogId) {
         String lang = translateDialogLanguage.get(dialogId);
         if (TextUtils.isEmpty(lang)) {
-            String nekoTranslateToLang = NyaConfig.translateToLang.String();
+            String nekoTranslateToLang = SinConfig.translateToLang.String();
             if (!TextUtils.isEmpty(nekoTranslateToLang)) {
                 lang = nekoTranslateToLang;
             } else {
@@ -536,7 +536,7 @@ public class TranslateController extends BaseController {
     }
 
     public boolean maybeAutoTranslateAndMinimizeChannel(long dialogId, boolean notifyImmediately) {
-        if (!NyaConfig.autoTranslateChannelMinimize.Bool() || !isFeatureAvailable(dialogId) || dialogId >= 0) {
+        if (!SinConfig.autoTranslateChannelMinimize.Bool() || !isFeatureAvailable(dialogId) || dialogId >= 0) {
             return false;
         }
         TLGen_Chat chat = getMessagesController().getChat(-dialogId);
@@ -1398,7 +1398,7 @@ public class TranslateController extends BaseController {
             return;
         }
 
-        if (NyaConfig.translationProvider.Int() != Translator.providerTelegram) {
+        if (SinConfig.translationProvider.Int() != Translator.providerTelegram) {
             synchronized (this) {
                 loadingTranslations.add(message.getId());
             }
@@ -1732,7 +1732,7 @@ public class TranslateController extends BaseController {
         long dialogId = message.getDialogId();
 
         // --- Singram Start ---
-        if (NyaConfig.translationProvider.Int() != Translator.providerTelegram) {
+        if (SinConfig.translationProvider.Int() != Translator.providerTelegram) {
             final TLRPC.MessageMedia media = MessageObject.getMedia(message);
             if (!(media instanceof TLRPC.TL_messageMediaPoll)) {
                 return;
@@ -2375,7 +2375,7 @@ public class TranslateController extends BaseController {
 
     public boolean canTranslateStory(TL_stories.StoryItem storyItem) {
         return storyItem != null && !TextUtils.isEmpty(storyItem.caption) && !Emoji.fullyConsistsOfEmojis(storyItem.caption) && (
-            storyItem.detectedLng == null && storyItem.translatedText != null && TextUtils.equals(storyItem.translatedLng, NyaConfig.translateToLang.String()) ||
+            storyItem.detectedLng == null && storyItem.translatedText != null && TextUtils.equals(storyItem.translatedLng, SinConfig.translateToLang.String()) ||
             storyItem.detectedLng != null && !isLanguageRestricted(storyItem.detectedLng)
         );
     }
@@ -2387,7 +2387,7 @@ public class TranslateController extends BaseController {
 
         final StoryKey key = new StoryKey(storyItem);
 
-        String toLang = NyaConfig.translateToLang.String();
+        String toLang = SinConfig.translateToLang.String();
 
         if (storyItem.translatedText != null && TextUtils.equals(storyItem.translatedLng, toLang)) {
             if (done != null) {
@@ -2405,11 +2405,11 @@ public class TranslateController extends BaseController {
         translatingStories.add(key);
 
         // --- Singram Start ---
-        if (NyaConfig.translationProvider.Int() != Translator.providerTelegram) {
+        if (SinConfig.translationProvider.Int() != Translator.providerTelegram) {
             Translator.translate(storyItem.caption, storyItem.entities, new Translator.Companion.TranslateCallBack2() {
                 @Override
                 public void onSuccess(@NonNull TLRPC.TL_textWithEntities finalText) {
-                    storyItem.translatedLng = NyaConfig.translateToLang.String();
+                    storyItem.translatedLng = SinConfig.translateToLang.String();
                     storyItem.translatedText = finalText;
                     getMessagesController().getStoriesController().getStoriesStorage().putStoryInternal(storyItem.dialogId, storyItem);
                     translatingStories.remove(key);
@@ -2424,7 +2424,7 @@ public class TranslateController extends BaseController {
                         if (unsupported) {
                             NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_ERROR, LocaleController.getString(R.string.TranslationFailedAlert2) + " " + error);
                         }
-                        storyItem.translatedLng = NyaConfig.translateToLang.String();
+                        storyItem.translatedLng = SinConfig.translateToLang.String();
                         storyItem.translatedText = null;
                         getMessagesController().getStoriesController().getStoriesStorage().putStoryInternal(storyItem.dialogId, storyItem);
                         translatingStories.remove(key);
@@ -2543,7 +2543,7 @@ public class TranslateController extends BaseController {
             detectedLanguage = messageObject.messageOwner.originalLanguage;
         }
         return messageObject != null && messageObject.messageOwner != null && !TextUtils.isEmpty(messageObject.messageOwner.message) && (
-            detectedLanguage == null && messageObject.messageOwner.translatedText != null && TextUtils.equals(messageObject.messageOwner.translatedToLanguage, NyaConfig.translateToLang.String()) ||
+            detectedLanguage == null && messageObject.messageOwner.translatedText != null && TextUtils.equals(messageObject.messageOwner.translatedToLanguage, SinConfig.translateToLang.String()) ||
             detectedLanguage != null && !isLanguageRestricted(messageObject.messageOwner.originalLanguage)
         ) && !messageObject.translated;
     }
@@ -2555,7 +2555,7 @@ public class TranslateController extends BaseController {
 
         final MessageKey key = new MessageKey(messageObject);
 
-        String toLang = NyaConfig.translateToLang.String();
+        String toLang = SinConfig.translateToLang.String();
 
         if (messageObject.messageOwner.translatedText != null && TextUtils.equals(messageObject.messageOwner.translatedToLanguage, toLang)) {
             if (done != null) {
@@ -2573,12 +2573,12 @@ public class TranslateController extends BaseController {
         translatingPhotos.add(key);
 
         // --- Singram Start ---
-        if (NyaConfig.translationProvider.Int() != Translator.providerTelegram) {
+        if (SinConfig.translationProvider.Int() != Translator.providerTelegram) {
             final long start = System.currentTimeMillis();
             Translator.translate(messageObject.messageOwner.message, messageObject.messageOwner.entities, new Translator.Companion.TranslateCallBack2() {
                 @Override
                 public void onSuccess(@NonNull TLRPC.TL_textWithEntities finalText) {
-                    messageObject.messageOwner.translatedToLanguage = NyaConfig.translateToLang.String().toLowerCase();
+                    messageObject.messageOwner.translatedToLanguage = SinConfig.translateToLang.String().toLowerCase();
                     messageObject.messageOwner.translatedText = finalText;
                     getMessagesStorage().updateMessageCustomParams(key.dialogId, messageObject.messageOwner);
                     AndroidUtilities.runOnUIThread (() -> NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.messageTranslated, messageObject));
@@ -2594,7 +2594,7 @@ public class TranslateController extends BaseController {
                         if (unsupported) {
                             NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.showBulletin, Bulletin.TYPE_ERROR, LocaleController.getString(R.string.TranslationFailedAlert2) + " " + error);
                         }
-                        messageObject.messageOwner.translatedToLanguage = NyaConfig.translateToLang.String().toLowerCase();
+                        messageObject.messageOwner.translatedToLanguage = SinConfig.translateToLang.String().toLowerCase();
                         messageObject.messageOwner.translatedText = null;
                         getMessagesStorage().updateMessageCustomParams(key.dialogId, messageObject.messageOwner);
                         translatingPhotos.remove(key);
@@ -3027,13 +3027,13 @@ public class TranslateController extends BaseController {
 
     @Nullable
     private String buildLlmAutoTranslateContext(@NonNull MessageObject message) {
-        if (!NyaConfig.INSTANCE.getLlmUseContext().Bool()) {
+        if (!SinConfig.INSTANCE.getLlmUseContext().Bool()) {
             return null;
         }
-        if (!NyaConfig.INSTANCE.getLlmUseContextInAutoTranslate().Bool()) {
+        if (!SinConfig.INSTANCE.getLlmUseContextInAutoTranslate().Bool()) {
             return null;
         }
-        if (NyaConfig.translationProvider.Int() != Translator.providerLLMTranslator) {
+        if (SinConfig.translationProvider.Int() != Translator.providerLLMTranslator) {
             return null;
         }
 

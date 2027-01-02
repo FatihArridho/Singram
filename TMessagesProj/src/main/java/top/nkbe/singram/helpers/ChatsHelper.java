@@ -37,7 +37,7 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.Collections;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class ChatsHelper extends BaseController {
     public static final int LEFT_BUTTON_NOQUOTE = 0;
@@ -80,7 +80,7 @@ public class ChatsHelper extends BaseController {
     }
 
     public static int getLeftButtonAction(ChatActivity chatActivity, boolean noForwards) {
-        int action = NyaConfig.INSTANCE.getLeftBottomButton().Int();
+        int action = SinConfig.INSTANCE.getLeftBottomButton().Int();
         boolean canSelectBetweenMessages = action == LEFT_BUTTON_SELECT_BETWEEN && chatActivity.canSelectBetweenMessages();
         return getLeftButtonAction(action, noForwards, canSelectBetweenMessages);
     }
@@ -190,8 +190,8 @@ public class ChatsHelper extends BaseController {
         configStringKeys.add(getString(R.string.NoQuoteForward));
         configValues.add(LEFT_BUTTON_NOQUOTE);
 
-        PopupHelper.show(configStringKeys, getString(R.string.LeftBottomButtonAction), configValues.indexOf(NyaConfig.INSTANCE.getLeftBottomButton().Int()), chatActivity.getContext(), i -> {
-            NyaConfig.INSTANCE.getLeftBottomButton().setConfigInt(configValues.get(i));
+        PopupHelper.show(configStringKeys, getString(R.string.LeftBottomButtonAction), configValues.indexOf(SinConfig.INSTANCE.getLeftBottomButton().Int()), chatActivity.getContext(), i -> {
+            SinConfig.INSTANCE.getLeftBottomButton().setConfigInt(configValues.get(i));
             chatActivity.updateLeftBottomButton(noForwards);
             chatActivity.showLeftBottomButtonRipple();
         }, resourcesProvider);
@@ -510,6 +510,6 @@ public class ChatsHelper extends BaseController {
     }
 
     public boolean allowSwipeToNext(boolean isTopic) {
-        return !(isTopic ? NyaConfig.disableSwipeToNextTopic : NyaConfig.disableSwipeToNext).Bool();
+        return !(isTopic ? SinConfig.disableSwipeToNextTopic : SinConfig.disableSwipeToNext).Bool();
     }
 }

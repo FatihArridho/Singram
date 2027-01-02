@@ -52,7 +52,7 @@ import android.widget.FrameLayout;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.RequiresApi;
@@ -642,7 +642,7 @@ public final class InstantCameraView2 extends InstantCameraViewBase {
             initialFacing = pendingUseFrontCamera ? RoundVideoSession.CameraFacing.FRONT : RoundVideoSession.CameraFacing.BACK;
             pendingUseFrontCamera = null;
         } else {
-            int cameraPref = NyaConfig.INSTANCE.getCameraInVideoMessages().Int();
+            int cameraPref = SinConfig.INSTANCE.getCameraInVideoMessages().Int();
             if (cameraPref == 0) {
                 initialFacing = RoundVideoSession.CameraFacing.FRONT;
             } else if (cameraPref == 1) {

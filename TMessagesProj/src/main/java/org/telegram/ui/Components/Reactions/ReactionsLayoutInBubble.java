@@ -72,7 +72,7 @@ import java.util.HashMap;
 import java.util.Objects;
 
 import top.nkbe.singram.filters.ReactionFilter;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class ReactionsLayoutInBubble {
 
@@ -256,7 +256,7 @@ public class ReactionsLayoutInBubble {
                         reactionCount = visibleReactionCounts.get(i);
                     }
                     ReactionButton old = null;
-                    if (!NyaConfig.INSTANCE.getPremiumItemStarInReactions().Bool() && reactionCount.reaction instanceof TLRPC.TL_reactionPaid) {
+                    if (!SinConfig.INSTANCE.getPremiumItemStarInReactions().Bool() && reactionCount.reaction instanceof TLRPC.TL_reactionPaid) {
                         continue;
                     }
                     for (int j = 0; j < oldButtons.size(); ++j) {

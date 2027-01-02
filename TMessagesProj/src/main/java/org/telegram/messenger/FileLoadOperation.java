@@ -36,7 +36,7 @@ import java.util.concurrent.CountDownLatch;
 import java.util.zip.GZIPInputStream;
 import java.util.zip.ZipException;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.DownloadQueuePolicyHelper;
 
 public class FileLoadOperation {
@@ -306,12 +306,12 @@ public class FileLoadOperation {
     }
 
     private void updateParams() {
-        int speedBoost = NyaConfig.enhancedFileLoader.Int();
-        if (speedBoost == NyaConfig.ENHANCED_LOADER_EXTREME && !forceSmallChunk) {
+        int speedBoost = SinConfig.enhancedFileLoader.Int();
+        if (speedBoost == SinConfig.ENHANCED_LOADER_EXTREME && !forceSmallChunk) {
             downloadChunkSizeBig = 1024 * 1024;
             maxDownloadRequests = 12;
             maxDownloadRequestsBig = 12;
-        } else if ((speedBoost == NyaConfig.ENHANCED_LOADER_BALANCED || preloadPrefixSize > 0 || MessagesController.getInstance(currentAccount).config.getfileExperimentalParams.get()) && !forceSmallChunk) {
+        } else if ((speedBoost == SinConfig.ENHANCED_LOADER_BALANCED || preloadPrefixSize > 0 || MessagesController.getInstance(currentAccount).config.getfileExperimentalParams.get()) && !forceSmallChunk) {
             downloadChunkSizeBig = 1024 * 512;
             maxDownloadRequests = 8;
             maxDownloadRequestsBig = 8;
@@ -876,12 +876,12 @@ public class FileLoadOperation {
                 totalBytesCount > 0 && key == null && !encryptFile && !isPreloadVideoOperation && preloadPrefixSize == 0;
         if (useDownloadByteBudget) {
             boolean premium = UserConfig.getInstance(currentAccount).isPremium();
-            int speedBoost = NyaConfig.enhancedFileLoader.Int();
-            if (speedBoost == NyaConfig.ENHANCED_LOADER_EXTREME) {
+            int speedBoost = SinConfig.enhancedFileLoader.Int();
+            if (speedBoost == SinConfig.ENHANCED_LOADER_EXTREME) {
                 downloadConnectionsCount = ConnectionsManager.DownloadConnectionsCount;
                 int byteBudget = 16 * 1024 * 1024;
                 currentMaxDownloadRequests = byteBudget / currentDownloadChunkSize;
-            } else if (speedBoost == NyaConfig.ENHANCED_LOADER_BALANCED) {
+            } else if (speedBoost == SinConfig.ENHANCED_LOADER_BALANCED) {
                 downloadConnectionsCount = Math.min(ConnectionsManager.DownloadConnectionsCount, 6);
                 int byteBudget = 8 * 1024 * 1024;
                 currentMaxDownloadRequests = byteBudget / currentDownloadChunkSize;
@@ -2504,7 +2504,7 @@ public class FileLoadOperation {
             int flags = (isForceRequest ? ConnectionsManager.RequestFlagForceDownload : 0);
             // The native byte budget is capped at 2MB for non-premium accounts, which would throttle the enhanced
             // loader, so only opt in when it is off; boosted modes use the count-based native scheduling.
-            if (useDownloadByteBudget && NyaConfig.enhancedFileLoader.Int() == NyaConfig.ENHANCED_LOADER_OFF) {
+            if (useDownloadByteBudget && SinConfig.enhancedFileLoader.Int() == SinConfig.ENHANCED_LOADER_OFF) {
                 flags |= ConnectionsManager.RequestFlagDownloadByteBudget;
                 if (DownloadQueuePolicyHelper.shouldUseSmallDownloadBudgetLane(totalBytesCount, isForceRequest)) {
                     flags |= ConnectionsManager.RequestFlagSmallDownload;

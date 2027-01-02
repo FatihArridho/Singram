@@ -57,7 +57,7 @@ import org.telegram.messenger.utils.ViewOutlineProviderImpl;
 import org.telegram.ui.Components.LayoutHelper;
 import org.telegram.ui.Components.PopupSwipeBackLayout;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.GlassConfigHelper;
 import top.nkbe.singram.helpers.PopupSlideSelectHelper;
 
@@ -861,7 +861,7 @@ public class ActionBarPopupWindow extends PopupWindow {
                     target.drawableHotspotChanged(
                             (slideSelfLoc[0] + x) - slideChildLoc[0],
                             (slideSelfLoc[1] + y) - slideChildLoc[1]);
-                    if (!NyaConfig.disableVibration.Bool()) {
+                    if (!SinConfig.disableVibration.Bool()) {
                         performHapticFeedback(HapticFeedbackConstants.CLOCK_TICK);
                     }
                 }

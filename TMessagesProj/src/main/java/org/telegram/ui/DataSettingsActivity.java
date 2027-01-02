@@ -64,7 +64,7 @@ import java.io.File;
 import java.util.ArrayList;
 import java.util.HashSet;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class DataSettingsActivity extends BaseFragment {
 
@@ -560,7 +560,7 @@ public class DataSettingsActivity extends BaseFragment {
                 TextCheckCell textCheckCell = (TextCheckCell) view;
                 textCheckCell.setChecked(SharedConfig.streamMedia);
             } else if (position == preferOriginalQualityRow) {
-                boolean val = NyaConfig.INSTANCE.getPreferOriginalQuality().toggleConfigBool();
+                boolean val = SinConfig.INSTANCE.getPreferOriginalQuality().toggleConfigBool();
                 ((TextCheckCell) view).setChecked(val);
             } else if (position == enableAllStreamRow) {
                 SharedConfig.toggleStreamAllVideo();
@@ -763,7 +763,7 @@ public class DataSettingsActivity extends BaseFragment {
                     if (position == enableStreamRow) {
                         checkCell.setTextAndCheck(LocaleController.getString(R.string.EnableStreaming), SharedConfig.streamMedia, true);
                     } else if (position == preferOriginalQualityRow) {
-                        checkCell.setTextAndCheck(LocaleController.getString(R.string.PreferOriginalQuality), NyaConfig.INSTANCE.getPreferOriginalQuality().Bool(), true);
+                        checkCell.setTextAndCheck(LocaleController.getString(R.string.PreferOriginalQuality), SinConfig.INSTANCE.getPreferOriginalQuality().Bool(), true);
                     } else if (position == enableCacheStreamRow) {
                         //checkCell.setTextAndCheck(LocaleController.getString(R.string.CacheStreamFile), SharedConfig.saveStreamMedia, true);
                     } else if (position == enableMkvRow) {
@@ -883,7 +883,7 @@ public class DataSettingsActivity extends BaseFragment {
                 } else if (position == enableStreamRow) {
                     checkCell.setChecked(SharedConfig.streamMedia);
                 } else if (position == preferOriginalQualityRow) {
-                    checkCell.setChecked(NyaConfig.INSTANCE.getPreferOriginalQuality().Bool());
+                    checkCell.setChecked(SinConfig.INSTANCE.getPreferOriginalQuality().Bool());
                 } else if (position == enableAllStreamRow) {
                     checkCell.setChecked(SharedConfig.streamAllVideo);
                 } else if (position == enableMkvRow) {

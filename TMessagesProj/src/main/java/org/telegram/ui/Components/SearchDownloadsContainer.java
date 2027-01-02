@@ -48,7 +48,7 @@ import org.telegram.ui.PremiumPreviewFragment;
 
 import java.util.ArrayList;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.ProtectedContentPolicyHelper;
 
 @SuppressLint("ViewConstructor")
@@ -165,7 +165,7 @@ public class SearchDownloadsContainer extends FrameLayout implements Notificatio
                             false,
                             messageNoForwards,
                             chatNoForwards,
-                            NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool()
+                            SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool()
                         );
                     }
                     if (openInPhotoViewer) {

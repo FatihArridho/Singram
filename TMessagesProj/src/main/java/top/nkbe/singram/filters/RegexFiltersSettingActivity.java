@@ -42,7 +42,7 @@ import top.nkbe.singram.settings.BaseNekoSettingsActivity;
 import top.nkbe.singram.ui.cells.FiltersChatCell;
 import top.nkbe.singram.ui.cells.HeaderCell;
 import top.nkbe.singram.utils.AlertUtil;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class RegexFiltersSettingActivity extends BaseNekoSettingsActivity {
 
@@ -393,13 +393,13 @@ public class RegexFiltersSettingActivity extends BaseNekoSettingsActivity {
             TextCheckCell cell = (TextCheckCell) view;
             boolean enabled = !cell.isChecked();
             cell.setChecked(enabled);
-            NyaConfig.INSTANCE.getRegexFiltersEnableInChats().setConfigBool(enabled);
+            SinConfig.INSTANCE.getRegexFiltersEnableInChats().setConfigBool(enabled);
             AyuFilter.invalidateFilteredCache();
         } else if (position == ignoreBlockedRow) {
             TextCheckCell cell = (TextCheckCell) view;
             boolean enabled = !cell.isChecked();
             cell.setChecked(enabled);
-            NyaConfig.ignoreBlocked.setConfigBool(enabled);
+            SinConfig.ignoreBlocked.setConfigBool(enabled);
             if (enabled) {
                 getMessagesController().getBlockedPeers(true);
             }
@@ -407,7 +407,7 @@ public class RegexFiltersSettingActivity extends BaseNekoSettingsActivity {
             TextCheckCell cell = (TextCheckCell) view;
             boolean enabled = !cell.isChecked();
             cell.setChecked(enabled);
-            NyaConfig.hideForwardedFromBlocked.setConfigBool(enabled);
+            SinConfig.hideForwardedFromBlocked.setConfigBool(enabled);
             if (enabled) {
                 getMessagesController().getBlockedPeers(true);
             }
@@ -522,11 +522,11 @@ public class RegexFiltersSettingActivity extends BaseNekoSettingsActivity {
                 case TYPE_CHECK:
                     TextCheckCell textCheckCell = (TextCheckCell) holder.itemView;
                     if (position == regexFiltersEnableInChatsRow) {
-                        textCheckCell.setTextAndCheck(getString(R.string.RegexFiltersEnableInChats), NyaConfig.INSTANCE.getRegexFiltersEnableInChats().Bool(), true);
+                        textCheckCell.setTextAndCheck(getString(R.string.RegexFiltersEnableInChats), SinConfig.INSTANCE.getRegexFiltersEnableInChats().Bool(), true);
                     } else if (position == ignoreBlockedRow) {
-                        textCheckCell.setTextAndCheck(getString(R.string.IgnoreBlocked), NyaConfig.ignoreBlocked.Bool(), true);
+                        textCheckCell.setTextAndCheck(getString(R.string.IgnoreBlocked), SinConfig.ignoreBlocked.Bool(), true);
                     } else if (position == hideForwardedFromBlockedRow) {
-                        textCheckCell.setTextAndCheck(getString(R.string.HideForwardedFromBlocked), NyaConfig.hideForwardedFromBlocked.Bool(), false);
+                        textCheckCell.setTextAndCheck(getString(R.string.HideForwardedFromBlocked), SinConfig.hideForwardedFromBlocked.Bool(), false);
                     }
                     break;
                 case TYPE_TEXT:

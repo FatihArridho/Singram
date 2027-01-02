@@ -49,7 +49,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class EmojiTabsStrip extends ScrollableHorizontalScrollView {
 
@@ -581,7 +581,7 @@ public class EmojiTabsStrip extends ScrollableHorizontalScrollView {
             return;
         }
         final boolean isPremium = UserConfig.getInstance(UserConfig.selectedAccount).isPremium() || allowEmojisForNonPremium();
-        if (NyaConfig.disableTrending.Bool() && !isPremium) {
+        if (SinConfig.disableTrending.Bool() && !isPremium) {
             emojiPacks = new ArrayList<>();
         }
         int childCount = contentView.getChildCount() - packsIndexStart - (settingsTab != null ? 1 : 0);

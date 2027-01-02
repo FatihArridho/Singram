@@ -9,7 +9,7 @@
 
 package top.nkbe.singram.ayu;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class AyuConstants {
 
@@ -32,5 +32,5 @@ public class AyuConstants {
     public static final String AYU_DATABASE = "ayu-data";
     public static final String AYU_DATABASE_EXPORT = AYU_DATABASE + ".db";
 
-    public static String APP_NAME = NyaConfig.customSavePath.String();
+    public static String APP_NAME = SinConfig.customSavePath.String();
 }

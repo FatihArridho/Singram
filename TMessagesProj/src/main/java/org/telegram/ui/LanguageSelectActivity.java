@@ -69,7 +69,7 @@ import java.util.Iterator;
 import java.util.Timer;
 
 import top.nkbe.singram.settings.NekoTranslatorSettingsActivity;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class LanguageSelectActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate {
 
@@ -349,7 +349,7 @@ public class LanguageSelectActivity extends BaseFragment implements Notification
                         });
                     }
 
-                    if (!NyaConfig.INSTANCE.getKeepTranslatorPreferences().Bool()) {
+                    if (!SinConfig.INSTANCE.getKeepTranslatorPreferences().Bool()) {
                         String langCode = localeInfo.pluralLangCode,
                                 prevLangCode = prevLocale.pluralLangCode;
                         HashSet<String> selectedLanguages = RestrictedLanguagesSelectActivity.getRestrictedLanguages();

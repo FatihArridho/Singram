@@ -23,7 +23,7 @@ import java.security.spec.ECGenParameterSpec;
 import java.security.spec.PKCS8EncodedKeySpec;
 
 import top.nkbe.singram.utils.WebPushDecryptor;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 @SuppressWarnings("NullableProblems")
 public class UnifiedPushService extends PushService {
@@ -65,7 +65,7 @@ public class UnifiedPushService extends PushService {
                 SharedConfig.pushStringGetTimeEnd = SystemClock.elapsedRealtime();
                 ensureWebPushKeys();
 
-                String gateway = NyaConfig.getPreferences().getString(NyaConfig.INSTANCE.getPushServiceTypeUnifiedGateway().getKey(), "");
+                String gateway = SinConfig.getPreferences().getString(SinConfig.INSTANCE.getPushServiceTypeUnifiedGateway().getKey(), "");
                 if (gateway.isEmpty()) {
                     gateway = UP_GATEWAY_DEFAULT;
                 }
@@ -179,16 +179,16 @@ public class UnifiedPushService extends PushService {
     }
 
     private static boolean isUnifiedPushDisabled() {
-        return NyaConfig.getPreferences().getInt(NyaConfig.INSTANCE.getPushServiceType().getKey(), 2) != 2;
+        return SinConfig.getPreferences().getInt(SinConfig.INSTANCE.getPushServiceType().getKey(), 2) != 2;
     }
 
     private static synchronized void loadWebPushKeys() {
         if (webPushPrivateKey != null && webPushPublicKey != null && webPushAuthSecret != null) {
             return;
         }
-        String priv = NyaConfig.getPreferences().getString(NyaConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPrivateKey().getKey(), "");
-        String pub = NyaConfig.getPreferences().getString(NyaConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPublicKey().getKey(), "");
-        String auth = NyaConfig.getPreferences().getString(NyaConfig.INSTANCE.getPushServiceTypeUnifiedWebPushAuthSecret().getKey(), "");
+        String priv = SinConfig.getPreferences().getString(SinConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPrivateKey().getKey(), "");
+        String pub = SinConfig.getPreferences().getString(SinConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPublicKey().getKey(), "");
+        String auth = SinConfig.getPreferences().getString(SinConfig.INSTANCE.getPushServiceTypeUnifiedWebPushAuthSecret().getKey(), "");
         if (TextUtils.isEmpty(priv) && TextUtils.isEmpty(pub) && TextUtils.isEmpty(auth)) {
             return;
         }
@@ -210,9 +210,9 @@ public class UnifiedPushService extends PushService {
             webPushPrivateKey = null;
             webPushPublicKey = null;
             webPushAuthSecret = null;
-            NyaConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPrivateKey().setConfigString("");
-            NyaConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPublicKey().setConfigString("");
-            NyaConfig.INSTANCE.getPushServiceTypeUnifiedWebPushAuthSecret().setConfigString("");
+            SinConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPrivateKey().setConfigString("");
+            SinConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPublicKey().setConfigString("");
+            SinConfig.INSTANCE.getPushServiceTypeUnifiedWebPushAuthSecret().setConfigString("");
             FileLog.e(e);
         }
     }
@@ -235,9 +235,9 @@ public class UnifiedPushService extends PushService {
             Utilities.random.nextBytes(secret);
             webPushAuthSecret = secret;
 
-            NyaConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPrivateKey().setConfigString(Base64.encodeToString(webPushPrivateKey, Base64.DEFAULT));
-            NyaConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPublicKey().setConfigString(Base64.encodeToString(webPushPublicKey, Base64.DEFAULT));
-            NyaConfig.INSTANCE.getPushServiceTypeUnifiedWebPushAuthSecret().setConfigString(Base64.encodeToString(webPushAuthSecret, Base64.DEFAULT));
+            SinConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPrivateKey().setConfigString(Base64.encodeToString(webPushPrivateKey, Base64.DEFAULT));
+            SinConfig.INSTANCE.getPushServiceTypeUnifiedWebPushPublicKey().setConfigString(Base64.encodeToString(webPushPublicKey, Base64.DEFAULT));
+            SinConfig.INSTANCE.getPushServiceTypeUnifiedWebPushAuthSecret().setConfigString(Base64.encodeToString(webPushAuthSecret, Base64.DEFAULT));
         } catch (Exception e) {
             FileLog.e(e);
         }

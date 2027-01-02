@@ -8,7 +8,7 @@
 
 package org.telegram.ui.Components;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
 
@@ -478,7 +478,7 @@ public class SeekBarView extends FrameLayout implements Theme.Colorable {
         if (previewingState != -1) {
             return previewingState;
         }
-        int configStyle = NyaConfig.INSTANCE.getSliderStyle().Int();
+        int configStyle = SinConfig.INSTANCE.getSliderStyle().Int();
         if (sliderStyleOverride != -1 && configStyle == SLIDER_STYLE_MD3) {
             return sliderStyleOverride;
         }

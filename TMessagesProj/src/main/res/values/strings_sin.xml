@@ -654,21 +654,21 @@
     <string name="PreferH264Video">Prefer H.264 Video Playback</string>
 
     <!-- Ban by ID in ChatUsersActivity -->
-    <string name="NiaBanById">Ban by User ID</string>
-    <string name="NiaBanByIdDialogTitle">Ban User by ID</string>
-    <string name="NiaBanByIdDialogMessage">Enter the user\'s numeric ID. The ban request is sent straight to Telegram\'s servers.</string>
-    <string name="NiaBanByIdHint">e.g. 123456789</string>
-    <string name="NiaBanByIdConfirm">Ban User</string>
-    <string name="NiaBanByIdConfirmTitle">Confirm Ban</string>
-    <string name="NiaBanByIdConfirmMessage">Ban the user with ID %1$s?</string>
-    <string name="NiaBanByIdSuccess">User ID %1$s has been banned successfully.</string>
-    <string name="NiaBanByIdCannotBanSelf">You can\'t ban yourself.</string>
-    <string name="NiaBanByIdCannotBanCreator">You can\'t ban the owner of this group.</string>
-    <string name="NiaBanByIdInvalid">Please enter a valid numeric ID greater than 0.</string>
-    <string name="NiaBanByIdErrorNotParticipant">This user is not in the group. Telegram doesn\'t allow banning people who aren\'t members.</string>
-    <string name="NiaBanByIdErrorInvalidUser">Invalid user ID, or no such user exists on Telegram.</string>
-    <string name="NiaBanByIdErrorAdminRequired">You don\'t have enough admin rights to ban this user.</string>
-    <string name="NiaBanByIdServerError">Failed to ban user: %1$s</string>
+    <string name="SinBanById">Ban by User ID</string>
+    <string name="SinBanByIdDialogTitle">Ban User by ID</string>
+    <string name="SinBanByIdDialogMessage">Enter the user\'s numeric ID. The ban request is sent straight to Telegram\'s servers.</string>
+    <string name="SinBanByIdHint">e.g. 123456789</string>
+    <string name="SinBanByIdConfirm">Ban User</string>
+    <string name="SinBanByIdConfirmTitle">Confirm Ban</string>
+    <string name="SinBanByIdConfirmMessage">Ban the user with ID %1$s?</string>
+    <string name="SinBanByIdSuccess">User ID %1$s has been banned successfully.</string>
+    <string name="SinBanByIdCannotBanSelf">You can\'t ban yourself.</string>
+    <string name="SinBanByIdCannotBanCreator">You can\'t ban the owner of this group.</string>
+    <string name="SinBanByIdInvalid">Please enter a valid numeric ID greater than 0.</string>
+    <string name="SinBanByIdErrorNotParticipant">This user is not in the group. Telegram doesn\'t allow banning people who aren\'t members.</string>
+    <string name="SinBanByIdErrorInvalidUser">Invalid user ID, or no such user exists on Telegram.</string>
+    <string name="SinBanByIdErrorAdminRequired">You don\'t have enough admin rights to ban this user.</string>
+    <string name="SinBanByIdServerError">Failed to ban user: %1$s</string>
 
     <!-- Proxy Auto Acceleration -->
     <string name="ProxyAutoSpeedAcceleration">Auto-Select Fastest Proxy</string>

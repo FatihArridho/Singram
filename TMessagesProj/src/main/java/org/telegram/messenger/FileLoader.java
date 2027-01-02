@@ -32,7 +32,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import top.nkbe.singram.ayu.utils.AyuFileLocation;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.ProtectedContentPolicyHelper;
 
 public class FileLoader extends BaseController {
@@ -1151,7 +1151,7 @@ public class FileLoader extends BaseController {
             }*/
             if (parentObject instanceof MessageObject) {
                 messageObject = (MessageObject) parentObject;
-                if (messageObject.isRoundVideo() || messageObject.isVoice() || messageObject.isAnyKindOfSticker() || ProtectedContentPolicyHelper.shouldBlockNoForwards(messageObject.messageOwner.noforwards, NyaConfig.INSTANCE.getAllowCopyProtectedContent().Bool())) {
+                if (messageObject.isRoundVideo() || messageObject.isVoice() || messageObject.isAnyKindOfSticker() || ProtectedContentPolicyHelper.shouldBlockNoForwards(messageObject.messageOwner.noforwards, SinConfig.INSTANCE.getAllowCopyProtectedContent().Bool())) {
                     return false;
                 }
             } else {

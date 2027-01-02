@@ -10,7 +10,7 @@ import org.telegram.messenger.UserConfig
 import org.telegram.tlgen.TLGen_Chat
 import org.telegram.tlgen.TLGen_User
 import org.telegram.ui.Components.CombinedDrawable
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 
 object SingramVerifiedHelper {
 
@@ -60,7 +60,7 @@ object SingramVerifiedHelper {
 
     @JvmStatic
     fun isSelfVerified(userId: Long): Boolean {
-        if (!NyaConfig.verifySelf.Bool()) return false
+        if (!SinConfig.verifySelf.Bool()) return false
         for (a in 0 until UserConfig.MAX_ACCOUNT_COUNT) {
             val userConfig = UserConfig.getInstance(a)
             if (userConfig != null && userConfig.clientUserId == userId && userConfig.isClientActivated) {

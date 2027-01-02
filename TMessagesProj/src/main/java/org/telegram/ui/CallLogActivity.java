@@ -115,7 +115,7 @@ import androidx.core.view.ViewCompat;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class CallLogActivity extends BaseFragment implements NotificationCenter.NotificationCenterDelegate, MainTabsActivity.TabFragmentDelegate {
 
@@ -764,7 +764,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 		otherItem = menu.addItem(10, R.drawable.ic_ab_other);
 		otherItem.setContentDescription(getString(R.string.AccDescrMoreOptions));
 		otherItem.addSubItem(hide_calls_tab, R.drawable.msg_archive_hide, getString(R.string.HideCallTab));
-		otherItem.setSubItemShown(hide_calls_tab, MainTabsHelper.isCallsTabShown() && !NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool());
+		otherItem.setSubItemShown(hide_calls_tab, MainTabsHelper.isCallsTabShown() && !SinConfig.INSTANCE.getHideBottomNavigationBar().Bool());
 		otherItem.addSubItem(delete_all, R.drawable.msg_delete, getString(R.string.DeleteAllCalls))
 			.setColors(getThemedColor(Theme.key_text_RedRegular), getThemedColor(Theme.key_text_RedRegular));
 
@@ -891,7 +891,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 	private void fillItems(ArrayList<UItem> items, UniversalAdapter adapter) {
 		final boolean hasActiveCalls = !activeGroupCalls.isEmpty();
 		final boolean hasCalls = !calls.isEmpty();
-		final boolean hasVisibleBottomNavigationBar = !NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool();
+		final boolean hasVisibleBottomNavigationBar = !SinConfig.INSTANCE.getHideBottomNavigationBar().Bool();
 
 		if (hasActiveCalls || hasCalls) {
 			items.add(UItem.asButton(ID_CREATE_CALL, R.drawable.menu_call_create, getString(R.string.GroupCallCreate2)).accent());
@@ -980,7 +980,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 
 	private void onClick(UItem item, View view, int position, float x, float y) {
 		if (item.id == ID_SHOW_IN_MAIN_TABS) {
-			if (NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool()) {
+			if (SinConfig.INSTANCE.getHideBottomNavigationBar().Bool()) {
 				return;
 			}
 			setCallsTabVisible(true);
@@ -1058,7 +1058,7 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 	public void onBecomeFullyVisible() {
 		super.onBecomeFullyVisible();
 
-		if (false && !hideCallTabsHintWasShown && !NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool() && getUserConfig().showCallsTab && MessagesController.getGlobalMainSettings().getInt("hidecallshint", 0) < 2) {
+		if (false && !hideCallTabsHintWasShown && !SinConfig.INSTANCE.getHideBottomNavigationBar().Bool() && getUserConfig().showCallsTab && MessagesController.getGlobalMainSettings().getInt("hidecallshint", 0) < 2) {
 			hideCallTabsHintView = new HintView2(getContext(), HintView2.DIRECTION_TOP);
 			hideCallTabsHintView.setDuration(3000);
 			hideCallTabsHintView.setJoint(1, -(12 + 13));
@@ -1869,10 +1869,10 @@ public class CallLogActivity extends BaseFragment implements NotificationCenter.
 		}
 
 		getUserConfig().setShowCallsTab(visible);
-		NyaConfig.INSTANCE.getMainTabsShowCalls().setConfigBool(visible);
+		SinConfig.INSTANCE.getMainTabsShowCalls().setConfigBool(visible);
 		listView.adapter.update(true);
 		if (otherItem != null) {
-			otherItem.setSubItemShown(hide_calls_tab, visible && !NyaConfig.INSTANCE.getHideBottomNavigationBar().Bool());
+			otherItem.setSubItemShown(hide_calls_tab, visible && !SinConfig.INSTANCE.getHideBottomNavigationBar().Bool());
 		}
 		NotificationCenter.getInstance(currentAccount).postNotificationName(NotificationCenter.callTabsVisibleToggled);
 	}

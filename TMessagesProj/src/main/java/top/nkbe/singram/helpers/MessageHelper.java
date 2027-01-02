@@ -95,7 +95,7 @@ import java.util.regex.Pattern;
 
 import top.nkbe.singram.filters.AyuFilter;
 import top.nkbe.singram.parts.MessageTransKt;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class MessageHelper extends BaseController {
 
@@ -137,7 +137,7 @@ public class MessageHelper extends BaseController {
             if (!f.exists() || f.getAbsolutePath().endsWith("/cache")) {
                 path = null;
             }
-            if (TextUtils.isEmpty(path) && (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() || NyaConfig.INSTANCE.getEnableSaveEditsHistory().Bool())) {
+            if (TextUtils.isEmpty(path) && (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() || SinConfig.INSTANCE.getEnableSaveEditsHistory().Bool())) {
                 String fileName = f.getName();
                 if (!TextUtils.isEmpty(fileName)) {
                     File found = AyuMessageUtils.findExistingFileByBaseNameFast(fileName);
@@ -218,8 +218,8 @@ public class MessageHelper extends BaseController {
         SQLiteCursor cursor = null;
         NativeByteBuffer data = null;
         try {
-            boolean ignoreBlocked = NyaConfig.ignoreBlocked.Bool();
-            boolean hideForwardedBlocked = NyaConfig.hideForwardedFromBlocked.Bool();
+            boolean ignoreBlocked = SinConfig.ignoreBlocked.Bool();
+            boolean hideForwardedBlocked = SinConfig.hideForwardedFromBlocked.Bool();
             boolean checkBlocked = ignoreBlocked || hideForwardedBlocked;
             long currentUserId = UserConfig.getInstance(currentAccount).clientUserId;
             HashMap<Long, HashMap<Long, TLRPC.Message>> replyMessageCache = checkBlocked ? new HashMap<>() : null;
@@ -1166,7 +1166,7 @@ public class MessageHelper extends BaseController {
         long date = obj.messageOwner != null && obj.messageOwner.fwd_from != null ? obj.messageOwner.fwd_from.date : 0;
         String day = LocaleController.formatDate(date);
         String time = LocaleController.getInstance().getFormatterDay().format(new Date(date * 1000L));
-        boolean enabled = NyaConfig.INSTANCE.getDateOfForwardedMsg().Bool();
+        boolean enabled = SinConfig.INSTANCE.getDateOfForwardedMsg().Bool();
         if (!enabled || date == 0) {
             return orig;
         } else {
@@ -1185,7 +1185,7 @@ public class MessageHelper extends BaseController {
 
     public static CharSequence zalgoFilter(CharSequence text) {
         if (TextUtils.isEmpty(text)) return "";
-        if (!NyaConfig.INSTANCE.getZalgoFilter().Bool()) return text;
+        if (!SinConfig.INSTANCE.getZalgoFilter().Bool()) return text;
         if (text.length() < 4 || text.length() > 2048) return text;
         Matcher matcher = ZALGO_CLEANUP.matcher(text);
         if (!matcher.find()) return text;
@@ -1268,7 +1268,7 @@ public class MessageHelper extends BaseController {
     }
 
     public boolean isBlockedUser(long senderId) {
-        if (!NyaConfig.ignoreBlocked.Bool()) {
+        if (!SinConfig.ignoreBlocked.Bool()) {
             return false;
         }
         return getMessagesController().blockePeers.indexOfKey(senderId) >= 0 || AyuFilter.isCustomFilteredPeer(senderId);
@@ -1374,7 +1374,7 @@ public class MessageHelper extends BaseController {
         if (translatedEntities == null) {
             return null;
         }
-        if (!NyaConfig.INSTANCE.getTranslatorKeepMarkdown().Bool()) {
+        if (!SinConfig.INSTANCE.getTranslatorKeepMarkdown().Bool()) {
             ArrayList<TLRPC.MessageEntity> entities = new ArrayList<>();
             for (TLRPC.MessageEntity entity : translatedEntities) {
                 boolean isMarkdownEntity = entity instanceof TLRPC.TL_messageEntitySpoiler;

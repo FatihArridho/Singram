@@ -12,22 +12,22 @@ import top.nkbe.singram.translate.Translator
 import top.nkbe.singram.translate.code2Locale
 import top.nkbe.singram.utils.AlertUtil
 import top.nkbe.singram.utils.uDismiss
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 import java.util.concurrent.atomic.AtomicBoolean
 
 @JvmOverloads
 fun startTrans(
     ctx: Context,
     text: String,
-    toLang: String = NyaConfig.translateToLang.String(),
+    toLang: String = SinConfig.translateToLang.String(),
     provider: Int = 0
 ) {
 
     val dialog = AlertUtil.showProgress(ctx)
     val canceled = AtomicBoolean(false)
     val finalToLang = toLang.code2Locale
-    val finalProvider = provider.takeIf { it != 0 } ?: NyaConfig.translationProvider.Int()
-    val appendOriginal = MessageHelper.shouldKeepOriginalForManualTranslation(NyaConfig.translatorMode.Int())
+    val finalProvider = provider.takeIf { it != 0 } ?: SinConfig.translationProvider.Int()
+    val appendOriginal = MessageHelper.shouldKeepOriginalForManualTranslation(SinConfig.translatorMode.Int())
     val job = Job()
 
     dialog.show()

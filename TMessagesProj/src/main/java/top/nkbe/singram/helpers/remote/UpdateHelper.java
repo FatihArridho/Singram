@@ -31,7 +31,7 @@ import java.util.regex.Pattern;
 import okhttp3.OkHttpClient;
 import okhttp3.Request;
 import okhttp3.Response;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.utils.HttpClient;
 
 public class UpdateHelper extends BaseRemoteHelper {
@@ -66,26 +66,26 @@ public class UpdateHelper extends BaseRemoteHelper {
 
     public static boolean isAutoCheckEnabled() {
         return UpdateCheckPolicy.isAutoCheckEnabled(
-                NyaConfig.INSTANCE.getCheckUpdateOnLaunch().Bool(),
-                NyaConfig.INSTANCE.getAutoUpdateChannel().Int()
+                SinConfig.INSTANCE.getCheckUpdateOnLaunch().Bool(),
+                SinConfig.INSTANCE.getAutoUpdateChannel().Int()
         );
     }
 
     public static int getEffectiveChannel() {
-        return UpdateCheckPolicy.normalizeChannel(NyaConfig.INSTANCE.getAutoUpdateChannel().Int());
+        return UpdateCheckPolicy.normalizeChannel(SinConfig.INSTANCE.getAutoUpdateChannel().Int());
     }
 
     public static void setAutoCheckEnabled(boolean enabled) {
-        NyaConfig.INSTANCE.getCheckUpdateOnLaunch().setConfigBool(enabled);
-        if (enabled && NyaConfig.INSTANCE.getAutoUpdateChannel().Int() == UPDATE_OFF) {
-            NyaConfig.INSTANCE.getAutoUpdateChannel().setConfigInt(UPDATE_CHANNEL_RELEASE);
+        SinConfig.INSTANCE.getCheckUpdateOnLaunch().setConfigBool(enabled);
+        if (enabled && SinConfig.INSTANCE.getAutoUpdateChannel().Int() == UPDATE_OFF) {
+            SinConfig.INSTANCE.getAutoUpdateChannel().setConfigInt(UPDATE_CHANNEL_RELEASE);
         } else if (!enabled) {
             cleanAppUpdate();
         }
     }
 
     public static void setUpdateChannel(int channel) {
-        NyaConfig.INSTANCE.getAutoUpdateChannel().setConfigInt(UpdateCheckPolicy.normalizeChannel(channel));
+        SinConfig.INSTANCE.getAutoUpdateChannel().setConfigInt(UpdateCheckPolicy.normalizeChannel(channel));
     }
 
     public static void cleanAppUpdate() {

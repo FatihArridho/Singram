@@ -840,21 +840,21 @@
     <string name="DefaultHlsVideoQualityLow">低画質 (480p)</string>
 
     <!-- Ban by User ID -->
-    <string name="NiaBanById">ユーザー ID で BAN</string>
-    <string name="NiaBanByIdDialogTitle">ユーザー ID で BAN</string>
-    <string name="NiaBanByIdDialogMessage">対象ユーザーの数値 ID を入力してください。BAN リクエストは Telegram サーバーに直接送信されます。</string>
-    <string name="NiaBanByIdHint">例: 123456789</string>
-    <string name="NiaBanByIdConfirm">ユーザーを BAN</string>
-    <string name="NiaBanByIdConfirmTitle">BAN の確認</string>
-    <string name="NiaBanByIdConfirmMessage">ID: %1$s のユーザーを本当に BAN しますか？</string>
-    <string name="NiaBanByIdSuccess">ユーザー ID %1$s を正常に BAN しました。</string>
-    <string name="NiaBanByIdCannotBanSelf">自分自身を BAN することはできません。</string>
-    <string name="NiaBanByIdCannotBanCreator">このグループのオーナーを BAN することはできません。</string>
-    <string name="NiaBanByIdInvalid">0 より大きい有効な数値 ID を入力してください。</string>
-    <string name="NiaBanByIdErrorNotParticipant">このユーザーはグループに参加していません。Telegram サーバーはメンバーでないユーザーの BAN を許可していません。</string>
-    <string name="NiaBanByIdErrorInvalidUser">無効なユーザー ID か、Telegram 上で見つかりません。</string>
-    <string name="NiaBanByIdErrorAdminRequired">このユーザーを BAN するための十分な管理者権限がありません。</string>
-    <string name="NiaBanByIdServerError">ユーザーの BAN に失敗しました: %1$s</string>
+    <string name="SinBanById">ユーザー ID で BAN</string>
+    <string name="SinBanByIdDialogTitle">ユーザー ID で BAN</string>
+    <string name="SinBanByIdDialogMessage">対象ユーザーの数値 ID を入力してください。BAN リクエストは Telegram サーバーに直接送信されます。</string>
+    <string name="SinBanByIdHint">例: 123456789</string>
+    <string name="SinBanByIdConfirm">ユーザーを BAN</string>
+    <string name="SinBanByIdConfirmTitle">BAN の確認</string>
+    <string name="SinBanByIdConfirmMessage">ID: %1$s のユーザーを本当に BAN しますか？</string>
+    <string name="SinBanByIdSuccess">ユーザー ID %1$s を正常に BAN しました。</string>
+    <string name="SinBanByIdCannotBanSelf">自分自身を BAN することはできません。</string>
+    <string name="SinBanByIdCannotBanCreator">このグループのオーナーを BAN することはできません。</string>
+    <string name="SinBanByIdInvalid">0 より大きい有効な数値 ID を入力してください。</string>
+    <string name="SinBanByIdErrorNotParticipant">このユーザーはグループに参加していません。Telegram サーバーはメンバーでないユーザーの BAN を許可していません。</string>
+    <string name="SinBanByIdErrorInvalidUser">無効なユーザー ID か、Telegram 上で見つかりません。</string>
+    <string name="SinBanByIdErrorAdminRequired">このユーザーを BAN するための十分な管理者権限がありません。</string>
+    <string name="SinBanByIdServerError">ユーザーの BAN に失敗しました: %1$s</string>
 
     <!-- Fastest Proxy -->
     <string name="ProxyAutoSpeedAcceleration">最速プロキシを自動選択</string>

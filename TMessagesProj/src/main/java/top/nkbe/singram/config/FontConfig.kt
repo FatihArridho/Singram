@@ -6,26 +6,26 @@ package top.nkbe.singram.config
  */
 object FontConfig {
     val typeface: ConfigItem
-        get() = NyaConfig.typeface
+        get() = SinConfig.typeface
 
     val disableBoldFont: ConfigItem
-        get() = NyaConfig.disableBoldFont
+        get() = SinConfig.disableBoldFont
 
     val forceFontWeightFallback: ConfigItem
-        get() = NyaConfig.forceFontWeightFallback
+        get() = SinConfig.forceFontWeightFallback
 
     val customFontRegular: ConfigItem
-        get() = NyaConfig.customFontRegular
+        get() = SinConfig.customFontRegular
 
     val customFontBold: ConfigItem
-        get() = NyaConfig.customFontBold
+        get() = SinConfig.customFontBold
 
     val customFontItalic: ConfigItem
-        get() = NyaConfig.customFontItalic
+        get() = SinConfig.customFontItalic
 
     val customFontMono: ConfigItem
-        get() = NyaConfig.customFontMono
+        get() = SinConfig.customFontMono
 
     val inputFieldTextSize: ConfigItem
-        get() = NyaConfig.inputFieldTextSize
+        get() = SinConfig.inputFieldTextSize
 }

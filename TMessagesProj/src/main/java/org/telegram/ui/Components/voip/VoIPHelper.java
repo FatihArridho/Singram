@@ -69,7 +69,7 @@ import java.util.HashSet;
 import java.util.Locale;
 import java.util.Set;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class VoIPHelper {
 
@@ -110,7 +110,7 @@ public class VoIPHelper {
             return;
         }
 
-        if (!confirmed && NyaConfig.askBeforeCall.Bool()) {
+        if (!confirmed && SinConfig.askBeforeCall.Bool()) {
             new AlertDialog.Builder(activity)
                     .setTitle(LocaleController.getString(R.string.ConfirmCall))
                     .setMessage(AndroidUtilities.replaceTags(LocaleController.formatString("CallTo", R.string.CallTo,

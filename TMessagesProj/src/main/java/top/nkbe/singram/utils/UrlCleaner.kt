@@ -7,7 +7,7 @@
 package top.nkbe.singram.utils
 
 import android.net.Uri
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 
 object UrlCleaner {
 
@@ -67,7 +67,7 @@ object UrlCleaner {
     @JvmStatic
     fun clean(url: String?): String {
         if (url.isNullOrBlank()) return url ?: ""
-        if (!NyaConfig.cleanTrackingParams.Bool()) return url
+        if (!SinConfig.cleanTrackingParams.Bool()) return url
         val trimmed = url.trim()
         val lower = trimmed.lowercase()
         if (!lower.startsWith("http://") && !lower.startsWith("https://")) {
@@ -84,7 +84,7 @@ object UrlCleaner {
     @JvmStatic
     fun clean(uri: Uri?): Uri {
         if (uri == null) return Uri.EMPTY
-        if (!NyaConfig.cleanTrackingParams.Bool()) return uri
+        if (!SinConfig.cleanTrackingParams.Bool()) return uri
         val scheme = uri.scheme?.lowercase() ?: return uri
         if (scheme != "http" && scheme != "https") return uri
         if (uri.query.isNullOrEmpty()) return uri

@@ -22,7 +22,7 @@ import top.nkbe.singram.translate.source.*
 import top.nkbe.singram.ui.PopupBuilder
 import top.nkbe.singram.utils.AppScope
 import top.nkbe.singram.utils.receiveLazy
-import top.nkbe.singram.config.NyaConfig
+import top.nkbe.singram.config.SinConfig
 import java.io.IOException
 import java.util.Arrays
 import java.util.Locale
@@ -73,14 +73,14 @@ interface Translator {
         @JvmStatic
         fun getInputTranslateLangForChat(chatId: Long): String {
             val key = "translateInputLang_$chatId"
-            return NyaConfig.getPreferences().getString(key, null)
-                ?: NyaConfig.translateInputLang.String()
+            return SinConfig.getPreferences().getString(key, null)
+                ?: SinConfig.translateInputLang.String()
         }
 
         @JvmStatic
         fun setInputTranslateLangForChat(chatId: Long, langCode: String) {
             val key = "translateInputLang_$chatId"
-            NyaConfig.getPreferences().edit {
+            SinConfig.getPreferences().edit {
                 putString(key, langCode)
             }
         }
@@ -92,20 +92,20 @@ interface Translator {
 
         @Throws(Exception::class)
         suspend fun translate(to: Locale, query: String, provider: Int = 0): String {
-            val result: TLRPC.TL_textWithEntities = translateBase(to, query, ArrayList(), provider.takeIf { it != 0 } ?: NyaConfig.translationProvider.Int())
+            val result: TLRPC.TL_textWithEntities = translateBase(to, query, ArrayList(), provider.takeIf { it != 0 } ?: SinConfig.translationProvider.Int())
             return result.text.toString()
         }
 
         @Throws(Exception::class)
         suspend fun translate(to: Locale, query: String, entities: ArrayList<TLRPC.MessageEntity>, provider: Int = 0): TLRPC.TL_textWithEntities {
-            val result: TLRPC.TL_textWithEntities = translateBase(to, query, entities, provider.takeIf { it != 0 } ?: NyaConfig.translationProvider.Int())
+            val result: TLRPC.TL_textWithEntities = translateBase(to, query, entities, provider.takeIf { it != 0 } ?: SinConfig.translationProvider.Int())
             return result
         }
 
         @JvmStatic
         @JvmOverloads
         fun translate(
-            to: Locale = NyaConfig.translateToLang.String()?.code2Locale
+            to: Locale = SinConfig.translateToLang.String()?.code2Locale
                 ?: LocaleController.getInstance().currentLocale,
             query: String,
             provider: Int = 0,
@@ -114,7 +114,7 @@ interface Translator {
 
             AppScope.io.launch {
                 runCatching {
-                    val result: String = translate(to, query, provider.takeIf { it != 0 } ?: NyaConfig.translationProvider.Int())
+                    val result: String = translate(to, query, provider.takeIf { it != 0 } ?: SinConfig.translationProvider.Int())
 
                     AndroidUtilities.runOnUIThread {
                         translateCallBack.onSuccess(result)
@@ -133,7 +133,7 @@ interface Translator {
         @JvmStatic
         @JvmOverloads
         fun translate(
-            to: Locale = NyaConfig.translateToLang.String()?.code2Locale
+            to: Locale = SinConfig.translateToLang.String()?.code2Locale
                 ?: LocaleController.getInstance().currentLocale,
             query: String,
             entities: ArrayList<TLRPC.MessageEntity>,
@@ -143,7 +143,7 @@ interface Translator {
             AppScope.io.launch {
                 runCatching {
                     val result = translateBase(
-                        to, query, entities, NyaConfig.translationProvider.Int()
+                        to, query, entities, SinConfig.translationProvider.Int()
                     )
 
                     AndroidUtilities.runOnUIThread { translateCallBack.onSuccess(result) }
@@ -171,7 +171,7 @@ interface Translator {
                 query,
                 entities,
                 context,
-                getBulkTranslateProvider(NyaConfig.translationProvider.Int()),
+                getBulkTranslateProvider(SinConfig.translationProvider.Int()),
                 translateCallBack
             )
         }
@@ -187,7 +187,7 @@ interface Translator {
         ) {
             AppScope.io.launch {
                 runCatching {
-                    val effectiveProvider = provider.takeIf { it != 0 } ?: NyaConfig.translationProvider.Int()
+                    val effectiveProvider = provider.takeIf { it != 0 } ?: SinConfig.translationProvider.Int()
                     val result = LLMTranslator.withTranslationContext(context) {
                         translateBase(to, query, entities, effectiveProvider)
                     }
@@ -205,14 +205,14 @@ interface Translator {
 
         @JvmStatic
         fun translatePoll(
-            to: Locale = NyaConfig.translateToLang.String()?.code2Locale
+            to: Locale = SinConfig.translateToLang.String()?.code2Locale
                 ?: LocaleController.getInstance().currentLocale,
             query: TranslateController.PollText,
             translateCallBack: TranslateCallBack3
         ) {
             AppScope.io.launch {
                 runCatching {
-                    val effectiveProvider = getBulkTranslateProvider(NyaConfig.translationProvider.Int())
+                    val effectiveProvider = getBulkTranslateProvider(SinConfig.translationProvider.Int())
                     val translatedPoll = TranslateController.PollText()
                     // Question, answers and solution are independent requests: run them together.
                     coroutineScope {
@@ -250,16 +250,16 @@ interface Translator {
 
         @Throws(Exception::class)
         suspend fun translateArticle(query: String) = translateArticle(
-            NyaConfig.translateToLang.String()?.code2Locale
+            SinConfig.translateToLang.String()?.code2Locale
                 ?: LocaleController.getInstance().currentLocale, query
         )
 
         @Throws(Exception::class)
         suspend fun translateArticle(to: Locale, query: String): String {
-            val provider = if (NyaConfig.enableSeparateArticleTranslator.Bool()) {
-                NyaConfig.articleTranslationProvider.Int()
+            val provider = if (SinConfig.enableSeparateArticleTranslator.Bool()) {
+                SinConfig.articleTranslationProvider.Int()
             } else {
-                NyaConfig.translationProvider.Int()
+                SinConfig.translationProvider.Int()
             }
             val result: TLRPC.TL_textWithEntities = translateBase(
                 to,
@@ -408,12 +408,12 @@ interface Translator {
             locales.remove(firstLocale)
             locales.add(0, firstLocale)
 
-            if (NyaConfig.preferredTranslateTargetLangList.isEmpty()) {
-                NyaConfig.updatePreferredTranslateTargetLangList()
+            if (SinConfig.preferredTranslateTargetLangList.isEmpty()) {
+                SinConfig.updatePreferredTranslateTargetLangList()
             }
 
             // Get preferred languages and insert after first position
-            val preferredLocales = NyaConfig.preferredTranslateTargetLangList.mapNotNull { lang ->
+            val preferredLocales = SinConfig.preferredTranslateTargetLangList.mapNotNull { lang ->
                 try {
                     lang.code2Locale
                 } catch (e: Exception) {

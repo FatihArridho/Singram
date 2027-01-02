@@ -33,7 +33,7 @@ import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.function.Function;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public abstract class AyuMessageUtils {
     public static <T extends TLObject> ArrayList<T> deserializeMultiple(byte[] serializedData, Function<NativeByteBuffer, T> deserializer) {
@@ -664,9 +664,9 @@ public abstract class AyuMessageUtils {
     }
 
     private static boolean shouldSaveMedia(AyuSavePreferences prefs) {
-        if (NyaConfig.INSTANCE.getMessageSavingSaveMedia().Bool() && prefs.getMessage().media != null) {
+        if (SinConfig.INSTANCE.getMessageSavingSaveMedia().Bool() && prefs.getMessage().media != null) {
             if (DialogObject.isUserDialog(prefs.getDialogId())) {
-                return NyaConfig.INSTANCE.getSaveMediaInPrivateChats().Bool();
+                return SinConfig.INSTANCE.getSaveMediaInPrivateChats().Bool();
             }
             TLGen_Chat chat = MessagesController.getInstance(prefs.getAccountId()).getChat(Math.abs(prefs.getDialogId()));
             if (chat == null) {
@@ -675,23 +675,23 @@ public abstract class AyuMessageUtils {
             }
             boolean isPublic = ChatObject.isPublic(chat);
             if (ChatObject.isChannelAndNotMegaGroup(chat)) {
-                if (isPublic && NyaConfig.INSTANCE.getSaveMediaInPublicChannels().Bool()) {
+                if (isPublic && SinConfig.INSTANCE.getSaveMediaInPublicChannels().Bool()) {
                     return true;
                 }
-                return !isPublic && NyaConfig.INSTANCE.getSaveMediaInPrivateChannels().Bool();
-            } else if (isPublic && NyaConfig.INSTANCE.getSaveMediaInPublicGroups().Bool()) {
+                return !isPublic && SinConfig.INSTANCE.getSaveMediaInPrivateChannels().Bool();
+            } else if (isPublic && SinConfig.INSTANCE.getSaveMediaInPublicGroups().Bool()) {
                 return true;
             } else {
-                return !isPublic && NyaConfig.INSTANCE.getSaveMediaInPrivateGroups().Bool();
+                return !isPublic && SinConfig.INSTANCE.getSaveMediaInPrivateGroups().Bool();
             }
         }
         return false;
     }
 
     public static boolean shouldSaveMedia(int accountId, long dialogId) {
-        if (NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && NyaConfig.INSTANCE.getMessageSavingSaveMedia().Bool()) {
+        if (SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool() && SinConfig.INSTANCE.getMessageSavingSaveMedia().Bool()) {
             if (DialogObject.isUserDialog(dialogId)) {
-                return NyaConfig.INSTANCE.getSaveMediaInPrivateChats().Bool();
+                return SinConfig.INSTANCE.getSaveMediaInPrivateChats().Bool();
             }
             TLGen_Chat chat = MessagesController.getInstance(accountId).getChat(Math.abs(dialogId));
             if (chat == null) {
@@ -699,14 +699,14 @@ public abstract class AyuMessageUtils {
             }
             boolean isPublic = ChatObject.isPublic(chat);
             if (ChatObject.isChannelAndNotMegaGroup(chat)) {
-                if (isPublic && NyaConfig.INSTANCE.getSaveMediaInPublicChannels().Bool()) {
+                if (isPublic && SinConfig.INSTANCE.getSaveMediaInPublicChannels().Bool()) {
                     return true;
                 }
-                return !isPublic && NyaConfig.INSTANCE.getSaveMediaInPrivateChannels().Bool();
-            } else if (isPublic && NyaConfig.INSTANCE.getSaveMediaInPublicGroups().Bool()) {
+                return !isPublic && SinConfig.INSTANCE.getSaveMediaInPrivateChannels().Bool();
+            } else if (isPublic && SinConfig.INSTANCE.getSaveMediaInPublicGroups().Bool()) {
                 return true;
             } else {
-                return !isPublic && NyaConfig.INSTANCE.getSaveMediaInPrivateGroups().Bool();
+                return !isPublic && SinConfig.INSTANCE.getSaveMediaInPrivateGroups().Bool();
             }
         }
         return false;
@@ -738,7 +738,7 @@ public abstract class AyuMessageUtils {
     }
 
     public static File decryptAndSaveMedia(String fileName, File encryptedFile, MessageObject messageObject, boolean force) {
-        if (!force && !NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+        if (!force && !SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
             return null;
         }
         File attachmentsDir = AyuMessagesController.attachmentsPath;
@@ -829,7 +829,7 @@ public abstract class AyuMessageUtils {
     }
 
     public static File saveDownloadedMedia(File downloadedFile) {
-        if (!NyaConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
+        if (!SinConfig.INSTANCE.getEnableSaveDeletedMessages().Bool()) {
             return null;
         }
         if (downloadedFile == null) {

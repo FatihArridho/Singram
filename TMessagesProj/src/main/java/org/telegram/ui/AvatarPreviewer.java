@@ -68,7 +68,7 @@ import java.util.Objects;
 
 import kotlin.Unit;
 import top.nkbe.singram.ui.BottomBuilder;
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class AvatarPreviewer {
 

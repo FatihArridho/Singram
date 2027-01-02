@@ -4,7 +4,7 @@ package org.telegram.messenger;
 
 import java.util.ArrayList;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 import top.nkbe.singram.helpers.DownloadQueuePolicyHelper;
 
 public class FileLoaderPriorityQueue {
@@ -98,7 +98,7 @@ public class FileLoaderPriorityQueue {
         int defaultMax = type == TYPE_LARGE
                 ? MessagesController.getInstance(currentAccount).config.largeQueueMaxActiveOperations.get()
                 : MessagesController.getInstance(currentAccount).config.smallQueueMaxActiveOperations.get();
-        int configuredMax = NyaConfig.maxConcurrentDownloads.Int();
+        int configuredMax = SinConfig.maxConcurrentDownloads.Int();
         int max;
         if (configuredMax <= 0) {
             max = Integer.MAX_VALUE;

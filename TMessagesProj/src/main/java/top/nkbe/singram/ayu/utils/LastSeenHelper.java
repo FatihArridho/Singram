@@ -15,7 +15,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class LastSeenHelper {
     private static final int FLUSH_DELAY_MS = 5000;
@@ -27,7 +27,7 @@ public class LastSeenHelper {
     private static volatile boolean flushScheduled;
 
     public static void preload() {
-        if (!NyaConfig.INSTANCE.getSaveLocalLastSeen().Bool()) {
+        if (!SinConfig.INSTANCE.getSaveLocalLastSeen().Bool()) {
             return;
         }
         if (!preloaded.compareAndSet(false, true)) {
@@ -59,7 +59,7 @@ public class LastSeenHelper {
     }
 
     public static void saveLastSeen(long userId, int timestamp) {
-        if (!NyaConfig.INSTANCE.getSaveLocalLastSeen().Bool() || timestamp <= 0) {
+        if (!SinConfig.INSTANCE.getSaveLocalLastSeen().Bool() || timestamp <= 0) {
             return;
         }
         synchronized (cache) {
@@ -84,7 +84,7 @@ public class LastSeenHelper {
     }
 
     private static void flushPending() {
-        if (!NyaConfig.INSTANCE.getSaveLocalLastSeen().Bool()) {
+        if (!SinConfig.INSTANCE.getSaveLocalLastSeen().Bool()) {
             synchronized (pending) {
                 pending.clear();
                 flushScheduled = false;
@@ -144,7 +144,7 @@ public class LastSeenHelper {
     }
 
     public static int getLastSeen(long userId) {
-        if (!NyaConfig.INSTANCE.getSaveLocalLastSeen().Bool()) {
+        if (!SinConfig.INSTANCE.getSaveLocalLastSeen().Bool()) {
             return 0;
         }
         synchronized (cache) {
@@ -221,7 +221,7 @@ public class LastSeenHelper {
     }
 
     public static void saveLastSeenFromLoadedMessages(long userId, long selfUserId, ArrayList<MessageObject> messages, ChatActivity.ChatActivityAdapter chatAdapter) {
-        if (!NyaConfig.INSTANCE.getSaveLocalLastSeen().Bool()) {
+        if (!SinConfig.INSTANCE.getSaveLocalLastSeen().Bool()) {
             return;
         }
         if (userId <= 0 || userId == selfUserId) {
@@ -249,7 +249,7 @@ public class LastSeenHelper {
     }
 
     public static void saveLastSeenFromPeerReactions(List<TLGen_MessagePeerReaction> reactions, long selfUserId) {
-        if (!NyaConfig.INSTANCE.getSaveLocalLastSeen().Bool()) {
+        if (!SinConfig.INSTANCE.getSaveLocalLastSeen().Bool()) {
             return;
         }
         if (reactions == null || reactions.isEmpty()) {

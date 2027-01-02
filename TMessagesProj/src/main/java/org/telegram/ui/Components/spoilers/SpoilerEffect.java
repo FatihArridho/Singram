@@ -55,7 +55,7 @@ import java.util.List;
 import java.util.Stack;
 import java.util.concurrent.atomic.AtomicReference;
 
-import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.config.SinConfig;
 
 public class SpoilerEffect extends Drawable {
     public final static int MAX_PARTICLES_PER_ENTITY = measureMaxParticlesCount();
@@ -634,7 +634,7 @@ public class SpoilerEffect extends Drawable {
      * @param spoilers     Spoilers list to populate
      */
     public static void addSpoilers(@Nullable View v, Layout textLayout, @Nullable Stack<SpoilerEffect> spoilersPool, List<SpoilerEffect> spoilers) {
-        if (NyaConfig.showSpoilersDirectly.Bool()) {
+        if (SinConfig.showSpoilersDirectly.Bool()) {
             return;
         }
         if (textLayout.getText() instanceof Spanned) {
@@ -643,7 +643,7 @@ public class SpoilerEffect extends Drawable {
     }
 
     public static void addSpoilers(@Nullable View v, Layout textLayout, int left, int right, @Nullable Stack<SpoilerEffect> spoilersPool, List<SpoilerEffect> spoilers) {
-        if (NyaConfig.showSpoilersDirectly.Bool()) {
+        if (SinConfig.showSpoilersDirectly.Bool()) {
             return;
         }
         if (textLayout.getText() instanceof Spanned) {

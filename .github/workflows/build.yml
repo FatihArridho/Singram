@@ -71,9 +71,12 @@ jobs:
       - name: Modify Gradle JVM Args
         run: |
           sed -i '/^org\.gradle\.jvmargs=/d' gradle.properties
+          sed -i '/^org\.gradle\.workers\.max=/d' gradle.properties
           echo "" >> gradle.properties
-          echo "org.gradle.jvmargs=-Xmx4G -XX:MaxMetaspaceSize=1G -XX:+UseParallelGC -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8" >> gradle.properties
-          echo "org.gradle.workers.max=2" >> gradle.properties
+          echo "org.gradle.jvmargs=-Xmx3G -XX:MaxMetaspaceSize=512m -XX:+UseParallelGC -Dfile.encoding=UTF-8" >> gradle.properties
+          echo "org.gradle.workers.max=1" >> gradle.properties
+          echo "org.gradle.parallel=false" >> gradle.properties
+          echo "kotlin.daemon.jvmargs=-Xmx1G" >> gradle.properties
           cat gradle.properties
       - name: Prepare signing keystore
         env:
@@ -96,7 +99,7 @@ jobs:
         env:
           COMMIT_ID: ${{ github.sha }}
           BUILD_TIMESTAMP: ${{ github.run_id }}
-        run: ./gradlew TMessagesProj:assembleStaging --build-cache --stacktrace
+        run: ./gradlew TMessagesProj:assembleStaging --no-daemon --max-workers=1 --build-cache --stacktrace
       - name: Unit tests
         run: ./gradlew TMessagesProj:testDebugUnitTest --tests "top.nkbe.singram.broadcast.*"
       - name: Upload APK

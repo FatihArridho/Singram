@@ -92,6 +92,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
     private int chatRow;
     private int ghostRow;
     private int spyRow;
+    private int broadcastRow;
     private int passcodeRow;
     private int experimentRow;
     private int categoriesEndRow;
@@ -123,6 +124,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
             chatRow = -1;
             ghostRow = -1;
             spyRow = -1;
+            broadcastRow = -1;
             translatorRow = -1;
             passcodeRow = -1;
             experimentRow = -1;
@@ -164,6 +166,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         chatRow = addRow();
         ghostRow = addRow();
         spyRow = addRow();
+        broadcastRow = addRow();
         translatorRow = addRow();
         if (!PasscodeHelper.isSettingsHidden()) {
             passcodeRow = addRow();
@@ -220,6 +223,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
         indexed.add(new SettingsSearchResult(-1002, getString(R.string.Chat), nTitle, categoriesTitle, R.drawable.msg_discussion, () -> presentFragment(new NekoChatSettingsActivity())));
         indexed.add(new SettingsSearchResult(-1003, getString(R.string.GhostMode), nTitle, categoriesTitle, R.drawable.ayu_ghost_solar, () -> presentFragment(new GhostModeActivity())));
         indexed.add(new SettingsSearchResult(-1004, getString(R.string.SpyMode), nTitle, categoriesTitle, R.drawable.spy_mode_solar, () -> presentFragment(new SpyModeActivity())));
+        indexed.add(new SettingsSearchResult(-1010, getString(R.string.SinBroadcast), nTitle, categoriesTitle, R.drawable.msg_send, () -> presentFragment(new BroadcastActivity())));
         indexed.add(new SettingsSearchResult(-1005, getString(R.string.TranslatorSettings), nTitle, categoriesTitle, R.drawable.ic_translate, () -> presentFragment(new NekoTranslatorSettingsActivity())));
         if (!PasscodeHelper.isSettingsHidden()) {
             indexed.add(new SettingsSearchResult(-1006, getString(R.string.PasscodeNeko), nTitle, categoriesTitle, R.drawable.msg_permissions, () -> presentFragment(new NekoPasscodeSettingsActivity())));
@@ -353,6 +357,8 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
             presentFragment(new GhostModeActivity());
         } else if (position == spyRow) {
             presentFragment(new SpyModeActivity());
+        } else if (position == broadcastRow) {
+            presentFragment(new BroadcastActivity());
         } else if (position == passcodeRow) {
             presentFragment(new NekoPasscodeSettingsActivity());
         } else if (position == experimentRow) {
@@ -527,6 +533,8 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                         bindColorfulRow(textCell, getString(R.string.GhostMode), R.drawable.ayu_ghost_solar, 0xFF9C6BFF, 0xFF6552FF, true);
                     } else if (position == spyRow) {
                         bindColorfulRow(textCell, getString(R.string.SpyMode), R.drawable.spy_mode_solar, 0xFF26B7F2, 0xFF1485DF, true);
+                    } else if (position == broadcastRow) {
+                        bindColorfulRow(textCell, getString(R.string.SinBroadcast), R.drawable.msg_send, 0xFF8B5CF6, 0xFF6D28D9, true);
                     } else if (position == translatorRow) {
                         bindColorfulRow(textCell, getString(R.string.TranslatorSettings), R.drawable.ic_translate, 0xFFF5B223, 0xFFE68411, true);
                     } else if (position == passcodeRow) {
@@ -561,7 +569,7 @@ public class NekoSettingsActivity extends BaseNekoSettingsActivity {
                 return TYPE_SEARCH_RESULT;
             } else if (position == categoriesEndRow || position == nSettingsEndRow) {
                 return TYPE_SHADOW;
-            } else if (position == chatRow || position == generalRow || position == appearanceRow || position == ghostRow || position == spyRow || position == passcodeRow || position == experimentRow || position == translatorRow ||
+            } else if (position == chatRow || position == generalRow || position == appearanceRow || position == ghostRow || position == spyRow || position == broadcastRow || position == passcodeRow || position == experimentRow || position == translatorRow ||
                     position == importSettingsRow || position == exportSettingsRow || position == resetSettingsRow || position == appRestartRow ||
                     position == aboutRow) {
                 return TYPE_TEXT;

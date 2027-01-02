@@ -1,0 +1,243 @@
+package top.nkbe.singram.broadcast;
+
+import android.content.SharedPreferences;
+import android.text.TextUtils;
+import android.widget.Toast;
+
+import org.json.JSONArray;
+import org.json.JSONObject;
+import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.MessagesController;
+import org.telegram.messenger.SendMessagesHelper;
+import org.telegram.messenger.UserObject;
+import org.telegram.tlgen.TLGen_Chat;
+import org.telegram.tlgen.TLGen_User;
+
+import java.util.ArrayList;
+
+/**
+ * Storage, prefix commands and the sender of the Sin Broadcast feature.
+ *
+ * Everything is stored per account: if the feature is enabled on account A and
+ * not on account B, the prefix commands simply do nothing on B.
+ */
+public class SinBroadcast {
+
+    public static final String DEFAULT_ADD_PREFIX = "xaddbl";
+    public static final String DEFAULT_REMOVE_PREFIX = "xrmbl";
+
+    private static final String KEY_ENABLED = "sinBroadcast.enabled";
+    private static final String KEY_ADD_PREFIX = "sinBroadcast.addPrefix";
+    private static final String KEY_REMOVE_PREFIX = "sinBroadcast.removePrefix";
+    private static final String KEY_BLACKLIST = "sinBroadcast.blacklist";
+    private static final String KEY_TARGETS = "sinBroadcast.targets";
+
+    private static final int BROADCAST_DELAY_MS = 1500;
+
+    private static boolean sendingBroadcast;
+
+    public static SharedPreferences prefs(int account) {
+        return MessagesController.getMainSettings(account);
+    }
+
+    public static boolean isEnabled(int account) {
+        return prefs(account).getBoolean(KEY_ENABLED, false);
+    }
+
+    public static void setEnabled(int account, boolean enabled) {
+        prefs(account).edit().putBoolean(KEY_ENABLED, enabled).apply();
+    }
+
+    public static String getAddPrefix(int account) {
+        String value = prefs(account).getString(KEY_ADD_PREFIX, null);
+        return value == null ? DEFAULT_ADD_PREFIX : value;
+    }
+
+    public static void setAddPrefix(int account, String prefix) {
+        prefs(account).edit().putString(KEY_ADD_PREFIX, prefix == null ? "" : prefix.trim()).apply();
+    }
+
+    public static String getRemovePrefix(int account) {
+        String value = prefs(account).getString(KEY_REMOVE_PREFIX, null);
+        return value == null ? DEFAULT_REMOVE_PREFIX : value;
+    }
+
+    public static void setRemovePrefix(int account, String prefix) {
+        prefs(account).edit().putString(KEY_REMOVE_PREFIX, prefix == null ? "" : prefix.trim()).apply();
+    }
+
+    public static ArrayList<BroadcastEntry> getBlacklist(int account) {
+        return readEntries(prefs(account).getString(KEY_BLACKLIST, null));
+    }
+
+    public static ArrayList<BroadcastEntry> getTargets(int account) {
+        return readEntries(prefs(account).getString(KEY_TARGETS, null));
+    }
+
+    public static void setTargets(int account, ArrayList<BroadcastEntry> entries) {
+        writeEntries(prefs(account), KEY_TARGETS, entries);
+    }
+
+    private static ArrayList<BroadcastEntry> readEntries(String raw) {
+        ArrayList<BroadcastEntry> result = new ArrayList<>();
+        if (TextUtils.isEmpty(raw)) {
+            return result;
+        }
+        try {
+            JSONArray array = new JSONArray(raw);
+            for (int i = 0; i < array.length(); i++) {
+                BroadcastEntry entry = BroadcastEntry.fromJson(array.optJSONObject(i));
+                if (entry != null) {
+                    result.add(entry);
+                }
+            }
+        } catch (Exception ignore) {
+        }
+        return result;
+    }
+
+    private static void writeEntries(SharedPreferences prefs, String key, ArrayList<BroadcastEntry> entries) {
+        JSONArray array = new JSONArray();
+        if (entries != null) {
+            for (BroadcastEntry entry : entries) {
+                array.put(entry.toJson());
+            }
+        }
+        prefs.edit().putString(key, array.toString()).apply();
+    }
+
+    public static boolean isBlacklisted(int account, long dialogId) {
+        for (BroadcastEntry entry : getBlacklist(account)) {
+            if (entry.sameChat(account, dialogId)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public static void addToBlacklist(int account, BroadcastEntry entry) {
+        ArrayList<BroadcastEntry> list = getBlacklist(account);
+        for (BroadcastEntry existing : list) {
+            if (existing.sameChat(account, entry.dialogId)) {
+                return;
+            }
+        }
+        list.add(entry);
+        writeEntries(prefs(account), KEY_BLACKLIST, list);
+    }
+
+    public static void removeFromBlacklist(int account, long dialogId) {
+        ArrayList<BroadcastEntry> list = getBlacklist(account);
+        list.removeIf(entry -> entry.sameChat(account, dialogId));
+        writeEntries(prefs(account), KEY_BLACKLIST, list);
+    }
+
+    public static void clearBlacklist(int account) {
+        prefs(account).edit().remove(KEY_BLACKLIST).apply();
+    }
+
+    /** Resolves a dialog id to a title/type using the data of the given account. */
+    public static BroadcastEntry resolveEntry(int account, long dialogId) {
+        MessagesController controller = MessagesController.getInstance(account);
+        String title = String.valueOf(dialogId);
+        int type = BroadcastEntry.TYPE_USER;
+        try {
+            if (dialogId > 0) {
+                TLGen_User user = controller.getUser(dialogId);
+                if (user != null) {
+                    title = UserObject.getUserName(user);
+                    type = BroadcastEntry.TYPE_USER;
+                }
+            } else {
+                TLGen_Chat chat = controller.getChat(-dialogId);
+                if (chat != null) {
+                    title = chat.title;
+                    type = chat.broadcast ? BroadcastEntry.TYPE_CHANNEL : BroadcastEntry.TYPE_GROUP;
+                }
+            }
+        } catch (Exception ignore) {
+        }
+        return new BroadcastEntry(dialogId, account, title, type);
+    }
+
+    /**
+     * Called for every outgoing text message. Returns true when the text was a
+     * command, in which case the message must not be sent.
+     */
+    public static boolean handleCommand(int account, long peer, String text) {
+        if (sendingBroadcast || peer == 0 || TextUtils.isEmpty(text)) {
+            return false;
+        }
+        if (!isEnabled(account)) {
+            return false;
+        }
+        String trimmed = text.trim();
+        String addPrefix = getAddPrefix(account).trim();
+        String removePrefix = getRemovePrefix(account).trim();
+        if (!addPrefix.isEmpty() && trimmed.startsWith(addPrefix)) {
+            BroadcastEntry entry = resolveEntry(account, peer);
+            addToBlacklist(account, entry);
+            toast("Blacklisted: " + entry.title);
+            return true;
+        }
+        if (!removePrefix.isEmpty() && trimmed.startsWith(removePrefix)) {
+            if (isBlacklisted(account, peer)) {
+                removeFromBlacklist(account, peer);
+                toast("Removed from broadcast blacklist");
+            } else {
+                toast("This chat is not in the broadcast blacklist");
+            }
+            return true;
+        }
+        return false;
+    }
+
+    /**
+     * Sends the text to every selected target, skipping blacklisted chats.
+     * Each target is sent through the account that owns that chat.
+     */
+    public static void sendBroadcast(int account, String text, Runnable onDone) {
+        ArrayList<BroadcastEntry> targets = getTargets(account);
+        int queued = 0;
+        for (BroadcastEntry target : targets) {
+            if (isBlacklisted(target.account, target.dialogId)) {
+                continue;
+            }
+            final BroadcastEntry entry = target;
+            final int delay = queued * BROADCAST_DELAY_MS;
+            queued++;
+            AndroidUtilities.runOnUIThread(() -> {
+                sendingBroadcast = true;
+                try {
+                    SendMessagesHelper.getInstance(entry.account)
+                            .sendMessage(SendMessagesHelper.SendMessageParams.of(text, entry.dialogId));
+                } finally {
+                    sendingBroadcast = false;
+                }
+            }, delay);
+        }
+        if (onDone != null) {
+            AndroidUtilities.runOnUIThread(onDone, Math.max(queued, 1) * BROADCAST_DELAY_MS + 500);
+        }
+    }
+
+    public static int countSendableTargets(int account) {
+        int count = 0;
+        for (BroadcastEntry target : getTargets(account)) {
+            if (!isBlacklisted(target.account, target.dialogId)) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    private static void toast(String message) {
+        AndroidUtilities.runOnUIThread(() -> {
+            try {
+                Toast.makeText(ApplicationLoader.applicationContext, message, Toast.LENGTH_SHORT).show();
+            } catch (Exception ignore) {
+            }
+        });
+    }
+}

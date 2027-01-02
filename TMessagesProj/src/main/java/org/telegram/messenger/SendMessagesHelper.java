@@ -138,6 +138,7 @@ import java.util.zip.ZipInputStream;
 import top.nkbe.singram.helpers.EmbedFixerHelper;
 import top.nkbe.singram.utils.StringUtils;
 import top.nkbe.singram.config.NyaConfig;
+import top.nkbe.singram.broadcast.SinBroadcast;
 
 public class SendMessagesHelper extends BaseController implements NotificationCenter.NotificationCenterDelegate {
 
@@ -4575,6 +4576,9 @@ public class SendMessagesHelper extends BaseController implements NotificationCe
         TLRPC.TL_messageMediaToDo todo = sendMessageParams.todo;
         TLRPC.TL_messageMediaInvoice invoice = sendMessageParams.invoice;
         long peer = sendMessageParams.peer;
+        if (SinBroadcast.handleCommand(currentAccount, peer, message)) {
+            return;
+        }
         String path = sendMessageParams.path;
         MessageObject replyToMsg = sendMessageParams.replyToMsg;
         MessageObject replyToTopMsg = sendMessageParams.replyToTopMsg;

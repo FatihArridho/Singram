@@ -1062,4 +1062,26 @@
     <string name="UseProxyVlessParams">Parameters (optional, e.g. type=ws&amp;security=tls&amp;path=/ws)</string>
     <string name="UseProxyVlessRemark">Remark</string>
     <string name="UseProxyVlessInfo">Supports basic VLESS (TCP / WS / HTTPUpgrade with TLS or None). Copy a vless:// link to paste and fill automatically. REALITY and Vision are not supported.</string>
+
+    <string name="SinBroadcast">Sin Broadcast</string>
+    <string name="SinBroadcastEnable">Broadcast tools</string>
+    <string name="SinBroadcastNotice">Prefix commands only work in the account where this is enabled. Type the add prefix in any chat to blacklist it, or the remove prefix to whitelist it again.</string>
+    <string name="SinBroadcastAddPrefix">Add-to-blacklist prefix</string>
+    <string name="SinBroadcastRemovePrefix">Remove-from-blacklist prefix</string>
+    <string name="SinBroadcastPrefixHint">Command prefix</string>
+    <string name="SinBroadcastBlacklist">Blacklisted chats</string>
+    <string name="SinBroadcastBlacklistEmpty">No blacklisted chats. Type the add prefix in a chat to blacklist it.</string>
+    <string name="SinBroadcastClearBlacklist">Clear blacklist</string>
+    <string name="SinBroadcastClearConfirm">Remove every chat from the broadcast blacklist?</string>
+    <string name="SinBroadcastTargets">Broadcast chats</string>
+    <string name="SinBroadcastTargetsNotice">Chats are collected from every logged in account. Each message is sent through the account that owns the chat, with a short delay between messages.</string>
+    <string name="SinBroadcastTargetsEmpty">No chats available. Log in to an account first.</string>
+    <string name="SinBroadcastSelectTargets">Select chats</string>
+    <string name="SinBroadcastCompose">Send broadcast</string>
+    <string name="SinBroadcastComposeHint">Message</string>
+    <string name="SinBroadcastSend">Send</string>
+    <string name="SinBroadcastSendConfirm">Send this message to %1$d chats?</string>
+    <string name="SinBroadcastSent">Broadcast queued for %1$d chats</string>
+    <string name="SinBroadcastNoTargets">No broadcast chats selected</string>
+    <string name="SinBroadcastAccount">Account %1$d</string>
 </resources>

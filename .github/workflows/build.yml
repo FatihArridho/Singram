@@ -10,6 +10,7 @@ permissions:
 jobs:
   build:
     name: Gradle Build (arm64-v8a)
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     env:
       CCACHE_COMPILERCHECK: "%compiler% -dumpmachine; %compiler% -dumpversion"
@@ -122,10 +123,7 @@ jobs:
           PREV=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/latest" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("tag_name",""))' || true)
           CHANGES="- build pertama"
           if [ -n "$PREV" ]; then
-            CHANGES=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/compare/$PREV...$GITHUB_SHA" | python3 -c 'import json,sys
-d=json.load(sys.stdin)
-cs=d.get("commits",[])[:20]
-print("\n".join("- "+c["commit"]["message"].split("\n")[0] for c in cs) or "- tidak ada commit baru")' || true)
+            CHANGES=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/compare/$PREV...$GITHUB_SHA" | python3 -c 'import json,sys;d=json.load(sys.stdin);cs=d.get("commits",[])[:20];print("\n".join("- "+c["commit"]["message"].split("\n")[0] for c in cs) or "- tidak ada commit baru")' || true)
           fi
           TEXT=$(printf 'Singram %s update\n%s' "$VERSION" "$CHANGES")
           curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" --data-urlencode "chat_id=$CHANNEL" --data-urlencode "text=$TEXT" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("sendMessage:",d.get("ok"),d.get("description",""))'

@@ -8,10 +8,12 @@ import org.json.JSONArray;
 import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.ApplicationLoader;
+import org.telegram.messenger.MediaDataController;
 import org.telegram.messenger.MessagesController;
 import org.telegram.messenger.SendMessagesHelper;
 import org.telegram.messenger.UserObject;
 import org.telegram.tlgen.TLGen_Chat;
+import org.telegram.tgnet.TLRPC;
 import org.telegram.tlgen.TLGen_User;
 
 import java.util.ArrayList;
@@ -26,14 +28,17 @@ public class SinBroadcast {
 
     public static final String DEFAULT_ADD_PREFIX = "xaddbl";
     public static final String DEFAULT_REMOVE_PREFIX = "xrmbl";
+    public static final String DEFAULT_SEND_PREFIX = "xbc";
+    public static final int DEFAULT_DELAY_MS = 1500;
 
     private static final String KEY_ENABLED = "sinBroadcast.enabled";
     private static final String KEY_ADD_PREFIX = "sinBroadcast.addPrefix";
     private static final String KEY_REMOVE_PREFIX = "sinBroadcast.removePrefix";
+    private static final String KEY_SEND_PREFIX = "sinBroadcast.sendPrefix";
+    private static final String KEY_DELAY = "sinBroadcast.delayMs";
+    private static final String KEY_RICH_TEXT = "sinBroadcast.richText";
     private static final String KEY_BLACKLIST = "sinBroadcast.blacklist";
     private static final String KEY_TARGETS = "sinBroadcast.targets";
-
-    private static final int BROADCAST_DELAY_MS = 1500;
 
     private static boolean sendingBroadcast;
 
@@ -65,6 +70,31 @@ public class SinBroadcast {
 
     public static void setRemovePrefix(int account, String prefix) {
         prefs(account).edit().putString(KEY_REMOVE_PREFIX, prefix == null ? "" : prefix.trim()).apply();
+    }
+
+    public static String getSendPrefix(int account) {
+        String value = prefs(account).getString(KEY_SEND_PREFIX, null);
+        return value == null ? DEFAULT_SEND_PREFIX : value;
+    }
+
+    public static void setSendPrefix(int account, String prefix) {
+        prefs(account).edit().putString(KEY_SEND_PREFIX, prefix == null ? "" : prefix.trim()).apply();
+    }
+
+    public static int getDelayMs(int account) {
+        return prefs(account).getInt(KEY_DELAY, DEFAULT_DELAY_MS);
+    }
+
+    public static void setDelayMs(int account, int delayMs) {
+        prefs(account).edit().putInt(KEY_DELAY, Math.max(0, delayMs)).apply();
+    }
+
+    public static boolean isRichTextEnabled(int account) {
+        return prefs(account).getBoolean(KEY_RICH_TEXT, true);
+    }
+
+    public static void setRichTextEnabled(int account, boolean enabled) {
+        prefs(account).edit().putBoolean(KEY_RICH_TEXT, enabled).apply();
     }
 
     public static ArrayList<BroadcastEntry> getBlacklist(int account) {
@@ -181,6 +211,21 @@ public class SinBroadcast {
             toast("Blacklisted: " + entry.title);
             return true;
         }
+        String sendPrefix = getSendPrefix(account).trim();
+        if (!sendPrefix.isEmpty() && trimmed.startsWith(sendPrefix)) {
+            String payload = trimmed.substring(sendPrefix.length()).trim();
+            if (payload.isEmpty()) {
+                toast("Usage: " + sendPrefix + " <message>");
+                return true;
+            }
+            if (countSendableTargets(account) == 0) {
+                toast("No broadcast chats selected");
+                return true;
+            }
+            sendBroadcast(account, payload, null);
+            toast("Broadcast queued");
+            return true;
+        }
         if (!removePrefix.isEmpty() && trimmed.startsWith(removePrefix)) {
             if (isBlacklisted(account, peer)) {
                 removeFromBlacklist(account, peer);
@@ -199,26 +244,35 @@ public class SinBroadcast {
      */
     public static void sendBroadcast(int account, String text, Runnable onDone) {
         ArrayList<BroadcastEntry> targets = getTargets(account);
+        final int delayMs = getDelayMs(account);
+        final boolean richText = isRichTextEnabled(account);
         int queued = 0;
         for (BroadcastEntry target : targets) {
             if (isBlacklisted(target.account, target.dialogId)) {
                 continue;
             }
             final BroadcastEntry entry = target;
-            final int delay = queued * BROADCAST_DELAY_MS;
+            final int delay = queued * delayMs;
             queued++;
             AndroidUtilities.runOnUIThread(() -> {
                 sendingBroadcast = true;
                 try {
-                    SendMessagesHelper.getInstance(entry.account)
-                            .sendMessage(SendMessagesHelper.SendMessageParams.of(text, entry.dialogId));
+                    CharSequence[] message = new CharSequence[]{text};
+                    ArrayList<TLRPC.MessageEntity> entities = richText
+                            ? MediaDataController.getInstance(entry.account).getEntities(message, true, true)
+                            : null;
+                    SendMessagesHelper.SendMessageParams params =
+                            SendMessagesHelper.SendMessageParams.of(message[0].toString(), entry.dialogId);
+                    params.entities = entities;
+                    SendMessagesHelper.getInstance(entry.account).sendMessage(params);
+                } catch (Exception ignore) {
                 } finally {
                     sendingBroadcast = false;
                 }
             }, delay);
         }
         if (onDone != null) {
-            AndroidUtilities.runOnUIThread(onDone, Math.max(queued, 1) * BROADCAST_DELAY_MS + 500);
+            AndroidUtilities.runOnUIThread(onDone, Math.max(queued, 1) * delayMs + 500);
         }
     }
 

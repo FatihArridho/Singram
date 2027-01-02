@@ -17,6 +17,7 @@ import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.R;
 import org.telegram.ui.ActionBar.AlertDialog;
 import org.telegram.ui.ActionBar.Theme;
+import org.telegram.ui.Cells.TextCheckCell;
 import org.telegram.ui.Cells.TextCheckCell2;
 import org.telegram.ui.Cells.TextInfoPrivacyCell;
 import org.telegram.ui.Cells.TextSettingsCell;
@@ -42,6 +43,9 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
     private int noticeRow;
     private int addPrefixRow;
     private int removePrefixRow;
+    private int sendPrefixRow;
+    private int delayRow;
+    private int richTextRow;
 
     private int blacklistHeaderRow;
     private int blacklistStartRow;
@@ -78,6 +82,9 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
         noticeRow = addRow();
         addPrefixRow = addRow();
         removePrefixRow = addRow();
+        sendPrefixRow = addRow();
+        delayRow = addRow();
+        richTextRow = addRow();
 
         ArrayList<BroadcastEntry> blacklist = SinBroadcast.getBlacklist(getCurrentAccount());
         blacklistHeaderRow = addRow();
@@ -119,15 +126,26 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
         }
     }
 
-    private void showPrefixDialog(boolean addPrefix) {
+    private void showPrefixDialog(int kind) {
         int account = getCurrentAccount();
         Context context = getParentActivity();
         if (context == null) {
             return;
         }
-        String current = addPrefix ? SinBroadcast.getAddPrefix(account) : SinBroadcast.getRemovePrefix(account);
+        String current;
+        String title;
+        if (kind == 0) {
+            current = SinBroadcast.getAddPrefix(account);
+            title = getString(R.string.SinBroadcastAddPrefix);
+        } else if (kind == 1) {
+            current = SinBroadcast.getRemovePrefix(account);
+            title = getString(R.string.SinBroadcastRemovePrefix);
+        } else {
+            current = SinBroadcast.getSendPrefix(account);
+            title = getString(R.string.SinBroadcastSendPrefix);
+        }
         AlertDialog.Builder builder = new AlertDialog.Builder(context, resourcesProvider);
-        builder.setTitle(addPrefix ? getString(R.string.SinBroadcastAddPrefix) : getString(R.string.SinBroadcastRemovePrefix));
+        builder.setTitle(title);
         EditTextBoldCursor editText = EditTextFactory.createAndSetupEditText(
                 context, resourcesProvider, current, getString(R.string.SinBroadcastPrefixHint),
                 EditorInfo.IME_ACTION_DONE, true);
@@ -143,13 +161,53 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
         if (button != null) {
             button.setOnClickListener(v -> {
                 String value = editText.getText() == null ? "" : editText.getText().toString().trim();
-                if (addPrefix) {
+                if (kind == 0) {
                     SinBroadcast.setAddPrefix(account, value);
-                } else {
+                } else if (kind == 1) {
                     SinBroadcast.setRemovePrefix(account, value);
+                } else {
+                    SinBroadcast.setSendPrefix(account, value);
                 }
                 dialog.dismiss();
                 refreshRows();
+            });
+        }
+    }
+
+    private void showDelayDialog() {
+        int account = getCurrentAccount();
+        Context context = getParentActivity();
+        if (context == null) {
+            return;
+        }
+        AlertDialog.Builder builder = new AlertDialog.Builder(context, resourcesProvider);
+        builder.setTitle(getString(R.string.SinBroadcastDelay));
+        String current = String.format(Locale.US, "%.1f", SinBroadcast.getDelayMs(account) / 1000f);
+        EditTextBoldCursor editText = EditTextFactory.createAndSetupEditText(
+                context, resourcesProvider, current, getString(R.string.SinBroadcastDelayHint),
+                EditorInfo.IME_ACTION_DONE, true);
+        editText.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        editText.setSingleLine(true);
+        FrameLayout container = new FrameLayout(context);
+        container.addView(editText, LayoutHelper.createFrame(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, Gravity.TOP | Gravity.LEFT, 24, 4, 24, 0));
+        builder.setView(container);
+        builder.setNegativeButton(getString(R.string.Cancel), null);
+        builder.setPositiveButton(getString(R.string.OK), null);
+        AlertDialog dialog = builder.create();
+        showDialog(dialog);
+        View button = dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        if (button != null) {
+            button.setOnClickListener(v -> {
+                String value = editText.getText() == null ? "" : editText.getText().toString().trim().replace(',', '.');
+                try {
+                    double seconds = Double.parseDouble(value);
+                    seconds = Math.max(0, Math.min(60, seconds));
+                    SinBroadcast.setDelayMs(account, (int) Math.round(seconds * 1000));
+                    dialog.dismiss();
+                    refreshRows();
+                } catch (NumberFormatException e) {
+                    AndroidUtilities.shakeViewSpring(editText, -4);
+                }
             });
         }
     }
@@ -223,9 +281,19 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
                 ((TextCheckCell2) view).setChecked(enabled);
             }
         } else if (position == addPrefixRow) {
-            showPrefixDialog(true);
+            showPrefixDialog(0);
         } else if (position == removePrefixRow) {
-            showPrefixDialog(false);
+            showPrefixDialog(1);
+        } else if (position == sendPrefixRow) {
+            showPrefixDialog(2);
+        } else if (position == delayRow) {
+            showDelayDialog();
+        } else if (position == richTextRow) {
+            boolean enabled = !SinBroadcast.isRichTextEnabled(account);
+            SinBroadcast.setRichTextEnabled(account, enabled);
+            if (view instanceof TextCheckCell) {
+                ((TextCheckCell) view).setChecked(enabled);
+            }
         } else if (position == targetsRow) {
             presentFragment(new BroadcastTargetsActivity());
         } else if (position == composeRow) {
@@ -260,7 +328,7 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
         @Override
         public boolean isEnabled(RecyclerView.ViewHolder holder) {
             int type = holder.getItemViewType();
-            return type == TYPE_CHECK2 || type == TYPE_SETTINGS;
+            return type == TYPE_CHECK2 || type == TYPE_CHECK || type == TYPE_SETTINGS;
         }
 
         @Override
@@ -285,6 +353,13 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
                     checkCell.getCheckBox().setDrawIconType(0);
                     break;
                 }
+                case TYPE_CHECK: {
+                    TextCheckCell checkCell = (TextCheckCell) holder.itemView;
+                    if (position == richTextRow) {
+                        checkCell.setTextAndCheck(getString(R.string.SinBroadcastRichText), SinBroadcast.isRichTextEnabled(account), true);
+                    }
+                    break;
+                }
                 case TYPE_INFO_PRIVACY: {
                     TextInfoPrivacyCell cell = (TextInfoPrivacyCell) holder.itemView;
                     if (position == noticeRow) {
@@ -302,6 +377,10 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
                         cell.setTextAndValue(getString(R.string.SinBroadcastAddPrefix), SinBroadcast.getAddPrefix(account), true);
                     } else if (position == removePrefixRow) {
                         cell.setTextAndValue(getString(R.string.SinBroadcastRemovePrefix), SinBroadcast.getRemovePrefix(account), true);
+                    } else if (position == sendPrefixRow) {
+                        cell.setTextAndValue(getString(R.string.SinBroadcastSendPrefix), SinBroadcast.getSendPrefix(account), true);
+                    } else if (position == delayRow) {
+                        cell.setTextAndValue(getString(R.string.SinBroadcastDelay), String.format(Locale.US, getString(R.string.SinBroadcastDelayValue), String.format(Locale.US, "%.1f", SinBroadcast.getDelayMs(account) / 1000f)), true);
                     } else if (position == targetsRow) {
                         cell.setTextAndValue(getString(R.string.SinBroadcastTargets), String.valueOf(SinBroadcast.getTargets(account).size()), true);
                     } else if (position == composeRow) {
@@ -328,6 +407,8 @@ public class BroadcastActivity extends BaseNekoSettingsActivity {
                 return TYPE_HEADER;
             } else if (position == enableRow) {
                 return TYPE_CHECK2;
+            } else if (position == richTextRow) {
+                return TYPE_CHECK;
             } else if (position == noticeRow || position == targetsNoticeRow || position == blacklistEmptyRow) {
                 return TYPE_INFO_PRIVACY;
             }

@@ -1065,7 +1065,7 @@
 
     <string name="SinBroadcast">Sin Broadcast</string>
     <string name="SinBroadcastEnable">Broadcast tools</string>
-    <string name="SinBroadcastNotice">Prefix commands only work in the account where this is enabled. Type the add prefix in any chat to blacklist it, or the remove prefix to whitelist it again.</string>
+    <string name="SinBroadcastNotice">Prefix commands only work in the account where this is enabled. Add prefix blacklists the chat, remove prefix whitelists it again, and the broadcast prefix sends the rest of your message to every selected chat. Markdown (bold, italic, code, links) is kept when rich text is on.</string>
     <string name="SinBroadcastAddPrefix">Add-to-blacklist prefix</string>
     <string name="SinBroadcastRemovePrefix">Remove-from-blacklist prefix</string>
     <string name="SinBroadcastPrefixHint">Command prefix</string>
@@ -1084,4 +1084,10 @@
     <string name="SinBroadcastSent">Broadcast queued for %1$d chats</string>
     <string name="SinBroadcastNoTargets">No broadcast chats selected</string>
     <string name="SinBroadcastAccount">Account %1$d</string>
+    <string name="SinBroadcastSendPrefix">Broadcast command prefix</string>
+    <string name="SinBroadcastDelay">Delay between messages</string>
+    <string name="SinBroadcastDelayValue">%1$s s</string>
+    <string name="SinBroadcastDelayHint">Seconds (0 - 60)</string>
+    <string name="SinBroadcastRichText">Rich text (markdown)</string>
+    <string name="SinBroadcastSendUsage">Usage: %1$s &lt;message&gt;</string>
 </resources>

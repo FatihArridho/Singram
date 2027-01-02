@@ -61,7 +61,8 @@ public final class BroadcastLogic {
 
     /** Seconds from a FLOOD_WAIT_X error, or 0 when it is not one. */
     public static int parseFloodWaitSeconds(String errorText) {
-        if (errorText == null || !errorText.startsWith("FLOOD_WAIT")) {
+        if (errorText == null
+                || (!errorText.startsWith("FLOOD_WAIT") && !errorText.startsWith("FLOOD_PREMIUM_WAIT"))) {
             return 0;
         }
         try {

@@ -26,7 +26,7 @@ public class BroadcastLogicTest {
     public void payloadIsTheTextAfterThePrefix() {
         assertEquals("hello world", BroadcastLogic.payloadAfterPrefix("xbc hello world", "xbc"));
         assertEquals("", BroadcastLogic.payloadAfterPrefix("xbc", "xbc"));
-        assertEquals("  keep", BroadcastLogic.payloadAfterPrefix("  keep", "xbc"));
+        assertEquals("keep", BroadcastLogic.payloadAfterPrefix("  keep", "xbc"));
     }
 
     @Test

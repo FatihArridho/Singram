@@ -1,11 +1,7 @@
 name: Build APK
 
 on:
-  push:
-    branches:
-      - ci-build
-    paths-ignore:
-      - '**.md'
+  # Builds only start manually (Run workflow / the "build" command), never on push.
   workflow_dispatch:
 
 permissions:

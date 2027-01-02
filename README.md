@@ -127,7 +127,7 @@ EOF
 ./gradlew TMessagesProj:assembleStaging
 ```
 
-The CI workflow in `.github/workflows/build.yml` does exactly this on every push to the `ci-build` branch.
+The CI workflow in `.github/workflows/build.yml` does exactly this on demand (manual dispatch): commits alone never start a build.
 
 ---
 
@@ -249,7 +249,7 @@ EOF
 ./gradlew TMessagesProj:assembleStaging
 ```
 
-Workflow CI di `.github/workflows/build.yml` melakukan hal yang sama setiap kali ada push ke branch `ci-build`.
+Workflow CI di `.github/workflows/build.yml` melakukan hal yang sama saat diminta (manual dispatch): commit saja tidak memicu build.
 
 ---
 

@@ -1090,4 +1090,5 @@
     <string name="SinBroadcastDelayHint">Seconds (0 - 60)</string>
     <string name="SinBroadcastRichText">Rich text (markdown)</string>
     <string name="SinBroadcastSendUsage">Usage: %1$s &lt;message&gt;</string>
+    <string name="SinBroadcastBlacklisted">blacklisted</string>
 </resources>

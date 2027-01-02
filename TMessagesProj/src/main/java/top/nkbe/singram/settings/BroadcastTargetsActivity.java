@@ -176,6 +176,9 @@ public class BroadcastTargetsActivity extends BaseNekoSettingsActivity {
             } else if (holder.getItemViewType() == TYPE_CHECKBOX2) {
                 CheckBoxCell checkBoxCell = (CheckBoxCell) holder.itemView;
                 String title = SinBroadcast.resolveEntry(row.account, row.dialogId).title;
+                if (SinBroadcast.isBlacklisted(row.account, row.dialogId)) {
+                    title = title + " · " + getString(R.string.SinBroadcastBlacklisted);
+                }
                 checkBoxCell.setText(title, "", isSelected(row.account, row.dialogId), true, true);
                 checkBoxCell.setPad(1);
             }

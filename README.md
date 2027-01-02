@@ -105,7 +105,7 @@ There are no official store releases. The APK is produced by GitHub Actions:
 
 - Open the [Actions](https://github.com/FatihArridho/Singram/actions) tab.
 - Pick the latest successful **Build APK** run.
-- Download the `NagramX-arm64-v8a` artifact (rename pending) and install it on your phone.
+- Download the `Singram-arm64-v8a` artifact and install it on your phone.
 
 Every APK is signed with a locally generated development key, so it is not published anywhere else.
 
@@ -227,7 +227,7 @@ Belum ada rilis resmi di store. APK dibuat lewat GitHub Actions:
 
 - Buka tab [Actions](https://github.com/FatihArridho/Singram/actions).
 - Pilih run **Build APK** terakhir yang berhasil.
-- Unduh artifact `NagramX-arm64-v8a`, lalu install di HP.
+- Unduh artifact `Singram-arm64-v8a`, lalu install di HP.
 
 Setiap APK ditandatangani dengan key development yang dibuat lokal, jadi tidak ada di tempat lain.
 

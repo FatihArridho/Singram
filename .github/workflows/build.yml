@@ -123,8 +123,12 @@ jobs:
           PREV=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/releases/latest" | python3 -c 'import json,sys;print(json.load(sys.stdin).get("tag_name",""))' || true)
           CHANGES="- build pertama"
           if [ -n "$PREV" ]; then
-            CHANGES=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/compare/$PREV...$GITHUB_SHA" | python3 -c 'import json,sys;d=json.load(sys.stdin);cs=d.get("commits",[])[:20];print("\n".join("- "+c["commit"]["message"].split("\n")[0] for c in cs) or "- tidak ada commit baru")' || true)
+            CHANGES=$(curl -s -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/compare/$PREV...$GITHUB_SHA" | python3 -c 'import json,sys;d=json.load(sys.stdin);cs=d.get("commits",[])[:15];print("\n".join("- "+c["commit"]["message"].split("\n")[0] for c in cs) or "- tidak ada commit baru")' || true)
           fi
-          TEXT=$(printf 'Singram %s update\n%s' "$VERSION" "$CHANGES")
-          curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendMessage" --data-urlencode "chat_id=$CHANNEL" --data-urlencode "text=$TEXT" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("sendMessage:",d.get("ok"),d.get("description",""))'
-          curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendDocument" --form-string "chat_id=$CHANNEL" -F "document=@$APK" --form-string "caption=Singram $VERSION" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("sendDocument:",d.get("ok"),d.get("description",""))'
+          CAPTION=$(printf 'Singram %s arm64-v8a\n\nUpdate terbaru:\n%s' "$VERSION" "$CHANGES" | python3 -c 'import sys;print(sys.stdin.read()[:1000])')
+          RESP=$(curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/sendDocument" --form-string "chat_id=$CHANNEL" -F "document=@$APK" --form-string "caption=$CAPTION")
+          echo "$RESP" | python3 -c 'import json,sys;d=json.load(sys.stdin);r=d.get("result") or {};print("sendDocument:",d.get("ok"),d.get("description",""),"message_id:",r.get("message_id"))'
+          MID=$(echo "$RESP" | python3 -c 'import json,sys;d=json.load(sys.stdin);print((d.get("result") or {}).get("message_id",""))')
+          if [ -n "$MID" ]; then
+            curl -s -X POST "https://api.telegram.org/bot$BOT_TOKEN/pinChatMessage" --data-urlencode "chat_id=$CHANNEL" -d "message_id=$MID" -d "disable_notification=true" | python3 -c 'import json,sys;d=json.load(sys.stdin);print("pin:",d.get("ok"),d.get("description",""))'
+          fi
